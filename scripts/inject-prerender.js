@@ -91,7 +91,7 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
       <p>Mayor movimiento en ferias y eventos. Consulta <a href="/categorias/eventos.html">agenda de eventos</a> y el plan de <a href="/landing/que-hacer-salento-fin-de-semana/">fin de semana en Salento</a>.</p>
     </div>`;
 
-html = html.replace('<div id="root"></div>', prerender + '\n    <div id="root"></div>');
+html = html.replace('<div id="root"></div>', `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root"></div>');
 
 // Canonical sin params (?lang= / ?q= -> versión limpia)
 if (!/<link rel="canonical"[^>]*>/.test(html)) {
