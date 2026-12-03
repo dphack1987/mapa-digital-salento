@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v21'
+const CACHE_NAME = 'salento-a-la-mano-v22'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -49,7 +49,7 @@ const APP_SHELL = [
 ]
 
 // Área offline: Salento urbano + Boquía + Santa Rita + Valle de Cocora.
-const TILE_CACHE_NAME = 'salento-tiles-v21'
+const TILE_CACHE_NAME = 'salento-tiles-v22'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_SUBDOMAINS = ['a']
 // Cobertura completa Salento + Boquía + Santa Rita + Valle de Cocora
@@ -96,7 +96,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v21 - Salento offline tiles')
+    console.log('[SW] Installing service worker v22 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -160,7 +160,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v21 - Salento offline')
+  console.log('[SW] Activating service worker v22 - Salento offline')
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
@@ -185,35 +185,41 @@ self.addEventListener('fetch', (event) => {
 
   // Tiles de OpenStreetMap - cache first para offline (con fallback runtime)
   if (url.hostname.includes('tile.openstreetmap.org')) {
+    // Leaflet rota subdominios a/b/c por coordenada; canonicalizar a 'a'
+    // para que el precache (solo 'a') sirva todos los tiles offline.
+    const canonicalUrl = new URL(request.url)
+    canonicalUrl.hostname = 'a.tile.openstreetmap.org'
+    const tileReq = new Request(canonicalUrl.toString(), request)
     event.respondWith(
-      caches.open(TILE_CACHE_NAME).then(cache => 
-        cache.match(request).then(cached => {
+      caches.open(TILE_CACHE_NAME).then(cache =>
+        cache.match(tileReq).then(cached => {
           if (cached) {
             // Actualizar caché en segundo plano si la red está disponible
-            fetch(request).then((response) => {
+            fetch(tileReq).then((response) => {
               if (response.ok) {
-                caches.open(CACHE_NAME).then((appCache) => appCache.put(request, response.clone()))
+                caches.open(TILE_CACHE_NAME).then((tileCache) => tileCache.put(tileReq, response.clone()))
+                caches.open(CACHE_NAME).then((appCache) => appCache.put(tileReq, response.clone()))
               }
             }).catch(() => {})
             return cached
           }
           // Fallback: intentar fetch con timeout para tiles no cacheados
-          return fetch(request).then(response => {
+          return fetch(tileReq).then(response => {
             if (response.ok) {
-              caches.open(TILE_CACHE_NAME).then((tileCache) => tileCache.put(request, response.clone()))
-              caches.open(CACHE_NAME).then((appCache) => appCache.put(request, response.clone()))
+              caches.open(TILE_CACHE_NAME).then((tileCache) => tileCache.put(tileReq, response.clone()))
+              caches.open(CACHE_NAME).then((appCache) => appCache.put(tileReq, response.clone()))
             }
             return response
           }).catch(() => {
             // Si falla el fetch, servir tile vacío para mantener UI funcional
-            return caches.match(request).then(cached => cached || new Response('', { status: 204 }))
+            return caches.match(tileReq).then(cached => cached || new Response('', { status: 204 }))
           })
         }).catch(() => {
           // Si falla la apertura del cache, intentar fetch directo
-          return fetch(request).then(response => {
+          return fetch(tileReq).then(response => {
             if (response.ok) {
-              caches.open(TILE_CACHE_NAME).then((tileCache) => tileCache.put(request, response.clone()))
-              caches.open(CACHE_NAME).then((appCache) => appCache.put(request, response.clone()))
+              caches.open(TILE_CACHE_NAME).then((tileCache) => tileCache.put(tileReq, response.clone()))
+              caches.open(CACHE_NAME).then((appCache) => appCache.put(tileReq, response.clone()))
             }
             return response
           }).catch(() => new Response('', { status: 204 }))

@@ -1526,6 +1526,68 @@ function App() {
           </div>
         ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} /> : (
           <>
+        <section className="map-section" id="mapa">
+          <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
+
+          <div className="map-actions">
+            <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa completo')}</span> <ArrowRight size={17} /></button>
+            <button className="ar-toggle-button" onClick={toggleARMode} aria-label={arMapMode ? 'Desactivar modo AR' : 'Activar modo AR'}>
+              {arMapMode ? '🗺️ AR activo' : '🎯 Activar AR'}
+            </button>
+          </div>
+
+          <div className="map-legend"><span><i className="legend-dot coral" />{t('map.favorites', 'Favoritos locales')}</span><span><i className="legend-dot green" />{t('map.discover', 'Para descubrir')}</span></div></div>
+
+          <a href="/servicios/realidad-aumentada.html" className="map-section-banner">
+            <img src="/banners/banner-realidad-aumentada.webp" alt="Realidad Aumentada" />
+            <div className="map-section-banner-content">
+              <h3>🎯 Prueba la Realidad Aumentada</h3>
+              <p>Apunta tu celular y descubre lugares turísticos en tiempo real</p>
+            </div>
+          </a>
+
+          {mapReady ? (
+            <Suspense fallback={<div className="map-visual map-placeholder" aria-hidden="true">Cargando mapa…</div>}>
+              <HomeMap
+                markers={visibleMarkers}
+                places={places}
+                labels={{
+                  viewMenu: t('map.viewMenu', 'Ver menú'),
+                  viewReserve: t('map.viewReserve', 'Reservar ya'),
+                  viewInfo: t('map.viewInfo', 'Ver información')
+                }}
+                ariaLabel={t('map.visualAria', 'Mapa interactivo de Salento con lugares destacados')}
+                onSelectPlace={(place) => {
+                  setSelectedPlace(place)
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+              />
+            </Suspense>
+          ) : (
+            <div className="map-visual map-placeholder" ref={mapSectionRef} aria-hidden="true">
+              <span>Cargando mapa…</span>
+            </div>
+          )}
+          {arMapMode && (
+            <Suspense fallback={<LoadingFallback />}>
+              <ARCameraView
+                places={places}
+                userLocation={userLocation}
+                locationError={locationError}
+                onRequestLocation={requestUserLocation}
+                onClose={() => {
+                  setARMapMode(false)
+                  setUserLocation(null)
+                }}
+                onPlaceSelect={(place) => {
+                  setSelectedPlace(place)
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+              />
+            </Suspense>
+          )}
+        </section>
+
         <section className="wsa-nomination" id="wsa-nominacion" aria-labelledby="wsa-nomination-title">
           <div className="wsa-nomination-inner">
             <div className="wsa-nomination-media">
@@ -2159,68 +2221,6 @@ function App() {
               photos={salentoImageGallery.map(([file, alt]) => ({ src: `/imagenes-salento/${encodeURIComponent(file)}`, alt }))}
             />
           </Suspense>
-        </section>
-
-        <section className="map-section" id="mapa">
-          <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
-          
-          <div className="map-actions">
-            <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa completo')}</span> <ArrowRight size={17} /></button>
-            <button className="ar-toggle-button" onClick={toggleARMode} aria-label={arMapMode ? 'Desactivar modo AR' : 'Activar modo AR'}>
-              {arMapMode ? '🗺️ AR activo' : '🎯 Activar AR'}
-            </button>
-          </div>
-          
-          <div className="map-legend"><span><i className="legend-dot coral" />{t('map.favorites', 'Favoritos locales')}</span><span><i className="legend-dot green" />{t('map.discover', 'Para descubrir')}</span></div></div>
-
-          <a href="/servicios/realidad-aumentada.html" className="map-section-banner">
-            <img src="/banners/banner-realidad-aumentada.webp" alt="Realidad Aumentada" />
-            <div className="map-section-banner-content">
-              <h3>🎯 Prueba la Realidad Aumentada</h3>
-              <p>Apunta tu celular y descubre lugares turísticos en tiempo real</p>
-            </div>
-          </a>
-          
-          {mapReady ? (
-            <Suspense fallback={<div className="map-visual map-placeholder" aria-hidden="true">Cargando mapa…</div>}>
-              <HomeMap
-                markers={visibleMarkers}
-                places={places}
-                labels={{
-                  viewMenu: t('map.viewMenu', 'Ver menú'),
-                  viewReserve: t('map.viewReserve', 'Reservar ya'),
-                  viewInfo: t('map.viewInfo', 'Ver información')
-                }}
-                ariaLabel={t('map.visualAria', 'Mapa interactivo de Salento con lugares destacados')}
-                onSelectPlace={(place) => {
-                  setSelectedPlace(place)
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                }}
-              />
-            </Suspense>
-          ) : (
-            <div className="map-visual map-placeholder" ref={mapSectionRef} aria-hidden="true">
-              <span>Cargando mapa…</span>
-            </div>
-          )}
-          {arMapMode && (
-            <Suspense fallback={<LoadingFallback />}>
-              <ARCameraView
-                places={places}
-                userLocation={userLocation}
-                locationError={locationError}
-                onRequestLocation={requestUserLocation}
-                onClose={() => {
-                  setARMapMode(false)
-                  setUserLocation(null)
-                }}
-                onPlaceSelect={(place) => {
-                  setSelectedPlace(place)
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                }}
-              />
-            </Suspense>
-          )}
         </section>
 
             <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2>{t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>')}</h2><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => alert('Para registrar tu negocio, escríbenos por WhatsApp al +57 317 442 6044')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>

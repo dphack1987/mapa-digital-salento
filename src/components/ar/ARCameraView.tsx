@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Place } from '../../types'
 import { isLikelyMaleVoice, pickVoiceForLang, sanitizeSpeechText } from '../VoiceInput'
+import { landmarkForPlace } from '../../services/arLandmarks'
 import './ARCameraView.css'
 
 interface ARCameraViewProps {
@@ -211,7 +212,10 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
   const speak = (place: Place) => {
     if (!('speechSynthesis' in window)) return
     window.speechSynthesis.cancel()
-    const info = sanitizeSpeechText(`${place.name}. ${place.description} Ubicado en ${place.location?.address || 'Salento'}.`, 'es-CO')
+    const landmark = landmarkForPlace(place.id)
+    const info = landmark
+      ? sanitizeSpeechText(`${landmark.title}. ${landmark.story}`, 'es-CO')
+      : sanitizeSpeechText(`${place.name}. ${place.description} Ubicado en ${place.location?.address || 'Salento'}.`, 'es-CO')
     const u = new SpeechSynthesisUtterance(info)
     u.lang = 'es-CO'
     u.rate = 0.9
@@ -284,33 +288,36 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       )}
 
       <div className="arv-stage">
-        {visible.map(({ place, dist, delta }) => (
+        {visible.map(({ place, dist, delta }) => {
+          const landmark = landmarkForPlace(place.id)
+          return (
           <button
             key={place.id}
-            className="arv-poi"
+            className={`arv-poi${landmark ? ' arv-poi--story' : ''}`}
             style={{
               left: `${50 + ((delta as number) / HALF_FOV) * 50}%`,
               top: `${60 - Math.min(dist / MAX_RADIUS_M, 1) * 20}%`
             }}
             onClick={() => select(place)}
           >
-            <span className="arv-poi-pin" aria-hidden="true">📍</span>
+            <span className="arv-poi-pin" aria-hidden="true">{landmark ? '✨' : '📍'}</span>
             <span className="arv-poi-card">
               {(() => {
-                const photo = poiPhoto(place)
+                const photo = landmark?.image || poiPhoto(place)
                 return (
                   <>
                     {photo && <img className="arv-poi-thumb" src={photo} alt="" loading="lazy" />}
                     <span className="arv-poi-text">
-                      <strong>{typeEmoji(place.type)} {place.name}</strong>
-                      <small>⭐ {place.rating} · {formatDist(dist)}</small>
+                      <strong>{landmark ? landmark.title : `${typeEmoji(place.type)} ${place.name}`}</strong>
+                      <small>{landmark ? landmark.kicker : `⭐ ${place.rating} · ${formatDist(dist)}`}</small>
                     </span>
                   </>
                 )
               })()}
             </span>
           </button>
-        ))}
+          )
+        })}
         {edges.map(({ place, dist, delta }) => (
           <button
             key={`edge-${place.id}`}
@@ -379,15 +386,43 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
             ✕
           </button>
           {(() => {
-            const photo = poiPhoto(selected)
-            return photo ? <img className="arv-sheet-img" src={photo} alt={selected.name} /> : null
+            const landmark = landmarkForPlace(selected.id)
+            const photo = landmark?.image || poiPhoto(selected)
+            return photo ? <img className="arv-sheet-img" src={photo} alt={landmark?.title || selected.name} /> : null
           })()}
-          <h3>{selected.name}</h3>
-          <div className="arv-sheet-meta">
-            ⭐ {selected.rating}
-            {speaking && <span className="arv-speaking"> 🔊 Don Chucho hablando…</span>}
-          </div>
-          <p>{selected.description}</p>
+          {(() => {
+            const landmark = landmarkForPlace(selected.id)
+            if (!landmark) {
+              return (
+                <>
+                  <h3>{selected.name}</h3>
+                  <div className="arv-sheet-meta">
+                    ⭐ {selected.rating}
+                    {speaking && <span className="arv-speaking"> 🔊 Don Chucho hablando…</span>}
+                  </div>
+                  <p>{selected.description}</p>
+                </>
+              )
+            }
+            return (
+              <>
+                <p className="arv-sheet-kicker">{landmark.kicker}</p>
+                <h3>{landmark.title}</h3>
+                {landmark.species && (
+                  <p className="arv-sheet-species">
+                    {landmark.species.common} · <em>{landmark.species.scientific}</em>
+                  </p>
+                )}
+                <div className="arv-sheet-meta">
+                  {speaking && <span className="arv-speaking"> 🔊 Don Chucho narrando…</span>}
+                </div>
+                <p>{landmark.story}</p>
+                <ul className="arv-sheet-facts">
+                  {landmark.facts.map((fact) => <li key={fact}>{fact}</li>)}
+                </ul>
+              </>
+            )
+          })()}
           <div className="arv-sheet-actions">
             <button onClick={() => speak(selected)}>🔊 Escuchar</button>
             {selected.contact?.whatsapp && (

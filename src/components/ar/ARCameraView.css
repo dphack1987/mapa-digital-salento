@@ -209,6 +209,55 @@
   color: #536057;
 }
 
+.arv-poi--story .arv-poi-card {
+  border-color: #ba8a25;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(186, 138, 37, 0.35);
+}
+
+.arv-sheet-kicker {
+  margin: 0 0 4px !important;
+  font-size: 11.5px !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ba8a25 !important;
+}
+
+.arv-sheet-species {
+  margin: -4px 0 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  color: #1f2d26 !important;
+}
+
+.arv-sheet-species em {
+  font-style: italic;
+  color: #536057;
+}
+
+.arv-sheet-facts {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arv-sheet-facts li {
+  font-size: 12.5px;
+  color: #536057;
+  padding-left: 18px;
+  position: relative;
+}
+
+.arv-sheet-facts li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #ba8a25;
+}
+
 .arv-edge {
   position: absolute;
   top: 50%;
