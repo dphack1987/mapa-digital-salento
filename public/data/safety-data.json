@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:50:42.496Z",
+  "generatedAt": "2026-12-03T22:04:34.911Z",
   "location": {
     "lat": 4.636,
     "lng": -75.567,
@@ -7,28 +7,16 @@
   },
   "weather": {
     "current": {
-      "time": "2026-12-03T15:45",
-      "temperature": 18.9,
-      "feelsLike": 20.9,
-      "humidity": 94,
-      "precipitation": 0.38,
-      "weatherCode": 80,
-      "windSpeed": 5.6,
-      "windGusts": 18.4
+      "time": "2026-12-03T17:00",
+      "temperature": 18.5,
+      "feelsLike": 20.7,
+      "humidity": 93,
+      "precipitation": 0.2,
+      "weatherCode": 53,
+      "windSpeed": 3,
+      "windGusts": 14.4
     },
     "hourly": [
-      {
-        "time": "2026-12-03T15:00",
-        "temp": 19,
-        "precipProb": 100,
-        "weatherCode": 81
-      },
-      {
-        "time": "2026-12-03T16:00",
-        "temp": 18.8,
-        "precipProb": 100,
-        "weatherCode": 80
-      },
       {
         "time": "2026-12-03T17:00",
         "temp": 18.5,
@@ -304,6 +292,18 @@
         "temp": 18.8,
         "precipProb": 100,
         "weatherCode": 81
+      },
+      {
+        "time": "2026-12-05T15:00",
+        "temp": 18.1,
+        "precipProb": 100,
+        "weatherCode": 81
+      },
+      {
+        "time": "2026-12-05T16:00",
+        "temp": 17.7,
+        "precipProb": 100,
+        "weatherCode": 80
       }
     ],
     "daily": [

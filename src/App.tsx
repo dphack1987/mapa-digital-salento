@@ -178,6 +178,7 @@ import localBacklinksService from './services/localBacklinks.service'
 import allyRegistrationService from './services/allyRegistration.service'
 import notificationsService from './services/notifications.service'
 import ga4Service from './services/ga4Service'
+import { getVisitorAttribution } from './services/visitorAttribution'
 import schemaService from './services/schemaService'
 // Integración Open Source para turismo
 // Buscando alternativas a OSIRIS específicas para turismo
@@ -469,6 +470,21 @@ function App() {
     document.documentElement.setAttribute('data-season', isChristmas ? 'christmas' : 'default')
   }, [isChristmas])
 
+  // Atribución de visitante (QR/pendones/campañas) — se calcula una vez por carga
+  const visitorAttribution = useMemo(() => getVisitorAttribution(), [])
+
+  // GA4: registrar landing con atribución si viene de campaña/QR
+  useEffect(() => {
+    if (visitorAttribution.tracked) {
+      ga4Service.trackEvent('campaign_landing_view', {
+        source: visitorAttribution.source || 'unknown',
+        medium: visitorAttribution.medium || 'unknown',
+        campaign: visitorAttribution.campaign || 'unknown',
+        content: visitorAttribution.content || 'unknown',
+      })
+    }
+  }, [visitorAttribution])
+
   // GA4: evidencia de visualización de la sección de nominación WSA (para el jurado).
   // La sección se monta después del loading inicial: se reintenta hasta encontrarla.
   useEffect(() => {
@@ -506,7 +522,8 @@ function App() {
       '/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html',
       '/landing/mejor-trucha-salento/', '/landing/hotel-barato-salento/',
       '/landing/coffee-tour-salento-precio/', '/landing/valle-de-cocora-guia/',
-      '/landing/que-hacer-salento-fin-de-semana/', '/agenda-eventos-salento.html',
+      '/landing/que-hacer-salento-fin-de-semana/', '/landing/turismo-salento/',
+      '/agenda-eventos-salento.html',
       '/vias-salento-libres-acceso.html', '/hoteles-abiertos-salento.html',
       '/valle-cocora-accesible-100.html', '/conservacion-salento.html',
       '/registro-aliados.html', '/don-chucho-asistente.html',
@@ -566,6 +583,7 @@ function App() {
   const [hotels, setHotels] = useState<HotelType[]>([])
   const [loading, setLoading] = useState(true)
   const [dataError, setDataError] = useState(false)
+  const [visitorBannerDismissed, setVisitorBannerDismissed] = useState(false)
   const [weather, setWeather] = useState<any>(null)
   const [todayEvents, setTodayEvents] = useState<any[]>([])
   const [showWeatherBanner, setShowWeatherBanner] = useState(true)
@@ -585,6 +603,17 @@ function App() {
   useEffect(() => {
     try { sessionStorage.setItem('salento_don_chucho_auto_opened', '1') } catch {}
   }, [])
+
+  // GA4: primer evento del embudo — apertura de Don Chucho
+  const chuchoTrackedRef = useRef(false)
+  useEffect(() => {
+    if ((showDonChuchoAI || donChuchoLocalOpen) && !chuchoTrackedRef.current) {
+      chuchoTrackedRef.current = true
+      ga4Service.trackEvent('don_chucho_opened', {
+        source: visitorAttribution.source || 'direct',
+      })
+    }
+  }, [showDonChuchoAI, donChuchoLocalOpen, visitorAttribution])
   // Estado para modo AR en mapa
   const [arMapMode, setARMapMode] = useState(false)
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null)
@@ -613,6 +642,10 @@ function App() {
           lat: position.coords.latitude,
           lng: position.coords.longitude
         })
+        ga4Service.trackEvent('location_granted', {
+          accuracy: Math.round(position.coords.accuracy || 0),
+          source: visitorAttribution.source || 'direct',
+        })
       },
       (error) => {
         console.log('Geolocation no disponible:', error)
@@ -628,6 +661,11 @@ function App() {
 
   // Activar modo AR cuando usuario lo solicita
   const toggleARMode = () => {
+    if (!arMapMode) {
+      ga4Service.trackEvent('ar_mode_activated', {
+        source: visitorAttribution.source || 'direct',
+      })
+    }
     setARMapMode(!arMapMode)
     if (!arMapMode) {
       requestUserLocation()
@@ -1395,7 +1433,7 @@ function App() {
             <p className="eyebrow">{isChristmas ? `✦ ${t('christmas.eyebrow', 'Temporada navideña')} · Salento, Quindío ✦` : t('hero.eyebrow', 'Guía digital · Salento, Quindío')}</p>
             <h1 id="home-hero-title">
               {(() => {
-                const raw = t('hero.title', 'Todo Salento\n<i>en un solo lugar.</i>')
+                const raw = t('hero.title', 'Turismo en Salento\nen un solo lugar.')
                 const [line1, line2] = raw.split('\n')
                 return <>{line1}{line2 ? <><br /><em dangerouslySetInnerHTML={{ __html: line2 }} /></> : null}</>
               })()}
@@ -1558,11 +1596,18 @@ function App() {
             <button type="button" className="load-more-button" onClick={() => loadData()}>{t('data.retry', 'Reintentar')}</button>
           </div>
         )}
+        {visitorAttribution.tracked && !visitorBannerDismissed && (
+          <div className="visitor-banner" role="status">
+            <span>🎯 {isEnglish ? 'Welcome, visitor' : 'Bienvenido, visitante'}{visitorAttribution.content ? ` · ${visitorAttribution.content.replace(/_/g, ' ')}` : ''}</span>
+            <button type="button" onClick={() => scrollToSection('mapa')}>{isEnglish ? 'Open map + AR' : 'Abrir mapa + AR'}</button>
+            <button type="button" className="visitor-banner-close" aria-label="Cerrar" onClick={() => setVisitorBannerDismissed(true)}>✕</button>
+          </div>
+        )}
         <section className="map-section" id="mapa">
           <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
 
           <div className="map-actions">
-            <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa completo')}</span> <ArrowRight size={17} /></button>
+            <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa de Salento')}</span> <ArrowRight size={17} /></button>
             <button className="ar-toggle-button" onClick={toggleARMode} aria-label={arMapMode ? 'Desactivar modo AR' : 'Activar modo AR'}>
               {arMapMode ? '🗺️ AR activo' : '🎯 Activar AR'}
             </button>
@@ -2110,7 +2155,7 @@ function App() {
               El gran reclamo de Salento es el <strong>Valle de Cocora</strong>, a pocos minutos en jeep: un paisaje de selva de niebla atravesado por el río Quindío y flanqueado por las <strong>palmas de cera</strong>, el árbol nacional de Colombia, que superan los 60 metros de altura. En el pueblo, el ritmo lo marcan los <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">jeeps Willys</a> que parten desde la plaza, los fogones con trucha arcoíris, las fincas cafeteras familiares y una agenda viva de experiencias: coffee tours, cabalgatas, senderismo, cascadas, artesanía y gastronomía de raíz. Además de la ruta clásica al valle, muchos visitantes combinan el mirador del Alto de la Cruz al atardecer, una mañana de siembra y cata en finca, y una tarde lenta por la Calle Real, donde las tiendas de artesanía conviven con heladerías de sabores locales y cafés de especialidad. El clima de altura suaviza las jornadas: mañanas frescas, tardes templadas y noches ideales para cenar con vistas al valle.
             </p>
             <p>
-              Esta página reúne lo esencial —cómo llegar, qué hacer y cuándo ir— con enlaces directos a nuestras <a href="/paginas-pautantes/calle-real-de-salento/">páginas de pautantes</a> y a las <a href="/landing/valle-de-cocora-guia/">guías extendidas</a> del sitio para que armes un itinerario claro, real y sin vueltas. También encontrarás referencias a <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">fincas de coffee tour verificadas</a>, <a href="/paginas-pautantes/valle-de-cocora-sendero-de-entrada-libre/">senderos con entrada libre</a> al Valle de Cocora y opciones de hospedaje y gastronomía con contacto directo por WhatsApp, sin comisiones de intermediarios. La idea es simple: que llegues con expectativas realistas, vuelvas con historias propias y apoyes a los negocios locales que hacen de Salento un destino con identidad. Si es tu primera visita, empieza por las secciones de transporte y actividades; si ya conoces el pueblo, usa los enlaces a categorías y landings para descubrir rincones menos transitados y planes de temporada baja.
+              Esta página reúne lo esencial —cómo llegar, qué hacer y cuándo ir— con enlaces directos a nuestras <a href="/paginas-pautantes/calle-real-de-salento/">páginas de pautantes</a> y a las <a href="/landing/valle-de-cocora-guia/">guías extendidas</a> del sitio para que armes un itinerario claro, real y sin vueltas. También encontrarás referencias a <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">fincas de coffee tour verificadas</a>, <a href="/paginas-pautantes/valle-de-cocora-sendero-de-entrada-libre/">senderos con entrada libre</a> al Valle de Cocora y opciones de hospedaje y gastronomía con contacto directo por WhatsApp, sin comisiones de intermediarios. La idea es simple: que llegues con expectativas realistas, vuelvas con historias propias y apoyes a los negocios locales que hacen de Salento un destino con identidad. Si es tu primera visita, empieza por las secciones de transporte y actividades; si ya conoces el pueblo, usa los enlaces a categorías y landings para descubrir rincones menos transitados y planes de temporada baja, y consulta nuestra <a href="/landing/turismo-salento/">guía completa de turismo en Salento</a>.
             </p>
             </div>
             <nav className="home-guide-nav" aria-label="Secciones de la guía de Salento">
