@@ -79,7 +79,7 @@
     <meta name="twitter:locale" content="es" />
 
     <!-- LCP: precargar la imagen del hero para que baje en paralelo con el JS -->
-    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-800.webp" imagesrcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" imagesizes="(max-width: 800px) 100vw, 50vw" />
+    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-800.avif" imagesrcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" imagesizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
 
     <!-- Canonical URL - dominio de despliegue -->
     <link rel="canonical" href="https://www.salentoalamano.com/" />
@@ -280,15 +280,45 @@
     }
     </script>
 
-    <!-- Google Tag Manager / GA4 - Configuración WSA 2026 -->
+    <!-- Google Tag Manager / GA4 - Configuración WSA 2026
+         Se difiere hasta después del primer render + idle para no competir
+         con el hilo principal durante el renderizado crítico (recomendación jury WSA). -->
     <script>
+      // Stub inmediato: encola eventos en dataLayer desde el primer momento.
+      // Cuando gtag.js llegue (diferido), procesa toda la cola — no se pierde
+      // ningún evento aunque ocurra antes de la carga del script.
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
       gtag('js', new Date());
-      gtag('config', 'G-1Z70BRW660', { 'send_page_view': true });
     </script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WP8WJ7C3"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z70BRW660"></script>
+    <script>
+      (function () {
+        var loaded = false;
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+          gtag('config', 'G-1Z70BRW660', { 'send_page_view': true });
+          var s1 = document.createElement('script');
+          s1.async = true;
+          s1.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WP8WJ7C3';
+          document.head.appendChild(s1);
+          var s2 = document.createElement('script');
+          s2.async = true;
+          s2.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z70BRW660';
+          document.head.appendChild(s2);
+        }
+        function schedule() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadAnalytics, { timeout: 4000 });
+          } else {
+            setTimeout(loadAnalytics, 2500);
+          }
+        }
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, { once: true });
+      })();
+    </script>
 
     <!-- PWA y Assets -->
     <link rel="manifest" href="/manifest.webmanifest" />

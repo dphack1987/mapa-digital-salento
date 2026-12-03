@@ -1426,7 +1426,10 @@ function App() {
 
         <section className={`home-hero ${isChristmas ? 'home-hero--christmas' : ''}`} id="inicio" aria-labelledby="home-hero-title">
           <div className="home-hero-media">
-            <img src="/imagenes-salento/destinos-75.webp" srcSet="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width={1056} height={760} alt={t('hero.imgAlt', 'Paisaje de Salento y el Valle de Cocora, Quindío')} {...{ fetchpriority: 'high' }} />
+            <picture>
+              <source srcSet="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
+              <img src="/imagenes-salento/destinos-75.webp" srcSet="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width={1056} height={760} alt={t('hero.imgAlt', 'Paisaje de Salento y el Valle de Cocora, Quindío')} {...{ fetchpriority: 'high' }} />
+            </picture>
             <div className="home-hero-scrim" aria-hidden="true" />
           </div>
           <div className="home-hero-content">
@@ -2483,9 +2486,9 @@ function App() {
           setShowDonChuchoAI(true)
         }}
       />
-      {isOffline && <div className="offline-status">
-        <span className="offline-indicator" />
-        {t('offline', 'Modo Offline - Valle de Cocora')}
+      {isOffline && <div className="offline-status" role="status">
+        <span className="offline-indicator" aria-hidden="true" />
+        <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}</span>
       </div>}
       </>)}
     </div>

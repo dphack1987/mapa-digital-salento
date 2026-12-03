@@ -3,6 +3,7 @@
 /* Home hero — Option A (inspiration + search) */
 .home-hero { position: relative; max-width: 1240px; margin: 0 auto; min-height: 460px; overflow: hidden; background: var(--ink); }
 .home-hero-media { position: absolute; inset: 0; }
+.home-hero-media picture { display: block; width: 100%; height: 100%; }
 .home-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(1.05) contrast(1.02); transform: scale(1.02); }
 .home-hero-scrim { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(39,54,43,.78) 0%, rgba(39,54,43,.55) 38%, rgba(39,54,43,.18) 72%, rgba(39,54,43,.35) 100%); }
 .home-hero-content { position: relative; z-index: 1; max-width: 640px; padding: 52px 28px 56px; color: #fff; }
@@ -2040,7 +2041,9 @@
 }
 
 .chucho-panel { position: absolute; right: 0; bottom: 58px; width: min(380px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100vh - 160px); padding: 20px; background: var(--paper); border: 2px solid var(--line); box-shadow: 8px 8px 0 rgba(39,54,43,.15); border-radius: 16px; animation: slideUp 0.3s ease; overflow-y: auto; overflow-x: hidden; }
-.offline-status { position: fixed; z-index: 30; left: 16px; bottom: 18px; display: flex; align-items: center; gap: 7px; color: #6e796d; background: rgba(245,241,232,.92); border: 1px solid var(--line); padding: 8px 10px; font: 9px 'DM Mono'; border-radius: 999px; box-shadow: 0 6px 14px rgba(39,54,43,.05); }
+.offline-status { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: 18px; display: flex; align-items: center; gap: 10px; max-width: min(560px, calc(100vw - 32px)); color: #fff; background: linear-gradient(135deg, #27432f, #1d3325); border: 1px solid rgba(255,255,255,.15); padding: 12px 18px; font-size: 12px; font-weight: 600; line-height: 1.4; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3); text-align: center; }
+.offline-status-text { color: #e8f0e6; }
+.offline-indicator { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow, #e8bb58); animation: pulse 2s infinite; box-shadow: 0 0 8px rgba(232,187,88,.8); }
 .chucho-head { display: flex; justify-content: space-between; align-items: start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .chucho-close { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; min-width: 36px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
 .chucho-close:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
@@ -2050,9 +2053,6 @@
 .chucho-head span { color: var(--coral); font: 10px 'DM Mono'; text-transform: uppercase; margin-top: 4px; }
 .chucho-answer { display: flex; gap: 10px; padding: 20px 5px; color: #697568; font-size: 13px; line-height: 1.6; background: rgba(255,255,255,0.5); border-radius: 6px; margin: 16px 0; }
 .chucho-answer svg { color: var(--coral); flex: none; margin-top: 2px; }.chucho-whatsapp { margin-bottom: 12px; }.whatsapp-button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; background: #25d366; color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; }.whatsapp-button:hover { background: #128c7e; transform: translateY(-1px); }.chucho-suggestions { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 16px; flex-wrap: wrap; }.chucho-suggestions button { white-space: nowrap; border: 1px solid var(--line); background: white; color: var(--ink); padding: 8px 12px; font-size: 11px; border-radius: 20px; cursor: pointer; transition: all 0.2s; }.chucho-suggestions button:hover { border-color: var(--coral); color: var(--coral); background: rgba(231,108,82,0.1); }.chucho-panel form { display: flex; border: 2px solid var(--line); padding: 4px 4px 4px 12px; border-radius: 8px; transition: border-color 0.2s; }.chucho-panel form:focus-within { border-color: var(--coral); }.chucho-panel input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }.chucho-panel form button { border: 0; background: var(--coral); color: #fff; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; transition: all 0.2s; }.chucho-panel form button:hover { background: var(--ink); }
-.offline-status { position: fixed; z-index: 7; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 7px; color: #6e796d; background: rgba(245,241,232,.92); border: 1px solid var(--line); padding: 8px 10px; font: 9px 'DM Mono'; border-radius: 999px; }
-.offline-status span { width: 7px; height: 7px; border-radius: 50%; }
-.offline-indicator { background: var(--coral); animation: pulse 2s infinite; }
 .online-indicator { background: var(--green); }
 @media (max-width: 800px) {
   main { padding-bottom: 190px; }
@@ -2070,8 +2070,9 @@
     bottom: 18px;
   }
   .offline-status {
-    left: 16px;
-    bottom: 18px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 11px;
   }
 }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
