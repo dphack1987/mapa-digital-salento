@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v20'
+const CACHE_NAME = 'salento-a-la-mano-v21'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -48,13 +48,13 @@ const APP_SHELL = [
   '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/foto1.webp'
 ]
 
-// Área offline: Salento urbano + Boquía + corredor a Cascadas de Santa Rita.
-// ~160 tiles en zooms 14-16, un subdominio. Cocora queda fuera (demasiado
-// extenso para precachear; sus tiles se cachean en runtime al visitarla).
-const TILE_CACHE_NAME = 'salento-tiles-v20'
+// Área offline: Salento urbano + Boquía + Santa Rita + Valle de Cocora.
+const TILE_CACHE_NAME = 'salento-tiles-v21'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_SUBDOMAINS = ['a']
-const TILE_BOUNDS = { north: 4.680, south: 4.620, west: -75.600, east: -75.540 }
+// Cobertura completa Salento + Boquía + Santa Rita + Valle de Cocora
+// (~780 tiles en zooms 14-16; se descargan por lotes tolerantes a fallos).
+const TILE_BOUNDS = { north: 4.685, south: 4.612, west: -75.610, east: -75.440 }
 
 function lonToTileX(lon, z) {
   return Math.floor(((lon + 180) / 360) * Math.pow(2, z))
@@ -96,7 +96,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v20 - Salento offline tiles')
+    console.log('[SW] Installing service worker v21 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -160,7 +160,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v20 - Salento offline')
+  console.log('[SW] Activating service worker v21 - Salento offline')
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(

@@ -1,5 +1,6 @@
-import type { Language } from '../types'
+import type { Language, Place } from '../types'
 import { donChuchoKnowledge, type KnowledgeItem } from './donChuchoKnowledge'
+import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './donChuchoPlaceAnswer'
 import {
   detectKnowledgeIntent,
   detectSmallTalk,
@@ -100,7 +101,8 @@ function extractContextualAnswer(item: KnowledgeItem, query: string, language: L
 export function answerDonChucho(
   query: string,
   language: Language,
-  context: DonChuchoContext = {}
+  context: DonChuchoContext = {},
+  places: Place[] = []
 ): DonChuchoReply {
   const cleaned = query.trim()
   if (!cleaned) {
@@ -143,6 +145,24 @@ export function answerDonChucho(
 
   if (context.lastItem && isStrongContextFollowUp(cleaned)) {
     return contextReply(context.lastItem)
+  }
+
+  // Si la consulta nombra un lugar concreto, responder con sus datos reales
+  // (productos, servicios, tarifas, contacto) antes de la base temática.
+  if (places.length) {
+    const matchedPlace = matchPlaceByQuery(cleaned, places)
+    if (matchedPlace) {
+      return {
+        text: buildPlaceAnswer(matchedPlace, language, cleaned),
+        suggestions: placeFollowUpSuggestions(language),
+        relatedPlaceIds: [matchedPlace.id],
+        category: matchedPlace.type || 'place',
+        intent: 'place',
+        confident: true,
+        source: 'knowledge',
+        item: null
+      }
+    }
   }
 
   const results = donChuchoKnowledge.searchWithScore(cleaned, language)

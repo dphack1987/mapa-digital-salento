@@ -441,7 +441,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
         return
       }
 
-      const reply = answerDonChucho(userMessage, language, { lastItem: lastItemRef.current })
+      const reply = answerDonChucho(userMessage, language, { lastItem: lastItemRef.current }, places ?? [])
       if (reply.item) lastItemRef.current = reply.item
       const relatedPlaces = findRelatedPlaces(reply.relatedPlaceIds)
 

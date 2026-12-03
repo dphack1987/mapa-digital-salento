@@ -162,6 +162,7 @@ function placePageHref(place: Place): string {
 import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
 import donChuchoKnowledge from './services/donChuchoKnowledge'
+import { buildPlaceAnswer, matchPlaceByQuery } from './services/donChuchoPlaceAnswer'
 import internationalSEOService from './services/internationalSEO.service'
 import currencyService from './services/currencyService'
 import hotelQRService from './services/qrHotelService'
@@ -2706,6 +2707,21 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
         setIsTyping(false)
         setQuestion('')
         setConversationHistory(prev => [...prev, { role: 'assistant', text: eventAnswer }])
+        return
+      }
+
+      // Si la consulta nombra un lugar concreto, responder con sus datos reales
+      // (productos, servicios, tarifas, contacto de pautantes).
+      const matchedPlace = matchPlaceByQuery(text, places)
+      if (matchedPlace) {
+        const placeAnswer = decorateDonChuchoReply(text, buildPlaceAnswer(matchedPlace, kbLang, text))
+        const adaptedPlaceAnswer = adaptDetail(placeAnswer, detailLevel)
+        setAnswer(adaptedPlaceAnswer)
+        setRelatedPlace(matchedPlace)
+        setSuggestions(buildNaturalSuggestions(text, false))
+        setIsTyping(false)
+        setQuestion('')
+        setConversationHistory(prev => [...prev, { role: 'assistant', text: adaptedPlaceAnswer }])
         return
       }
 

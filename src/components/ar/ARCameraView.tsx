@@ -143,6 +143,12 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         h = anyE.webkitCompassHeading
       } else if (e.absolute && typeof e.alpha === 'number') {
         h = (360 - e.alpha) % 360
+      } else if (typeof e.alpha === 'number') {
+        // Android Chrome suele reportar alpha con absolute=false; usarlo como
+        // fallback (rumbo relativo) es mejor que no mostrar ningún POI.
+        const orient = (screen.orientation?.angle ?? (window as any).orientation ?? 0) as number
+        const comp = orient === 90 ? 90 : orient === -90 || orient === 270 ? -90 : orient === 180 ? 180 : 0
+        h = (((360 - e.alpha + comp) % 360) + 360) % 360
       }
       if (h == null) return
       headingRef.current = h
@@ -354,7 +360,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       )}
 
       {userLocation && tracked.length === 0 && (
-        <p className="arv-empty">No hay lugares verificados a menos de 3 km de ti</p>
+        <p className="arv-empty">No hay lugares verificados a menos de 6 km de ti</p>
       )}
 
       <p className="arv-hint">Apunta el celular · toca una tarjeta para escuchar a Don Chucho</p>
