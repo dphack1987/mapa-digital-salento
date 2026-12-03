@@ -309,8 +309,13 @@ export function buildPlaceAnswer(place: Place, language: Language, query = ''): 
   return parts.filter(Boolean).join(' ')
 }
 
-export function placeFollowUpSuggestions(language: Language): string[] {
+export function placeFollowUpSuggestions(language: Language, placeName = ''): string[] {
   const base = resolveBaseLanguage(language)
-  if (base === 'es') return ['¿Cuánto cuesta?', '¿Dónde queda?', '¿Cómo reservo?', '¿Qué incluye?']
+  const name = placeName.trim()
+  if (base === 'es') {
+    if (name) return [`¿Qué incluye ${name}?`, `¿Cuánto cuesta ir a ${name}?`, `¿Cómo reservo en ${name}?`, '¿Dónde queda exactamente?']
+    return ['¿Cuánto cuesta?', '¿Dónde queda?', '¿Cómo reservo?', '¿Qué incluye?']
+  }
+  if (name) return [`What does ${name} include?`, `How much does ${name} cost?`, `How do I book ${name}?`, 'Where exactly is it?']
   return ['How much does it cost?', 'Where is it?', 'How do I book?', 'What is included?']
 }

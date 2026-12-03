@@ -154,7 +154,7 @@ export function answerDonChucho(
     if (matchedPlace) {
       return {
         text: buildPlaceAnswer(matchedPlace, language, cleaned),
-        suggestions: placeFollowUpSuggestions(language),
+        suggestions: placeFollowUpSuggestions(language, matchedPlace.name),
         relatedPlaceIds: [matchedPlace.id],
         category: matchedPlace.type || 'place',
         intent: 'place',

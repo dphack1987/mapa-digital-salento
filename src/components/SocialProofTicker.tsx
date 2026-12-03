@@ -63,7 +63,7 @@ const SocialProofTicker: React.FC = () => {
         <Activity size={14} />
         <span className="activity-text">
           <strong>{currentActivity.user}</strong> {currentActivity.action}
-        </span>
+        </span>{' '}
         <span className="activity-time">{currentActivity.time}</span>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Place } from '../../types'
 import { isLikelyMaleVoice, pickVoiceForLang, sanitizeSpeechText } from '../VoiceInput'
-import { landmarkForPlace } from '../../services/arLandmarks'
+import { landmarkForPlace, BIRD_SPOTLIGHT, HORSE_SPOTLIGHT } from '../../services/arLandmarks'
 import './ARCameraView.css'
 
 interface ARCameraViewProps {
@@ -17,6 +17,10 @@ const FOV_DEG = 65
 const HALF_FOV = FOV_DEG / 2
 const MAX_RADIUS_M = 6000
 const TAPE_RANGE = 75
+const MAX_VISIBLE_POIS = 8
+const SALENTO_CENTER = { lat: 4.6376, lng: -75.5670 }
+const PLAZA_BOLIVAR = { lat: 4.6386, lng: -75.5647 }
+const PREVIEW_RADIUS_M = 6000
 
 const toRad = (d: number) => (d * Math.PI) / 180
 const toDeg = (r: number) => (r * 180) / Math.PI
@@ -84,6 +88,30 @@ const cardinalOf = (deg: number) =>
 
 type CamState = 'starting' | 'on' | 'denied' | 'unsupported'
 type CompassState = 'on' | 'needs-permission' | 'off'
+type CvState = 'off' | 'loading' | 'on' | 'error'
+
+interface CvDetection {
+  label: string
+  score: number
+  bbox: [number, number, number, number] // x, y, w, h en px del video
+}
+
+// Clases COCO relevantes para Salento → etiqueta en español
+const CV_LABELS: Record<string, string> = {
+  bird: 'Ave', horse: 'Caballo', person: 'Persona', dog: 'Perro', cat: 'Gato',
+  bicycle: 'Bicicleta', car: 'Carro', bus: 'Bus', truck: 'Camión', motorcycle: 'Moto',
+  backpack: 'Mochila', handbag: 'Bolso', bottle: 'Botella', cup: 'Taza',
+  chair: 'Silla', 'dining table': 'Mesa', suitcase: 'Maleta'
+}
+
+const SPOTLIGHT_CLASSES = new Set(['bird', 'horse'])
+
+interface SpotlightInfo {
+  title: string
+  story: string
+  facts: string[]
+  species?: { common: string; scientific: string }
+}
 
 function ARCameraView({ places, userLocation, locationError, onRequestLocation, onClose, onPlaceSelect }: ARCameraViewProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -98,6 +126,17 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
   const [orientGranted, setOrientGranted] = useState(false)
   const [selected, setSelected] = useState<Place | null>(null)
   const [speaking, setSpeaking] = useState(false)
+  const [cvState, setCvState] = useState<CvState>('off')
+  const [detections, setDetections] = useState<CvDetection[]>([])
+  const [videoSize, setVideoSize] = useState({ w: 0, h: 0 })
+  const [spotlight, setSpotlight] = useState<SpotlightInfo | null>(null)
+  const [headingOffset, setHeadingOffset] = useState(0)
+  const [compassRelative, setCompassRelative] = useState(false)
+  const [previewLoc, setPreviewLoc] = useState<{ lat: number; lng: number } | null>(null)
+  const [arFilter, setArFilter] = useState<'all' | 'food' | 'coffee' | 'story' | 'jeep'>('all')
+  const modelRef = useRef<any>(null)
+  const detectTimerRef = useRef<number | null>(null)
+  const lastSpotlightRef = useRef(0)
 
   const iosNeedsPermission = useMemo(() => {
     const DOE = (window as any).DeviceOrientationEvent
@@ -140,10 +179,13 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     const onOrient = (e: DeviceOrientationEvent) => {
       const anyE = e as DeviceOrientationEvent & { webkitCompassHeading?: number }
       let h: number | null = null
+      let absolute = false
       if (typeof anyE.webkitCompassHeading === 'number') {
         h = anyE.webkitCompassHeading
+        absolute = true
       } else if (e.absolute && typeof e.alpha === 'number') {
         h = (360 - e.alpha) % 360
+        absolute = true
       } else if (typeof e.alpha === 'number') {
         // Android Chrome suele reportar alpha con absolute=false; usarlo como
         // fallback (rumbo relativo) es mejor que no mostrar ningún POI.
@@ -152,6 +194,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         h = (((360 - e.alpha + comp) % 360) + 360) % 360
       }
       if (h == null) return
+      setCompassRelative(!absolute)
       headingRef.current = h
       setHeading((prev) => (prev == null ? h! : prev + norm180(h! - prev) * 0.2))
       setCompassState('on')
@@ -188,6 +231,91 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }, [iosNeedsPermission, orientGranted, startOrientation])
 
+  // ── Visión artificial (coco-ssd, carga perezosa, escaneo bajo demanda) ──
+  const runDetection = useCallback(async () => {
+    const model = modelRef.current
+    const video = videoRef.current
+    if (!model || !video || video.readyState < 2 || !video.videoWidth) return
+    try {
+      const preds = await model.detect(video, 4, 0.45)
+      const mapped: CvDetection[] = (preds || [])
+        .map((p: any) => ({
+          label: CV_LABELS[p.class] || p.class,
+          score: p.score,
+          bbox: p.bbox as [number, number, number, number]
+        }))
+        .filter((d: CvDetection) => d.score >= 0.45)
+        .slice(0, 4)
+      setDetections(mapped)
+      setCvState('on')
+
+      const bird = (preds || []).find((p: any) => p.class === 'bird' && p.score > 0.55)
+      const horse = (preds || []).find((p: any) => p.class === 'horse' && p.score > 0.55)
+      const spot = bird ? BIRD_SPOTLIGHT : horse ? HORSE_SPOTLIGHT : null
+      if (spot && Date.now() - lastSpotlightRef.current > 15000) {
+        lastSpotlightRef.current = Date.now()
+        setSpotlight(spot)
+        speakSpotlight(spot)
+      }
+      // Las cajas se limpian solas a los 5s para no mostrar detecciones viejas
+      window.setTimeout(() => {
+        setDetections((prev) => prev.filter((d) => !mapped.some((m) => m.bbox.join() === d.bbox.join())))
+      }, 5000)
+    } catch {
+      /* frame no listo */
+    }
+  }, [])
+
+  const toggleCV = async () => {
+    if (cvState === 'loading') return
+    // Si ya está cargado: un toque = un escaneo de un solo fotograma
+    if (cvState === 'on') {
+      await runDetection()
+      return
+    }
+    setCvState('loading')
+    try {
+      await import('@tensorflow/tfjs')
+      const cocoSsd = await import('@tensorflow-models/coco-ssd')
+      const model = await cocoSsd.load()
+      modelRef.current = model
+      await runDetection()
+    } catch (error) {
+      console.error('CV model failed:', error)
+      setCvState('error')
+    }
+  }
+
+  // Cleanup del modelo y timers al desmontar
+  useEffect(() => {
+    return () => {
+      if (detectTimerRef.current) window.clearInterval(detectTimerRef.current)
+      const model = modelRef.current
+      modelRef.current = null
+      if (model) void model.dispose?.()
+    }
+  }, [])
+
+  // Posición de caja teniendo en cuenta object-fit: cover del video
+  const cvBoxStyle = (d: CvDetection) => {
+    const vw = videoSize.w
+    const vh = videoSize.h
+    const el = videoRef.current?.getBoundingClientRect()
+    if (!vw || !vh || !el?.width || !el?.height) return null
+    const scale = Math.max(el.width / vw, el.height / vh)
+    const dispW = vw * scale
+    const dispH = vh * scale
+    const offX = (el.width - dispW) / 2
+    const offY = (el.height - dispH) / 2
+    const [x, y, w, h] = d.bbox
+    return {
+      left: `${((offX + x * scale) / el.width) * 100}%`,
+      top: `${((offY + y * scale) / el.height) * 100}%`,
+      width: `${(w * scale / el.width) * 100}%`,
+      height: `${(h * scale / el.height) * 100}%`
+    }
+  }
+
   const enableCompass = async () => {
     try {
       const DOE = (window as any).DeviceOrientationEvent
@@ -197,6 +325,30 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     } catch {
       setCompassState('off')
     }
+  }
+
+  // ── Pausar cámara y TTS al ocultar la pestaña (ahorro de batería) ──
+  useEffect(() => {
+    const onVis = () => {
+      const hidden = document.hidden
+      if (hidden) {
+        streamRef.current?.getTracks().forEach((t) => { t.enabled = false })
+        try { videoRef.current?.pause() } catch { /* noop */ }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+        setSpeaking(false)
+      } else {
+        streamRef.current?.getTracks().forEach((t) => { t.enabled = true })
+        try { void videoRef.current?.play().catch(() => {}) } catch { /* noop */ }
+      }
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [])
+
+  const alignToPlaza = () => {
+    if (!effectiveLoc || heading == null) return
+    const brg = bearingDeg(effectiveLoc.lat, effectiveLoc.lng, PLAZA_BOLIVAR.lat, PLAZA_BOLIVAR.lng)
+    setHeadingOffset((((brg - heading) % 360) + 360) % 360)
   }
 
   // ── Scroll bloqueado + TTS cleanup ──────────────────────────────
@@ -213,19 +365,29 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     if (!('speechSynthesis' in window)) return
     window.speechSynthesis.cancel()
     const landmark = landmarkForPlace(place.id)
-    const info = landmark
-      ? sanitizeSpeechText(`${landmark.title}. ${landmark.story}`, 'es-CO')
-      : sanitizeSpeechText(`${place.name}. ${place.description} Ubicado en ${place.location?.address || 'Salento'}.`, 'es-CO')
+    speakText(landmark
+      ? `${landmark.title}. ${landmark.story}`
+      : `${place.name}. ${place.description} Ubicado en ${place.location?.address || 'Salento'}.`)
+    setSpeaking(true)
+  }
+
+  const speakText = (raw: string) => {
+    if (!('speechSynthesis' in window)) return
+    const info = sanitizeSpeechText(raw, 'es-CO')
     const u = new SpeechSynthesisUtterance(info)
     u.lang = 'es-CO'
     u.rate = 0.9
     const voice = pickVoiceForLang(window.speechSynthesis.getVoices(), 'es-CO')
     if (voice) u.voice = voice
     u.pitch = voice && !isLikelyMaleVoice(voice) ? 0.8 : 1.0
-    setSpeaking(true)
     u.onend = () => setSpeaking(false)
     u.onerror = () => setSpeaking(false)
     window.speechSynthesis.speak(u)
+  }
+
+  const speakSpotlight = (spot: SpotlightInfo) => {
+    setSpeaking(true)
+    speakText(`${spot.title}. ${spot.story}`)
   }
 
   const select = (place: Place) => {
@@ -235,26 +397,52 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
   }
 
   // ── Cálculo de lugares ──────────────────────────────────────────
+  const effectiveLoc = previewLoc ?? userLocation
+  const isPreview = previewLoc != null
+  const distToSalento = userLocation
+    ? haversineM(userLocation.lat, userLocation.lng, SALENTO_CENTER.lat, SALENTO_CENTER.lng)
+    : null
+  const showPreviewOffer = !userLocation || (distToSalento != null && distToSalento > PREVIEW_RADIUS_M)
+
   const tracked = useMemo(() => {
-    if (!userLocation) return []
+    if (!effectiveLoc) return []
+    const effHeading = heading == null ? null : (((heading + headingOffset) % 360) + 360) % 360
     return places
       .filter((p) => p.verified && p.active && p.location?.lat && p.location?.lng)
+      .filter((p) => {
+        if (arFilter === 'all') return true
+        if (arFilter === 'story') return landmarkForPlace(p.id) != null
+        if (arFilter === 'food') return /restaurante|caf|bar|fonda|gastronom/i.test(p.type || '')
+        if (arFilter === 'coffee') return /caf|coffee/i.test(`${p.type || ''} ${p.name}`)
+        if (arFilter === 'jeep') return /jeep|willys|transporte|terminal|cootracocora/i.test(`${p.type || ''} ${p.name} ${p.tags?.join(' ') || ''}`)
+        return true
+      })
       .map((p) => {
-        const dist = haversineM(userLocation.lat, userLocation.lng, p.location!.lat, p.location!.lng)
-        const brg = bearingDeg(userLocation.lat, userLocation.lng, p.location!.lat, p.location!.lng)
-        const delta = heading == null ? null : norm180(brg - heading)
+        const dist = haversineM(effectiveLoc.lat, effectiveLoc.lng, p.location!.lat, p.location!.lng)
+        const brg = bearingDeg(effectiveLoc.lat, effectiveLoc.lng, p.location!.lat, p.location!.lng)
+        const delta = effHeading == null ? null : norm180(brg - effHeading)
         return { place: p, dist, delta }
       })
       .filter((t) => t.dist <= MAX_RADIUS_M)
       .sort((a, b) => a.dist - b.dist)
-  }, [places, userLocation, heading])
+  }, [places, effectiveLoc, heading, headingOffset, arFilter])
 
-  const visible = tracked.filter((t) => t.delta != null && Math.abs(t.delta) <= HALF_FOV)
-  const edges = tracked.filter((t) => t.delta != null && Math.abs(t.delta) > HALF_FOV && Math.abs(t.delta) <= 130)
+  const visible = tracked
+    .filter((t) => t.delta != null && Math.abs(t.delta) <= HALF_FOV)
+    .sort((a, b) => (landmarkForPlace(b.place.id) ? 1 : 0) - (landmarkForPlace(a.place.id) ? 1 : 0) || a.dist - b.dist)
+    .slice(0, MAX_VISIBLE_POIS)
+  const edges = tracked.filter((t) => t.delta != null && Math.abs(t.delta) > HALF_FOV && Math.abs(t.delta) <= 130).slice(0, 4)
 
   return (
     <div className="arv-overlay" role="dialog" aria-label="Salento AR — realidad aumentada">
-      <video ref={videoRef} className={`arv-video${camState === 'on' ? '' : 'arv-video--off'}`} autoPlay playsInline muted />
+      <video
+        ref={videoRef}
+        className={`arv-video${camState === 'on' ? '' : 'arv-video--off'}`}
+        autoPlay
+        playsInline
+        muted
+        onLoadedMetadata={(e) => setVideoSize({ w: e.currentTarget.videoWidth, h: e.currentTarget.videoHeight })}
+      />
       {camState !== 'on' && <div className="arv-fallback" />}
 
       <header className="arv-top">
@@ -266,6 +454,17 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         <span className={`arv-live arv-live--${camState}`}>
           {camState === 'on' ? '● EN VIVO' : camState === 'starting' ? '…' : 'sin cámara'}
         </span>
+        {camState === 'on' && (
+          <button
+            className={`arv-cv-toggle${cvState === 'on' ? ' arv-cv-toggle--on' : ''}`}
+            onClick={toggleCV}
+            disabled={cvState === 'loading'}
+            aria-label="Detectar con visión artificial"
+            title="Detectar objetos — toca para escanear un fotograma"
+          >
+            {cvState === 'loading' ? '…' : '📸'}
+          </button>
+        )}
       </header>
 
       {heading != null && (
@@ -329,6 +528,45 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         ))}
       </div>
 
+      {cvState === 'on' && detections.length > 0 && (
+        <div className="arv-cv-layer" aria-hidden="true">
+          {detections.map((d, i) => {
+            const style = cvBoxStyle(d)
+            if (!style) return null
+            const cls = (d as any).cls as string | undefined
+            const spotlightCls = cls && SPOTLIGHT_CLASSES.has(cls)
+            return (
+              <div
+                key={i}
+                className={`arv-cv-box${spotlightCls ? ' arv-cv-box--spot' : ''}`}
+                style={style}
+              >
+                <span>{d.label} {Math.round(d.score * 100)}%</span>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {cvState === 'error' && (
+        <div className="arv-toast arv-toast--warn">
+          <p>Visión artificial no disponible — el modelo necesita conexión la primera vez</p>
+        </div>
+      )}
+
+      {spotlight && (
+        <div className="arv-spotlight">
+          <button className="arv-spotlight-close" onClick={() => { setSpotlight(null); if ('speechSynthesis' in window) window.speechSynthesis.cancel() }}>✕</button>
+          <p className="arv-spotlight-kicker">🔍 {spotlight.species ? `${spotlight.species.common} · ${spotlight.species.scientific}` : 'Detección en vivo'}</p>
+          <h3>{spotlight.title}</h3>
+          <p>{spotlight.story}</p>
+          <ul className="arv-sheet-facts">
+            {spotlight.facts.map((fact) => <li key={fact}>{fact}</li>)}
+          </ul>
+          <button className="arv-spotlight-listen" onClick={() => speakSpotlight(spotlight)}>🔊 Escuchar</button>
+        </div>
+      )}
+
       {compassState === 'needs-permission' && (
         <div className="arv-toast">
           <button onClick={enableCompass}>🧭 Activar brújula</button>
@@ -339,7 +577,48 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       {!userLocation && (
         <div className="arv-toast">
           <button onClick={onRequestLocation}>📍 Usar mi ubicación</button>
+          <button className="arv-toast-secondary" onClick={() => setPreviewLoc({ ...PLAZA_BOLIVAR })}>
+            👁️ Vista previa — Plaza de Bolívar
+          </button>
           <p>Necesitamos tu posición para orientar los lugares</p>
+        </div>
+      )}
+
+      {userLocation && showPreviewOffer && !isPreview && (
+        <button className="arv-toast-secondary arv-preview-offer" onClick={() => setPreviewLoc({ ...PLAZA_BOLIVAR })}>
+          👁️ Estás a más de 6 km de Salento — activar vista previa en la Plaza
+        </button>
+      )}
+
+      {isPreview && (
+        <div className="arv-toast arv-toast--preview">
+          <p>👁️ Vista previa: ubicación simulada en la Plaza de Bolívar</p>
+          <button onClick={() => setPreviewLoc(null)}>Salir de vista previa</button>
+        </div>
+      )}
+
+      {compassRelative && heading != null && !selected && (
+        <div className="arv-calibrate">
+          <span>🧭 Rumbo relativo — ajusta:</span>
+          <input
+            type="range" min={-180} max={180} step={1}
+            value={Math.round(headingOffset)}
+            onChange={(e) => setHeadingOffset(Number(e.target.value))}
+            aria-label="Desfase de brújula"
+          />
+          <button onClick={alignToPlaza} title="Centrar la brújula en la Plaza de Bolívar">⌖ Alinear con la Plaza</button>
+        </div>
+      )}
+
+      {!selected && effectiveLoc && (
+        <div className="arv-filters" role="group" aria-label="Filtrar lugares AR">
+          {([['all', 'Todos'], ['story', '✨ Historias'], ['food', '🍽️ Comer'], ['coffee', '☕ Café'], ['jeep', '🚌 Jeeps']] as const).map(([key, label]) => (
+            <button
+              key={key}
+              className={arFilter === key ? 'arv-filter--on' : ''}
+              onClick={() => setArFilter(key)}
+            >{label}</button>
+          ))}
         </div>
       )}
 
@@ -356,7 +635,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         </div>
       )}
 
-      {!selected && userLocation && tracked.length > 0 && (
+      {!selected && effectiveLoc && tracked.length > 0 && (
         <nav className="arv-chips" aria-label="Lugares cercanos">
           {tracked.slice(0, 6).map(({ place, dist }) => (
             <button key={place.id} onClick={() => select(place)}>
@@ -366,7 +645,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         </nav>
       )}
 
-      {userLocation && tracked.length === 0 && (
+      {effectiveLoc && tracked.length === 0 && (
         <p className="arv-empty">No hay lugares verificados a menos de 6 km de ti</p>
       )}
 

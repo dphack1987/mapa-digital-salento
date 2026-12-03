@@ -324,6 +324,102 @@
   border-color: rgba(255, 210, 125, 0.55);
 }
 
+.arv-toast--preview {
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.arv-toast-secondary {
+  background: rgba(125, 211, 252, 0.2);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.arv-preview-offer {
+  position: absolute;
+  top: calc(196px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Calibración de rumbo relativo */
+.arv-calibrate {
+  position: absolute;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(13, 21, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 11px;
+  color: #fff;
+  max-width: min(92vw, 420px);
+}
+
+.arv-calibrate input[type="range"] {
+  flex: 1;
+  min-width: 90px;
+  accent-color: #e76c52;
+}
+
+.arv-calibrate button {
+  background: #e76c52;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Filtros de categoría AR */
+.arv-filters {
+  position: absolute;
+  top: calc(112px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 94vw;
+}
+
+.arv-filters button {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+.arv-filters .arv-filter--on {
+  background: #e76c52;
+  border-color: #e76c52;
+}
+
 .arv-empty {
   position: absolute;
   bottom: 140px;

@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
+import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
 // Leaflet se carga bajo demanda al acercarse a la sección del mapa
@@ -162,7 +162,7 @@ function placePageHref(place: Place): string {
 import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
 import donChuchoKnowledge from './services/donChuchoKnowledge'
-import { buildPlaceAnswer, matchPlaceByQuery } from './services/donChuchoPlaceAnswer'
+import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './services/donChuchoPlaceAnswer'
 import internationalSEOService from './services/internationalSEO.service'
 import currencyService from './services/currencyService'
 import hotelQRService from './services/qrHotelService'
@@ -439,6 +439,24 @@ function formatTemp(celsius: number): string {
   return `${Math.round(celsius)}°C`
 }
 
+// Monta el contenido solo cuando se acerca al viewport (ahorra render y descargas
+// iniciales en datos móviles). El placeholder conserva altura para no mover el scroll.
+function LazyMount({ children, minHeight = 120 }: { children: ReactNode; minHeight?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') { setMounted(true); return }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setMounted(true); io.disconnect() }
+    }, { rootMargin: '600px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref}>{mounted ? children : <div style={{ minHeight }} aria-hidden="true" />}</div>
+}
+
 function App() {
   useEffect(() => {
     const prerender = document.getElementById('prerender')
@@ -547,6 +565,7 @@ function App() {
   const [mapMarkers, setMapMarkers] = useState<MapMarker[]>([])
   const [hotels, setHotels] = useState<HotelType[]>([])
   const [loading, setLoading] = useState(true)
+  const [dataError, setDataError] = useState(false)
   const [weather, setWeather] = useState<any>(null)
   const [todayEvents, setTodayEvents] = useState<any[]>([])
   const [showWeatherBanner, setShowWeatherBanner] = useState(true)
@@ -835,6 +854,7 @@ function App() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true)
+      setDataError(false)
 
       try { await offlineStorage.initialize() } catch (e) { console.warn('[App] offline init skip:', e) }
 
@@ -872,6 +892,7 @@ function App() {
       if (loadedHotels?.length) setHotels(loadedHotels)
       if (weatherData) setWeather(weatherData)
       if (eventsData?.length) setTodayEvents(eventsData)
+      setDataError(!loadedPlaces?.length)
 
       try {
         if (loadedPlaces?.length) await offlineStorage.savePlaces(loadedPlaces)
@@ -958,21 +979,26 @@ function App() {
 
   const hoyDateLabel = useMemo(() => {
     try {
-      return new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+      return new Date().toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Bogota' })
     } catch {
       return new Date().toISOString().slice(0, 10)
     }
   }, [])
 
+  // Contador defensivo para las tarjetas de servicios: '…' cargando, '—' si falló.
+  const svcCount = (type: string): number | string =>
+    places.length === 0 ? (dataError ? '—' : '…') : places.filter(p => p.type === type).length
+
   const hoyStats = useMemo(() => {
-    const count = (type: string) => places.filter(p => p.type === type).length
+    const emptyVal: number | string | null = places.length === 0 ? (dataError ? '—' : '…') : null
+    const cnt = (type: string) => emptyVal ?? places.filter(p => p.type === type).length
     return [
-      { icon: '☕', label: t('hoy.statCoffee', 'coffee tours'), value: count('Coffee Tours') },
-      { icon: '🌿', label: t('hoy.statAttractions', 'atractivos'), value: count('Atractivos Turísticos') },
-      { icon: '🍽️', label: t('hoy.statFood', 'lugares para comer'), value: count('Restaurantes') + count('Restaurante Bar') + count('Cafés') },
-      { icon: '🏨', label: t('hoy.statStay', 'alojamientos'), value: count('Alojamientos') },
+      { icon: '☕', label: t('hoy.statCoffee', 'coffee tours'), value: cnt('Coffee Tours') },
+      { icon: '🌿', label: t('hoy.statAttractions', 'atractivos'), value: cnt('Atractivos Turísticos') },
+      { icon: '🍽️', label: t('hoy.statFood', 'lugares para comer'), value: emptyVal ?? (places.filter(p => ['Restaurantes', 'Restaurante Bar', 'Cafés'].includes(p.type)).length) },
+      { icon: '🏨', label: t('hoy.statStay', 'alojamientos'), value: cnt('Alojamientos') },
     ]
-  }, [places, t])
+  }, [places, dataError, t])
 
   const featuredPautantes = useMemo(() => {
     // Prioridad: assets en /pautas/ > orden editorial > resto de pautantes (todos, sin cortar)
@@ -1526,6 +1552,12 @@ function App() {
           </div>
         ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} /> : (
           <>
+        {dataError && places.length === 0 && (
+          <div className="empty-state" role="alert" style={{ margin: '16px auto', maxWidth: '560px' }}>
+            <p>{t('data.error', 'No pudimos cargar el directorio. Revisa tu conexión e inténtalo de nuevo.')}</p>
+            <button type="button" className="load-more-button" onClick={() => loadData()}>{t('data.retry', 'Reintentar')}</button>
+          </div>
+        )}
         <section className="map-section" id="mapa">
           <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
 
@@ -1609,13 +1641,15 @@ function App() {
           </div>
         </section>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <HomeBanners />
-        </Suspense>
+        <LazyMount minHeight={320}>
+          <Suspense fallback={<LoadingFallback />}>
+            <HomeBanners />
+          </Suspense>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <FeaturedHomeMenus places={places} />
-        </Suspense>
+          <Suspense fallback={<LoadingFallback />}>
+            <FeaturedHomeMenus places={places} />
+          </Suspense>
+        </LazyMount>
 
         <section className="direct-orders-banner" id="pedidos-directos" aria-labelledby="direct-orders-title">
           <div className="direct-orders-copy">
@@ -1642,9 +1676,11 @@ function App() {
           </div>
         </section>
 
-        <Suspense fallback={<LoadingFallback />}>
-          <FeatureCards />
-        </Suspense>
+        <LazyMount minHeight={200}>
+          <Suspense fallback={<LoadingFallback />}>
+            <FeatureCards />
+          </Suspense>
+        </LazyMount>
 
         <section className="hoy-salento" id="hoy-salento" aria-labelledby="hoy-salento-title">
           <div className="hoy-salento-inner">
@@ -1711,7 +1747,7 @@ function App() {
                 <p>{t('services.accommodationDesc', 'Hoteles y hostales')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Alojamientos').length} {t('services.accommodationCount', 'alojamientos')}</span>
+                <span className="provider-count">{svcCount('Alojamientos')} {t('services.accommodationCount', 'alojamientos')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1723,7 +1759,7 @@ function App() {
                 <p>{t('services.gastronomyDesc', 'Restaurantes y cafés')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Restaurantes').length} {t('services.gastronomyCount', 'restaurantes')}</span>
+                <span className="provider-count">{svcCount('Restaurantes')} {t('services.gastronomyCount', 'restaurantes')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1736,7 +1772,7 @@ function App() {
                 <p>{t('services.coffeeTourDesc', 'Fincas y tours de café')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Coffee Tours').length} {t('services.coffeeTourCount', 'coffee tours')}</span>
+                <span className="provider-count">{svcCount('Coffee Tours')} {t('services.coffeeTourCount', 'coffee tours')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1748,7 +1784,7 @@ function App() {
                 <p>{t('services.restaurantBarDesc', 'Café-bar y coctelería')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Restaurante Bar').length} {t('services.restaurantBarCount', 'restaurantes bar')}</span>
+                <span className="provider-count">{svcCount('Restaurante Bar')} {t('services.restaurantBarCount', 'restaurantes bar')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1760,7 +1796,7 @@ function App() {
                 <p>{t('services.eventsDesc', 'Salones y celebraciones')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Eventos').length} {t('services.eventsCount', 'eventos')}</span>
+                <span className="provider-count">{svcCount('Eventos')} {t('services.eventsCount', 'eventos')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1773,7 +1809,7 @@ function App() {
                 <p>{t('services.horsebackDesc', 'Valle de Cocora')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Experiencias').length} {t('services.horsebackCount', 'experiencias')}</span>
+                <span className="provider-count">{svcCount('Experiencias')} {t('services.horsebackCount', 'experiencias')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1785,7 +1821,7 @@ function App() {
                 <p>{t('services.attractionsDesc', 'Naturaleza y miradores')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Atractivos Turísticos').length} {t('services.attractionsCount', 'atractivos')}</span>
+                <span className="provider-count">{svcCount('Atractivos Turísticos')} {t('services.attractionsCount', 'atractivos')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1797,7 +1833,7 @@ function App() {
                 <p>{t('services.craftsDesc', 'Productos locales')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Artesanías').length} {t('services.craftsCount', 'artesanías')}</span>
+                <span className="provider-count">{svcCount('Artesanías')} {t('services.craftsCount', 'artesanías')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1809,7 +1845,7 @@ function App() {
                 <p>{t('services.shopsDesc', 'Comercios locales')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Tiendas').length} {t('services.shopsCount', 'tiendas')}</span>
+                <span className="provider-count">{svcCount('Tiendas')} {t('services.shopsCount', 'tiendas')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1821,7 +1857,7 @@ function App() {
                 <p>{t('services.transportDesc', 'Jeeps y movilidad')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Servicios').length} {t('services.transportCount', 'servicios')}</span>
+                <span className="provider-count">{svcCount('Servicios')} {t('services.transportCount', 'servicios')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1833,7 +1869,7 @@ function App() {
                 <p>{t('services.campingDesc', 'Al aire libre y glamping')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{places.filter(p => p.type === 'Camping').length} {t('services.campingCount', 'campings')}</span>
+                <span className="provider-count">{svcCount('Camping')} {t('services.campingCount', 'campings')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -1841,6 +1877,7 @@ function App() {
         </section>
 
         {todayEvents.length > 0 && (
+          <LazyMount minHeight={420}>
           <section className="events-showcase" id="eventos-showcase">
             <div className="events-showcase-inner">
               <div className="events-showcase-header">
@@ -1884,8 +1921,10 @@ function App() {
               </div>
             </div>
           </section>
+          </LazyMount>
         )}
 
+          <LazyMount minHeight={140}>
           <div className="official-info-section">
             <h3>🛡️ {t('official.title', 'Información Oficial')}</h3>
             <p>{t('official.desc', 'Reportes actualizados del estado de Salento')}</p>
@@ -1921,7 +1960,9 @@ function App() {
             </div>
             <p className="authority-note"><Shield size={13} /> {t('authority.note')}</p>
           </div>
+          </LazyMount>
 
+        <LazyMount minHeight={520}>
         <section className="pautantes-band" id="pautantes" aria-labelledby="pautantes-title">
           <div className="pautantes-band-inner">
             <div className="hoy-pautantes-head">
@@ -1977,6 +2018,7 @@ function App() {
             </div>
           </div>
         </section>
+        </LazyMount>
 
         <section className="coffee-premium-banner" id="cafe-premium" aria-labelledby="cafe-premium-title">
           <div className="coffee-premium-inner">
@@ -2028,7 +2070,13 @@ function App() {
           <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
           <div className="place-grid">
             {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onAdd={addToCart} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
-            {filteredPlaces.length === 0 && <div className="empty-state">{t('directory.empty', 'No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.')}</div>}
+            {filteredPlaces.length === 0 && (
+              <div className="empty-state">
+                {places.length === 0 && dataError
+                  ? <>{t('data.error', 'No pudimos cargar el directorio. Revisa tu conexión e inténtalo de nuevo.')} <button type="button" className="load-more-button" onClick={() => loadData()}>{t('data.retry', 'Reintentar')}</button></>
+                  : t('directory.empty', 'No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.')}
+              </div>
+            )}
           </div>
           {filteredPlaces.length > directoryLimit && (
             <div className="directory-load-more">
@@ -2042,6 +2090,7 @@ function App() {
           )}
         </section>
 
+        <LazyMount minHeight={1400}>
         <section className="home-content-guide" id="guia-salento" aria-labelledby="guia-salento-title">
           <div className="home-content-guide-inner">
             <header className="home-guide-cover">
@@ -2183,14 +2232,18 @@ function App() {
             </section>
           </div>
         </section>
+        </LazyMount>
 
+        <LazyMount minHeight={160}>
         <section className="principles-strip"><div><MapPin size={20} /><strong>{t('principles.mapTitle', 'Mapa ligero')}</strong><span>{t('principles.mapDesc', 'Encuentra sin perderte')}</span></div><div><Bike size={20} /><strong>{t('principles.deliveryTitle', 'Entrega local')}</strong><span>{t('principles.deliveryDesc', 'Directo a tu hospedaje')}</span></div><div><MessageCircle size={20} /><strong>{t('principles.barrierTitle', 'Sin barreras')}</strong><span>{t('principles.barrierDesc', 'Idioma y moneda a tu medida')}</span></div><div><Sparkles size={20} /><strong>{t('principles.economyTitle', 'Economía local')}</strong><span>{t('principles.economyDesc', 'Compra directo en Salento')}</span></div></section>
+        </LazyMount>
 
         <section className="offline-guide" id="guia-offline">
           <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2>{t('offline.title', 'Salento también\n<i>se lleva guardado.</i>')}</h2><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
           <div className="offline-guide-grid"><article><span className="offline-number">01</span><strong>{t('offline.place1Title', 'Valle de Cocora')}</strong><p>{t('offline.place1Desc', 'Sal temprano, lleva agua y confirma el transporte antes de salir.')}</p></article><article><span className="offline-number">02</span><strong>{t('offline.place2Title', 'Cascada Santa Rita')}</strong><p>{t('offline.place2Desc', 'Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.')}</p></article><article><span className="offline-number">03</span><strong>{t('offline.place3Title', 'Ayuda local')}</strong><p><a href="tel:123">{t('offline.emergency1', 'Emergencias 123')}</a><br /><a href="tel:132">{t('offline.emergency2', 'Cruz Roja 132')}</a></p></article></div>
         </section>
 
+        <LazyMount minHeight={380}>
         <section className="salento-photo-strip" aria-label={t('photos.aria', 'Paisajes de Salento')}>
           <div className="photo-strip-intro"><p className="eyebrow">{t('photos.eyebrow', 'Postales del territorio')}</p><h2>{t('photos.title', 'Salento se\n<i>camina despacio.</i>')}</h2></div>
           <Suspense fallback={<LoadingFallback />}>
@@ -2211,7 +2264,9 @@ function App() {
             />
           </Suspense>
         </section>
+        </LazyMount>
 
+        <LazyMount minHeight={560}>
         <section className="image-inventory-section" aria-label={t('gallery.aria', 'Galería de imágenes de Salento')}>
           <div className="section-heading"><div><p className="eyebrow">{t('gallery.eyebrow', 'Imágenes del territorio')}</p><h2>{t('gallery.title', 'Salento en\ncada detalle.')}</h2></div><small>{t('gallery.subtitle', 'Destino, cultura y sabores locales')}</small></div>
           <Suspense fallback={<LoadingFallback />}>
@@ -2222,9 +2277,11 @@ function App() {
             />
           </Suspense>
         </section>
+        </LazyMount>
 
             <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2>{t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>')}</h2><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => alert('Para registrar tu negocio, escríbenos por WhatsApp al +57 317 442 6044')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>
 
+        <LazyMount minHeight={220}>
         <section className="partner-sites-section" aria-label={t('partners.aria', 'Sitios aliados')}>
           <div className="section-heading"><div><p className="eyebrow">{t('partners.eyebrow', 'Red turística del Quindío')}</p><h2>{t('partners.title', 'Sitios aliados\n<i>que complementan tu viaje.</i>')}</h2></div></div>
           <div className="partner-cards">
@@ -2242,7 +2299,9 @@ function App() {
             </a>
           </div>
         </section>
+        </LazyMount>
 
+        <LazyMount minHeight={140}>
         <section className="stay-banner" id="experiencias"><div><p className="eyebrow">{t('stay.eyebrow', 'Para tu estadía')}</p><h2>{t('stay.title', 'Que no te cuenten\n<i>el plan completo.</i>')}</h2></div><div className="stay-actions"><p>{t('stay.desc', 'Recibe recomendaciones según tu hospedaje, tus gustos y el tiempo que tienes.')}</p><button className="outline-button" onClick={() => { setActiveCategory('Todo'); scrollToSection('pedidos') }}>{t('stay.cta', 'Personalizar mi visita')} <ArrowRight size={16} /></button></div></section>
 
         <section className="conservation-section" id="conservacion" style={{background:'linear-gradient(135deg, #f0f7f0 0%, #e8f5e9 100%)',borderRadius:'16px',padding:'40px 28px',margin:'32px 0'}}>
@@ -2278,6 +2337,7 @@ function App() {
             <p style={{fontSize:'12px',color:'#999',marginTop:'16px'}}>{t('conservation.note', '100% de tu contribución va directo a la conservación. Salento a la Mano no recibe comisión.')}</p>
           </div>
         </section>
+        </LazyMount>
           </>
         )}
       </main>
@@ -2718,7 +2778,7 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
         const adaptedPlaceAnswer = adaptDetail(placeAnswer, detailLevel)
         setAnswer(adaptedPlaceAnswer)
         setRelatedPlace(matchedPlace)
-        setSuggestions(buildNaturalSuggestions(text, false))
+        setSuggestions(placeFollowUpSuggestions(kbLang, matchedPlace.name))
         setIsTyping(false)
         setQuestion('')
         setConversationHistory(prev => [...prev, { role: 'assistant', text: adaptedPlaceAnswer }])

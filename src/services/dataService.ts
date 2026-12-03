@@ -140,7 +140,12 @@ class DataService {
       const cachedMarkers = this.loadFromCache<{ mapMarkers: MapMarker[] }>(CACHE_KEYS.MAP_MARKERS)
       const cachedProducts = this.loadFromCache<{ productCatalogs: ProductCatalog[] }>(CACHE_KEYS.PRODUCTS)
 
-      if (cachedPlaces && cachedHotels && cachedMarkers && cachedProducts) {
+      if (
+        cachedPlaces?.places?.length &&
+        cachedHotels?.hotels?.length &&
+        cachedMarkers?.mapMarkers?.length &&
+        cachedProducts
+      ) {
         this.dataCache = {
           places: cachedPlaces.places,
           mapMarkers: cachedMarkers.mapMarkers,
@@ -153,13 +158,24 @@ class DataService {
         return this.dataCache
       }
 
-      // Cargar desde archivos JSON
-      const [placesData, hotelsData, markersData, productsData] = await Promise.all([
+      // Cargar desde archivos JSON — tolerante a fallos parciales:
+      // si un JSON falla, el resto de datos sigue disponible.
+      const [placesRes, hotelsRes, markersRes, productsRes] = await Promise.allSettled([
         this.loadFromJSON<{ places: Place[] }>(DATA_CONFIG.defaultDataSources.places),
         this.loadFromJSON<{ hotels: Hotel[] }>(DATA_CONFIG.defaultDataSources.hotels),
         this.loadFromJSON<{ markers?: MapMarker[]; mapMarkers?: MapMarker[] }>(DATA_CONFIG.defaultDataSources.mapMarkers),
         this.loadFromJSON<{ productCatalogs: ProductCatalog[] }>(DATA_CONFIG.defaultDataSources.products)
       ])
+
+      const placesData = placesRes.status === 'fulfilled' ? placesRes.value : { places: [] as Place[] }
+      const hotelsData = hotelsRes.status === 'fulfilled' ? hotelsRes.value : { hotels: [] as Hotel[] }
+      const markersData: { markers?: MapMarker[]; mapMarkers?: MapMarker[] } = markersRes.status === 'fulfilled' ? markersRes.value : {}
+      const productsData = productsRes.status === 'fulfilled' ? productsRes.value : { productCatalogs: [] as ProductCatalog[] }
+
+      if (placesRes.status === 'rejected') console.error('places.json failed:', placesRes.reason)
+      if (hotelsRes.status === 'rejected') console.error('hotels.json failed:', hotelsRes.reason)
+      if (markersRes.status === 'rejected') console.error('mapMarkers.json failed:', markersRes.reason)
+      if (productsRes.status === 'rejected') console.error('products.json failed:', productsRes.reason)
 
       this.dataCache = {
         places: placesData.places,
@@ -218,7 +234,7 @@ class DataService {
    */
   async getPlaces(): Promise<Place[]> {
     const data = await this.loadSystemData()
-    return this.dedupeById(data.places.filter(place => place.active))
+    return this.dedupeById(data.places.filter(place => place.active !== false))
   }
 
   /**

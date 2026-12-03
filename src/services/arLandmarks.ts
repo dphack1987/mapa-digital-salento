@@ -113,3 +113,35 @@ const LANDMARK_BY_PLACE = new Map(AR_LANDMARKS.map(l => [l.placeId, l]))
 export function landmarkForPlace(placeId: number): ARLandmark | null {
   return LANDMARK_BY_PLACE.get(placeId) ?? null
 }
+
+// Info de avistamiento para la detección visual (coco-ssd) en modo AR.
+export const BIRD_SPOTLIGHT = {
+  title: 'Avistamiento: ave detectada en cámara',
+  story:
+    'La cámara está detectando un ave en este momento. En el Valle de Cocora ' +
+    'y sus miradores las especies más comunes son el cóndor de los Andes, el ' +
+    'tororoi y el tapaculo. Si es un ave grande que planea en círculos sin ' +
+    'batir alas, casi seguro es un cóndor: el ave voladora más grande de ' +
+    'Sudamérica, con envergadura de hasta tres metros y tres.',
+  facts: [
+    'Cóndor de los Andes: Vultur gryphus',
+    'Envergadura hasta 3,3 m',
+    'Vuela a más de 6.000 m de altura',
+    'Silencioso: plumas primarias separadas'
+  ],
+  species: { common: 'Cóndor de los Andes', scientific: 'Vultur gryphus' }
+}
+
+export const HORSE_SPOTLIGHT = {
+  title: 'Posible cabalgata cerca',
+  story:
+    'La cámara detecta un caballo. En Salento y el Valle de Cocora las ' +
+    'cabalgatas son una de las experiencias más queridas: caballos criollos ' +
+    'con guías locales que recorren fincas, cafetales y miradores del valle. ' +
+    'Pregunta en la plaza por los paseos disponibles del día.',
+  facts: [
+    'Cabalgatas en Cocora y fincas cafeteras',
+    'Guías locales certificados',
+    'Rutas de 1 a 4 horas'
+  ]
+}
