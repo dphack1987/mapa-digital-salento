@@ -6,6 +6,7 @@ import './ARCameraView.css'
 interface ARCameraViewProps {
   places: Place[]
   userLocation: { lat: number; lng: number } | null
+  locationError?: string | null
   onRequestLocation: () => void
   onClose: () => void
   onPlaceSelect?: (place: Place) => void
@@ -13,7 +14,7 @@ interface ARCameraViewProps {
 
 const FOV_DEG = 65
 const HALF_FOV = FOV_DEG / 2
-const MAX_RADIUS_M = 3000
+const MAX_RADIUS_M = 6000
 const TAPE_RANGE = 75
 
 const toRad = (d: number) => (d * Math.PI) / 180
@@ -42,6 +43,30 @@ const bearingDeg = (lat1: number, lng1: number, lat2: number, lng2: number) => {
 
 const formatDist = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`)
 
+const TYPE_EMOJI: Array<[RegExp, string]> = [
+  [/aloj|hotel|hostal|camping|hospedaje/i, '🏨'],
+  [/caf|coffee|tour/i, '☕'],
+  [/restaurante|gastronom|bar|fonda|brunch/i, '🍽️'],
+  [/experiencia|cabalgata|bike|cycling|aventura/i, '🥾'],
+  [/atractivo|turistico|turístico|sendero|cascada|mirador|valle|iglesia|puente|túnel|tunel|palma/i, '⛰️'],
+  [/servicio|transporte|jeep|taxi|terminal|willys/i, '🚌'],
+  [/artesania|artesanía|tienda|comercio|mercado/i, '🛍️'],
+  [/evento|festival/i, '🎉']
+]
+
+const typeEmoji = (type?: string) => {
+  if (!type) return '📍'
+  for (const [re, emoji] of TYPE_EMOJI) if (re.test(type)) return emoji
+  return '📍'
+}
+
+// Miniatura 400px para los chips de AR (las tarjetas se ven a ~44px).
+const poiPhoto = (place: Place): string | null => {
+  const src = place.photos?.[0]
+  if (!src) return null
+  return /\.webp$/i.test(src) ? src.replace(/\.webp$/i, '-400.webp') : src
+}
+
 const CARDINALS = [
   { label: 'N', deg: 0 },
   { label: 'NE', deg: 45 },
@@ -59,7 +84,7 @@ const cardinalOf = (deg: number) =>
 type CamState = 'starting' | 'on' | 'denied' | 'unsupported'
 type CompassState = 'on' | 'needs-permission' | 'off'
 
-function ARCameraView({ places, userLocation, onRequestLocation, onClose, onPlaceSelect }: ARCameraViewProps) {
+function ARCameraView({ places, userLocation, locationError, onRequestLocation, onClose, onPlaceSelect }: ARCameraViewProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const headingRef = useRef<number | null>(null)
@@ -195,6 +220,7 @@ function ARCameraView({ places, userLocation, onRequestLocation, onClose, onPlac
 
   const select = (place: Place) => {
     setSelected(place)
+    try { navigator.vibrate?.(40) } catch { /* vibración no soportada */ }
     speak(place)
   }
 
@@ -264,8 +290,18 @@ function ARCameraView({ places, userLocation, onRequestLocation, onClose, onPlac
           >
             <span className="arv-poi-pin" aria-hidden="true">📍</span>
             <span className="arv-poi-card">
-              <strong>{place.name}</strong>
-              <small>⭐ {place.rating} · {formatDist(dist)}</small>
+              {(() => {
+                const photo = poiPhoto(place)
+                return (
+                  <>
+                    {photo && <img className="arv-poi-thumb" src={photo} alt="" loading="lazy" />}
+                    <span className="arv-poi-text">
+                      <strong>{typeEmoji(place.type)} {place.name}</strong>
+                      <small>⭐ {place.rating} · {formatDist(dist)}</small>
+                    </span>
+                  </>
+                )
+              })()}
             </span>
           </button>
         ))}
@@ -336,6 +372,10 @@ function ARCameraView({ places, userLocation, onRequestLocation, onClose, onPlac
           >
             ✕
           </button>
+          {(() => {
+            const photo = poiPhoto(selected)
+            return photo ? <img className="arv-sheet-img" src={photo} alt={selected.name} /> : null
+          })()}
           <h3>{selected.name}</h3>
           <div className="arv-sheet-meta">
             ⭐ {selected.rating}

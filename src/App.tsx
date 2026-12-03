@@ -580,20 +580,30 @@ function App() {
   const [showInternationalMarkets, setShowInternationalMarkets] = useState(false)
 
   // Solicitar ubicación del usuario para AR
+  const [locationError, setLocationError] = useState<string | null>(null)
   const requestUserLocation = () => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setUserLocation({
-            lat: position.coords.latitude,
-            lng: position.coords.longitude
-          })
-        },
-        (error) => {
-          console.log('Geolocation no disponible:', error)
-        }
-      )
+    if (!navigator.geolocation) {
+      setLocationError('geolocation-unsupported')
+      return
     }
+    setLocationError(null)
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        })
+      },
+      (error) => {
+        console.log('Geolocation no disponible:', error)
+        setLocationError(
+          error.code === error.PERMISSION_DENIED
+            ? 'geolocation-denied'
+            : 'geolocation-unavailable'
+        )
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 }
+    )
   }
 
   // Activar modo AR cuando usuario lo solicita
@@ -603,6 +613,7 @@ function App() {
       requestUserLocation()
     } else {
       setUserLocation(null)
+      setLocationError(null)
     }
   }
   const [showLandingPageEstadoActual, setShowLandingPageEstadoActual] = useState(false)
@@ -2196,6 +2207,7 @@ function App() {
               <ARCameraView
                 places={places}
                 userLocation={userLocation}
+                locationError={locationError}
                 onRequestLocation={requestUserLocation}
                 onClose={() => {
                   setARMapMode(false)

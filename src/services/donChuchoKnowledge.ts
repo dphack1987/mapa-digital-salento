@@ -999,7 +999,7 @@ const knowledgeBase: KnowledgeItem[] = [
       it: 'Per prenotare il tuo soggiorno direttamente negli hotel di Salento, senza commissioni né intermediari, usa la sezione Prenotazioni hotel su salentoalamano.com (servicios/reservas-hoteles.html). Qui confronti camere, prezzi e contatti diretti di Hotel La Floresta, Green House, Camino Nacional, Mahalo Hostel e altri. Tocca il pulsante di prenotazione e scrivi all\'hotel su WhatsApp.'
     },
     followUp: ['¿Qué hoteles hay?', '¿Tienen precio por noche?', '¿Cómo escribo al hotel?'],
-    relatedPlaces: [1, 2]
+    relatedPlaces: [5, 9, 16, 32, 41]
   },
   {
     keywords: ['servicio de transporte', 'transporte privado', 'traslado aeropuerto', 'contratar transporte', 'transporte salento', 'llevar al aeropuerto', 'traslado'],

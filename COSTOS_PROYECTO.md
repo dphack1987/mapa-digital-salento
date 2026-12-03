@@ -54,12 +54,12 @@
 ### 1. Hosting y Despliegue
 | Servicio | Plan | Costo Mensual (USD) | Costo Anual (USD) | Costo Anual (COP) |
 |----------|------|-------------------|-------------------|-------------------|
-| **Vercel (Producción)** | Pro | $20 | $240 | $912,000 |
-| **Vercel (Dominio)** | Custom | $2 | $24 | $91,200 |
+| **GitHub Pages (Hosting)** | Free | $0 | $0 | $0 |
+| **Dominio (salentoalamano.com)** | Custom | $2 | $24 | $91,200 |
 | **GitHub (Repositorio)** | Pro | $4 | $48 | $182,400 |
 | **CDN Assets** | Cloudflare Free | $0 | $0 | $0 |
 | **Backup Services** | AWS S3 | $5-10 | $60-120 | $228,000-456,000 |
-| **Subtotal Hosting** | - | **$31-36** | **$372-432** | **$1,413,600-1,641,600** |
+| **Subtotal Hosting** | - | **$11-16** | **$132-192** | **$501,600-729,600** |
 
 ### 2. Servicios de Datos
 | Servicio | Uso | Costo Mensual (USD) | Costo Anual (USD) | Costo Anual (COP) |
@@ -73,7 +73,7 @@
 ### 3. Escalado Futuro (Opcional)
 | Servicio | Plan | Costo Mensual (USD) | Costo Anual (USD) | Notas |
 |----------|------|-------------------|-------------------|-------|
-| **Vercel Enterprise** | Enterprise | $200-500 | $2,400-6,000 | Para alto tráfico |
+| **Hosting escalado** | Enterprise | $200-500 | $2,400-6,000 | Para alto tráfico |
 | **Database Cloud** | MongoDB Atlas | $57-200 | $684-2,400 | Para backend real |
 | **Advanced Analytics** | Mixpanel Pro | $100-300 | $1,200-3,600 | Analytics avanzados |
 

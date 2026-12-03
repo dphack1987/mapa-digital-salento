@@ -86,7 +86,7 @@ const YandexVerificationModal: React.FC<YandexVerificationModalProps> = ({ isOpe
       <div className="next-steps">
         <h4>Próximos pasos:</h4>
         <ol>
-          <li>Despliega los cambios en Vercel</li>
+          <li>Despliega los cambios (push a master en GitHub)</li>
           <li>Ve a Yandex Webmaster</li>
           <li>Haz clic en "Проверить" (Verificar)</li>
           <li>Envía tu sitemap a Yandex</li>

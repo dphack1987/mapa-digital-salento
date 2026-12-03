@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v19'
+const CACHE_NAME = 'salento-a-la-mano-v20'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -21,6 +21,14 @@ const APP_SHELL = [
   '/imagenes-salento/631026720.webp',
   '/imagenes-salento/631032744.webp',
   '/imagenes-salento/653410779.webp',
+  // Landmarks Salento + Valle de Cocora para modo AR offline
+  '/imagenes-salento/valle-cocora-palmas-2.webp',
+  '/imagenes-salento/colombia-palms.webp',
+  '/imagenes-salento/calle.webp',
+  '/imagenes-salento/pueblo.webp',
+  '/imagenes-salento/iglesia.webp',
+  '/imagenes-salento/destinos-75.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/7.-deslizadora-tricolor-nueva-manos-de-cocora-2.webp',
   // Ruta GPS de Cascadas de Santa Rita para navegación offline
   '/pautas/reserva-natural-cascadas-de-santa-rita/cascadas-santa-rita-salento-colombia-.gpx',
   // Imágenes principales de Cascadas de Santa Rita para offline
@@ -43,7 +51,7 @@ const APP_SHELL = [
 // Área offline: Salento urbano + Boquía + corredor a Cascadas de Santa Rita.
 // ~160 tiles en zooms 14-16, un subdominio. Cocora queda fuera (demasiado
 // extenso para precachear; sus tiles se cachean en runtime al visitarla).
-const TILE_CACHE_NAME = 'salento-tiles-v19'
+const TILE_CACHE_NAME = 'salento-tiles-v20'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_SUBDOMAINS = ['a']
 const TILE_BOUNDS = { north: 4.680, south: 4.620, west: -75.600, east: -75.540 }
@@ -88,7 +96,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v19 - Salento offline tiles')
+    console.log('[SW] Installing service worker v20 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -152,7 +160,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v19 - Salento offline')
+  console.log('[SW] Activating service worker v20 - Salento offline')
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(

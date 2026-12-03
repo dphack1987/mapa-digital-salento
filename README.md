@@ -26,7 +26,7 @@
 - **Build:** ✅ Exitoso (13.28s)
 - **TypeScript:** ✅ Sin errores
 - **Bundle Size:** 305.63 kB (81.87 kB gzip)
-- **Despliegue:** Configurado para Vercel
+- **Despliegue:** GitHub Pages (automático en push a `master`)
 - **Próximo paso:** Marketing setup y SEO defensivo
 
 ### Información Oficial de Salento
@@ -67,12 +67,14 @@
 - **Emergencias:** 123 (nacional)
 - **Policía Turística:** Línea especial para turistas
 
-### Configuración de Vercel
+### Configuración de Despliegue (GitHub Pages)
 
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
 - **Framework**: Vite
 - **Install Command**: `npm install`
+- **Workflow**: `.github/workflows/deploy.yml` — deploy automático a GitHub Pages en cada push a `master`
+- **Dominio**: `salentoalamano.com` / `www.salentoalamano.com` (CNAME)
 
 ### Estructura del Proyecto
 
@@ -194,10 +196,10 @@ Sistema de SEO defensivo para contrarrestar información alarmista:
 
 **Última actualización:** 31/08/2026
 **Versión:** 0.1.0
-**Estado:** ✅ Listo para despliegue en Vercel
+**Estado:** ✅ En producción (GitHub Pages)
 
 **Cambios recientes:**
-- Optimización de configuración para Vercel
+- Deploy automático en GitHub Pages vía GitHub Actions
 - Integración de imágenes personalizadas de Don Chucho
 - Verificación de todos los servicios funcionales
 - Build exitoso sin errores de TypeScript

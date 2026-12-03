@@ -192,7 +192,7 @@
    - Verificar tracking en tiempo real
 
 2. **Desplegar en producción**
-   - Deploy en Vercel
+   - Deploy en GitHub Pages
    - Verificar Schema con Google Structured Data Tool
    - Verificar OG con Facebook Sharing Debugger
 

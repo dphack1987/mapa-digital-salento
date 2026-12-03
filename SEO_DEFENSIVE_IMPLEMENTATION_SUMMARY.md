@@ -156,7 +156,7 @@ Se ha implementado un sistema integral de SEO defensivo para combatir la desinfo
 - ✅ **Todos los servicios** inicializados correctamente
 
 ### Próximos Pasos Recomendados
-1. **Desplegar en Vercel**: Subir la aplicación actualizada
+1. **Desplegar en GitHub Pages**: Push a `master` (deploy automático)
 2. **Monitorear métricas**: Revisar Core Web Vitals en producción
 3. **Registrar aliados reales**: Implementar sistema de registro para negocios locales
 4. **Actualizar datos**: Mantener información actualizada constantemente

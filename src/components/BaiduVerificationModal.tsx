@@ -86,7 +86,7 @@ const BaiduVerificationModal: React.FC<BaiduVerificationModalProps> = ({ isOpen,
       <div className="next-steps">
         <h4>Próximos pasos:</h4>
         <ol>
-          <li>Despliega los cambios en Vercel</li>
+          <li>Despliega los cambios (push a master en GitHub)</li>
           <li>Ve a Baidu Webmaster Tools</li>
           <li>Haz clic en "验证" (Verificar)</li>
           <li>Envía tu sitemap a Baidu</li>
