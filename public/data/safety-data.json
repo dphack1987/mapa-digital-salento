@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T23:42:59.265Z",
+  "generatedAt": "2026-12-03T23:51:54.134Z",
   "location": {
     "lat": 4.636,
     "lng": -75.567,
@@ -7,14 +7,14 @@
   },
   "weather": {
     "current": {
-      "time": "2026-12-03T18:30",
-      "temperature": 17.7,
-      "feelsLike": 20.1,
-      "humidity": 97,
+      "time": "2026-12-03T18:45",
+      "temperature": 17.6,
+      "feelsLike": 20,
+      "humidity": 95,
       "precipitation": 0.03,
       "weatherCode": 51,
-      "windSpeed": 0.9,
-      "windGusts": 6.8
+      "windSpeed": 0.4,
+      "windGusts": 6.5
     },
     "hourly": [
       {

@@ -299,10 +299,8 @@
           if (loaded) return;
           loaded = true;
           gtag('config', 'G-1Z70BRW660', { 'send_page_view': true });
-          var s1 = document.createElement('script');
-          s1.async = true;
-          s1.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WP8WJ7C3';
-          document.head.appendChild(s1);
+          // Solo gtag.js (GA4 directo): se eliminó GTM del hilo crítico —
+          // el contenedor GTM procesaba ~289ms sin aportar nada que gtag no haga.
           var s2 = document.createElement('script');
           s2.async = true;
           s2.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z70BRW660';
