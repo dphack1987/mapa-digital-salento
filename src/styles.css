@@ -7082,3 +7082,12 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
 .visitor-banner span { flex: 1; min-width: 180px; }
 .visitor-banner button { background: var(--coral, #e76c52); color: #fff; border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .visitor-banner .visitor-banner-close { background: transparent; color: #92400e; padding: 4px 8px; font-size: 14px; }
+
+/* Cápsula de historia/patrimonio en ficha de lugar (WSA Content & Heritage) */
+.detail-story { margin-top: 34px; padding: 24px 26px; background: linear-gradient(135deg, #f7f1e0, #efe6cd); border: 1px solid #d9cba4; border-left: 4px solid var(--yellow, #e8bb58); border-radius: 12px; }
+.detail-story .eyebrow { color: #8a6d1f; margin-bottom: 8px; }
+.detail-story h3 { margin: 0 0 12px; font: 500 24px/1.1 Fraunces, serif; color: var(--ink); letter-spacing: -.02em; }
+.detail-story > p { color: #4c4636; font-size: 14px; line-height: 1.7; margin: 0 0 10px; max-width: 560px; }
+.detail-species { font-size: 12px !important; color: #6b5d33 !important; }
+.detail-facts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.detail-facts li { font-size: 12px; color: #5c543a; }

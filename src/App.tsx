@@ -163,6 +163,7 @@ import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
 import donChuchoKnowledge from './services/donChuchoKnowledge'
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './services/donChuchoPlaceAnswer'
+import { landmarkForPlace } from './services/arLandmarks'
 import internationalSEOService from './services/internationalSEO.service'
 import currencyService from './services/currencyService'
 import hotelQRService from './services/qrHotelService'
@@ -2051,7 +2052,7 @@ function App() {
                       <div className="hoy-pautante-actions">
                         <a className="button primary" href={href} onClick={(e) => { if (!place.actionTarget?.viewUrl) { e.preventDefault(); window.location.assign(href) } }}>{t('hoy.viewPautante', placeCtaLabel(place.type))}</a>
                         {wa && (
-                          <a className="button" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">WhatsApp</a>
+                          <a className="button" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}>WhatsApp</a>
                         )}
                       </div>
                     </div>
@@ -2399,6 +2400,7 @@ function App() {
           <span>{t('footer.brand', 'Salento a la mano · Guía comercial y gastronómica')}</span>
           <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" style={{color:'var(--green)',textDecoration:'underline'}}>Mapa Turístico del Quindío</a></span>
           <span>{t('footer.made', 'Hecho con cariño en el Quindío')}</span>
+          <span><a href="/privacidad-datos.html" style={{color:'var(--green)',textDecoration:'underline'}}>{t('footer.privacy', 'Privacidad y datos')}</a></span>
         </div>
       </footer>
       {showCart && <Cart count={cartCount} currency={currency} onClose={() => setShowCart(false)} onAdd={addToCart} hotels={hotels} />}
@@ -3124,6 +3126,7 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
 
 function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void }) {
   const photos = place.photos ?? []
+  const landmark = landmarkForPlace(Number(place.id))
   return (
     <section className="place-detail" id={`pautante-${place.id}`}>
       <div className="detail-topbar">
@@ -3140,6 +3143,15 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
           <p className="eyebrow">Información</p><h2>{t('detail.knowPlace')}</h2>
           <p className="detail-description">{place.accommodationDetails?.description ?? place.description}</p>
           <div className="detail-meta"><span><Clock3 size={16} /> {place.timeInfo}</span><span><MapPin size={16} /> Salento, Quindío</span></div>
+          {landmark && (
+            <div className="detail-story">
+              <p className="eyebrow">{landmark.kicker}</p>
+              <h3>{landmark.title}</h3>
+              <p>{landmark.story}</p>
+              {landmark.species && <p className="detail-species"><em>{landmark.species.common}</em> — <i>{landmark.species.scientific}</i></p>}
+              <ul className="detail-facts">{landmark.facts.map(f => <li key={f}>✓ {f}</li>)}</ul>
+            </div>
+          )}
         </div>
         <aside className="price-panel">
           <p className="eyebrow">Precios y servicios</p><h2>Opciones disponibles</h2>
@@ -3152,7 +3164,7 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
           <div className="price-line"><span>Moneda seleccionada</span><strong>{currency}</strong></div>
           <small>El pautante confirma disponibilidad y precio final directamente contigo.</small>
           <div className="detail-actions">
-            {place.contact.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer"><MessageSquare size={16} /> Consultar por WhatsApp</a>}
+            {place.contact.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> Consultar por WhatsApp</a>}
             {place.contact.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> Llamar</a>}
             {place.contact.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> Enviar correo</a>}
           </div>

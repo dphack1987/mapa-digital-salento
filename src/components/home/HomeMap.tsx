@@ -43,11 +43,15 @@ export default function HomeMap({ markers, places, labels, ariaLabel, onSelectPl
           <CircleMarker
             key={marker.label}
             center={marker.coord}
-            radius={10}
+            radius={marker.tone === 'yellow' ? 12 : 10}
             pathOptions={{
               color: marker.tone === 'green' ? '#56755b' : marker.tone === 'yellow' ? '#ba8a25' : '#e76c52',
               fillColor: marker.tone === 'green' ? '#56755b' : marker.tone === 'yellow' ? '#e8bb58' : '#e76c52',
-              fillOpacity: 0.9
+              fillOpacity: 0.9,
+              // Diferenciación accesible (daltonismo): cada tono tiene
+              // también patrón de borde distinto, no solo color.
+              dashArray: marker.tone === 'green' ? '5 3' : marker.tone === 'yellow' ? '1 3' : undefined,
+              weight: 3
             }}
           >
             <Popup>

@@ -1,8 +1,19 @@
-const CACHE_NAME = 'salento-a-la-mano-v22'
+const CACHE_NAME = 'salento-a-la-mano-v23'
 const CACHE_STRATEGIES = {
-  static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'ico', 'gif'],
+  static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'avif', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
 }
+// Offline First: los JSON de datos van PRIMERO en el precache.
+// Si el usuario llega en zona de baja señal, el install prioriza
+// places/hotels/markers/products/safety antes que imágenes o assets pesados.
+const DATA_SHELL = [
+  '/data/places.json',
+  '/data/hotels.json',
+  '/data/mapMarkers.json',
+  '/data/products.json',
+  '/data/safety-data.json',
+]
+
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -11,16 +22,17 @@ const APP_SHELL = [
   '/avatar-don-chucho.webp',
   '/don-chucho-boton.webp',
   '/sw.js',
-  '/data/places.json',
-  '/data/hotels.json',
-  '/data/mapMarkers.json',
-  '/data/products.json',
-  '/data/safety-data.json',
   '/imagenes-salento/1326163558.webp',
   '/imagenes-salento/1326163759.webp',
   '/imagenes-salento/631026720.webp',
   '/imagenes-salento/631032744.webp',
   '/imagenes-salento/653410779.webp',
+  // Hero LCP en AVIF (offline)
+  '/imagenes-salento/destinos-75-400.avif',
+  '/imagenes-salento/destinos-75-800.avif',
+  '/imagenes-salento/destinos-75-400.webp',
+  '/imagenes-salento/destinos-75-800.webp',
+  '/imagenes-salento/destinos-75.webp',
   // Landmarks Salento + Valle de Cocora para modo AR offline
   '/imagenes-salento/valle-cocora-palmas-2.webp',
   '/imagenes-salento/colombia-palms.webp',
@@ -100,14 +112,18 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
-      // Use individual puts instead of addAll to avoid atomic failure
-      return Promise.allSettled(
-        APP_SHELL.map(url =>
-          fetch(url)
-            .then(r => r.ok ? cache.put(url, r) : null)
-            .catch(() => null)
-        )
-      )
+      // Fase 1: datos JSON primero (Offline First — la app funciona sin red
+      // en cuanto estos terminan, aunque el resto falle o sea lento).
+      const cacheOne = (url) =>
+        fetch(url)
+          .then(r => r.ok ? cache.put(url, r) : null)
+          .catch(() => null)
+      return Promise.allSettled(DATA_SHELL.map(cacheOne))
+        .then(() => {
+          console.log('[SW] Data shell cached, now assets')
+          // Fase 2: assets del app shell (imágenes, manifest, html)
+          return Promise.allSettled(APP_SHELL.map(cacheOne))
+        })
     }).then(() => {
       // Cachear tiles del mapa en segundo plano (toma tiempo)
       return caches.open(TILE_CACHE_NAME).then((tileCache) => {
