@@ -188,6 +188,15 @@
       "isPartner": false,
       "placeId": 107,
       "url": "/categorias/alojamientos.html"
+    },
+    {
+      "id": "hotel_123",
+      "name": "Atardecer de Salento",
+      "address": "Cra 6 #1-02 Calle Real, Salento, Quindío",
+      "phone": "+57 318 675 4649",
+      "isPartner": true,
+      "placeId": 123,
+      "url": "/paginas-pautantes/atardecer-de-salento/"
     }
   ],
   "lastUpdated": "2026-11-04T00:00:00.000Z",

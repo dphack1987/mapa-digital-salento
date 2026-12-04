@@ -1199,6 +1199,18 @@
       ],
       "tone": "warning",
       "note": "Junto al Río"
+    },
+    {
+      "id": 123,
+      "label": "Atardecer de Salento",
+      "type": "Alojamiento",
+      "placeId": 123,
+      "coord": [
+        4.639458,
+        -75.567145
+      ],
+      "tone": "primary",
+      "note": "Hostal con vista del atardecer · escaleras Mirador Alto de la Cruz"
     }
   ],
   "lastUpdated": "2026-11-04T16:00:45.379Z",

@@ -4702,6 +4702,74 @@
         "/pautas/cocoratrek/IMG_5780.webp",
         "/pautas/cocoratrek/IMG_0835.webp"
       ]
+    },
+    {
+      "id": 123,
+      "name": "Atardecer de Salento",
+      "type": "Alojamientos",
+      "description": "Hostal rústico en la parte alta de la Calle Real, a las escaleras del Mirador Alto de la Cruz. Habitaciones con balcón y vista del atardecer sobre el pueblo. Jardín, bar, cocina compartida, wifi y recepción 24 horas. Mascotas permitidas.",
+      "priceRange": "$$",
+      "rating": "8.2",
+      "timeInfo": "Reservas directas",
+      "badge": "Pautante Verificado",
+      "color": "sage",
+      "icon": "Hotel",
+      "contact": {
+        "phone": "+57 318 675 4649",
+        "whatsapp": "573186754649"
+      },
+      "location": {
+        "lat": 4.639458,
+        "lng": -75.567145,
+        "address": "Cra 6 #1-02 Calle Real, Salento, Quindío",
+        "landmark": "Escaleras Mirador Alto de la Cruz · Calle Real alta"
+      },
+      "photos": [
+        "/pautas/atardecer_de_salento/imagenes/colombia-palms.webp",
+        "/pautas/atardecer_de_salento/imagenes/calle.webp"
+      ],
+      "operatingHours": {
+        "notes": "Recepción 24 horas"
+      },
+      "tags": [
+        "hostal",
+        "mirador",
+        "atardecer",
+        "balcón",
+        "mascotas",
+        "senderismo"
+      ],
+      "verified": true,
+      "active": true,
+      "accommodationDetails": {
+        "categoryLabel": "Hostal 3 estrellas · vista del atardecer",
+        "stars": 3,
+        "roomTypes": [
+          "Habitación con balcón",
+          "Habitación con baño privado"
+        ],
+        "services": [
+          "Wi-Fi",
+          "Cocina compartida",
+          "Jardín",
+          "Bar",
+          "Recepción 24 horas",
+          "Alquiler de bicicletas",
+          "Mascotas permitidas",
+          "Traslado al aeropuerto (pago adicional)"
+        ],
+        "roomFeatures": [
+          "Balcón o patio con vistas a la montaña",
+          "Baño privado con ducha",
+          "Nevera",
+          "Artículos de aseo gratuitos"
+        ],
+        "nearby": [
+          "Mirador Alto de la Cruz · 2 min",
+          "Mirador de Salento · 5 min",
+          "Calle Real · en la parte alta"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-11-06",
