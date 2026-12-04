@@ -1232,13 +1232,13 @@ function App() {
   return (
     <div className="app-shell">
       {/* Skip Links para accesibilidad - navegación por teclado */}
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link" aria-label="Saltar al contenido principal">
         Saltar al contenido principal
       </a>
-      <a href="#don-chucho-ai" className="skip-link">
+      <a href="#don-chucho-ai" className="skip-link" aria-label="Saltar al asistente Don Chucho">
         Ir a Don Chucho IA
       </a>
-      <a href="#map-container" className="skip-link">
+      <a href="#map-container" className="skip-link" aria-label="Saltar al mapa interactivo de Salento">
         Ir al mapa
       </a>
       
