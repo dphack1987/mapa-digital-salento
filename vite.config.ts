@@ -73,6 +73,12 @@ export default defineConfig({
             if (id.includes('qrcode')) {
               return 'qr-vendor'
             }
+            // TensorFlow.js + coco-ssd (~1MB): solo se usa en el escaneo CV
+            // bajo demanda de ARCameraView. Chunk propio para que NO entre
+            // en el bundle inicial — se descarga solo al activar la cámara.
+            if (id.includes('@tensorflow') || id.includes('coco-ssd')) {
+              return 'tf-vendor'
+            }
             return 'vendor'
           }
           // Servicios: separados por dominio para cachear entre despliegues
