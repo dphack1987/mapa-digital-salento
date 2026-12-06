@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v24'
+const CACHE_NAME = 'salento-a-la-mano-v25'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'avif', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -108,7 +108,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v24 - Salento offline tiles')
+    console.log('[SW] Installing service worker v25 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -176,10 +176,14 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v24 - Salento offline')
+  console.log('[SW] Activating service worker v25 - Salento offline')
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
+    caches.keys().then(async (keys) => {
+      // Si esto es una actualización (existía caché de una versión anterior),
+      // recargar las ventanas controladas: el HTML viejo cacheado puede apuntar
+      // a assets con hash que ya no existen (pantalla en blanco tras deploy).
+      const isUpgrade = keys.some((key) => key.startsWith('salento-a-la-mano-v') && key !== CACHE_NAME)
+      await Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME && key !== TILE_CACHE_NAME)
           .map((key) => {
@@ -187,9 +191,15 @@ self.addEventListener('activate', (event) => {
             return caches.delete(key)
           })
       )
+      await self.clients.claim()
+      if (isUpgrade) {
+        const clients = await self.clients.matchAll({ type: 'window' })
+        clients.forEach((client) => {
+          try { client.navigate(client.url) } catch (e) {}
+        })
+      }
     })
   )
-  self.clients.claim()
 })
 
 self.addEventListener('fetch', (event) => {
@@ -269,7 +279,9 @@ self.addEventListener('fetch', (event) => {
 
   if (strategy === 'network-first') {
     event.respondWith(
-      fetch(request)
+      // no-store en navegaciones: el HTML nunca debe servirse desde la caché
+      // HTTP del navegador — tras un deploy apunta a assets con hash viejo (404).
+      fetch(request, isNavigation ? { cache: 'no-store' } : undefined)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone()

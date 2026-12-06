@@ -347,6 +347,30 @@
       })();
     </script>
 
+    <!-- Watchdog anti-pantalla-blanca: si el bundle no monta la app
+         (HTML viejo cacheado apuntando a assets 404 tras un deploy),
+         recarga una vez con cache-buster para forzar HTML fresco. -->
+    <script>
+      (function () {
+        var RELOAD_KEY = 'salento:watchdog-reload'
+        window.__SALENTO_APP_READY__ = false
+        function check() {
+          if (window.__SALENTO_APP_READY__) return
+          try {
+            var last = Number(sessionStorage.getItem(RELOAD_KEY) || '0')
+            if (Date.now() - last < 60000) return
+            sessionStorage.setItem(RELOAD_KEY, String(Date.now()))
+          } catch (e) {}
+          var url = new URL(window.location.href)
+          url.searchParams.set('_r', String(Date.now()))
+          window.location.replace(url.toString())
+        }
+        window.addEventListener('load', function () {
+          setTimeout(check, 9000)
+        })
+      })()
+    </script>
+
     <!-- PWA y Assets -->
     <link rel="manifest" href="/manifest.webmanifest" />
     

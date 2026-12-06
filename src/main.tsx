@@ -30,6 +30,9 @@ root.render(
   </StrictMode>
 )
 
+// Marca para el watchdog inline de index.html: la app montó correctamente.
+;(window as unknown as { __SALENTO_APP_READY__?: boolean }).__SALENTO_APP_READY__ = true
+
 // Service Worker registration
 if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   window.addEventListener('load', () => {
