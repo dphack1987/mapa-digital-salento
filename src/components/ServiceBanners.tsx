@@ -67,6 +67,8 @@ export default function ServiceBanners() {
               src={banner.image}
               alt={banner.title}
               className="service-banner-image"
+              width={800}
+              height={500}
               loading="lazy"
             />
             <div className="service-banner-content">
@@ -99,6 +101,8 @@ export function SecondaryServiceBanners() {
               src={banner.image}
               alt={banner.title}
               className="service-banner-image"
+              width={800}
+              height={500}
               loading="lazy"
             />
             <div className="service-banner-content">

@@ -32,19 +32,39 @@
   .home-hero-actions .dark-button, .home-hero-actions .outline-button { flex: 1 1 auto; justify-content: center; }
 }
 
-/* Nominación WSA 2026 — destacado bajo el hero */
+/* Nominación WSA 2026 — logo oficial WSA National Nominee, destacado bajo el hero */
 .wsa-nomination { max-width: 1184px; margin: 24px auto 8px; padding: 0 28px; }
-.wsa-nomination-inner { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center; background: linear-gradient(135deg, #fdf8ec 0%, #f3e6c8 100%); border: 1px solid rgba(176,140,58,.35); border-radius: 24px; padding: 20px; box-shadow: 0 14px 30px rgba(39,54,43,.08); }
-.wsa-nomination-media { border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(39,54,43,.15); }
-.wsa-nomination-media img { display: block; width: 100%; height: auto; }
+.wsa-nomination-inner { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 24px; align-items: center; background: linear-gradient(135deg, #fdf8ec 0%, #f3e6c8 100%); border: 1px solid rgba(176,140,58,.35); border-radius: 24px; padding: 20px; box-shadow: 0 14px 30px rgba(39,54,43,.08); }
+.wsa-nomination-media { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(176,140,58,.25); box-shadow: 0 10px 24px rgba(39,54,43,.15); padding: 18px 20px 12px; text-align: center; }
+.wsa-nomination-media picture { display: block; }
+.wsa-nomination-media img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.wsa-nomination-badge-label { margin: 10px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink, #27362b); }
 .wsa-nomination-body .eyebrow { color: var(--coral); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; margin: 0; }
 .wsa-nomination-body h2 { margin: 8px 0 0; font: 700 clamp(1.5rem, 3vw, 2rem)/1.1 Fraunces; color: var(--ink); }
 .wsa-nomination-body p { margin: 12px 0 0; color: #4d5a4f; font-size: 14px; line-height: 1.6; max-width: 56ch; }
 .wsa-nomination-note { font-weight: 700; color: var(--ink); }
+.wsa-nomination-more { margin-top: 14px !important; }
+.wsa-nomination-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--coral, #e85d4c);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(232, 93, 76, .35);
+  padding-bottom: 2px;
+}
+.wsa-nomination-more a:hover,
+.wsa-nomination-more a:focus-visible {
+  color: var(--ink, #27362b);
+  border-bottom-color: var(--ink, #27362b);
+}
 @media (max-width: 720px) {
   .wsa-nomination { padding: 0 16px; margin-top: 16px; }
   .wsa-nomination-inner { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
-  .wsa-nomination-media { max-width: 320px; margin: 0 auto; }
+  .wsa-nomination-media { max-width: 100%; margin: 0 auto; padding: 14px 14px 10px; }
+  .wsa-nomination-media img { max-width: 100%; }
 }
 
 /* Home banners creativos — bajo el hero (arte-publicitario) */

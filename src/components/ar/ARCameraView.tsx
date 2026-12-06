@@ -505,7 +505,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
                 const photo = landmark?.image || poiPhoto(place)
                 return (
                   <>
-                    {photo && <img className="arv-poi-thumb" src={photo} alt="" loading="lazy" />}
+                    {photo && <img className="arv-poi-thumb" src={photo} alt="" width={44} height={44} loading="lazy" />}
                     <span className="arv-poi-text">
                       <strong>{landmark ? landmark.title : `${typeEmoji(place.type)} ${place.name}`}</strong>
                       <small>{landmark ? landmark.kicker : `⭐ ${place.rating} · ${formatDist(dist)}`}</small>
@@ -667,7 +667,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
           {(() => {
             const landmark = landmarkForPlace(selected.id)
             const photo = landmark?.image || poiPhoto(selected)
-            return photo ? <img className="arv-sheet-img" src={photo} alt={landmark?.title || selected.name} /> : null
+            return photo ? <img className="arv-sheet-img" src={photo} alt={landmark?.title || selected.name} width={600} height={150} loading="lazy" /> : null
           })()}
           {(() => {
             const landmark = landmarkForPlace(selected.id)

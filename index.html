@@ -19,11 +19,39 @@
       })();
     </script>
 
-    <!-- Fuentes auto-alojadas: sin terceros, sin CLS por font swap -->
+    <!-- Fuentes auto-alojadas: sin terceros, sin CLS por font swap.
+         No bloquean el render (media=print → onload all). -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-italic-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+
+    <!-- CSS crítico: hero LCP pinta sin esperar main.css (281KB) ni el JS -->
+    <style>
+      :root { font-family: 'DM Sans', sans-serif; color: #27362b; background: #f5f1e8; font-synthesis: none; --ink: #27362b; --paper: #f5f1e8; --coral: #e76c52; --coral-strong: #b8462f; --green: #56755b; --yellow: #e8bb58; --line: #d9d6c9; }
+      :root[data-season='christmas'] { --ink: #1e2b23; --paper: #f8f1e3; --coral: #d64533; --coral-strong: #a93222; --green: #1f4d3a; --yellow: #e8a33d; --line: #e6d8bd; background: var(--paper); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+      .home-hero { position: relative; max-width: 1240px; margin: 0 auto; min-height: 460px; overflow: hidden; background: var(--ink); }
+      .home-hero-media { position: absolute; inset: 0; }
+      .home-hero-media picture { display: block; width: 100%; height: 100%; }
+      .home-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(1.05) contrast(1.02); transform: scale(1.02); }
+      .home-hero-scrim { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(39,54,43,.78) 0%, rgba(39,54,43,.55) 38%, rgba(39,54,43,.18) 72%, rgba(39,54,43,.35) 100%); }
+      .home-hero-content { position: relative; z-index: 1; max-width: 640px; padding: 52px 28px 56px; color: #fff; }
+      .home-hero-content .eyebrow { color: var(--yellow); margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .home-hero-content h1 { margin: 0; font: 500 clamp(40px, 6vw, 72px)/.92 Fraunces, serif; letter-spacing: -.04em; color: #fff; white-space: pre-line; }
+      .home-hero-content h1 em { color: var(--yellow); font-style: italic; }
+      .home-hero-lead { margin: 16px 0 0; max-width: 460px; color: #d5ddd6; font-size: 15px; line-height: 1.55; }
+      @media (max-width: 720px) {
+        .home-hero { margin: 0; min-height: 0; }
+        .home-hero-content { padding: 36px 18px 40px; }
+        .home-hero-content h1 { font-size: clamp(34px, 10vw, 48px); }
+        .home-hero-lead { font-size: 13.5px; }
+      }
+      /* React reemplaza #root al montar; el shell estático solo pinta el LCP */
+      #root:empty { display: none; }
+    </style>
 
     <!-- SEO GLOBAL - Marca principal -->
     <meta name="description" content="Guía turística de Salento, Quindío: hoteles, coffee tours, Valle de Cocora, restaurantes y jeeps Willys con contacto directo y datos verificados." />
@@ -337,7 +365,22 @@
     <title>Salento, Quindío: Guía turística oficial 2026 | Salento a la Mano</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shell estático del hero: LCP pinta antes de que React cargue.
+         createRoot(#root) lo reemplaza al montar; la imagen ya está en cache. -->
+    <div id="root"><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
+      <div class="home-hero-media">
+        <picture>
+          <source srcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
+          <img src="/imagenes-salento/destinos-75.webp" srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width="1056" height="760" alt="Paisaje de Salento y el Valle de Cocora, Quindío" fetchpriority="high" />
+        </picture>
+        <div class="home-hero-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="home-hero-content">
+        <p class="eyebrow">Guía digital · Salento, Quindío</p>
+        <h1 id="home-hero-title">Turismo en Salento<br /><em>en un solo lugar.</em></h1>
+        <p class="home-hero-lead">Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.</p>
+      </div>
+    </section></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

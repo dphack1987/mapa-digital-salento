@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
     <loc>https://www.salentoalamano.com/</loc>
@@ -1652,4 +1652,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/conservacion-salento.html" />
   </url>
     
-  </urlset>
+    <url>
+    <loc>https://www.salentoalamano.com/wsa-world-summit-awards-nominacion-salento.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+    <image:loc>https://www.salentoalamano.com/logos/wsa-national-nominee-2026.webp</image:loc>
+    <image:title>WSA National Nominee 2026 - Salento a la Mano</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://www.salentoalamano.com/wsa-world-summit-awards-nominacion-salento.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/wsa-world-summit-awards-nominacion-salento.html" />
+  </url>
+</urlset>

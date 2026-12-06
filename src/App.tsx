@@ -161,7 +161,16 @@ function placePageHref(place: Place): string {
 }
 import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
-import donChuchoKnowledge from './services/donChuchoKnowledge'
+// donChuchoKnowledge (161 KB) se carga bajo demanda al abrir el chat.
+let _donChuchoKnowledge: any = null
+let _donChuchoKnowledgePromise: Promise<any> | null = null
+const loadDonChuchoKnowledge = () => {
+  if (!_donChuchoKnowledgePromise) {
+    _donChuchoKnowledgePromise = import('./services/donChuchoKnowledge')
+      .then(m => { _donChuchoKnowledge = m.default; return m.default })
+  }
+  return _donChuchoKnowledgePromise
+}
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './services/donChuchoPlaceAnswer'
 import { landmarkForPlace } from './services/arLandmarks'
 import internationalSEOService from './services/internationalSEO.service'
@@ -604,6 +613,14 @@ function App() {
   useEffect(() => {
     try { sessionStorage.setItem('salento_don_chucho_auto_opened', '1') } catch {}
   }, [])
+
+  // Pre-cargar la base de conocimiento de Don Chucho cuando el chat se abre
+  // (antes nunca se invocaba loadDonChuchoKnowledge → _donChuchoKnowledge null).
+  useEffect(() => {
+    if (showDonChuchoAI || donChuchoLocalOpen) {
+      loadDonChuchoKnowledge().catch(() => {})
+    }
+  }, [showDonChuchoAI, donChuchoLocalOpen])
 
   // GA4: primer evento del embudo — apertura de Don Chucho
   const chuchoTrackedRef = useRef(false)
@@ -1307,7 +1324,7 @@ function App() {
       <header className="mobile-header site-header">
         <div className="identity-header">
           <div className="brand-mobile">
-            <img src="/logo_salento2026.webp" alt="Salento a la Mano - Mapa turístico digital de Salento, Quindío" className="mobile-logo" />
+            <img src="/logo_salento2026.webp" alt="Salento a la Mano - Mapa turístico digital de Salento, Quindío" className="mobile-logo" width={140} height={140} />
             <div className="brand-text">
               <h1>Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026</h1>
               <p className="subtitle">Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle de Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.</p>
@@ -1413,6 +1430,8 @@ function App() {
                       className="flag-emoji"
                       src={`https://flagcdn.com/w40/${getCountryFlag(market.country)}.png`}
                       alt={market.country}
+                      width={40}
+                      height={28}
                     />
                   </div>
                 ))}
@@ -1620,7 +1639,7 @@ function App() {
           <div className="map-legend"><span><i className="legend-dot coral" />{t('map.favorites', 'Favoritos locales')}</span><span><i className="legend-dot green" />{t('map.discover', 'Para descubrir')}</span></div></div>
 
           <a href="/servicios/realidad-aumentada.html" className="map-section-banner">
-            <img src="/banners/banner-realidad-aumentada.webp" alt="Realidad Aumentada" />
+            <img src="/banners/banner-realidad-aumentada.webp" alt="Realidad Aumentada" width={1424} height={752} loading="lazy" />
             <div className="map-section-banner-content">
               <h3>🎯 Prueba la Realidad Aumentada</h3>
               <p>Apunta tu celular y descubre lugares turísticos en tiempo real</p>
@@ -1672,20 +1691,33 @@ function App() {
         <section className="wsa-nomination" id="wsa-nominacion" aria-labelledby="wsa-nomination-title">
           <div className="wsa-nomination-inner">
             <div className="wsa-nomination-media">
-              <img
-                src="/imagenes-salento/nominacion-wsa-2026.webp"
-                alt={t('wsa.imgAlt', 'Sello oficial de nominación de Salento a la Mano a los WSA 2026')}
-                width={1024}
-                height={1024}
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w"
+                  sizes="(max-width: 720px) 90vw, 420px"
+                />
+                <img
+                  src="/logos/wsa-national-nominee-2026.png"
+                  alt={t('wsa.imgAlt', 'Logotipo oficial WSA National Nominee 2026 de Salento a la Mano')}
+                  width={1200}
+                  height={666}
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+              <p className="wsa-nomination-badge-label">{t('wsa.badgeLabel', 'WSA National Nominee 2026 · Colombia')}</p>
             </div>
             <div className="wsa-nomination-body">
               <p className="eyebrow">{t('wsa.eyebrow', 'Orgullo local · WSA 2026')}</p>
               <h2 id="wsa-nomination-title">{t('wsa.title', 'Nominados a los World Summit Awards 2026')}</h2>
               <p>{t('wsa.desc', 'Salento a la Mano fue nominado por Colombia en la categoría Negocios y Comercio de los WSA 2026, el certamen de innovación digital más importante del mundo.')}</p>
               <p className="wsa-nomination-note">{t('wsa.note', 'Tecnología hecha en el Quindío para el mundo.')}</p>
+              <p className="wsa-nomination-more">
+                <a href="/wsa-world-summit-awards-nominacion-salento.html">
+                  {t('wsa.learnMore', 'Qué es el WSA y por qué importa')} →
+                </a>
+              </p>
             </div>
           </div>
         </section>
@@ -2036,7 +2068,7 @@ function App() {
                 return (
                   <article key={place.id} className="hoy-pautante-card">
                     <div className={`hoy-pautante-media ${photo ? 'has-photo' : place.color || 'sage'}`}>
-                      {photo && <img src={photo} alt={place.name} loading="lazy" />}
+                      {photo && <img src={photo} alt={place.name} width={400} height={260} loading="lazy" />}
                       {!photo && <span className="hoy-pautante-icon" aria-hidden="true">{place.type === 'Alojamientos' ? '🏨' : place.type === 'Coffee Tours' ? '☕' : place.type === 'Experiencias' ? '🐎' : place.type === 'Camping' ? '⛺' : place.type === 'Restaurantes' || place.type === 'Restaurante Bar' ? '🍽️' : '📍'}</span>}
                       <span className="hoy-pautante-tag">{place.type}</span>
                       {place.parentBrand && <span className="hoy-pautante-parent">{place.parentBrand}</span>}
@@ -2762,6 +2794,8 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
     // Track interaction for context-aware UI
     travelContext.trackInteraction(text, detectIntent(text))
 
+    // Asegurar la KB antes de resolver (si aún no cargó, await aquí)
+    void loadDonChuchoKnowledge().catch(() => {}).then(() => {
     setTimeout(() => {
       // Detectar intención para Generative UI
       const intent = detectIntent(text)
@@ -2783,13 +2817,13 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
 
       const categoryMatch = quickActions.find(a => a.label.toLowerCase() === text.toLowerCase())
       if (categoryMatch) {
-        const items = donChuchoKnowledge.getByCategory(categoryMatch.category)
+        const items = _donChuchoKnowledge?.getByCategory(categoryMatch.category) || []
         if (items.length > 0) {
           const randomItem = items[Math.floor(Math.random() * items.length)]
           const answerText = randomItem.answer[kbLang] || randomItem.answer.es
           const adaptedAnswer = adaptDetail(answerText, detailLevel)
           setAnswer(adaptedAnswer)
-          setSuggestions(items.slice(0, 3).map(i => i.keywords[0]))
+          setSuggestions(items.slice(0, 3).map((i: any) => i.keywords[0]))
           setIsTyping(false)
           setQuestion('')
           setConversationHistory(prev => [...prev, { role: 'assistant', text: adaptedAnswer }])
@@ -2844,18 +2878,18 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
         enrichedQuery = text + ' hospedaje'
       }
 
-      const knowledgeAnswer = donChuchoKnowledge.getAnswer(enrichedQuery, kbLang)
+      const knowledgeAnswer = _donChuchoKnowledge?.getAnswer(enrichedQuery, kbLang)
       if (knowledgeAnswer) {
         const naturalAnswer = decorateDonChuchoReply(text, knowledgeAnswer)
         const adaptedAnswer = adaptDetail(naturalAnswer, detailLevel)
-        const isDefensive = donChuchoKnowledge.isDefensiveResponse(text)
-        const defensiveActions = donChuchoKnowledge.getDefensiveActions(text)
+        const isDefensive = _donChuchoKnowledge?.isDefensiveResponse(text)
+        const defensiveActions = _donChuchoKnowledge?.getDefensiveActions(text) || []
 
         // Calcular el texto final (con lugares relacionados) ANTES de
         // mostrarlo y de leerlo en voz alta: display y TTS usan el mismo
         // string, así lo que se ve es lo que se oye.
         let finalAnswer = adaptedAnswer
-        const relatedPlaceIds = donChuchoKnowledge.getRelatedPlaces(text)
+        const relatedPlaceIds = _donChuchoKnowledge?.getRelatedPlaces(text) || []
         if (relatedPlaceIds.length > 0) {
           const relatedPlaces = places.filter(p => relatedPlaceIds.includes(p.id))
           if (relatedPlaces.length > 0) {
@@ -2874,7 +2908,7 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
             : ['Ver servicios', 'Contactar comercios', 'Planear visita']
           setSuggestions(isEnglish ? ['Official info', 'Available services', 'Plan visit'] : actionSuggestions)
         } else {
-          const followUpSuggestions = donChuchoKnowledge.getFollowUpSuggestions(text, kbLang)
+          const followUpSuggestions = _donChuchoKnowledge?.getFollowUpSuggestions(text, kbLang) || []
           setSuggestions(followUpSuggestions.length > 0 ? followUpSuggestions : buildNaturalSuggestions(text, false))
         }
 
@@ -2893,6 +2927,7 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
       setQuestion('')
       setConversationHistory(prev => [...prev, { role: 'assistant', text: fallbackAnswer }])
     }, 500)
+    })
   }
 
   function handleWhatsAppClick(place: Place) {
@@ -2908,7 +2943,7 @@ function DonChucho({ language, t, places, weather, todayEvents, open: openProp, 
       {open && (
         <div className="chucho-panel">
           <div className="chucho-head">
-            <img src="/avatar-don-chucho.webp" alt="Don Chucho" className="chucho-avatar-image" />
+            <img src="/avatar-don-chucho.webp" alt="Don Chucho" className="chucho-avatar-image" width={52} height={52} />
             <div>
               <strong>{t('donChucho.title', 'Don Chucho')}</strong>
               <span>{t('donChucho.subtitle', 'Tu guía local en Salento')}</span>
@@ -3057,7 +3092,7 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
   return (
     <article className={`place-card${place.isPautante ? ' is-pautante' : ''}${place.verified ? ' is-verified' : ''}`}>
       <div className={`place-image ${place.color}`}>
-        {place.photos?.[0] && <img className="place-photo" src={place.photos[0]} alt={`${place.name} en Salento, Quindío - ${place.type || 'turismo'}`} loading="lazy" />}
+        {place.photos?.[0] && <img className="place-photo" src={place.photos[0]} alt={`${place.name} en Salento, Quindío - ${place.type || 'turismo'}`} width={400} height={300} loading="lazy" />}
         {!place.photos?.[0] && <Icon className="place-icon" size={45} strokeWidth={1.2} aria-hidden="true" />}
         <div className="image-pattern" />
         <span className="place-badge">{place.badge}</span>

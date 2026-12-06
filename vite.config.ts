@@ -1,4 +1,4 @@
-/// <reference types="vitest" />
+﻿/// <reference types="vitest" />
 import { defineConfig } from 'vitest/config'
 import { resolve } from 'path'
 import fs from 'fs'
@@ -56,39 +56,88 @@ export default defineConfig({
         mapa: resolve(rootDir, 'mapa-interactivo-salento.html'),
       },
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react-dom') || id.includes('react/')) {
-              return 'react-core'
-            }
-            if (id.includes('react-helmet')) {
-              return 'seo-vendor'
-            }
-            if (id.includes('leaflet') || id.includes('react-leaflet')) {
-              return 'leaflet-vendor'
-            }
-            if (id.includes('lucide-react')) {
-              return 'icons-vendor'
-            }
-            if (id.includes('qrcode')) {
-              return 'qr-vendor'
-            }
-            // TensorFlow.js + coco-ssd (~1MB): solo se usa en el escaneo CV
-            // bajo demanda de ARCameraView. Chunk propio para que NO entre
-            // en el bundle inicial — se descarga solo al activar la cámara.
-            if (id.includes('@tensorflow') || id.includes('coco-ssd')) {
-              return 'tf-vendor'
-            }
-            return 'vendor'
-          }
-          // Servicios: separados por dominio para cachear entre despliegues
-          // y mantener cada chunk por debajo del límite de aviso.
-          if (id.includes('/services/')) {
-            if (id.includes('translation')) return 'i18n'
-            if (id.includes('donChucho')) return 'don-chucho'
-            if (/seo|backlink|ally|schema/i.test(id)) return 'seo-services'
-            return 'app-services'
-          }
+        // Rolldown 1.x: codeSplitting.groups es el API recomendado.
+        // Si codeSplitting está presente, manualChunks queda ignorado.
+        codeSplitting: {
+          groups: [
+            // lucide-react ANTES de react (contiene 'react/' como subcadena)
+            {
+              name: 'icons-vendor',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+              priority: 10,
+            },
+            // React de verdad (no react-leaflet, no lucide-react)
+            {
+              name: 'react-core',
+              test: (id: string) => {
+                const p = id.replace(/\\/g, '/')
+                return (
+                  p.includes('/node_modules/react/') ||
+                  p.includes('/node_modules/react-dom/') ||
+                  p.includes('/node_modules/scheduler/')
+                )
+              },
+              priority: 9,
+            },
+            {
+              name: 'seo-vendor',
+              test: /node_modules[\\/]react-helmet/,
+              priority: 8,
+            },
+            {
+              name: 'leaflet-vendor',
+              test: (id: string) => {
+                const p = id.replace(/\\/g, '/')
+                return (
+                  p.includes('/node_modules/leaflet/') ||
+                  p.includes('/node_modules/react-leaflet/') ||
+                  p.includes('/node_modules/@react-leaflet/')
+                )
+              },
+              priority: 7,
+            },
+            {
+              name: 'qr-vendor',
+              test: /qrcode/,
+              priority: 6,
+            },
+            {
+              name: 'tf-vendor',
+              test: (id: string) =>
+                id.includes('@tensorflow') || id.includes('coco-ssd'),
+              priority: 6,
+            },
+            {
+              name: 'vendor',
+              test: /node_modules[\\/]/,
+              priority: 1,
+            },
+            // Servicios: separados por dominio para cachear entre despliegues
+            {
+              name: 'i18n',
+              test: (id: string) =>
+                id.includes('/services/') && id.includes('translation'),
+              priority: 5,
+            },
+            {
+              name: 'don-chucho',
+              test: (id: string) =>
+                id.includes('/services/') && id.includes('donChucho'),
+              priority: 5,
+            },
+            {
+              name: 'seo-services',
+              test: (id: string) =>
+                id.includes('/services/') &&
+                /seo|backlink|ally|schema/i.test(id),
+              priority: 5,
+            },
+            {
+              name: 'app-services',
+              test: (id: string) => id.includes('/services/'),
+              priority: 4,
+            },
+          ],
         },
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',

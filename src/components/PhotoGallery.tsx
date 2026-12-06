@@ -70,7 +70,7 @@ export default function PhotoGallery({ photos, label, initialLimit }: PhotoGalle
             onClick={() => setOpenIndex(index)}
             aria-label={`${tr('gallery.expand', 'Ampliar foto')}: ${photo.alt}`}
           >
-            <img src={photo.src} alt={photo.alt} loading="lazy" onError={() => markFailed(photo.src)} />
+            <img src={photo.src} alt={photo.alt} width={400} height={300} loading="lazy" onError={() => markFailed(photo.src)} />
             <span className="pg-thumb-veil" aria-hidden>
               <Expand size={18} />
               <em>{photo.alt}</em>
@@ -119,7 +119,7 @@ export default function PhotoGallery({ photos, label, initialLimit }: PhotoGalle
             </>
           )}
           <figure className="pg-figure" onClick={(event) => event.stopPropagation()}>
-            <img src={visiblePhotos[openIndex].src} alt={visiblePhotos[openIndex].alt} onError={() => markFailed(visiblePhotos[openIndex].src)} />
+            <img src={visiblePhotos[openIndex].src} alt={visiblePhotos[openIndex].alt} width={1024} height={768} onError={() => markFailed(visiblePhotos[openIndex].src)} />
             <figcaption>
               <span>{visiblePhotos[openIndex].alt}</span>
               <strong>

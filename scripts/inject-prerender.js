@@ -12,13 +12,18 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
       <section class="wsa-nomination">
         <div class="wsa-nomination-inner">
           <div class="wsa-nomination-media">
-            <img src="/imagenes-salento/nominacion-wsa-2026.webp" alt="Sello oficial de nominación de Salento a la Mano a los WSA 2026" width="1024" height="1024" loading="lazy" decoding="async" />
+            <picture>
+              <source type="image/webp" srcset="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w" sizes="(max-width: 720px) 90vw, 420px" />
+              <img src="/logos/wsa-national-nominee-2026.png" alt="Logotipo oficial WSA National Nominee 2026 de Salento a la Mano" width="1200" height="666" loading="eager" decoding="async" />
+            </picture>
+            <p class="wsa-nomination-badge-label">WSA National Nominee 2026 · Colombia</p>
           </div>
           <div class="wsa-nomination-body">
             <p class="eyebrow">Orgullo local · WSA 2026</p>
             <h2>Nominados a los World Summit Awards 2026</h2>
             <p>Salento a la Mano fue nominado por Colombia en la categoría Negocios y Comercio de los WSA 2026, el certamen de innovación digital más importante del mundo.</p>
             <p class="wsa-nomination-note">Tecnología hecha en el Quindío para el mundo.</p>
+            <p class="wsa-nomination-more"><a href="/wsa-world-summit-awards-nominacion-salento.html">Qué es el WSA y por qué importa →</a></p>
           </div>
         </div>
       </section>
@@ -91,7 +96,27 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
       <p>Mayor movimiento en ferias y eventos. Consulta <a href="/categorias/eventos.html">agenda de eventos</a> y el plan de <a href="/landing/que-hacer-salento-fin-de-semana/">fin de semana en Salento</a>.</p>
     </div>`;
 
-html = html.replace('<div id="root"></div>', `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root"></div>');
+// #root ya contiene el shell estático del hero (LCP). El prerender SEO va
+// ANTES de #root; con JS se oculta, sin JS se ve. React reemplaza #root al montar.
+if (html.includes('<div id="root">')) {
+  html = html.replace(
+    '<div id="root">',
+    `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root">'
+  );
+} else {
+  // Fallback si el shell estático no está presente
+  html = html.replace(
+    '<div id="root"></div>',
+    `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root"></div>'
+  );
+}
+
+// main.css deja de bloquear el render: el CSS crítico del hero ya está inline.
+// Con media=print + onload el navegador pinta el shell sin esperar los 281KB.
+html = html.replace(
+  /<link rel="stylesheet" crossorigin href="(\/assets\/main-[^"]+\.css)"\s*\/?>/g,
+  '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'" />\n    <noscript><link rel="stylesheet" href="$1" /></noscript>'
+);
 
 // Canonical sin params (?lang= / ?q= -> versión limpia)
 if (!/<link rel="canonical"[^>]*>/.test(html)) {
