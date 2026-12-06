@@ -72,3 +72,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # Purga Cloudflare tras cada deploy para evitar que el HTML cacheado
+      # apunte a chunks con hash viejo (error "Failed to fetch dynamically
+      # imported module"). Requiere secrets CF_ZONE_ID y CF_API_TOKEN.
+      - name: Purge Cloudflare cache (si hay credenciales)
+        env:
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -n "$CF_ZONE_ID" ] && [ -n "$CF_API_TOKEN" ]; then
+            curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CF_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}'
+            echo "Purge enviado a Cloudflare."
+          else
+            echo "Sin CF_ZONE_ID/CF_API_TOKEN: se omite la purga."
+          fi

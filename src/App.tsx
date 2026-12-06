@@ -1418,6 +1418,7 @@ function App() {
         <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat')}</button>
         <button onClick={() => goToCategory('Experiencias')}>{t('nav.see')}</button>
         <button onClick={() => scrollToSection('mapa')}>{t('nav.map')}</button>
+        <button onClick={() => scrollToSection('guia-salento')}>{t('nav.guide', 'Guía de viaje')}</button>
         <button onClick={() => scrollToSection('cafe-premium')}>{t('nav.coffeePremium', 'Café premium')}</button>
         <button onClick={() => goToCategory('Alojamientos')}>{t('nav.book')}</button>
       </nav>

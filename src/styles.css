@@ -6364,6 +6364,9 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
 
 .home-guide-nav {
   display: flex;
+  position: sticky;
+  top: 52px;
+  z-index: 45;
   max-width: 780px;
   margin: 40px auto 12px;
   padding: 6px;
@@ -6411,6 +6414,9 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
   letter-spacing: .14em;
 }
 .home-guide-chapter-lead { max-width: 58ch !important; margin: 0 0 32px !important; color: #56635a !important; font-size: 1.08rem !important; line-height: 1.6 !important; }
+/* Anclas de capítulo: que no queden tapadas por las barras pegajosas */
+.home-guide-chapter > h2[id] { scroll-margin-top: 132px; }
+#guia-salento { scroll-margin-top: 60px; }
 
 /* Cards */
 .home-guide-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 12px; counter-reset: guide-card; }
