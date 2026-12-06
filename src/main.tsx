@@ -3,7 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
+import { setupChunkErrorRecovery } from './utils/chunkRecovery'
 import './styles.css'
+
+// Antes de montar nada: si un chunk dinámico falla (deploy nuevo + HTML
+// cacheado), recargar con cache-buster en lugar de mostrar pantalla de error.
+setupChunkErrorRecovery()
 
 const rootElement = document.getElementById('root')
 if (!rootElement) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v23'
+const CACHE_NAME = 'salento-a-la-mano-v24'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'avif', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -108,7 +108,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v22 - Salento offline tiles')
+    console.log('[SW] Installing service worker v24 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -176,7 +176,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v22 - Salento offline')
+  console.log('[SW] Activating service worker v24 - Salento offline')
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
