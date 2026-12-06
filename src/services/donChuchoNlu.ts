@@ -505,7 +505,25 @@ const WORD_MAP: Record<string, string> = {
   sicurezza: 'seguridad',
   notte: 'noche',
   storia: 'historia',
-  museo: 'museo'
+  museo: 'museo',
+  // Chino (hanzi: el matching CJK busca estas claves dentro del token)
+  '咖啡': 'cafe', '咖啡馆': 'cafe', '食物': 'comida', '吃': 'comer', '餐厅': 'restaurante',
+  '饭店': 'restaurante', '酒店': 'hotel', '旅馆': 'hostal', '住宿': 'hospedaje',
+  '旅游': 'tour', '旅行': 'tour', '天气': 'clima', '下雨': 'lluvia',
+  '公交': 'bus', '巴士': 'bus', '出租车': 'taxi', '价格': 'precio', '多少钱': 'precio',
+  '钱': 'dinero', '现金': 'efectivo', '谷': 'valle', '山谷': 'valle',
+  '瀑布': 'cascada', '骑马': 'cabalgata', '马': 'caballo', '危险': 'peligro', '手工艺品': 'artesanias', '纪念品': 'artesanias', '购物': 'comprar',
+  '买': 'comprar', '露营': 'acampar', '帐篷': 'carpa', '紧急情况': 'emergencia',
+  '帮助': 'ayuda', '医院': 'hospital', '药店': 'farmacia', '警察': 'policia',
+  'wifi': 'wifi', '网络': 'internet', '家人': 'familia', '孩子': 'ninos',
+  '情侣': 'pareja', '英语': 'ingles', '语言': 'idioma', '历史': 'historia',
+  '博物馆': 'museo', '音乐节': 'festival', '圣诞节': 'navidad', '行程': 'itinerario',
+  '几天': 'dias', '今天': 'hoy', '明天': 'manana', '周末': 'fin de semana',
+  '自行车': 'bicicleta', '水': 'agua', '饮用水': 'agua', '冰': 'hielo',
+  '火车': 'tren', '火车站': 'tren', '火车站在哪里': 'tren', '汽车站': 'terminal',
+  '大巴': 'bus', '怎么走': 'como llegar', '怎么去': 'como llegar', '怎么到': 'como llegar',
+  '在哪里': 'donde', '哪里': 'donde', '远吗': 'lejos', '多远': 'lejos',
+  '几点': 'hora', '什么时候': 'cuando', '便宜': 'barato', '贵': 'caro'
 }
 
 const SPANISH_SYNONYMS: Record<string, string[]> = {
@@ -712,28 +730,31 @@ const GREETINGS = [
   'hola', 'hi', 'hello', 'hey', 'hallo', 'bonjour', 'salut', 'ciao', 'ola', 'oi',
   'buenos dias', 'buenas tardes', 'buenas noches', 'buenas', 'good morning',
   'good afternoon', 'good evening', 'guten morgen', 'guten tag', 'bonsoir',
-  'bom dia', 'boa tarde', 'buongiorno', 'buonasera', 'que tal', 'que hubo', 'quiubo'
+  'bom dia', 'boa tarde', 'buongiorno', 'buonasera', 'que tal', 'que hubo', 'quiubo',
+  '你好', '您好', '嗨', '早上好', '晚上好', '大家好'
 ]
 
 const THANKS = [
   'شكرا', 'ありがとう', '감사합니다', 'ขอบคุณ', 'cam on', 'terima kasih',
   'gracias', 'muchas gracias', 'mil gracias', 'thanks', 'thank you', 'thx',
   'danke', 'vielen dank', 'merci', 'merci beaucoup', 'obrigado', 'obrigada',
-  'valeu', 'grazie', 'mille grazie'
+  'valeu', 'grazie', 'mille grazie', '谢谢', '感谢', '多谢', '谢谢你'
 ]
 
 const GOODBYES = [
   'مع السلامة', 'さようなら', '안녕히 가세요', 'ลาก่อน', 'tam biet', 'selamat tinggal',
   'adios', 'chao', 'chau', 'bye', 'goodbye', 'see you', 'hasta luego',
   'nos vemos', 'hasta pronto', 'tschuss', 'auf wiedersehen', 'au revoir',
-  'a bientot', 'adeus', 'ate logo', 'arrivederci', 'ciao ciao'
+  'a bientot', 'adeus', 'ate logo', 'arrivederci', 'ciao ciao',
+  '再见', '拜拜', '晚安', '回头见'
 ]
 
 const HOW_ARE_YOU = [
   'كيف حالك', 'お元気ですか', '어떻게 지내세요', 'สบายดีไหม', 'ban khoe khong', 'apa kabar',
   'como estas', 'como esta', 'como te va', 'how are you', 'how is it going',
   'wie geht es dir', 'wie gehts', 'comment vas tu', 'comment allez vous',
-  'como vai', 'como voce esta', 'come stai', 'come va'
+  'como vai', 'como voce esta', 'come stai', 'come va',
+  '你好吗', '你怎么样', '最近怎么样'
 ]
 
 const IDENTITY = [
@@ -741,7 +762,8 @@ const IDENTITY = [
   'quien eres', 'quien es usted', 'como te llamas', 'que eres', 'que sabes',
   'que sabes hacer', 'hablame', 'hablame de ti', 'who are you', 'what is your name',
   'what can you do', 'wer bist du', 'qui es tu', 'que sais tu faire', 'chi sei',
-  'quem e voce', 'o que voce faz', 'que puedes hacer', 'en que me puedes ayudar'
+  'quem e voce', 'o que voce faz', 'que puedes hacer', 'en que me puedes ayudar',
+  '你是谁', '你叫什么', '你能做什么', '你会什么'
 ]
 
 const HELP = [
@@ -749,23 +771,25 @@ const HELP = [
   'ayuda', 'help', 'hilfe', 'aide', 'ajuda', 'aiuto', 'necesito ayuda',
   'i need help', 'informacion', 'info',
   'no entiendo', 'no entiendo nada', 'no capto', 'estoy perdido',
-  'estoy perdida', 'no comprendo'
+  'estoy perdida', 'no comprendo',
+  '帮助', '需要帮助', '我不懂', '听不懂', '不明白'
 ]
 
 const COMPLIMENTS = [
   'ممتاز', '素晴らしい', '훌륭해요', 'เยี่ยม', 'tuyet', 'bagus',
   'eres genial', 'muy bien', 'excelente', 'great', 'awesome', 'perfect',
-  'genial', 'super', 'muy util', 'very helpful', 'danke schon', 'bravo'
+  'genial', 'super', 'muy util', 'very helpful', 'danke schon', 'bravo',
+  '太好了', '棒极了', '很好', '不错', '完美'
 ]
 
 const APOLOGIES = [
   'آسف', 'ごめんなさい', '죄송합니다', 'ขอโทษ', 'xin loi', 'maaf',
   'perdon', 'disculpa', 'lo siento', 'sorry', 'entschuldigung', 'pardon',
-  'desculpe', 'scusa'
+  'desculpe', 'scusa', '对不起', '抱歉', '不好意思'
 ]
 
-const AFFIRM = ['si', 'yes', 'ja', 'oui', 'sim', 'ok', 'okay', 'claro', 'dale', 'listo', 'va bene', 'نعم', 'はい', '네', 'ใช่', 'dung', 'ya']
-const DENY = ['no', 'nope', 'nein', 'non', 'nao', 'no gracias', 'no thanks', 'لا', 'いいえ', '아니요', 'ไม่', 'khong', 'tidak']
+const AFFIRM = ['si', 'yes', 'ja', 'oui', 'sim', 'ok', 'okay', 'claro', 'dale', 'listo', 'va bene', 'نعم', 'はい', '네', 'ใช่', 'dung', 'ya', '好的', '是的', '对', '可以']
+const DENY = ['no', 'nope', 'nein', 'non', 'nao', 'no gracias', 'no thanks', 'لا', 'いいえ', '아니요', 'ไม่', 'khong', 'tidak', '不要', '不', '不了']
 
 const FILLERS = new Set([
   'por', 'favor', 'please', 'bitte', 'ok', 'okay', 'bueno', 'buenas', 'amigo',

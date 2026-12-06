@@ -1,5 +1,6 @@
 import type { Language, Place } from '../types'
 import { donChuchoKnowledge, type KnowledgeItem } from './donChuchoKnowledge'
+import { extraAnswerFor } from './donChuchoKnowledgeI18n'
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './donChuchoPlaceAnswer'
 import {
   detectKnowledgeIntent,
@@ -36,7 +37,8 @@ const FOLLOW_UP_WORDS = new Set([
   'duration', 'details', 'preis', 'kostet', 'wann', 'offen', 'adresse',
   'prix', 'coute', 'horaire', 'ouvert', 'adresse', 'preco', 'custa',
   'horario', 'aberto', 'endereco', 'prezzo', 'costa', 'orario', 'aperto',
-  'indirizzo'
+  'indirizzo', '多少钱', '怎么走', '怎么去', '哪里', '在哪里', '多远',
+  '几点', '什么时候', '便宜', '贵', '距离'
 ])
 
 const QUERY_STOPWORDS = new Set([
@@ -50,7 +52,7 @@ const QUERY_STOPWORDS = new Set([
 ])
 
 function pickAnswer(item: KnowledgeItem, language: Language): string {
-  return item.answer[language] || item.answer.en || item.answer.es
+  return item.answer[language] || extraAnswerFor(item, language) || item.answer.en || item.answer.es
 }
 
 function isContextFollowUp(query: string): boolean {
@@ -171,15 +173,35 @@ export function answerDonChucho(
   const contextReply = (item: KnowledgeItem): DonChuchoReply => {
     const extracted = extractContextualAnswer(item, cleaned, language)
     const topic = topicLabel(item)
+    const prefixes: Partial<Record<Language, string>> = {
+      es: `Sobre ${topic}:`, en: `About ${topic}:`, de: `Zu ${topic}:`,
+      fr: `À propos de ${topic} :`, pt: `Sobre ${topic}:`, it: `Su ${topic}:`,
+      zh: `关于${topic}：`
+    }
+    const prefix = prefixes[language] || prefixes.en!
+    const noData: Partial<Record<Language, string>> = {
+      es: `No tengo ese dato puntual sobre ${topic}, pero esto es lo que sé:`,
+      en: `I don't have that specific detail on ${topic}, but here's what I know:`,
+      de: `Dazu habe ich kein genaues Detail zu ${topic}, aber hier ist, was ich weiß:`,
+      fr: `Je n'ai pas ce détail précis sur ${topic}, mais voici ce que je sais :`,
+      pt: `Não tenho esse dado exato sobre ${topic}, mas eis o que sei:`,
+      it: `Non ho quel dato preciso su ${topic}, ma ecco cosa so:`,
+      zh: `关于${topic}我没有这个具体数据，但我知道的是：`
+    }
+    const done: Partial<Record<Language, string>> = {
+      es: `Con eso te doy lo esencial de ${topic}. Si quieres profundizar en algo o pasamos a otro tema, dime.`,
+      en: `That's the essentials on ${topic}. Tell me if you want to dig deeper or move to another topic.`,
+      de: `Das ist das Wesentliche zu ${topic}. Sagen Sie mir, wenn Sie mehr erfahren oder das Thema wechseln wollen.`,
+      fr: `Voilà l'essentiel sur ${topic}. Dites-moi si vous voulez approfondir ou changer de sujet.`,
+      pt: `Isso é o essencial sobre ${topic}. Me diga se quer aprofundar ou mudar de assunto.`,
+      it: `Ecco l'essenziale su ${topic}. Dimmi se vuoi approfondire o cambiare argomento.`,
+      zh: `以上是关于${topic}的要点。想深入了解或换个话题，告诉我。`
+    }
     const text = extracted
-      ? `${language === 'es' ? `Sobre ${topic}:` : `About ${topic}:`} ${extracted}`
+      ? `${prefix} ${extracted}`
       : asksSpecificAspect(cleaned)
-        ? (language === 'es'
-            ? `No tengo ese dato puntual sobre ${topic}, pero esto es lo que sé: ${pickAnswer(item, language)}`
-            : `I don't have that specific detail on ${topic}, but here's what I know: ${pickAnswer(item, language)}`)
-        : (language === 'es'
-            ? `Con eso te doy lo esencial de ${topic}. Si quieres profundizar en algo o pasamos a otro tema, dime.`
-            : `That's the essentials on ${topic}. Tell me if you want to dig deeper or move to another topic.`)
+        ? `${noData[language] || noData.en!} ${pickAnswer(item, language)}`
+        : (done[language] || done.en!)
     return {
       text,
       suggestions: donChuchoKnowledge.getFollowUpSuggestions(item.keywords[0], language),
@@ -202,7 +224,9 @@ export function answerDonChucho(
     return {
       text: language === 'es'
         ? '¿Precio, horario o dirección de qué? Dime el tema — Cocora, un restaurante, un tour, un hotel — y te doy el dato exacto.'
-        : 'Price, hours or address of what? Tell me the topic — Cocora, a restaurant, a tour, a hotel — and I\'ll give you the exact detail.',
+        : language === 'zh'
+          ? '想问什么的价格、时间或地址？告诉我主题——科科拉谷、餐厅、旅游或酒店——我给你准确答案。'
+          : 'Price, hours or address of what? Tell me the topic — Cocora, a restaurant, a tour, a hotel — and I\'ll give you the exact detail.',
       suggestions: localizedSuggestions('general', language),
       relatedPlaceIds: [],
       category: 'general',

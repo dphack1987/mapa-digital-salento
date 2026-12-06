@@ -11,6 +11,7 @@ import {
   localizedSuggestions,
   normalizeText
 } from './donChuchoNlu'
+import { extraAnswerFor } from './donChuchoKnowledgeI18n'
 
 export type KnowledgeCategory = 'cafe' | 'comida' | 'artesanias' | 'hospedaje' | 'turismo' | 'transporte' | 'emergencias' | 'general' | 'defensivo' | 'historia' | 'municipios' | 'gastronomia' | 'consejos' | 'experiencias' | 'festivales'
 
@@ -118,7 +119,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Con ají?', '¿Solo de papa?', '¿Cuánto cuestan?']
   },
   {
-    keywords: ['café', 'café especial', 'café origen', 'tinto', 'cafetería', 'coffee tour', 'coffee tours'],
+    keywords: ['café', 'café especial', 'café origen', 'tinto', 'cafetería', 'coffee tour', 'coffee tours', 'precio cafe', 'cafe precio', 'cuanto cuesta cafe', 'cuanto vale cafe', 'coffee price', 'precio del café'],
     category: 'cafe',
     answer: {
       es: '¡El café del Quindío es patrimonio! Se cultiva entre 1.200 y 2.000 metros. Notas de chocolate, caramelo y frutas. Para vivir la experiencia del café reserva un coffee tour: Finca Don Eduardo, Finca Cafetera Don Elías, El Recuerdo Coffee Tour o Finca Hotel El Ocaso. Para café de especialidad ve a Café Jesús Martín o Brunch de Salento. El tinto de la plaza es ritual sagrado.',
@@ -1207,7 +1208,11 @@ const knowledgeBase: KnowledgeItem[] = [
     category: 'turismo',
     answer: {
       es: 'Depende de tus días. Con 2 días: día 1 llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía; día 2, Valle de Cocora con guía (sale 8am) y por la tarde coffee tour. Con 3 días suma las Cascadas de Santa Rita o Filandia. Con más días, Montenegro y el Parque Nacional del Café. ¿Cuántos días tienes?',
-      en: 'Depends on your days. With 2 days: day 1 arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía; day 2, Valle de Cocora with a guide (leaves 8am) and a coffee tour in the afternoon. With 3 days add Santa Rita Waterfalls or Filandia. With more, Montenegro and the Coffee National Park. How many days do you have?'
+      en: 'Depends on your days. With 2 days: day 1 arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía; day 2, Valle de Cocora with a guide (leaves 8am) and a coffee tour in the afternoon. With 3 days add Santa Rita Waterfalls or Filandia. With more, Montenegro and the Coffee National Park. How many days do you have?',
+      de: 'Kommt auf Ihre Tage an. Mit 2 Tagen: Tag 1 früh ankommen, die Calle Real und den Plaza de Bolívar entlanggehen, bei Sonnenuntergang den Alto de la Cruz besteigen und in Boquía Forelle essen; Tag 2, Cocora-Tal mit Führer (Abfahrt 8 Uhr) und nachmittags Coffee-Tour. Mit 3 Tagen kommen die Santa-Rita-Wasserfälle oder Filandia dazu. Mit mehr Tagen Montenegro und den Nationalpark Kaffee. Wie viele Tage haben Sie?',
+      fr: 'Cela dépend de vos jours. Avec 2 jours : jour 1 arrivez tôt, parcourez la Calle Real et la Plaza de Bolívar, montez à l\'Alto de la Cruz au coucher du soleil et dînez truite à Boquía ; jour 2, vallée de Cocora avec guide (départ 8h) et l\'après-midi un coffee tour. Avec 3 jours ajoutez les cascades de Santa Rita ou Filandia. Avec plus, Montenegro et le parc national du café. Combien de jours avez-vous ?',
+      pt: 'Depende dos seus dias. Com 2 dias: dia 1 chegue cedo, percorra a Calle Real e a Plaza de Bolívar, suba ao Alto de la Cruz no pôr do sol e jante truta em Boquía; dia 2, Vale de Cocora com guia (sai 8h) e à tarde coffee tour. Com 3 dias some as cachoeiras de Santa Rita ou Filandia. Com mais dias, Montenegro e o Parque Nacional do Café. Quantos dias você tem?',
+      it: 'Dipende dai tuoi giorni. Con 2 giorni: giorno 1 arriva presto, percorri la Calle Real e la Plaza de Bolívar, sali all\'Alto de la Cruz al tramonto e cena trota a Boquía; giorno 2, Valle del Cocora con guida (parte alle 8) e nel pomeriggio coffee tour. Con 3 giorni aggiungi le cascate di Santa Rita o Filandia. Con più giorni, Montenegro e il Parco Nazionale del Caffè. Quanti giorni hai?'
     },
     followUp: ['¿Qué hacer el día 1?', '¿Cocora o Santa Rita?', '¿Hotel para 3 noches?']
   },
@@ -1216,7 +1221,11 @@ const knowledgeBase: KnowledgeItem[] = [
     category: 'festivales',
     answer: {
       es: 'Para ver qué pasa hoy, mañana o el fin de semana en Salento, revisa la agenda de eventos en salentoalamano.com/agenda-eventos-salento.html — ahí están las ferias, conciertos y actividades del día con fechas y horarios. Si me dices qué día es, te sugiero un plan según el clima y los eventos. ¿Qué día tienes?',
-      en: 'To see what is on today, tomorrow or this weekend in Salento, check the events agenda at salentoalamano.com/agenda-eventos-salento.html — fairs, concerts and daily activities with dates and times. Tell me which day you have and I will suggest a plan based on weather and events. Which day do you have?'
+      en: 'To see what is on today, tomorrow or this weekend in Salento, check the events agenda at salentoalamano.com/agenda-eventos-salento.html — fairs, concerts and daily activities with dates and times. Tell me which day you have and I will suggest a plan based on weather and events. Which day do you have?',
+      de: 'Um zu sehen, was heute, morgen oder am Wochenende in Salento los ist, schauen Sie in die Veranstaltungsagenda auf salentoalamano.com/agenda-eventos-salento.html — dort stehen Messen, Konzerte und Aktivitäten des Tages mit Datum und Uhrzeit. Sagen Sie mir, welcher Tag es ist, und ich schlage einen Plan je nach Wetter und Veranstaltungen vor. Welcher Tag ist es?',
+      fr: 'Pour voir ce qui se passe aujourd\'hui, demain ou ce week-end à Salento, consultez l\'agenda des événements sur salentoalamano.com/agenda-eventos-salento.html — foires, concerts et activités du jour avec dates et horaires. Dites-moi quel jour c\'est et je vous suggère un plan selon la météo et les événements. Quel jour avez-vous ?',
+      pt: 'Para ver o que acontece hoje, amanhã ou no fim de semana em Salento, confira a agenda de eventos em salentoalamano.com/agenda-eventos-salento.html — lá estão feiras, shows e atividades do dia com datas e horários. Se me disser qual dia é, sugiro um plano conforme o clima e os eventos. Que dia você tem?',
+      it: 'Per vedere cosa succede oggi, domani o nel weekend a Salento, controlla l\'agenda eventi su salentoalamano.com/agenda-eventos-salento.html — lì ci sono fiere, concerti e attività del giorno con date e orari. Dimmi che giorno è e ti suggerisco un piano in base al meteo e agli eventi. Che giorno hai?'
     },
     followUp: ['¿Clima para hoy?', '¿Plan de un día?', '¿Eventos gratis?']
   },
@@ -1225,7 +1234,11 @@ const knowledgeBase: KnowledgeItem[] = [
     category: 'consejos',
     answer: {
       es: 'El agua en Salento es potable y segura, pero en el pueblo y las veredas conviene llevar botella propia o comprarla en tiendas y restaurantes (muy barata). Si vas al Valle de Cocora o senderos, lleva al menos 1-2 litros por persona — en el valle no hay tiendas. El hielo para bebidas se consigue en las tiendas del centro. ¿Vas a hacer caminata?',
-      en: 'Tap water in Salento is safe to drink, but in town and rural areas it is best to bring your own bottle or buy it at shops and restaurants (very cheap). If you go to Cocora Valley or trails, carry at least 1-2 liters per person — there are no shops in the valley. Ice for drinks is available at downtown shops. Going hiking?'
+      en: 'Tap water in Salento is safe to drink, but in town and rural areas it is best to bring your own bottle or buy it at shops and restaurants (very cheap). If you go to Cocora Valley or trails, carry at least 1-2 liters per person — there are no shops in the valley. Ice for drinks is available at downtown shops. Going hiking?',
+      de: 'Leitungswasser in Salento ist trinkbar und sicher, aber in der Stadt und auf dem Land ist es besser, eine eigene Flasche mitzubringen oder sie in Läden und Restaurants zu kaufen (sehr günstig). Wenn Sie ins Cocora-Tal oder auf Wanderwege gehen, nehmen Sie mindestens 1-2 Liter pro Person mit — im Tal gibt es keine Läden. Eis für Getränke bekommen Sie in den Geschäften im Zentrum. Planen Sie eine Wanderung?',
+      fr: 'L\'eau du robinet à Salento est potable et sûre, mais en ville et à la campagne il vaut mieux apporter sa propre bouteille ou l\'acheter en boutique et restaurant (très bon marché). Si vous allez dans la vallée de Cocora ou sur les sentiers, prévoyez au moins 1-2 litres par personne — il n\'y a pas de boutiques dans la vallée. La glace pour les boissons se trouve dans les magasins du centre. Vous partez randonner ?',
+      pt: 'A água encanada em Salento é potável e segura, mas na cidade e no campo o ideal é levar garrafa própria ou comprar em lojas e restaurantes (muito barata). Se for ao Vale de Cocora ou às trilhas, leve pelo menos 1-2 litros por pessoa — no vale não há lojas. O gelo para bebidas se compra nas lojas do centro. Vai fazer trilha?',
+      it: 'L\'acqua del rubinetto a Salento è potabile e sicura, ma in paese e in campagna conviene portare la bottiglia propria o comprarla in negozi e ristoranti (molto economica). Se vai alla Valle del Cocora o sui sentieri, porta almeno 1-2 litri a persona — nella valle non ci sono negozi. Il ghiaccio per le bevande si trova nei negozi del centro. Vai a fare trekking?'
     },
     followUp: ['¿Lleva agua a Cocora?', '¿Dónde comprar?', '¿Qué más necesito?']
   },
@@ -1234,9 +1247,26 @@ const knowledgeBase: KnowledgeItem[] = [
     category: 'transporte',
     answer: {
       es: 'En Salento puedes alquilar bicicletas en varios puntos del centro y fincas — pregunta en tu hotel o en la oficina de turismo (Plaza de Bolívar). Es ideal para el casco histórico y la vía a Boquía, que es plana y tranquila. Para el Valle de Cocora la bicicleta no es práctica por la pendiente: ahí mejor Willys o cabalgata. ¿Quieres recorrer el pueblo en bici?',
-      en: 'In Salento you can rent bicycles at several spots downtown and at farms — ask at your hotel or the tourist office (Plaza de Bolívar). It is ideal for the historic center and the flat, quiet road to Boquía. For Cocora Valley a bike is not practical due to the slope: there a Willys or horseback ride is better. Want to explore the town by bike?'
+      en: 'In Salento you can rent bicycles at several spots downtown and at farms — ask at your hotel or the tourist office (Plaza de Bolívar). It is ideal for the historic center and the flat, quiet road to Boquía. For Cocora Valley a bike is not practical due to the slope: there a Willys or horseback ride is better. Want to explore the town by bike?',
+      de: 'In Salento können Sie Fahrräder an mehreren Stellen im Zentrum und auf den Fincas mieten — fragen Sie in Ihrem Hotel oder im Tourismusbüro (Plaza de Bolívar). Ideal für die historische Altstadt und die flache, ruhige Straße nach Boquía. Für das Cocora-Tal ist ein Fahrrad wegen der Steigung unpraktisch: dort sind Willys oder ein Ritt besser. Möchten Sie die Stadt mit dem Rad erkunden?',
+      fr: 'À Salento, vous pouvez louer des vélos à plusieurs endroits du centre et dans les fermes — demandez à votre hôtel ou à l\'office du tourisme (Plaza de Bolívar). Idéal pour le centre historique et la route plate et tranquille vers Boquía. Pour la vallée de Cocora, le vélo n\'est pas pratique à cause de la pente : là-bas, mieux vaut une Willys ou une promenade à cheval. Vous voulez découvrir la ville à vélo ?',
+      pt: 'Em Salento você pode alugar bicicletas em vários pontos do centro e em fazendas — pergunte no seu hotel ou no posto de turismo (Plaza de Bolívar). É ideal para o centro histórico e a estrada plana e tranquila até Boquía. Para o Vale de Cocora a bicicleta não é prática por causa da subida: lá é melhor uma Willys ou cavalgada. Quer conhecer a cidade de bicicleta?',
+      it: 'A Salento puoi noleggiare biciclette in vari punti del centro e nelle fattorie — chiedi in hotel o all\'ufficio turistico (Plaza de Bolívar). È ideale per il centro storico e la strada piana e tranquilla verso Boquía. Per la Valle del Cocora la bici non è pratica per la pendenza: lì vanno meglio la Willys o la cavalcata. Vuoi scoprire la città in bici?'
     },
     followUp: ['¿Precio por día?', '¿Ruta recomendada?', '¿Cocora en bici?']
+  },
+  {
+    keywords: ['tren', 'estación de tren', 'estacion de tren', 'ferrocarril', 'train', 'railway', 'bahnhof', 'treno', 'stazione', 'gare', 'comboio', 'estacao', '火车', '火车站', 'train station'],
+    category: 'transporte',
+    answer: {
+      es: 'Salento no tiene estación de tren ni ferrocarril — el transporte es por carretera. Lo más práctico: bus intermunicipal desde el terminal de Armenia (45 minutos, cada hora) o desde Pereira con conexión. En el pueblo te mueves en bus local, taxi, mototaxi o a pie; para el Valle de Cocora salen los Willys desde el parque. ¿Desde qué ciudad vienes?',
+      en: 'Salento has no train station or railway — transport is by road. Easiest option: intermunicipal bus from Armenia terminal (45 minutes, hourly) or from Pereira with a connection. In town you move by local bus, taxi, moto-taxi or on foot; for Cocora Valley the Willys leave from the park. Which city are you coming from?',
+      de: 'Salento hat keinen Bahnhof und keine Eisenbahn — der Transport erfolgt per Straße. Am einfachsten: Überlandbus vom Terminal in Armenia (45 Minuten, stündlich) oder von Pereira mit Anschluss. In der Stadt fährt man mit Bus, Taxi, Mototaxi oder zu Fuß; zum Cocora-Tal fahren die Willys vom Park ab. Aus welcher Stadt kommen Sie?',
+      fr: 'Salento n\'a ni gare ni chemin de fer — le transport se fait par la route. Le plus simple : bus interurbain depuis le terminal d\'Armenia (45 minutes, toutes les heures) ou depuis Pereira avec correspondance. En ville on se déplace en bus local, taxi, moto-taxi ou à pied ; pour la vallée de Cocora les Willys partent du parc. De quelle ville venez-vous ?',
+      pt: 'Salento não tem estação de trem nem ferrovia — o transporte é rodoviário. O mais prático: ônibus intermunicipal do terminal de Armenia (45 minutos, a cada hora) ou de Pereira com conexão. Na cidade você se move de ônibus local, táxi, mototáxi ou a pé; para o Vale de Cocora os Willys saem do parque. De qual cidade você vem?',
+      it: 'Salento non ha stazione ferroviaria né ferrovia — il trasporto è su strada. La cosa più pratica: bus interurbano dal terminal di Armenia (45 minuti, ogni ora) o da Pereira con coincidenza. In paese ci si muove con bus locale, taxi, mototaxi o a piedi; per la Valle del Cocora i Willys partono dal parco. Da quale città arrivi?'
+    },
+    followUp: ['¿Desde Bogotá?', '¿Horario de buses?', '¿Taxi al hotel?']
   }
 ]
 
@@ -1251,7 +1281,7 @@ class DonChuchoKnowledge {
   getAnswer(query: string, language: Language = 'es'): string {
     const knowledgeItem = this.findAnswer(query, language)
     if (knowledgeItem) {
-      return knowledgeItem.answer[language] || knowledgeItem.answer.en || knowledgeItem.answer.es
+      return knowledgeItem.answer[language] || extraAnswerFor(knowledgeItem, language) || knowledgeItem.answer.en || knowledgeItem.answer.es
     }
     return fallbackReply(language)
   }

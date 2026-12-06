@@ -92,6 +92,18 @@ export const SMALL_TALK_OVERRIDES: Partial<
     apology: 'Tiada masalah. Saya di sini untuk membantu. Apa yang anda perlukan?',
     affirm: 'Sempurna! Beritahu saya apa lagi yang anda ingin tahu tentang Salento.',
     deny: 'Faham. Jika berubah fikiran, saya di sini. Apa lagi yang anda ingin tahu?'
+  },
+  zh: {
+    greeting: '你好，朋友！我是Don Chucho，你的萨伦托向导。问我美食、咖啡、住宿、旅游、天气或出行都可以。你需要什么？',
+    thanks: '不客气，朋友！需要我的时候我一直在。',
+    goodbye: '祝你在萨伦托旅途愉快！需要我的时候我一直在。',
+    howAreYou: '很好，谢谢你的问候！准备好带你游览萨伦托了。想知道什么？',
+    identity: '我是Don Chucho，Salento a la Mano的当地向导。我了解美食、咖啡、旅游、住宿、交通和实用贴士。有什么可以帮你？',
+    help: '我可以帮你解答当地美食、咖啡、旅游、住宿、交通、天气、历史、手工艺品、支付和安全贴士。你需要什么？',
+    compliment: '谢谢你，朋友！很高兴能帮到你。继续了解萨伦托的其他内容吗？',
+    apology: '没关系。我在这里帮你。你需要什么？',
+    affirm: '太好了！告诉我你还想了解萨伦托的什么。',
+    deny: '明白了。如果你改变主意，我在这里。还想知道什么？'
   }
 
 }
@@ -103,7 +115,8 @@ export const FALLBACK_OVERRIDES: Partial<Record<Language, string>> = {
   th: 'ผมไม่พบคำตอบที่แน่นอนครับเพื่อน ผมช่วยเรื่องอาหารท้องถิ่น กาแฟ ทัวร์ ที่พัก การเดินทาง อากาศ งานฝีมือ การชำระเงิน และเคล็ดลับการเดินทางได้ ลองพูดใหม่หรือเลือกหัวข้อไหม?',
   vi: 'Tôi không tìm thấy câu trả lời chính xác, bạn. Tôi có thể giúp về đồ ăn địa phương, cà phê, tour, chỗ ở, giao thông, thời tiết, thủ công, thanh toán và mẹo du lịch. Bạn có thể nói lại hoặc chọn chủ đề không?',
   id: 'Saya tidak menemukan jawaban yang tepat, teman. Saya bisa membantu soal makanan lokal, kopi, tur, penginapan, transportasi, cuaca, kerajinan, pembayaran, dan tips perjalanan. Bisakah Anda mengulangi atau memilih topik?',
-  ms: 'Saya tidak menemui jawapan yang tepat, kawan. Saya boleh membantu tentang makanan tempatan, kopi, lawatan, penginapan, pengangkutan, cuaca, kraf, pembayaran dan tip perjalanan. Boleh ulang atau pilih topik?'
+  ms: 'Saya tidak menemui jawapan yang tepat, kawan. Saya boleh membantu tentang makanan tempatan, kopi, lawatan, penginapan, pengangkutan, cuaca, kraf, pembayaran dan tip perjalanan. Boleh ulang atau pilih topik?',
+  zh: '这个问题我没有找到确切答案，朋友。我可以帮你解答当地美食、咖啡、旅游、住宿、交通、天气、手工艺品、支付和旅行贴士。你可以换个说法或选一个主题吗？'
 }
 
 export const GENERAL_SUGGESTIONS_OVERRIDES: Partial<Record<Language, string[]>> = {
@@ -113,7 +126,8 @@ export const GENERAL_SUGGESTIONS_OVERRIDES: Partial<Record<Language, string[]>> 
   th: ['มีอะไรให้ทำบ้าง?', 'กินที่ไหน?', 'ไปอย่างไร?'],
   vi: ['Có gì để làm?', 'Ăn ở đâu?', 'Đi như thế nào?'],
   id: ['Apa yang bisa saya lakukan?', 'Di mana makan?', 'Bagaimana cara ke sana?'],
-  ms: ['Apa yang boleh saya lakukan?', 'Di mana makan?', 'Bagaimana hendak ke sana?']
+  ms: ['Apa yang boleh saya lakukan?', 'Di mana makan?', 'Bagaimana hendak ke sana?'],
+  zh: ['我能做什么？', '哪里有好吃的？', '怎么去那里？']
 }
 
 export const WEATHER_SUGGESTIONS_OVERRIDES: Partial<Record<Language, string[]>> = {
@@ -123,5 +137,6 @@ export const WEATHER_SUGGESTIONS_OVERRIDES: Partial<Record<Language, string[]>> 
   th: ['ควรเตรียมเสื้อผ้าแบบไหน?', 'เวลาไหนดีที่สุดสำหรับหุบเขา?', 'มีทัวร์ตอนฝนตกไหม?'],
   vi: ['Nên mang quần áo gì?', 'Thời điểm tốt nhất đến thung lũng?', 'Có tour khi trời mưa không?'],
   id: ['Pakaian apa yang harus dibawa?', 'Waktu terbaik ke lembah?', 'Ada tur saat hujan?'],
-  ms: ['Pakaian apa yang perlu dibawa?', 'Masa terbaik ke lembah?', 'Ada lawatan ketika hujan?']
+  ms: ['Pakaian apa yang perlu dibawa?', 'Masa terbaik ke lembah?', 'Ada lawatan ketika hujan?'],
+  zh: ['该带什么衣服？', '去山谷的最佳时间？', '下雨天有旅游项目吗？']
 }
