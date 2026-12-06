@@ -44,8 +44,6 @@ import {
   Link,
   Building2,
   ChevronRight,
-  Volume2,
-  VolumeX,
   BarChart3,
   Plane,
   Bus,
@@ -59,12 +57,6 @@ import {
 } from 'lucide-react'
 import { Category, Language, Place, MapMarker, Hotel as HotelType, LanguageConst, Currency } from './types'
 import dataService from './services/dataService'
-import { useTravelContext, getContextualMessage } from './hooks/useTravelContext'
-// Integración de Don Chucho IA mejorado — carga diferida
-import { GenerativeUI, detectIntent, UserIntent } from './components/GenerativeUI'
-import { VoiceInput, useSpeechSynthesis, SPEECH_LOCALES } from './components/VoiceInput'
-import { useDetailLevel, adaptDetail } from './components/LODControl'
-import { generateAgenticResponse, executeAction, AgentAction } from './services/agenticDonChucho'
 // Temporada navideña: banner y nieve (nov–ene)
 import { isChristmasSeason } from './utils/season'
 import ChristmasSnow from './components/ChristmasSnow'
@@ -180,7 +172,6 @@ const loadDonChuchoKnowledge = () => {
   }
   return _donChuchoKnowledgePromise
 }
-import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './services/donChuchoPlaceAnswer'
 import { landmarkForPlace } from './services/arLandmarks'
 import internationalSEOService from './services/internationalSEO.service'
 import currencyService from './services/currencyService'
@@ -231,6 +222,9 @@ const FeatureCards = lazy(() => import('./components/FeatureCards'))
 const FeaturedHomeMenus = lazy(() => import('./components/FeaturedHomeMenus'))
 const HomeBanners = lazy(() => import('./components/HomeBanners'))
 const InteractiveMenu = lazy(() => import('./components/InteractiveMenu'))
+// Chat local de Don Chucho: fuera del bundle crítico (arranca al montar,
+// pero se evalúa después del primer render).
+const DonChucho = lazy(() => import('./components/DonChuchoLocal'))
 
 function LoadingFallback() {
   return (
@@ -295,9 +289,9 @@ function adaptPlaceForCompatibility(place: Place): any {
     price: place.priceRange,
     time: place.timeInfo,
     icon: getIconComponent(place.icon),
-    phone: place.contact.phone,
-    whatsapp: place.contact.whatsapp,
-    email: place.contact.email,
+    phone: place.contact?.phone,
+    whatsapp: place.contact?.whatsapp,
+    email: place.contact?.email,
     detailInfo: place.accommodationDetails ? {
       categoryLabel: place.accommodationDetails.categoryLabel,
       description: place.description,
@@ -461,19 +455,31 @@ function formatTemp(celsius: number): string {
 
 // Monta el contenido solo cuando se acerca al viewport (ahorra render y descargas
 // iniciales en datos móviles). El placeholder conserva altura para no mover el scroll.
-function LazyMount({ children, minHeight = 120 }: { children: ReactNode; minHeight?: number }) {
+function LazyMount({ children, minHeight = 120, watchId }: { children: ReactNode; minHeight?: number; watchId?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (typeof IntersectionObserver === 'undefined') { setMounted(true); return }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { setMounted(true); io.disconnect() }
+    let io: IntersectionObserver | null = null
+    const checkHash = () => {
+      if (watchId && window.location.hash === '#' + watchId) setMounted(true)
+    }
+    checkHash()
+    if (typeof IntersectionObserver === 'undefined') { setMounted(true); return () => window.removeEventListener('hashchange', checkHash) }
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setMounted(true); io?.disconnect() }
     }, { rootMargin: '600px 0px' })
     io.observe(el)
-    return () => io.disconnect()
-  }, [])
+    window.addEventListener('hashchange', checkHash)
+    return () => { io?.disconnect(); window.removeEventListener('hashchange', checkHash) }
+  }, [watchId])
+  // Si el montaje fue por un enlace ancla (#id), asegurar que el scroll llegue al destino.
+  useEffect(() => {
+    if (mounted && watchId && window.location.hash === '#' + watchId) {
+      document.getElementById(watchId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [mounted, watchId])
   return <div ref={ref}>{mounted ? children : <div style={{ minHeight }} aria-hidden="true" />}</div>
 }
 
@@ -817,7 +823,7 @@ function App() {
       // Imágenes por categoría
       const categoryImages: Record<string, string> = {
         'Alojamientos': '/imagenes-salento/1326163558.webp',
-        'Restaurantes': '/imagenes-salento/trucha y patacon.webp',
+        'Restaurantes': '/imagenes-salento/trucha%20y%20patacon.webp',
         'Cafés': '/imagenes-salento/destinos-75.webp',
         'Coffee Tours': '/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/724493520_18074799854670095_3547519742275705982_n.webp',
         'Experiencias': '/imagenes-salento/valle-cocora-palmas-2.webp',
@@ -843,24 +849,24 @@ function App() {
     const provider = places.find(p => p.id === providerId)
     if (!provider) return
     if (!isValidWhatsAppCO(provider?.contact?.whatsapp)) {
-      console.warn(`[App][whatsapp] número inválido para ${provider.name}:`, provider.contact.whatsapp)
+      console.warn(`[App][whatsapp] número inválido para ${provider.name}:`, provider.contact?.whatsapp)
     }
 
     switch (action) {
       case 'reserve':
-        if (provider.contact.whatsapp) {
+        if (provider.contact?.whatsapp) {
           const message = t('wa.reserve', `¡Hola! Quiero hacer una reserva en ${provider.name}. ¿Qué disponibilidad tienen?`).replace('{name}', provider.name)
           window.open(`https://wa.me/${provider.contact.whatsapp}?text=${encodeURIComponent(message)}`, '_blank')
         }
         break
       case 'order':
-        if (provider.contact.whatsapp) {
+        if (provider.contact?.whatsapp) {
           const message = t('wa.order', `¡Hola! Quiero hacer un pedido con ${provider.name}. ¿Qué tienen disponible?`).replace('{name}', provider.name)
           window.open(`https://wa.me/${provider.contact.whatsapp}?text=${encodeURIComponent(message)}`, '_blank')
         }
         break
       case 'contact':
-        if (provider.contact.whatsapp) {
+        if (provider.contact?.whatsapp) {
           const message = t('wa.contact', `¡Hola! Me interesan sus servicios. ¿Pueden proporcionar más información?`)
           window.open(`https://wa.me/${provider.contact.whatsapp}?text=${encodeURIComponent(message)}`, '_blank')
         }
@@ -894,7 +900,7 @@ function App() {
     const categoryPlaces = places.filter(p => p.type.toLowerCase().includes(category.toLowerCase()))
     const contactPlace = categoryPlaces[0]
 
-    if (contactPlace?.contact.whatsapp) {
+    if (contactPlace?.contact?.whatsapp) {
       if (!isValidWhatsAppCO(contactPlace.contact.whatsapp)) {
         console.warn(`[App][whatsapp] número inválido para ${contactPlace.name}:`, contactPlace.contact.whatsapp)
       }
@@ -1187,6 +1193,10 @@ function App() {
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else if (id) {
+      // La sección puede estar dentro de un LazyMount sin montar: el hash
+      // dispara su montaje (watchId) y el scroll lo hace el propio LazyMount.
+      window.location.hash = id
     }
     setMobileNav(false)
   }, [])
@@ -1260,12 +1270,6 @@ function App() {
       {/* Skip Links para accesibilidad - navegación por teclado */}
       <a href="#main-content" className="skip-link" aria-label="Saltar al contenido principal">
         Saltar al contenido principal
-      </a>
-      <a href="#don-chucho-ai" className="skip-link" aria-label="Saltar al asistente Don Chucho">
-        Ir a Don Chucho IA
-      </a>
-      <a href="#map-container" className="skip-link" aria-label="Saltar al mapa interactivo de Salento">
-        Ir al mapa
       </a>
       
       {notFound && <NotFound />}
@@ -1362,7 +1366,7 @@ function App() {
             <Share2 size={18} />
             <span className="button-label">{t('btn.shareQR', 'Compartir QR')}</span>
           </button>
-          <button className="cart-button" onClick={() => setShowCart(true)} aria-label={t('aria.cart', 'Carrito')}>
+          <button className="cart-button" onClick={() => setShowCart(true)}>
             <ShoppingBag size={16} />
             <b>{cartCount}</b>
             <span>{t('btn.cart', 'Carrito')}</span>
@@ -1417,9 +1421,9 @@ function App() {
         <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
         <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat')}</button>
         <button onClick={() => goToCategory('Experiencias')}>{t('nav.see')}</button>
-        <button onClick={() => scrollToSection('mapa')}>{t('nav.map')}</button>
-        <button onClick={() => scrollToSection('guia-salento')}>{t('nav.guide', 'Guía de viaje')}</button>
-        <button onClick={() => scrollToSection('cafe-premium')}>{t('nav.coffeePremium', 'Café premium')}</button>
+        <a href="#mapa">{t('nav.map')}</a>
+        <a href="#guia-salento">{t('nav.guide', 'Guía de viaje')}</a>
+        <a href="#cafe-premium">{t('nav.coffeePremium', 'Café premium')}</a>
         <button onClick={() => goToCategory('Alojamientos')}>{t('nav.book')}</button>
       </nav>
 
@@ -1481,12 +1485,12 @@ function App() {
             <div className="ar-promo-banner">
               <div className="ar-promo-content">
                 <span className="ar-promo-badge">🎯 NUEVO</span>
-                <h3>Realidad Aumentada en Salento</h3>
+                <h2>Realidad Aumentada en Salento</h2>
                 <p>Apunta tu celular y descubre lugares turísticos en tiempo real con brújula inteligente</p>
               </div>
-              <button className="ar-promo-button" onClick={() => scrollToSection('mapa')}>
+              <a className="ar-promo-button" href="#mapa">
                 Probar AR ahora
-              </button>
+              </a>
             </div>
 
             <form className="home-hero-search search-box" onSubmit={(e) => { e.preventDefault(); searchService(search) }} role="search">
@@ -1500,22 +1504,22 @@ function App() {
               />
               <button type="submit" aria-label={t('hero.searchBtn', 'Buscar')}><ArrowRight size={16} /></button>
             </form>
-            <div className="home-hero-chips" role="list" aria-label={t('hero.chipsAria', 'Filtros rápidos')}>
-              <button type="button" role="listitem" className={quickFilter === 'all' && activeCategory === 'Todo' && !search ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'all')}>{t('hero.chipAll', 'Todo')}</button>
-              <button type="button" role="listitem" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
-              <button type="button" role="listitem" onClick={() => applyHeroFilter('Todo', 'café', 'all')}>{t('hero.chipCoffee', 'Café')}</button>
-              <button type="button" role="listitem" onClick={() => applyHeroFilter('Todo', 'cocora', 'all')}>{t('hero.chipCocora', 'Valle de Cocora')}</button>
-              <button type="button" role="listitem" onClick={() => applyHeroFilter('Restaurantes', '', 'all')}>{t('hero.chipEat', 'Comer')}</button>
-              <button type="button" role="listitem" onClick={() => applyHeroFilter('Alojamientos', '', 'all')}>{t('hero.chipStay', 'Dormir')}</button>
+            <div className="home-hero-chips" role="group" aria-label={t('hero.chipsAria', 'Filtros rápidos')}>
+              <button type="button" className={quickFilter === 'all' && activeCategory === 'Todo' && !search ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'all')}>{t('hero.chipAll', 'Todo')}</button>
+              <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
+              <button type="button" onClick={() => applyHeroFilter('Todo', 'café', 'all')}>{t('hero.chipCoffee', 'Café')}</button>
+              <button type="button" onClick={() => applyHeroFilter('Todo', 'cocora', 'all')}>{t('hero.chipCocora', 'Valle de Cocora')}</button>
+              <button type="button" onClick={() => applyHeroFilter('Restaurantes', '', 'all')}>{t('hero.chipEat', 'Comer')}</button>
+              <button type="button" onClick={() => applyHeroFilter('Alojamientos', '', 'all')}>{t('hero.chipStay', 'Dormir')}</button>
             </div>
             <div className="home-hero-actions">
-              <button type="button" className="dark-button" onClick={() => scrollToSection('pedidos')}>{t('hero.ctaExplore', 'Explorar directorio')} <ArrowRight size={16} /></button>
-              <button type="button" className="outline-button" onClick={() => scrollToSection('mapa')}>{t('hero.ctaMap', 'Ver mapa')}</button>
+              <a href="#pedidos" className="dark-button">{t('hero.ctaExplore', 'Explorar directorio')} <ArrowRight size={16} /></a>
+              <a href="#mapa" className="outline-button">{t('hero.ctaMap', 'Ver mapa')}</a>
             </div>
-            <div className="home-hero-services" role="list" aria-label={t('hero.servicesAria', 'Servicios rápidos')}>
-              <a role="listitem" href="/servicios/pedidos-domicilio.html">🛵 {t('hero.svcDelivery', 'Solicitar domicilios')}</a>
-              <a role="listitem" href="/servicios/transporte-salento.html">🚐 {t('hero.svcTransport', 'Necesitas transporte')}</a>
-              <a role="listitem" href="/servicios/reservas-hoteles.html">🛏️ {t('hero.svcBooking', 'Realiza tus reservas')}</a>
+            <div className="home-hero-services" role="group" aria-label={t('hero.servicesAria', 'Servicios rápidos')}>
+              <a href="/servicios/pedidos-domicilio.html">🛵 {t('hero.svcDelivery', 'Solicitar domicilios')}</a>
+              <a href="/servicios/transporte-salento.html">🚐 {t('hero.svcTransport', 'Necesitas transporte')}</a>
+              <a href="/servicios/reservas-hoteles.html">🛏️ {t('hero.svcBooking', 'Realiza tus reservas')}</a>
             </div>
           </div>
         </section>
@@ -1541,7 +1545,7 @@ function App() {
         </div>
       )}
 
-      <main id="main-content">
+      <main id="main-content" aria-busy={loading}>
         {selectedCategoryPage === 'Eventos' ? (
           <section className="category-page-shell" id="category-page" aria-labelledby="events-title">
             <div className="category-page-header">
@@ -1617,10 +1621,6 @@ function App() {
               <div className="empty-state">{t('category.empty', 'Todavía no hay servicios disponibles en esta categoría. Prueba otra opción del mapa.')}</div>
             )}
           </section>
-        ) : loading ? (
-          <div className="loading-container">
-            <div className="loading-spinner">{t('loading')}</div>
-          </div>
         ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} /> : (
           <>
         {dataError && places.length === 0 && (
@@ -1641,7 +1641,7 @@ function App() {
 
           <div className="map-actions">
             <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa de Salento')}</span> <ArrowRight size={17} /></button>
-            <button className="ar-toggle-button" onClick={toggleARMode} aria-label={arMapMode ? 'Desactivar modo AR' : 'Activar modo AR'}>
+            <button className="ar-toggle-button" onClick={toggleARMode} aria-pressed={arMapMode}>
               {arMapMode ? '🗺️ AR activo' : '🎯 Activar AR'}
             </button>
           </div>
@@ -1649,7 +1649,7 @@ function App() {
           <div className="map-legend"><span><i className="legend-dot coral" />{t('map.favorites', 'Favoritos locales')}</span><span><i className="legend-dot green" />{t('map.discover', 'Para descubrir')}</span></div></div>
 
           <a href="/servicios/realidad-aumentada.html" className="map-section-banner">
-            <img src="/banners/banner-realidad-aumentada.webp" alt="Realidad Aumentada" width={1424} height={752} loading="lazy" />
+            <img src="/banners/banner-realidad-aumentada.webp" srcSet="/banners/banner-realidad-aumentada-400.webp 400w, /banners/banner-realidad-aumentada-800.webp 800w, /banners/banner-realidad-aumentada.webp 1424w" sizes="(max-width: 900px) 92vw, 640px" alt="Realidad Aumentada" width={1424} height={752} loading="lazy" />
             <div className="map-section-banner-content">
               <h3>🎯 Prueba la Realidad Aumentada</h3>
               <p>Apunta tu celular y descubre lugares turísticos en tiempo real</p>
@@ -1709,19 +1709,19 @@ function App() {
                 />
                 <img
                   src="/logos/wsa-national-nominee-2026.png"
-                  alt={t('wsa.imgAlt', 'Logotipo oficial WSA National Nominee 2026 de Salento a la Mano')}
+                  alt={t('wsa.imgAlt', 'Logotipo oficial de Candidato Nacional WSA 2026 de Salento a la Mano')}
                   width={1200}
                   height={666}
                   loading="eager"
                   decoding="async"
                 />
               </picture>
-              <p className="wsa-nomination-badge-label">{t('wsa.badgeLabel', 'WSA National Nominee 2026 · Colombia')}</p>
+              <p className="wsa-nomination-badge-label">{t('wsa.badgeLabel', 'Candidato Nacional WSA 2026 · Colombia')}</p>
             </div>
             <div className="wsa-nomination-body">
               <p className="eyebrow">{t('wsa.eyebrow', 'Orgullo local · WSA 2026')}</p>
-              <h2 id="wsa-nomination-title">{t('wsa.title', 'Nominados a los World Summit Awards 2026')}</h2>
-              <p>{t('wsa.desc', 'Salento a la Mano fue nominado por Colombia en la categoría Negocios y Comercio de los WSA 2026, el certamen de innovación digital más importante del mundo.')}</p>
+              <h2 id="wsa-nomination-title">{t('wsa.title', 'Candidato Nacional de los World Summit Awards 2026')}</h2>
+              <p>{t('wsa.desc', 'Salento a la Mano fue seleccionado como Candidato Nacional de los WSA 2026 por su Experto Nacional y representa a Colombia en la categoría Negocios y Comercio, el certamen de innovación digital más importante del mundo.')}</p>
               <p className="wsa-nomination-note">{t('wsa.note', 'Tecnología hecha en el Quindío para el mundo.')}</p>
               <p className="wsa-nomination-more">
                 <a href="/wsa-world-summit-awards-nominacion-salento.html">
@@ -2145,10 +2145,10 @@ function App() {
               <button type="button" className="directory-search-clear" onClick={() => setSearch('')} aria-label={t('hero.clearSearch', 'Limpiar búsqueda')}><X size={15} /></button>
             )}
           </div>
-          <div className="directory-quick-chips" role="list">
-            <button type="button" role="listitem" className={quickFilter === 'all' ? 'is-active' : ''} onClick={() => setQuickFilter('all')}>{t('hero.chipAll', 'Todo')}</button>
-            <button type="button" role="listitem" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => setQuickFilter('whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
-            <button type="button" role="listitem" className={quickFilter === 'pautante' ? 'is-active' : ''} onClick={() => setQuickFilter('pautante')}>✓ {t('hero.chipVerified', 'Verificados')}</button>
+          <div className="directory-quick-chips" role="group">
+            <button type="button" className={quickFilter === 'all' ? 'is-active' : ''} onClick={() => setQuickFilter('all')}>{t('hero.chipAll', 'Todo')}</button>
+            <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => setQuickFilter('whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
+            <button type="button" className={quickFilter === 'pautante' ? 'is-active' : ''} onClick={() => setQuickFilter('pautante')}>✓ {t('hero.chipVerified', 'Verificados')}</button>
           </div>
           <div className="category-row">
             {(['Todo', 'Alojamientos', 'Restaurantes', 'Restaurante Bar', 'Cafés', 'Coffee Tours', 'Artesanías', 'Tiendas', 'Experiencias', 'Eventos', 'Atractivos Turísticos', 'Servicios', 'Camping'] as Category[]).map((category) => (
@@ -2181,7 +2181,7 @@ function App() {
           )}
         </section>
 
-        <LazyMount minHeight={1400}>
+        <LazyMount minHeight={1400} watchId="guia-salento">
         <section className="home-content-guide" id="guia-salento" aria-labelledby="guia-salento-title">
           <div className="home-content-guide-inner">
             <header className="home-guide-cover">
@@ -2374,7 +2374,7 @@ function App() {
         </section>
         </LazyMount>
 
-            <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2>{t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>')}</h2><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => alert('Para registrar tu negocio, escríbenos por WhatsApp al +57 317 442 6044')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>
+            <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2>{t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>')}</h2><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => window.open('https://wa.me/573174426044?text=' + encodeURIComponent('Hola Salento a la Mano, quiero registrar mi negocio en el directorio y mapa turístico.'), '_blank')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>
 
         <LazyMount minHeight={220}>
         <section className="partner-sites-section" aria-label={t('partners.aria', 'Sitios aliados')}>
@@ -2444,9 +2444,9 @@ function App() {
         </div>
         <div className="footer-brand">
           <span>{t('footer.brand', 'Salento a la mano · Guía comercial y gastronómica')}</span>
-          <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" style={{color:'var(--green)',textDecoration:'underline'}}>Mapa Turístico del Quindío</a></span>
+          <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="footer-link">Mapa Turístico del Quindío</a></span>
           <span>{t('footer.made', 'Hecho con cariño en el Quindío')}</span>
-          <span><a href="/privacidad-datos.html" style={{color:'var(--green)',textDecoration:'underline'}}>{t('footer.privacy', 'Privacidad y datos')}</a></span>
+          <span><a href="/privacidad-datos.html" className="footer-link">{t('footer.privacy', 'Privacidad y datos')}</a></span>
         </div>
       </footer>
       {showCart && <Cart count={cartCount} currency={currency} onClose={() => setShowCart(false)} onAdd={addToCart} hotels={hotels} />}
@@ -2521,6 +2521,7 @@ function App() {
           <ArrowDown size={14} />
         </button>
       </div>
+      <Suspense fallback={null}>
       <DonChucho
         language={language}
         t={t}
@@ -2534,558 +2535,12 @@ function App() {
           setShowDonChuchoAI(true)
         }}
       />
+      </Suspense>
       {isOffline && <div className="offline-status" role="status">
         <span className="offline-indicator" aria-hidden="true" />
         <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}</span>
       </div>}
       </>)}
-    </div>
-  )
-}
-
-function DonChucho({ language, t, places, weather, todayEvents, open: openProp, onOpenChange, onOpenEnhanced }: { language: Language; t: (key: string, fallback?: string) => string; places: Place[]; weather: any; todayEvents: any[]; open?: boolean; onOpenChange?: (open: boolean) => void; onOpenEnhanced?: () => void }) {
-  const [openInternal, setOpenInternal] = useState(false)
-  const open = openProp ?? openInternal
-  const setOpen = (value: boolean) => {
-    if (onOpenChange) onOpenChange(value)
-    setOpenInternal(value)
-  }
-  const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState(isChristmasSeason()
-    ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle de Cocora. ¿Qué plan navideño armamos?')
-    : t('donChucho.welcome', '¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle de Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?'))
-  const [suggestions, setSuggestions] = useState<string[]>([])
-  const [showGreeting, setShowGreeting] = useState(true)
-  const [relatedPlace, setRelatedPlace] = useState<Place | null>(null)
-  const [conversationHistory, setConversationHistory] = useState<Array<{role: 'user' | 'assistant', text: string}>>([])
-  const [isTyping, setIsTyping] = useState(false)
-  const [showQuickActions, setShowQuickActions] = useState(true)
-  const [currentIntent, setCurrentIntent] = useState<UserIntent>('general-info')
-  const [pendingActions, setPendingActions] = useState<AgentAction[]>([])
-  const isEnglish = language === 'en' || language === 'en-gb'
-  const kbLang: Language = language
-  
-  // Nuevos hooks para UX avanzado
-  const travelContext = useTravelContext()
-  const { speak, stop: stopSpeaking, isSpeaking } = useSpeechSynthesis()
-  const [detailLevel] = useDetailLevel()
-  const [showGenerativeUI, setShowGenerativeUI] = useState(false)
-  const [speechOn, setSpeechOn] = useState(true)
-  const messagesRef = useRef<HTMLDivElement | null>(null)
-
-  const quickActionsLabels: Record<string, { label: string; emoji: string; category: string }[]> = {
-    es: [
-      { label: 'Gastronomía', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Historia', emoji: '📜', category: 'historia' },
-      { label: 'Municipios', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiencias', emoji: '🌄', category: 'experiencias' },
-      { label: 'Consejos', emoji: '💡', category: 'consejos' },
-      { label: 'Festivales', emoji: '🎉', category: 'festivales' }
-    ],
-    en: [
-      { label: 'Gastronomy', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'History', emoji: '📜', category: 'historia' },
-      { label: 'Municipalities', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiences', emoji: '🌄', category: 'experiencias' },
-      { label: 'Practical Tips', emoji: '💡', category: 'consejos' },
-      { label: 'Festivals', emoji: '🎉', category: 'festivales' }
-    ],
-    de: [
-      { label: 'Gastronomie', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Geschichte', emoji: '📜', category: 'historia' },
-      { label: 'Gemeinden', emoji: '🏘️', category: 'municipios' },
-      { label: 'Erlebnisse', emoji: '🌄', category: 'experiencias' },
-      { label: 'Tipps', emoji: '💡', category: 'consejos' },
-      { label: 'Festivals', emoji: '🎉', category: 'festivales' }
-    ],
-    fr: [
-      { label: 'Gastronomie', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Histoire', emoji: '📜', category: 'historia' },
-      { label: 'Communes', emoji: '🏘️', category: 'municipios' },
-      { label: 'Expériences', emoji: '🌄', category: 'experiencias' },
-      { label: 'Conseils', emoji: '💡', category: 'consejos' },
-      { label: 'Festivals', emoji: '🎉', category: 'festivales' }
-    ],
-    pt: [
-      { label: 'Gastronomia', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'História', emoji: '📜', category: 'historia' },
-      { label: 'Municípios', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiências', emoji: '🌄', category: 'experiencias' },
-      { label: 'Dicas', emoji: '💡', category: 'consejos' },
-      { label: 'Festivais', emoji: '🎉', category: 'festivales' }
-    ],
-    it: [
-      { label: 'Gastronomia', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Storia', emoji: '📜', category: 'historia' },
-      { label: 'Comuni', emoji: '🏘️', category: 'municipios' },
-      { label: 'Esperienze', emoji: '🌄', category: 'experiencias' },
-      { label: 'Consigli', emoji: '💡', category: 'consejos' },
-      { label: 'Festival', emoji: '🎉', category: 'festivales' }
-    ],
-    ja: [
-      { label: 'グルメ', emoji: '🍽️', category: 'gastronomia' },
-      { label: '歴史', emoji: '📜', category: 'historia' },
-      { label: '町々', emoji: '🏘️', category: 'municipios' },
-      { label: '体験', emoji: '🌄', category: 'experiencias' },
-      { label: '旅のヒント', emoji: '💡', category: 'consejos' },
-      { label: '祭り', emoji: '🎉', category: 'festivales' }
-    ],
-    ko: [
-      { label: '미식', emoji: '🍽️', category: 'gastronomia' },
-      { label: '역사', emoji: '📜', category: 'historia' },
-      { label: '마을', emoji: '🏘️', category: 'municipios' },
-      { label: '체험', emoji: '🌄', category: 'experiencias' },
-      { label: '여행 팁', emoji: '💡', category: 'consejos' },
-      { label: '축제', emoji: '🎉', category: 'festivales' }
-    ],
-    ar: [
-      { label: 'المأكولات', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'التاريخ', emoji: '📜', category: 'historia' },
-      { label: 'البلديات', emoji: '🏘️', category: 'municipios' },
-      { label: 'التجارب', emoji: '🌄', category: 'experiencias' },
-      { label: 'نصائح السفر', emoji: '💡', category: 'consejos' },
-      { label: 'المهرجانات', emoji: '🎉', category: 'festivales' }
-    ],
-    th: [
-      { label: 'อาหาร', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'ประวัติศาสตร์', emoji: '📜', category: 'historia' },
-      { label: 'เมืองต่าง ๆ', emoji: '🏘️', category: 'municipios' },
-      { label: 'ประสบการณ์', emoji: '🌄', category: 'experiencias' },
-      { label: 'เคล็ดลับการเดินทาง', emoji: '💡', category: 'consejos' },
-      { label: 'เทศกาล', emoji: '🎉', category: 'festivales' }
-    ],
-    vi: [
-      { label: 'Ẩm thực', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Lịch sử', emoji: '📜', category: 'historia' },
-      { label: 'Các thị trấn', emoji: '🏘️', category: 'municipios' },
-      { label: 'Trải nghiệm', emoji: '🌄', category: 'experiencias' },
-      { label: 'Mẹo du lịch', emoji: '💡', category: 'consejos' },
-      { label: 'Lễ hội', emoji: '🎉', category: 'festivales' }
-    ],
-    id: [
-      { label: 'Kuliner', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Sejarah', emoji: '📜', category: 'historia' },
-      { label: 'Kota-kota', emoji: '🏘️', category: 'municipios' },
-      { label: 'Pengalaman', emoji: '🌄', category: 'experiencias' },
-      { label: 'Tips perjalanan', emoji: '💡', category: 'consejos' },
-      { label: 'Festival', emoji: '🎉', category: 'festivales' }
-    ],
-    ms: [
-      { label: 'Masakan', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'Sejarah', emoji: '📜', category: 'historia' },
-      { label: 'Bandar-bandar', emoji: '🏘️', category: 'municipios' },
-      { label: 'Pengalaman', emoji: '🌄', category: 'experiencias' },
-      { label: 'Tip perjalanan', emoji: '💡', category: 'consejos' },
-      { label: 'Festival', emoji: '🎉', category: 'festivales' }
-    ]
-  }
-  const quickActions = quickActionsLabels[language] || quickActionsLabels.es
-
-  useEffect(() => {
-    if (weather && todayEvents.length > 0) {
-      const contextualGreeting = getContextualMessage(travelContext)
-      setAnswer(contextualGreeting)
-    }
-  }, [weather, todayEvents, isEnglish, travelContext])
-
-  // Lectura en voz alta de la última respuesta del asistente (texto → voz).
-  // Se controla con `speechOn` y respeta el idioma activo de la interfaz.
-  // El ref evita repetir la lectura cuando cambian dependencias no ligadas
-  // al contenido (p. ej. cuando el navegador termina de cargar las voces).
-  const spokenCountRef = useRef(0)
-  useEffect(() => {
-    if (!speechOn) return
-    if (conversationHistory.length <= spokenCountRef.current) return
-    const last = conversationHistory[conversationHistory.length - 1]
-    spokenCountRef.current = conversationHistory.length
-    if (last && last.role === 'assistant' && last.text.trim()) {
-      speak(last.text, SPEECH_LOCALES[language])
-    }
-  }, [conversationHistory, speechOn, language, speak])
-
-  function decorateDonChuchoReply(text: string, baseReply: string): string {
-    const query = text.toLowerCase()
-    const reply = baseReply.trim()
-    if (!reply) return reply
-
-    const naturalOpeners = ['Pues mira,', 'Ay, hermano,', 'Mira nomás,', 'Eso sí te lo digo,', 'Con toda sinceridad,', 'Pues sí,', 'Aja, y aquí va la verdad,']
-    const closers = ['¿Te armo la ruta del día?', '¿Quieres que te diga qué te conviene más?', 'Si quieres, te lo dejo más sencillo.', '¿Te ayudo a elegir entre varias opciones?']
-    const localizedOpeners: Record<Language, string[]> = {
-      es: naturalOpeners,
-      en: ['Of course,', 'Here in Salento,', 'Let me help you with that,'],
-      fr: ['Bien sûr,', 'À Salento,', 'Je peux vous aider,'],
-      de: ['Gern,', 'Hier in Salento,', 'Ich helfe dir gern,'],
-      pt: ['Claro,', 'Aqui em Salento,', 'Posso te ajudar,'],
-      it: ['Certo,', 'A Salento,', 'Posso aiutarti,'],
-      zh: ['当然可以，', '在萨伦托，', '我来为你介绍，'],
-      ja: ['はい、', 'サレントでは、', 'お手伝いします、'],
-      ko: ['물론이죠,', '살렌토에서는,', '도와드릴게요,'],
-      th: ['ได้เลยครับ,', 'ที่ซาเลนโต,', 'ผมช่วยได้ครับ,'],
-      vi: ['Tất nhiên,', 'Ở Salento,', 'Tôi có thể giúp bạn,'],
-      id: ['Tentu,', 'Di Salento,', 'Saya bisa membantu,'],
-      ms: ['Sudah tentu,', 'Di Salento,', 'Saya boleh membantu,'],
-      'en-gb': ['Of course,', 'Here in Salento,', 'Let me help you with that,'],
-      ar: ['بالطبع،', 'هنا في سالينتو،', 'يمكنني مساعدتك،']
-    }
-    const localizedClosers: Record<Language, string[]> = {
-      es: closers,
-      en: ['Would you like help planning your day?', 'Would you like a few options?', 'Can I help with anything else?'],
-      fr: ['Souhaitez-vous préparer votre journée ?', 'Voulez-vous quelques options ?', 'Puis-je vous aider autrement ?'],
-      de: ['Möchtest du deinen Tag planen?', 'Möchtest du ein paar Optionen?', 'Kann ich dir noch weiterhelfen?'],
-      pt: ['Quer planejar seu dia?', 'Quer ver algumas opções?', 'Posso ajudar em mais alguma coisa?'],
-      it: ['Vuoi organizzare la tua giornata?', 'Vuoi vedere alcune opzioni?', 'Posso aiutarti con altro?'],
-      zh: ['需要我帮你规划一天吗？', '想看看几个选择吗？', '还需要了解其他信息吗？'],
-      ja: ['一日のプランをお手伝いしましょうか？', 'いくつか選択肢を見てみますか？', '他に何かお手伝いしましょうか？'],
-      ko: ['하루 일정을 도와드릴까요?', '몇 가지 옵션을 볼까요?', '더 도와드릴 게 있을까요?'],
-      th: ['ให้ผมช่วยวางแผนวันของคุณไหม?', 'อยากดูตัวเลือกสักสองสามอย่างไหม?', 'มีอะไรให้ช่วยเพิ่มไหม?'],
-      vi: ['Bạn có muốn tôi giúp lên kế hoạch cho ngày của bạn không?', 'Bạn có muốn xem vài lựa chọn không?', 'Tôi có thể giúp gì thêm không?'],
-      id: ['Ingin saya bantu merencanakan hari Anda?', 'Ingin melihat beberapa pilihan?', 'Ada lagi yang bisa saya bantu?'],
-      ms: ['Mahu saya bantu merancang hari anda?', 'Mahu lihat beberapa pilihan?', 'Ada lagi yang boleh saya bantu?'],
-      'en-gb': ['Would you like help planning your day?', 'Would you like a few options?', 'Can I help with anything else?'],
-      ar: ['هل تريد مساعدة في تخطيط يومك؟', 'هل تريد رؤية بعض الخيارات؟', 'هل أساعدك في شيء آخر؟']
-    }
-    const openers = localizedOpeners[language]
-    const localizedCloserOptions = localizedClosers[language]
-    const opener = openers[Math.floor(Math.random() * openers.length)]
-    const closer = localizedCloserOptions[Math.floor(Math.random() * localizedCloserOptions.length)]
-    const recomendacion = query.includes('recomi') || query.includes('suger') || query.includes('conviene')
-    const plan = query.includes('plan') || query.includes('qué hacer') || query.includes('ruta')
-    const busquedaLugar = /hotel|restaurante|mirador|cascada|finca|cabalgata|moto|boquía|salento/.test(query)
-
-    if (recomendacion) return `${opener} ${reply} ${closer}`
-    if (plan) return `${opener} ${reply} ${closer}`
-    if (busquedaLugar) return `${opener} ${reply} ${closer}`
-    return `${reply} ${closer}`
-  }
-
-  function buildNaturalSuggestions(text: string, isDefensive: boolean): string[] {
-    const query = text.toLowerCase()
-    if (isDefensive) {
-      return [t('donChucho.sugSafeRoute', '¿Te ayudo con la ruta segura?'), t('donChucho.sugHotelOptions', '¿Quieres ver opciones de hoteles?'), t('donChucho.sugRelaxed', '¿Prefieres plan tranquilo?')]
-    }
-    const spanishSuggestions = {
-      hotel: ['¿Te sirve algo más cerca del centro?', '¿Quieres opción con desayuno?', '¿Prefieres algo más tranquilo?'],
-      comida: ['¿Te gusta trucha o cocina local?', '¿Quieres algo para almuerzo?', '¿Te conviene algo tipo típico?'],
-      mirador: ['¿Te interesa ir al atardecer?', '¿Te lo combino con Cocora?', '¿Quieres ruta corta o más caminata?'],
-      cascada: ['¿Quieres la ruta más fácil?', '¿Te interesa ir desde Boquía?', '¿Te sirve algo para ir temprano?'],
-      finca: ['¿Te interesa el tour del café?', '¿Quieres reserva o sugerencia?', '¿Te sirve algo más educativo?'],
-      default: ['¿Te ayudo con la ruta?', '¿Quieres plan del día?', '¿Quieres algo más tranquilo?']
-    }
-    const englishSuggestions = {
-      hotel: ['Need something closer to town?', 'Would you like breakfast included?', 'Prefer a quieter stay?'],
-      food: ['Do you want trout or local dishes?', 'Planning lunch?', 'Interested in something traditional?'],
-      viewpoint: ['Do you want sunset?', 'Shall I combine it with Cocora?', 'Short route or a longer walk?'],
-      waterfall: ['Want the easiest trail?', 'Do you want a Boquía route?', 'Would you like an early departure?'],
-      farm: ['Interested in a coffee tour?', 'Need a reservation tip?', 'Want something more educational?'],
-      default: ['Need help with the route?', 'Want a day plan?', 'Prefer a quieter option?']
-    }
-    if (isEnglish) {
-      if (query.includes('hotel') || query.includes('stay')) return englishSuggestions.hotel
-      if (query.includes('eat') || query.includes('restaurant') || query.includes('trout')) return englishSuggestions.food
-      if (query.includes('mirador') || query.includes('photo') || query.includes('view')) return englishSuggestions.viewpoint
-      if (query.includes('waterfall') || query.includes('trail') || query.includes('boquia')) return englishSuggestions.waterfall
-      if (query.includes('farm') || query.includes('coffee')) return englishSuggestions.farm
-      return englishSuggestions.default
-    }
-    if (query.includes('hotel') || query.includes('hospedaje')) return spanishSuggestions.hotel
-    if (query.includes('comer') || query.includes('restaurante') || query.includes('trucha')) return spanishSuggestions.comida
-    if (query.includes('mirador') || query.includes('fotos') || query.includes('vista')) return spanishSuggestions.mirador
-    if (query.includes('cascada') || query.includes('sendero') || query.includes('boquía')) return spanishSuggestions.cascada
-    if (query.includes('finca') || query.includes('cafe') || query.includes('café')) return spanishSuggestions.finca
-    return spanishSuggestions.default
-  }
-
-  function ask(text: string, userMessageAlreadyAdded = false) {
-    setQuestion(text)
-    setShowGreeting(false)
-    setRelatedPlace(null)
-    setShowQuickActions(false)
-    setIsTyping(true)
-    if (!userMessageAlreadyAdded) {
-      setConversationHistory(prev => [...prev, { role: 'user', text }])
-    }
-    
-    // Track interaction for context-aware UI
-    travelContext.trackInteraction(text, detectIntent(text))
-
-    // Asegurar la KB antes de resolver (si aún no cargó, await aquí)
-    void loadDonChuchoKnowledge().catch(() => {}).then(() => {
-    setTimeout(() => {
-      // Detectar intención para Generative UI
-      const intent = detectIntent(text)
-      setCurrentIntent(intent)
-      setShowGenerativeUI(intent !== 'general-info' && intent !== 'get-weather')
-
-      // Intentar respuesta agente primero
-      const agenticResponse = generateAgenticResponse(text, places, language)
-      if (agenticResponse.text && agenticResponse.actions.length > 0) {
-        const naturalAnswer = decorateDonChuchoReply(text, agenticResponse.text)
-        setAnswer(naturalAnswer)
-        setPendingActions(agenticResponse.actions)
-        setSuggestions(agenticResponse.followUp || [])
-        setIsTyping(false)
-        setQuestion('')
-        setConversationHistory(prev => [...prev, { role: 'assistant', text: naturalAnswer }])
-        return
-      }
-
-      const categoryMatch = quickActions.find(a => a.label.toLowerCase() === text.toLowerCase())
-      if (categoryMatch) {
-        const items = _donChuchoKnowledge?.getByCategory(categoryMatch.category) || []
-        if (items.length > 0) {
-          const randomItem = items[Math.floor(Math.random() * items.length)]
-          const answerText = randomItem.answer[kbLang] || randomItem.answer.es
-          const adaptedAnswer = adaptDetail(answerText, detailLevel)
-          setAnswer(adaptedAnswer)
-          setSuggestions(items.slice(0, 3).map((i: any) => i.keywords[0]))
-          setIsTyping(false)
-          setQuestion('')
-          setConversationHistory(prev => [...prev, { role: 'assistant', text: adaptedAnswer }])
-          return
-        }
-      }
-
-      const weatherKeywords = ['clima', 'tiempo', 'lluvia', 'frío', 'calor', 'weather', 'rain', 'cold', 'hot']
-      if (weatherKeywords.some(kw => text.toLowerCase().includes(kw)) && weather) {
-        const weatherAnswer = t('donChucho.weatherAnswer', `Pues mira, el clima: Salento ${formatTemp(weather.salento.temperature)}, Valle de Cocora ${formatTemp(weather.valleCocora.temperature)}. ${weather.recommendation}`).replace('{temp}', formatTemp(weather.salento.temperature)).replace('{valleTemp}', formatTemp(weather.valleCocora.temperature)).replace('{recommendation}', weather.recommendation)
-        setAnswer(weatherAnswer)
-        setSuggestions([t('donChucho.sugValle', '¿Para el valle?'), t('donChucho.sugClothes', '¿Qué ropa llevar?'), t('donChucho.sugBestTime', '¿Mejor hora?')])
-        setIsTyping(false)
-        setQuestion('')
-        setConversationHistory(prev => [...prev, { role: 'assistant', text: weatherAnswer }])
-        return
-      }
-
-      const eventKeywords = ['evento', 'festival', 'actividad', 'qué hacer', 'plan', 'event', 'activity', 'what to do']
-      if (eventKeywords.some(kw => text.toLowerCase().includes(kw)) && todayEvents.length > 0) {
-        const eventsList = todayEvents.map(event => event.title).join(', ')
-        const eventAnswer = t('donChucho.eventAnswer', `Hoy hay ${todayEvents.length} eventos: ${eventsList}. ¡Te recomiendo revisarlos!`).replace('{count}', String(todayEvents.length)).replace('{list}', eventsList)
-        setAnswer(eventAnswer)
-        setSuggestions([t('donChucho.sugDetails', '¿Más detalles?'), t('donChucho.sugWhere', '¿Dónde son?'), t('donChucho.sugTimes', '¿Horarios?')])
-        setIsTyping(false)
-        setQuestion('')
-        setConversationHistory(prev => [...prev, { role: 'assistant', text: eventAnswer }])
-        return
-      }
-
-      // Si la consulta nombra un lugar concreto, responder con sus datos reales
-      // (productos, servicios, tarifas, contacto de pautantes).
-      const matchedPlace = matchPlaceByQuery(text, places)
-      if (matchedPlace) {
-        const placeAnswer = decorateDonChuchoReply(text, buildPlaceAnswer(matchedPlace, kbLang, text))
-        const adaptedPlaceAnswer = adaptDetail(placeAnswer, detailLevel)
-        setAnswer(adaptedPlaceAnswer)
-        setRelatedPlace(matchedPlace)
-        setSuggestions(placeFollowUpSuggestions(kbLang, matchedPlace.name))
-        setIsTyping(false)
-        setQuestion('')
-        setConversationHistory(prev => [...prev, { role: 'assistant', text: adaptedPlaceAnswer }])
-        return
-      }
-
-      const contextHints = conversationHistory.slice(-4).map(h => h.text).join(' ').toLowerCase()
-      let enrichedQuery = text
-      if ((contextHints.includes('comer') || contextHints.includes('trucha')) && (text.includes('también') || text.includes('otro'))) {
-        enrichedQuery = text + ' restaurante'
-      }
-      if ((contextHints.includes('hotel') || contextHints.includes('hospedaje')) && (text.includes('y') || text.includes('cerca'))) {
-        enrichedQuery = text + ' hospedaje'
-      }
-
-      const knowledgeAnswer = _donChuchoKnowledge?.getAnswer(enrichedQuery, kbLang)
-      if (knowledgeAnswer) {
-        const naturalAnswer = decorateDonChuchoReply(text, knowledgeAnswer)
-        const adaptedAnswer = adaptDetail(naturalAnswer, detailLevel)
-        const isDefensive = _donChuchoKnowledge?.isDefensiveResponse(text)
-        const defensiveActions = _donChuchoKnowledge?.getDefensiveActions(text) || []
-
-        // Calcular el texto final (con lugares relacionados) ANTES de
-        // mostrarlo y de leerlo en voz alta: display y TTS usan el mismo
-        // string, así lo que se ve es lo que se oye.
-        let finalAnswer = adaptedAnswer
-        const relatedPlaceIds = _donChuchoKnowledge?.getRelatedPlaces(text) || []
-        if (relatedPlaceIds.length > 0) {
-          const relatedPlaces = places.filter(p => relatedPlaceIds.includes(p.id))
-          if (relatedPlaces.length > 0) {
-            const placeNames = relatedPlaces.map(p => p.name).join(', ')
-            finalAnswer = `${adaptedAnswer} ${t('donChucho.relatedPlaces', 'Lugares relacionados:')} ${placeNames}`
-            setRelatedPlace(relatedPlaces[0])
-          }
-        }
-
-        setAnswer(finalAnswer)
-        setConversationHistory(prev => [...prev, { role: 'assistant', text: finalAnswer }])
-
-        if (isDefensive) {
-          const actionSuggestions = defensiveActions.includes('redirect_routes_landing')
-            ? ['Estado de vías', 'Hoteles disponibles', 'Valle de Cocora']
-            : ['Ver servicios', 'Contactar comercios', 'Planear visita']
-          setSuggestions(isEnglish ? ['Official info', 'Available services', 'Plan visit'] : actionSuggestions)
-        } else {
-          const followUpSuggestions = _donChuchoKnowledge?.getFollowUpSuggestions(text, kbLang) || []
-          setSuggestions(followUpSuggestions.length > 0 ? followUpSuggestions : buildNaturalSuggestions(text, false))
-        }
-
-        setIsTyping(false)
-        setQuestion('')
-        return
-      }
-
-      // Fallback si no hay respuesta en base de conocimiento
-      const fallbackAnswer = isEnglish 
-        ? "I'm your local guide. Ask me about food, hotels, tours, or anything about Salento!"
-        : "Soy tu guía local de Salento. Pregúntame sobre comida, hoteles, tours o cualquier cosa sobre Salento!"
-      setAnswer(fallbackAnswer)
-      setSuggestions(['Gastronomía', 'Hoteles', 'Coffee tours', 'Transporte'])
-      setIsTyping(false)
-      setQuestion('')
-      setConversationHistory(prev => [...prev, { role: 'assistant', text: fallbackAnswer }])
-    }, 500)
-    })
-  }
-
-  function handleWhatsAppClick(place: Place) {
-    const message = t('donChucho.whatsappMessage', `¡Hola! Estoy interesado en ${place.name}. ¿Me pueden ayudar?`).replace('{name}', place.name)
-    const whatsappNumber = place.contact?.whatsapp
-    if (whatsappNumber) {
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank')
-    }
-  }
-
-  return (
-    <div className={open ? 'chucho-widget open' : 'chucho-widget'}>
-      {open && (
-        <div className="chucho-panel">
-          <div className="chucho-head">
-            <img src="/avatar-don-chucho.webp" alt="Don Chucho" className="chucho-avatar-image" width={52} height={52} />
-            <div>
-              <strong>{t('donChucho.title', 'Don Chucho')}</strong>
-              <span>{t('donChucho.subtitle', 'Tu guía local en Salento')}</span>
-            </div>
-            <button
-              className="chucho-close"
-              onClick={() => {
-                setSpeechOn(prev => {
-                  if (prev) stopSpeaking()
-                  return !prev
-                })
-              }}
-              aria-label={speechOn ? t('donChucho.mute', 'Silenciar voz') : t('donChucho.unmute', 'Activar voz')}
-              aria-pressed={speechOn}
-            >
-              {speechOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            </button>
-            <button className="chucho-close" onClick={() => setOpen(false)} aria-label={t('donChucho.close', 'Cerrar asistente')}>
-              <X size={18} />
-            </button>
-          </div>
-
-          <div className="chucho-messages" ref={messagesRef} aria-live="polite" role="log">
-            {conversationHistory.length === 0 && answer && (
-              <div className="chucho-msg chucho-msg-assistant">
-                <MessageCircle size={14} className="chucho-msg-icon" />
-                <div className="chucho-bubble chucho-bubble-assistant">{answer}</div>
-              </div>
-            )}
-
-            {conversationHistory.length === 0 && showQuickActions && (
-              <div className="chucho-quick-actions">
-                <p className="chucho-quick-title">{isEnglish ? 'What interests you?' : '¿Qué te interesa?'}</p>
-                <div className="chucho-quick-grid">
-                  {quickActions.map((action, i) => (
-                    <button key={i} className="chucho-quick-btn" onClick={() => ask(action.label)}>
-                      <span className="chucho-quick-emoji">{action.emoji}</span>
-                      <span>{action.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {conversationHistory.map((msg, i) => (
-              <div key={i} className={`chucho-msg chucho-msg-${msg.role}`}>
-                {msg.role === 'assistant' && <MessageCircle size={14} className="chucho-msg-icon" />}
-                <div className={`chucho-bubble chucho-bubble-${msg.role}`}>{msg.text}</div>
-              </div>
-            ))}
-
-            {showGenerativeUI && conversationHistory.length > 0 && (
-              <GenerativeUI
-                intent={currentIntent}
-                places={places}
-                language={language}
-                phase={travelContext.phase}
-                onPlaceSelect={(place) => {
-                  setRelatedPlace(place)
-                  ask(place.name)
-                }}
-                onWhatsApp={(phone, msg) => {
-                  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank')
-                }}
-              />
-            )}
-
-            {pendingActions.length > 0 && (
-              <div className="chucho-actions">
-                {pendingActions.map((action, i) => (
-                  <button key={i} className="chucho-action-btn" onClick={() => executeAction(action)}>
-                    {action.type === 'whatsapp' && <><Phone size={14} /> WhatsApp</>}
-                    {action.type === 'call' && <><Phone size={14} /> Llamar</>}
-                    {action.type === 'open-map' && <><MapPin size={14} /> Cómo llegar</>}
-                    {action.type === 'navigate' && <><Compass size={14} /> Navegar</>}
-                    {action.type === 'share' && <><Share2 size={14} /> Compartir</>}
-                    {action.type === 'save-favorite' && <><Heart size={14} /> Guardar</>}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {isTyping && (
-              <div className="chucho-msg chucho-msg-assistant">
-                <MessageCircle size={14} className="chucho-msg-icon" />
-                <div className="chucho-bubble chucho-bubble-assistant chucho-typing">
-                  <span className="chucho-dot"></span>
-                  <span className="chucho-dot"></span>
-                  <span className="chucho-dot"></span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {relatedPlace && relatedPlace.contact?.whatsapp && (
-            <div className="chucho-whatsapp">
-              <button className="whatsapp-button" onClick={() => handleWhatsAppClick(relatedPlace)}>
-                <Phone size={16} />{t('donChucho.contact', 'Contactar a')} {relatedPlace.name}
-              </button>
-            </div>
-          )}
-
-          {suggestions.length > 0 && (
-            <div className="chucho-suggestions">
-              {suggestions.map((suggestion, index) => (
-                <button key={index} onClick={() => { setConversationHistory(prev => [...prev, { role: 'user', text: suggestion }]); ask(suggestion, true) }}>{suggestion}</button>
-              ))}
-            </div>
-          )}
-
-          <form className="chucho-input-form" onSubmit={(event) => { event.preventDefault(); if (question.trim()) { setConversationHistory(prev => [...prev, { role: 'user', text: question }]); ask(question, true); setQuestion('') } }}>
-            <VoiceInput onTranscript={(text) => { setQuestion(text); if (text.trim()) { setConversationHistory(prev => [...prev, { role: 'user', text }]); ask(text, true) } }} language={SPEECH_LOCALES[language]} />
-            <input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={t('donChucho.placeholder', 'Escribe tu pregunta...')} />
-            <button aria-label="Enviar pregunta"><Send size={15} /></button>
-          </form>
-        </div>
-      )}
-      <button
-        className="chucho-trigger"
-        onClick={() => {
-          if (onOpenEnhanced) onOpenEnhanced()
-          else setOpen(!open)
-        }}
-        aria-label="Abrir asistente Don Chucho"
-      >
-        <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" />
-        {showGreeting && <span className="chucho-greeting">{isChristmasSeason() ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : '¡Hola, pues!'}</span>}
-      </button>
     </div>
   )
 }
@@ -3102,6 +2557,18 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
   const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(place.location?.address || `${place.name} Salento`)}`
   const ctaLabel = placeCtaLabel(place.type)
   const priceFrom = place.priceRange && place.priceRange !== 'Gratis' ? place.priceRange : place.price
+  const [isFavorite, setIsFavorite] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('salento_favorites') || '[]').includes(Number(place.id)) } catch { return false }
+  })
+  const toggleFavorite = (event: React.MouseEvent) => {
+    event.stopPropagation()
+    try {
+      const favs: number[] = JSON.parse(localStorage.getItem('salento_favorites') || '[]')
+      const next = isFavorite ? favs.filter((id) => id !== Number(place.id)) : [...favs, Number(place.id)]
+      localStorage.setItem('salento_favorites', JSON.stringify(next))
+      setIsFavorite(!isFavorite)
+    } catch { /* almacenamiento no disponible */ }
+  }
 
   return (
     <article className={`place-card${place.isPautante ? ' is-pautante' : ''}${place.verified ? ' is-verified' : ''}`}>
@@ -3115,8 +2582,8 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
           {place.isPautante && <span className="place-flag pautante">Pautante</span>}
           {place.verified && !place.isPautante && <span className="place-flag verified">✓ Verificado</span>}
         </div>
-        <button className="heart-button" aria-label={`Guardar ${place.name}`}>
-          <Heart size={17} />
+        <button className={`heart-button${isFavorite ? ' is-favorite' : ''}`} aria-label={`${isFavorite ? 'Quitar de favoritos' : 'Guardar'} ${place.name}`} aria-pressed={isFavorite} onClick={toggleFavorite}>
+          <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
         </button>
       </div>
       <div className="place-info">
@@ -3144,7 +2611,7 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
             </button>
           )}
           <div className="contact-actions">
-            {place.contact.whatsapp && (
+            {place.contact?.whatsapp && (
               <a
                 href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`}
                 target="_blank"
@@ -3156,7 +2623,7 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
                 <MessageSquare size={15} />
               </a>
             )}
-            {place.contact.phone && (
+            {place.contact?.phone && (
               <a
                 href={`tel:${place.contact.phone}`}
                 className="contact-btn phone"
@@ -3213,9 +2680,9 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
           <div className="price-line"><span>Moneda seleccionada</span><strong>{currency}</strong></div>
           <small>El pautante confirma disponibilidad y precio final directamente contigo.</small>
           <div className="detail-actions">
-            {place.contact.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> Consultar por WhatsApp</a>}
-            {place.contact.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> Llamar</a>}
-            {place.contact.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> Enviar correo</a>}
+            {place.contact?.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> Consultar por WhatsApp</a>}
+            {place.contact?.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> Llamar</a>}
+            {place.contact?.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> Enviar correo</a>}
           </div>
         </aside>
       </div>
@@ -3230,7 +2697,7 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
           <Suspense fallback={<LoadingFallback />}>
             <InteractiveMenu
               placeName={place.name}
-              whatsapp={place.contact.whatsapp}
+              whatsapp={place.contact?.whatsapp}
               menuHighlights={place.foodServiceDetails.menuHighlights ?? []}
               menuItems={place.foodServiceDetails.menuItems}
               specialties={place.foodServiceDetails.specialties ?? []}

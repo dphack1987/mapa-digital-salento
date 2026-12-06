@@ -19,6 +19,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
   const [editing, setEditing] = useState(false)
   const [editData, setEditData] = useState<any>({})
   const [newService, setNewService] = useState('')
+  const [backlinkCopied, setBacklinkCopied] = useState(false)
 
   useEffect(() => {
     loadAllyData()
@@ -294,11 +295,38 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
             </div>
 
             <div className="backlinks-actions">
-              <button className="action-button">
+              <button
+                className="action-button"
+                onClick={async () => {
+                  try {
+                    const code = localBacklinksService.getCustomBacklinkCode(allyId, 'badge')
+                    await navigator.clipboard.writeText(code)
+                    setBacklinkCopied(true)
+                    setTimeout(() => setBacklinkCopied(false), 2500)
+                  } catch {
+                    alert('No se pudo copiar el código. Intenta de nuevo.')
+                  }
+                }}
+              >
                 <Code size={16} />
-                Generar Nuevo Backlink
+                {backlinkCopied ? '¡Código copiado!' : 'Generar Nuevo Backlink'}
               </button>
-              <button className="action-button">
+              <button
+                className="action-button"
+                onClick={async () => {
+                  const shareData = {
+                    title: ally?.businessName || 'Mi negocio en Salento a la Mano',
+                    text: ally?.description || 'Estamos en la red oficial de turismo de Salento',
+                    url: ally?.website || 'https://www.salentoalamano.com',
+                  }
+                  try {
+                    if (navigator.share) await navigator.share(shareData)
+                    else await navigator.clipboard.writeText(shareData.url)
+                  } catch {
+                    // cancelado por el usuario
+                  }
+                }}
+              >
                 <Share2 size={16} />
                 Compartir en Redes Sociales
               </button>
@@ -573,7 +601,19 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
 
             <div className="danger-zone">
               <h4>⚠️ Zona de Peligro</h4>
-              <button className="danger-button">
+              <button
+                className="danger-button"
+                onClick={() => {
+                  if (!window.confirm('¿Eliminar tu cuenta de aliado? Esta acción no se puede deshacer.')) return
+                  try {
+                    allyRegistrationService.deleteAlly(allyId)
+                    onClose?.()
+                  } catch (err) {
+                    console.error('Error eliminando cuenta:', err)
+                    alert('No se pudo eliminar la cuenta. Intenta de nuevo.')
+                  }
+                }}
+              >
                 <Trash2 size={16} />
                 Eliminar Cuenta
               </button>

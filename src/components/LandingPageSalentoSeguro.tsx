@@ -166,10 +166,13 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
                   <span>{contacto.horario}</span>
                 </div>
               </div>
-              <button className="contact-button">
+              <a
+                className="contact-button"
+                href={`tel:${(() => { const d = contacto.telefono.replace(/\D/g, ''); return d.length <= 3 ? d : d.length === 7 ? '+576' + d : '+57' + d })()}`}
+              >
                 <Phone size={16} />
                 <span>Llamar</span>
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -249,14 +252,14 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
             una visita segura y placentera. Las autoridades están comprometidas con el bienestar de los turistas.
           </p>
           <div className="cta-buttons">
-            <button className="primary-button">
+            <a className="primary-button" href="tel:123">
               <Phone size={18} />
               <span>Emergencias</span>
-            </button>
-            <button className="secondary-button">
+            </a>
+            <a className="secondary-button" href="/seguridad-salento-emergencias.html">
               <MapPin size={18} />
               <span>Mapa Seguro</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

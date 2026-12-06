@@ -181,11 +181,11 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
         </div>
         
         <h3 className="provider-name">{provider.name}</h3>
-        <p className="provider-description">{provider.description || language === 'es' ? 'Sin descripción' : 'No description'}</p>
+        <p className="provider-description">{provider.description || (language === 'es' ? 'Sin descripción' : 'No description')}</p>
         
         <div className="provider-location">
           <MapPin size={14} />
-          <span>{provider.location?.address || language === 'es' ? 'Ubicación no disponible' : 'Location not available'}</span>
+          <span>{provider.location?.address || (language === 'es' ? 'Ubicación no disponible' : 'Location not available')}</span>
         </div>
 
         <div className="provider-services">
@@ -265,13 +265,13 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
         </div>
 
         <div className="detail-description">
-          <p>{provider.description || language === 'es' ? 'Sin descripción disponible' : 'No description available'}</p>
+          <p>{provider.description || (language === 'es' ? 'Sin descripción disponible' : 'No description available')}</p>
         </div>
 
         <div className="detail-grid">
           <div className="detail-section">
             <h3>{language === 'es' ? '📍 Ubicación' : '📍 Location'}</h3>
-            <p>{provider.location?.address || language === 'es' ? 'Ubicación no disponible' : 'Location not available'}</p>
+            <p>{provider.location?.address || (language === 'es' ? 'Ubicación no disponible' : 'Location not available')}</p>
             {provider.location?.landmark && (
               <p className="phone">{provider.location.landmark}</p>
             )}
@@ -324,15 +324,15 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Habitaciones:' : 'Rooms:'}</span>
-                <span>{provider.accommodationDetails.roomTypes?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.accommodationDetails.roomTypes?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Servicios:' : 'Services:'}</span>
-                <span>{provider.accommodationDetails.services?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.accommodationDetails.services?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Características:' : 'Features:'}</span>
-                <span>{provider.accommodationDetails.roomFeatures?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.accommodationDetails.roomFeatures?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
             </div>
           </div>
@@ -352,11 +352,11 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
             <div className="food-details">
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Tipo de cocina:' : 'Cuisine type:'}</span>
-                <span>{provider.foodServiceDetails.cuisineType?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.foodServiceDetails.cuisineType?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Precio promedio:' : 'Average price:'}</span>
-                <span>{provider.foodServiceDetails.averagePrice || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.foodServiceDetails.averagePrice || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
             </div>
           </div>
@@ -368,19 +368,19 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
             <div className="experience-details">
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Punto de encuentro:' : 'Meeting point:'}</span>
-                <span>{provider.experienceDetails.meetingPoint || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.experienceDetails.meetingPoint || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Duración:' : 'Duration:'}</span>
-                <span>{provider.experienceDetails.duration || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.experienceDetails.duration || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Dificultad:' : 'Difficulty:'}</span>
-                <span>{provider.experienceDetails.difficulty || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.experienceDetails.difficulty || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Incluye:' : 'Includes:'}</span>
-                <span>{provider.experienceDetails.included?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.experienceDetails.included?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
             </div>
           </div>
@@ -396,11 +396,11 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Categorías de productos:' : 'Product categories:'}</span>
-                <span>{provider.commerceDetails.mainProducts?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.commerceDetails.mainProducts?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Medios de pago:' : 'Payment methods:'}</span>
-                <span>{provider.commerceDetails.paymentMethods?.join(', ') || language === 'es' ? 'No disponible' : 'Not available'}</span>
+                <span>{provider.commerceDetails.paymentMethods?.join(', ') || (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Entrega a domicilio:' : 'Delivery:'}</span>

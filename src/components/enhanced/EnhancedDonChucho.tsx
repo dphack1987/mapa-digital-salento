@@ -636,7 +636,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
                         </div>
                         {language === 'es' && localPlace.description && <p>{localPlace.description}</p>}
                         <div className="local-place-actions">
-                          {localPlace.contact.whatsapp && (
+                          {localPlace.contact?.whatsapp && (
                             <button
                               type="button"
                               onClick={() => handleWhatsApp(localPlace.contact.whatsapp!)}
@@ -645,7 +645,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
                               {t('donChucho.whatsapp', 'WhatsApp One-Tap')}
                             </button>
                           )}
-                          {localPlace.contact.phone && (
+                          {localPlace.contact?.phone && (
                             <a href={`tel:${localPlace.contact.phone}`} className="phone-btn">
                               {t('donChucho.call', 'Llamar')}
                             </a>

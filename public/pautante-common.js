@@ -71,8 +71,15 @@ var PautanteCommon = (function() {
   }
 
   function enviarWhatsApp(whatsappNum, carrito, items, moneda, titulo, baseCurrency) {
+    // Si la página no tiene número propio, el pedido se canaliza al WhatsApp oficial del sitio.
+    whatsappNum = whatsappNum || '573174426044';
     var itemList = Object.keys(carrito).filter(function(id) { return carrito[id] > 0; });
-    if (itemList.length === 0) return;
+    var msg;
+    if (itemList.length === 0) {
+      msg = '🛎️ *' + (titulo || 'CONSULTA') + '*\n\nHola, quiero información sobre sus servicios. ¿Me pueden ayudar?';
+      window.open('https://wa.me/' + whatsappNum + '?text=' + encodeURIComponent(msg), '_blank');
+      return;
+    }
     var totalCheckout = totalCarrito(carrito, items);
     trackPautante('checkout_start', {
       items_count: itemList.length,

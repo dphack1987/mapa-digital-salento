@@ -54,7 +54,7 @@ describe('buildPlaceAnswer', () => {
     const place = places.find(p => p.contact?.whatsapp)
     if (!place) return
     const answer = buildPlaceAnswer(place, 'es')
-    expect(answer).toContain(place.contact.whatsapp)
+    expect(answer).toContain(place.contact?.whatsapp)
   })
 
   it('works in English', () => {

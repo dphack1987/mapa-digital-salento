@@ -46,6 +46,24 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
   const metaTags = seoLandingService.generateMetaTags(page) as Record<string, string>
   const schema = page.schema
 
+  const handleShare = async () => {
+    const shareData = {
+      title: page.title || 'Salento a la Mano',
+      text: page.description || 'Información oficial de Salento, Quindío',
+      url: window.location.href,
+    }
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+      } else {
+        await navigator.clipboard.writeText(`${shareData.title} — ${shareData.url}`)
+        alert('Enlace copiado al portapapeles')
+      }
+    } catch {
+      // usuario canceló o portapapeles no disponible
+    }
+  }
+
   return (
     <div className="dynamic-landing-page">
       <Helmet>
@@ -112,11 +130,11 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
 
           <div className="landing-actions">
             <div className="action-grid">
-              <button className="action-button primary">
+              <a className="action-button primary" href="/categorias/">
                 <ExternalLink size={18} />
                 Ver Servicios Disponibles
-              </button>
-              <button className="action-button secondary">
+              </a>
+              <button className="action-button secondary" onClick={handleShare}>
                 <Share2 size={18} />
                 Compartir Información
               </button>

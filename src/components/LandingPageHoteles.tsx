@@ -229,14 +229,14 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
               </div>
 
               <div className="hotel-actions">
-                <button className="contact-button">
+                <a className="contact-button" href="/categorias/alojamientos.html">
                   <Phone size={16} />
                   <span>Contactar</span>
-                </button>
-                <button className="reserve-button">
+                </a>
+                <a className="reserve-button" href="/categorias/alojamientos.html">
                   <Calendar size={16} />
                   <span>Reservar</span>
-                </button>
+                </a>
               </div>
             </div>
           ))}
@@ -275,14 +275,14 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
             Desde hoteles de lujo hasta hostales económicos, encuentra el lugar perfecto para tu estadía.
           </p>
           <div className="cta-buttons">
-            <button className="primary-button">
+            <a className="primary-button" href="/categorias/alojamientos.html">
               <Phone size={18} />
               <span>Contactar Hoteles</span>
-            </button>
-            <button className="secondary-button">
+            </a>
+            <a className="secondary-button" href="/mapa-interactivo-salento.html">
               <MapPin size={18} />
               <span>Ver en Mapa</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

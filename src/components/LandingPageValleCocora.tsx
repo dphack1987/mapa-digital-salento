@@ -171,10 +171,10 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
                   <span className="detail-value">{ruta.tiempo}</span>
                 </div>
               </div>
-              <button className="route-button">
+              <a className="route-button" href="/como-llegar-a-salento/">
                 <Navigation size={16} />
                 <span>Ver Ruta</span>
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -199,10 +199,10 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
                 </div>
                 <span className="tour-status operational">{tour.estado}</span>
               </div>
-              <button className="tour-button">
+              <a className="tour-button" href="/categorias/experiencias.html">
                 <Phone size={16} />
                 <span>Reservar</span>
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -269,14 +269,14 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
             Disfruta de este paisaje único y las majestuosas palmas de cera.
           </p>
           <div className="cta-buttons">
-            <button className="primary-button">
+            <a className="primary-button" href="/mapa-interactivo-salento.html">
               <MapPin size={18} />
               <span>Ver Mapa</span>
-            </button>
-            <button className="secondary-button">
+            </a>
+            <a className="secondary-button" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">
               <Phone size={18} />
               <span>Información</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

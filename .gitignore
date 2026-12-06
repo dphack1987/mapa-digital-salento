@@ -55,3 +55,7 @@ _incoming/
 
 # Repositorio anidado de portafolio (no se publica dentro del proyecto)
 portafolio-repo/
+
+# Reportes de Lighthouse locales
+lh-report*.json
+lighthouse-report.json

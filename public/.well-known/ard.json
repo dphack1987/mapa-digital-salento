@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:salentoalamano.com:guia-turistica",
+      "displayName": "Salento a la Mano — Guía Turística de Salento",
+      "type": "application/vnd.salentoalamano.guide-page+json",
+      "url": "https://www.salentoalamano.com/",
+      "description": "Directorio turístico de Salento, Quindío: 102 lugares verificados (restaurantes, alojamientos, coffee tours, atractivos y servicios) con contacto por WhatsApp, precios y pedidos directos.",
+      "tags": ["turismo", "salento", "quindio", "colombia", "directorio", "guia-turistica"],
+      "representativeQueries": [
+        "dónde comer en Salento",
+        "hoteles y hostales en Salento Quindío",
+        "coffee tours en Salento",
+        "qué hacer en Salento un fin de semana"
+      ]
+    },
+    {
+      "identifier": "urn:air:salentoalamano.com:don-chucho",
+      "displayName": "Don Chucho — Asistente Turístico IA de Salento",
+      "type": "application/vnd.salentoalamano.assistant+json",
+      "url": "https://www.salentoalamano.com/don-chucho-asistente.html",
+      "description": "Asistente de inteligencia artificial local que responde preguntas sobre lugares, precios, rutas y servicios turísticos en Salento, Quindío.",
+      "tags": ["asistente-ia", "chatbot", "turismo", "salento", "quindio"],
+      "representativeQueries": [
+        "recomiéndame un restaurante en Salento",
+        "cómo llego al Valle de Cocora",
+        "qué cafés premium puedo comprar en Salento"
+      ]
+    },
+    {
+      "identifier": "urn:air:salentoalamano.com:mapa-interactivo",
+      "displayName": "Mapa Interactivo de Salento",
+      "type": "application/vnd.salentoalamano.map-page+json",
+      "url": "https://www.salentoalamano.com/mapa-interactivo-salento.html",
+      "description": "Mapa interactivo de Salento con marcadores de lugares verificados, rutas a pie y filtros por categoría turística.",
+      "tags": ["mapa", "interactivo", "salento", "rutas", "turismo"],
+      "representativeQueries": [
+        "mapa de Salento con restaurantes",
+        "lugares turísticos cerca del centro de Salento"
+      ]
+    },
+    {
+      "identifier": "urn:air:salentoalamano.com:catalogo-lugares",
+      "displayName": "Catálogo de Lugares de Salento (JSON)",
+      "type": "application/json",
+      "url": "https://www.salentoalamano.com/data/places.json",
+      "description": "Catálogo JSON de 102 lugares verificados en Salento con nombre, tipo, precio, horario, ubicación y datos de contacto.",
+      "tags": ["datos-abiertos", "json", "directorio", "salento"],
+      "representativeQueries": [
+        "lista de restaurantes de Salento en formato JSON",
+        "datos de contacto de lugares turísticos de Salento"
+      ]
+    }
+  ]
+}

@@ -321,14 +321,14 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
             y listo para recibir visitantes. Planifica tu viaje con tranquilidad.
           </p>
           <div className="cta-buttons">
-            <button className="primary-button">
+            <a className="primary-button" href="/como-llegar-a-salento/">
               <Navigation size={18} />
               <span>Ver Rutas</span>
-            </button>
-            <button className="secondary-button">
+            </a>
+            <a className="secondary-button" href="/servicios/transporte-salento.html">
               <Phone size={18} />
               <span>Información Vial</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

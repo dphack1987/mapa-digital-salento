@@ -168,10 +168,10 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
                   </div>
                 </div>
               </div>
-              <button className="contact-button">
+              <a className="contact-button" href="/categorias/alojamientos.html">
                 <Phone size={16} />
                 <span>Contactar</span>
-              </button>
+              </a>
             </div>
           ))}
         </div>
@@ -267,14 +267,14 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
             directamente a la reactivación económica de la comunidad.
           </p>
           <div className="cta-buttons">
-            <button className="primary-button">
+            <a className="primary-button" href="/mapa-interactivo-salento.html">
               <MapPin size={18} />
               <span>Ver Mapa Interactivo</span>
-            </button>
-            <button className="secondary-button">
+            </a>
+            <a className="secondary-button" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">
               <Phone size={18} />
               <span>Información Turística</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

@@ -300,7 +300,7 @@ export type Place = {
   badge: string
   color: string
   icon: any // Se mantendrá como any por compatibilidad con Lucide React
-  contact: ContactInfo
+  contact?: ContactInfo
   location?: Location
   photos?: string[]
   operatingHours?: OperatingHours

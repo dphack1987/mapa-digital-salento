@@ -862,7 +862,8 @@
         "/pautas/cabalgatas_cocora_magica/imagenes/cruzando-rio.webp"
       ],
       "isPautante": true,
-      "viewUrl": "/paginas-pautantes/cabalgatas-cocora-magica/"
+      "viewUrl": "/paginas-pautantes/cabalgatas-cocora-magica/",
+      "brandSlug": "cabalgatas-cocora-magica"
     },
     {
       "id": 21,
