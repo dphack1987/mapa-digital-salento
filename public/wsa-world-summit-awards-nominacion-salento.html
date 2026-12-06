@@ -33,6 +33,14 @@
     .eyebrow{font:11px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#b08c3a;font-weight:700;margin:0 0 10px}
     .hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;margin:0 0 14px;color:var(--ink,#27362b)}
     .hero .lead{font-size:16px;line-height:1.65;color:#4d5a4f;margin:0;max-width:62ch}
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+    .quick div{background:#fff;border:1px solid rgba(176,140,58,.3);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+    .quick span{font:600 11px 'DM Mono',ui-monospace,monospace;color:#b08c3a;letter-spacing:.1em;padding-top:3px}
+    .quick p{margin:0;font-size:13.5px;line-height:1.5;color:#4d5a4f}
+    .quick strong{display:block;color:var(--ink,#27362b);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+    .now-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--coral,#e85d4c);color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;vertical-align:middle}
+    .timeline li.is-now{border-left-color:var(--coral,#e85d4c)}
+    .timeline li.is-now::before{background:var(--coral,#e85d4c)}
     .logo-panel{background:#fff;border:1px solid rgba(176,140,58,.3);border-radius:18px;padding:22px 20px 16px;text-align:center;margin:24px 0 0;box-shadow:0 10px 24px rgba(39,54,43,.08)}
     .logo-panel img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
     .logo-panel .caption{margin:12px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink,#27362b)}
@@ -74,6 +82,7 @@
       main{padding:20px 16px 55px}
       .hero{padding:24px 18px;border-radius:18px}
       .logo-panel{padding:16px 12px 12px}
+      .quick{grid-template-columns:1fr}
     }
   </style>
   <script type="application/ld+json">
@@ -148,13 +157,28 @@
   </header>
 
   <header class="hero">
-    <p class="eyebrow">🏆 World Summit Awards · 24ª edición 2026</p>
-    <h1>Qué es el WSA y por qué importa esta nominación</h1>
+    <p class="eyebrow">🏆 World Summit Awards · 24ª edición · 2026</p>
+    <h1>WSA 2026: qué es y por qué Salento a la Mano representa a Colombia</h1>
     <p class="lead">
-      <strong>Salento a la Mano</strong> es <strong>WSA National Nominee 2026</strong> por Colombia en la categoría
-      <strong>Business &amp; Commerce</strong>. Esta página explica, sin rodeos, qué es este premio internacional,
-      cómo se eligen los ganadores y por qué un proyecto digital del Quindío está en esa lista.
+      Los World Summit Awards premian la tecnología que mejora la vida de las personas.
+      Este año, un proyecto hecho en el Quindío quedó entre los nominados de Colombia.
+      Te contamos qué significa en menos de dos minutos.
     </p>
+
+    <div class="quick" aria-label="Resumen rápido">
+      <div>
+        <span>01</span>
+        <p><strong>Qué pasó</strong>Salento a la Mano fue nominado como WSA National Nominee 2026 por Colombia.</p>
+      </div>
+      <div>
+        <span>02</span>
+        <p><strong>En qué categoría</strong>Business &amp; Commerce: turismo y economía local conectados sin intermediarios.</p>
+      </div>
+      <div>
+        <span>03</span>
+        <p><strong>Qué sigue</strong>Un jurado internacional evalúa a todos los nominados y anuncia finalistas a finales de enero.</p>
+      </div>
+    </div>
 
     <div class="logo-panel">
       <picture>
@@ -172,138 +196,139 @@
   <section class="section">
     <h2>¿Qué son los World Summit Awards?</h2>
     <p>
-      Los <strong>World Summit Awards (WSA)</strong> son uno de los sistemas de premios más influyentes a nivel mundial
-      en <strong>contenido digital e innovación con impacto social</strong>. Se fundaron en <strong>2003</strong> bajo la égida de la
-      <strong>Unión Internacional de Telecomunicaciones (UIT/ITU)</strong> de las Naciones Unidas.
+      Son premios internacionales para proyectos digitales que generan un impacto real en la sociedad.
+      Nacieron en <strong>2003</strong> y los respalda la <strong>UIT</strong>, la agencia de telecomunicaciones
+      de las Naciones Unidas.
     </p>
     <p>
-      Cada año celebran proyectos digitales que ayudan a alcanzar los <strong>Objetivos de Desarrollo Sostenible (ODS)</strong>
-      de la ONU mediante el uso de las TIC. No es un concurso de marketing: evalúa innovación real, alcance social y calidad técnica.
+      Cada año, expertos de más de <strong>180 países</strong> postulan sus mejores soluciones.
+      No ganan las más grandes ni las más vistosas: gana la tecnología que resuelve un problema concreto
+      y deja algo bueno en la comunidad.
     </p>
 
     <div class="facts">
       <div class="fact">
-        <strong>Fundado en 2003</strong>
-        <span>Bajo la égida de la UIT/ITU de la ONU.</span>
+        <strong>Desde 2003</strong>
+        <span>Con el respaldo de la UIT de la ONU.</span>
       </div>
       <div class="fact">
-        <strong>Presencia global</strong>
-        <span>Expertos nacionales en más de 180 países.</span>
+        <strong>+180 países</strong>
+        <span>Una red global de expertos nominadores.</span>
       </div>
       <div class="fact">
         <strong>8 categorías</strong>
-        <span>Incluye Business &amp; Commerce, donde compete Salento a la Mano.</span>
+        <span>Salento compite en Business &amp; Commerce.</span>
       </div>
       <div class="fact">
-        <strong>Foco en ODS</strong>
-        <span>Premia tecnología que genera impacto medible en la sociedad.</span>
+        <strong>Impacto primero</strong>
+        <span>Se mide el beneficio social, no la popularidad.</span>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <h2>Por qué este premio importa</h2>
+    <h2>Por qué este sello pesa de verdad</h2>
     <p>
-      Un sello WSA no es decorativo. Selecciona proyectos que demuestran <strong>innovación útil, impacto local verificable
-      y una tecnología bien construida</strong>. Para un turista, un aliado o un inversionista, funciona como una señal de calidad:
-      alguien externo, con criterios internacionales, revisó el trabajo.
+      Un premio no cambia el mundo por sí solo. Pero este sí dice algo concreto:
+      alguien con criterio internacional revisó el proyecto y lo consideró digno de representar a un país.
+      Para un viajero, un aliado o una empresa, es una señal de confianza.
     </p>
     <ul>
-      <li><strong>Validación internacional:</strong> el proyecto pasa por expertos WSA y un proceso de selección en etapas.</li>
-      <li><strong>Visibilidad global:</strong> los nominados y ganadores entran en la conversación mundial de innovación digital.</li>
-      <li><strong>Red de conocimiento:</strong> conexión con otros proyectos, jurados y organizaciones ligadas a la ONU/UIT.</li>
-      <li><strong>Orgullo territorial:</strong> una comunidad rural del Quindío compite en la misma liga que soluciones de países grandes.</li>
-      <li><strong>Compromiso ODS:</strong> el marco obliga a medir impacto social, no solo crecimiento de usuarios.</li>
+      <li><strong>Validación externa</strong> — no lo dice el equipo, lo dice un jurado internacional.</li>
+      <li><strong>Visibilidad</strong> — los nominados entran en la conversación global de innovación digital.</li>
+      <li><strong>Red de contactos</strong> — conexión con proyectos, jurados y organizaciones vinculadas a la ONU.</li>
+      <li><strong>Orgullo local</strong> — un pueblo del Quindío compite junto a soluciones de países enteros.</li>
+      <li><strong>Compromiso medible</strong> — el marco exige demostrar impacto social, no solo usuarios.</li>
     </ul>
 
     <div class="callout">
       <p>
-        <strong>En corto:</strong> ser WSA National Nominee significa que Colombia, a través de su experto nacional,
-        eligió este proyecto como una de las representaciones del país en innovación digital para los World Summit Awards 2026.
+        <strong>En una frase:</strong> Colombia eligió a Salento a la Mano como una de sus cartas
+        para los World Summit Awards 2026. Eso es el sello National Nominee.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <h2>Salento a la Mano: la nominación</h2>
+    <h2>La nominación, en datos</h2>
     <div class="facts">
       <div class="fact">
         <strong>Proyecto</strong>
-        <span>Salento a la Mano — guía y ecosistema digital de Salento, Quindío.</span>
+        <span>Salento a la Mano, guía y ecosistema digital de Salento, Quindío.</span>
       </div>
       <div class="fact">
         <strong>Categoría</strong>
-        <span>Business &amp; Commerce (Negocios y Comercio).</span>
+        <span>Business &amp; Commerce.</span>
       </div>
       <div class="fact">
         <strong>Estado</strong>
-        <span>WSA National Nominee 2026 · edición 24ª WSA Global.</span>
+        <span>WSA National Nominee 2026, edición 24.</span>
       </div>
       <div class="fact">
-        <strong>Nominación</strong>
-        <span>Verificada por correo oficial de WSA (31/10/2026).</span>
+        <strong>Notificación oficial</strong>
+        <span>Recibida el 31 de octubre de 2026.</span>
       </div>
       <div class="fact">
         <strong>Nominado por</strong>
-        <span>Yezid Donoso — Experto Nacional WSA Colombia.</span>
+        <span>Yezid Donoso, Experto Nacional WSA Colombia.</span>
       </div>
       <div class="fact">
         <strong>Origen</strong>
-        <span>Tecnología hecha en el Quindío para el mundo.</span>
+        <span>Tecnología hecha en el Quindío.</span>
       </div>
     </div>
 
-    <h3>¿Qué evaluó el WSA en este tipo de proyectos?</h3>
+    <h3>Qué mira el jurado</h3>
     <div class="criteria">
       <div>
-        <strong>Content</strong>
-        <span>Calidad, riqueza y relevancia del contenido local.</span>
+        <strong>Contenido</strong>
+        <span>Información local útil, completa y verificada.</span>
       </div>
       <div>
-        <strong>Functionality</strong>
-        <span>Facilidad de uso, interacción y experiencia real.</span>
+        <strong>Funcionalidad</strong>
+        <span>Que se entienda y se use sin esfuerzo.</span>
       </div>
       <div>
-        <strong>Design</strong>
-        <span>Navegación, claridad y atractivo visual.</span>
+        <strong>Diseño</strong>
+        <span>Claro, ordenado y agradable de recorrer.</span>
       </div>
       <div>
         <strong>Impacto social</strong>
-        <span>Contribución a ODS y beneficio para la comunidad.</span>
+        <span>Beneficio real para la comunidad.</span>
       </div>
       <div>
         <strong>Innovación</strong>
-        <span>Solución única, no una copia de un modelo genérico.</span>
+        <span>Una solución propia, no una copia.</span>
       </div>
       <div>
         <strong>Sostenibilidad</strong>
-        <span>Modelo viable a largo plazo con valor local.</span>
+        <span>Un modelo que puede crecer sin perderse.</span>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <h2>Cómo funciona el proceso WSA</h2>
+    <h2>Cómo se eligen los ganadores</h2>
     <ol class="timeline">
-      <li>
-        <strong>Nominación nacional</strong>
-        <span>Los expertos nacionales WSA de cada país nominan un número limitado de soluciones (hasta 8 por país en la etapa nacional).</span>
+      <li class="is-now">
+        <strong>Nominación nacional <span class="now-badge">estamos aquí</span></strong>
+        <span>Un experto WSA de cada país elige hasta 8 proyectos. Salento a la Mano fue el elegido por Colombia.</span>
       </li>
       <li>
-        <strong>Shortlist internacional</strong>
-        <span>Un jurado en línea preselecciona proyectos por categoría para avanzar a la siguiente ronda.</span>
+        <strong>Preselección internacional</strong>
+        <span>Un jurado en línea revisa todos los nominados y arma la lista corta por categoría.</span>
       </li>
       <li>
-        <strong>Grand Jury</strong>
-        <span>El jurado principal elige ganadores por categoría (típicamente alrededor de 5 por categoría).</span>
+        <strong>Gran jurado</strong>
+        <span>El panel principal elige a los ganadores de cada categoría, normalmente unos cinco por categoría.</span>
       </li>
       <li>
-        <strong>Campeones Globales</strong>
-        <span>Entre los ganadores se destacan los Global Champions de cada edición del WSA.</span>
+        <strong>Campeones globales</strong>
+        <span>Entre los ganadores se destacan los Global Champions de la edición.</span>
       </li>
     </ol>
     <p class="muted" style="margin-top:18px">
-      Estar en la lista de nominados ya implica superar el primer filtro: la selección hecha en Colombia por un experto nacional del WSA.
+      Resultado de la etapa internacional: se anuncia a finales de enero.
     </p>
   </section>
 
@@ -311,56 +336,56 @@
     <h2>Preguntas frecuentes</h2>
 
     <div class="faq-item">
-      <h3>¿Qué significa exactamente “WSA National Nominee”?</h3>
+      <h3>¿Qué significa “WSA National Nominee”?</h3>
       <p>
-        Es el sello oficial de que el proyecto fue nominado a nivel nacional para los World Summit Awards de esa edición.
-        No es todavía el galardón final de ganador global, sino la condición de candidato oficial reconocido por la red WSA.
+        Que el proyecto fue nominado oficialmente por su país para esa edición del WSA.
+        Es la condición de candidato reconocido, todavía no el premio final.
       </p>
     </div>
 
     <div class="faq-item">
       <h3>¿La nominación garantiza ganar?</h3>
       <p>
-        No. El WSA es competitivo: hay shortlist, jurado en línea y Grand Jury. La nominación abre la puerta y acredita
-        calidad; el resultado final depende de la evaluación internacional frente a otros proyectos de la categoría.
+        No. Es el primer filtro de un proceso competitivo. Ahora el proyecto se mide contra
+        los nominados de otros países en la misma categoría.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>¿Por qué Business &amp; Commerce?</h3>
+      <h3>¿Por qué la categoría Business &amp; Commerce?</h3>
       <p>
-        Porque el proyecto impulsa la economía local de manera digital: conecta turistas con comercios, reservas y pedidos
-        directos, reduce intermediación y fortalece el tejido productivo de Salento con tecnología.
+        Porque conecta turistas con negocios locales, pedidos y reservas directas.
+        Menos intermediarios y más dinero circulando en Salento.
       </p>
     </div>
 
     <div class="faq-item">
       <h3>¿Quién nominó a Salento a la Mano?</h3>
       <p>
-        Yezid Donoso, Experto Nacional WSA Colombia (ydonoso@uniandes.edu.co). La notificación oficial de la nominación
-        fue recibida el 31 de octubre de 2026 desde <em>awards@wsa-global.org</em>.
+        Yezid Donoso, Experto Nacional WSA Colombia. La notificación oficial llegó
+        el 31 de octubre de 2026 desde <em>awards@wsa-global.org</em>.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>¿Dónde puedo ver la nominación en el sitio?</h3>
+      <h3>¿Dónde veo la nominación en el sitio?</h3>
       <p>
-        En la sección <a href="/#wsa-nominacion">“Nominados a los World Summit Awards 2026”</a> de la página principal,
-        con el logotipo oficial WSA National Nominee 2026.
+        En la sección <a href="/#wsa-nominacion">Nominados a los World Summit Awards 2026</a>
+        de la página principal, con el logotipo oficial.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <h2>Por qué deberías seguir este proyecto</h2>
+    <h2>Por qué vale la pena seguir este proyecto</h2>
     <p>
-      Si viajas a Salento, usas la guía o eres aliado local, esta nominación es señal de que el ecosistema digital del pueblo
-      se está construyendo con estándares internacionales. El reconocimiento WSA apoya la idea de que el turismo del Quindío
-      puede combinar tradición, comunidad y tecnología de punta — sin vender datos, sin comisiones ocultas y con información verificada.
+      Si viajas a Salento, usas la guía o tienes un negocio aliado, esta nominación confirma
+      que el ecosistema digital del pueblo se construye con estándares internacionales:
+      sin vender datos, sin comisiones ocultas y con información verificada.
     </p>
     <p>
-      Seguir, compartir y usar Salento a la Mano también alimenta las métricas de impacto que el jurado valora:
-      uso real, alcance multi-idioma, trabajo con aliados y beneficio medible para la comunidad.
+      Usar y compartir Salento a la Mano también suma: el jurado valora el uso real,
+      el alcance en varios idiomas y el beneficio concreto para la comunidad.
     </p>
   </section>
 

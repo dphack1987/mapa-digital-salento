@@ -2335,21 +2335,26 @@ function App() {
 
         <LazyMount minHeight={380}>
         <section className="salento-photo-strip" aria-label={t('photos.aria', 'Paisajes de Salento')}>
-          <div className="photo-strip-intro"><p className="eyebrow">{t('photos.eyebrow', 'Postales del territorio')}</p><h2>{t('photos.title', 'Salento se\n<i>camina despacio.</i>')}</h2></div>
+          <div className="photo-strip-intro">
+            <p className="eyebrow">{t('photos.eyebrow', 'Postales del territorio')}</p>
+            <h2>{t('photos.title', 'Salento se\n<i>camina despacio.</i>')}</h2>
+            <div className="photo-strip-aside">
+              <p className="photo-strip-lead">{t('photos.lead', 'Esto no es una galería: es un día real en Salento. La niebla de las seis, el café antes de abrir el mapa, la plaza que suena a mediodía y el oro cayendo sobre los tejados. Desliza y recórrelo como si estuvieras aquí.')}</p>
+              <small className="photo-strip-hint">{t('photos.hint', 'Desliza para recorrer')} →</small>
+            </div>
+          </div>
           <Suspense fallback={<LoadingFallback />}>
             <PhotoGallery
-              label="Paisajes de Salento"
+              label="Un día en Salento"
               photos={[
-                { src: '/imagenes-salento/destinos-75.webp', alt: 'Valle de Cocora y paisaje de Salento' },
-                { src: '/imagenes-salento/colombia-palms.webp', alt: 'Palmas de cera del Eje Cafetero' },
-                { src: '/imagenes-salento/valle-cocora-palmas-2.webp', alt: 'Palmas gigantes en el Valle de Cocora' },
-                { src: '/imagenes-salento/1326163759.webp', alt: 'Vista panorámica de Salento' },
-                { src: '/imagenes-salento/631026720.webp', alt: 'Calle colorida del centro de Salento' },
-                { src: '/imagenes-salento/631032744.webp', alt: 'Iglesia y Plaza de Bolívar' },
-                { src: '/imagenes-salento/1326163558.webp', alt: 'Tejados tradicionales de Salento' },
-                { src: '/imagenes-salento/653410779.webp', alt: 'Palmas de cera del Quindío' },
-                { src: '/imagenes-salento/pueblo.webp', alt: 'El pueblo de Salento' },
-                { src: '/imagenes-salento/calle.webp', alt: 'Calle empedrada del casco histórico' },
+                { src: '/imagenes-salento/colombia-palms.webp', alt: 'El valle despierta', time: '5:48 a.m.', note: 'Niebla entre palmas de cera' },
+                { src: '/imagenes-salento/valle-cocora-palmas-2.webp', alt: 'Camino a Cocora', time: '6:30 a.m.', note: 'Frío de montaña y primer café' },
+                { src: '/imagenes-salento/631032744.webp', alt: 'La plaza suena', time: '9:10 a.m.', note: 'Iglesia, mercado y saludos' },
+                { src: '/imagenes-salento/calle.webp', alt: 'Calle Real, a la sombra', time: '12:00 m.', note: 'Balcones llenos de color' },
+                { src: '/imagenes-salento/destinos-75.webp', alt: 'El valle en todo su esplendor', time: '2:40 p.m.', note: 'Palmas que tocan el cielo' },
+                { src: '/imagenes-salento/631026720.webp', alt: 'La tarde se alarga', time: '4:15 p.m.', note: 'Café recién tostado' },
+                { src: '/imagenes-salento/1326163558.webp', alt: 'El oro sobre los tejados', time: '5:50 p.m.', note: 'Atardecer desde el alto' },
+                { src: '/imagenes-salento/pueblo.webp', alt: 'Salento enciende sus luces', time: '7:00 p.m.', note: 'Fogata, historia y guitarra' },
               ]}
             />
           </Suspense>
