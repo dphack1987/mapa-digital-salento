@@ -46,7 +46,16 @@ import {
   ChevronRight,
   Volume2,
   VolumeX,
-  BarChart3
+  BarChart3,
+  Plane,
+  Bus,
+  Car,
+  Palmtree,
+  Church,
+  Sun,
+  Users,
+  CloudRain,
+  PartyPopper
 } from 'lucide-react'
 import { Category, Language, Place, MapMarker, Hotel as HotelType, LanguageConst, Currency } from './types'
 import dataService from './services/dataService'
@@ -2187,12 +2196,9 @@ function App() {
               </figure>
             </header>
             <div className="home-guide-intro-copy">
-            <p>
-              El gran reclamo de Salento es el <strong>Valle de Cocora</strong>, a pocos minutos en jeep: un paisaje de selva de niebla atravesado por el río Quindío y flanqueado por las <strong>palmas de cera</strong>, el árbol nacional de Colombia, que superan los 60 metros de altura. En el pueblo, el ritmo lo marcan los <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">jeeps Willys</a> que parten desde la plaza, los fogones con trucha arcoíris, las fincas cafeteras familiares y una agenda viva de experiencias: coffee tours, cabalgatas, senderismo, cascadas, artesanía y gastronomía de raíz. Además de la ruta clásica al valle, muchos visitantes combinan el mirador del Alto de la Cruz al atardecer, una mañana de siembra y cata en finca, y una tarde lenta por la Calle Real, donde las tiendas de artesanía conviven con heladerías de sabores locales y cafés de especialidad. El clima de altura suaviza las jornadas: mañanas frescas, tardes templadas y noches ideales para cenar con vistas al valle.
-            </p>
-            <p>
-              Esta página reúne lo esencial —cómo llegar, qué hacer y cuándo ir— con enlaces directos a nuestras <a href="/paginas-pautantes/calle-real-de-salento/">páginas de pautantes</a> y a las <a href="/landing/valle-de-cocora-guia/">guías extendidas</a> del sitio para que armes un itinerario claro, real y sin vueltas. También encontrarás referencias a <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">fincas de coffee tour verificadas</a>, <a href="/paginas-pautantes/valle-de-cocora-sendero-de-entrada-libre/">senderos con entrada libre</a> al Valle de Cocora y opciones de hospedaje y gastronomía con contacto directo por WhatsApp, sin comisiones de intermediarios. La idea es simple: que llegues con expectativas realistas, vuelvas con historias propias y apoyes a los negocios locales que hacen de Salento un destino con identidad. Si es tu primera visita, empieza por las secciones de transporte y actividades; si ya conoces el pueblo, usa los enlaces a categorías y landings para descubrir rincones menos transitados y planes de temporada baja, y consulta nuestra <a href="/landing/turismo-salento/">guía completa de turismo en Salento</a>.
-            </p>
+              <p>
+                Cocora, el café y el ritmo del pueblo en una sola guía: cómo llegar, qué hacer y cuándo ir — con enlaces directos a operadores locales verificados y WhatsApp sin intermediarios.
+              </p>
             </div>
             <nav className="home-guide-nav" aria-label="Secciones de la guía de Salento">
               <a href="#como-llegar"><span>01</span> Cómo llegar</a>
@@ -2201,115 +2207,117 @@ function App() {
             </nav>
 
             <section className="home-guide-chapter" aria-labelledby="como-llegar">
-            <h2 id="como-llegar">Cómo llegar a Salento</h2>
-            <p>
-              Salento no tiene aeropuerto comercial propio: la puerta aérea más cercana es el aeropuerto El Edén, en Armenia, y desde allí se llega por carretera en unos 45 a 60 minutos. También se llega por carretera desde los demás puertos aéreos del Eje Cafetero o desde grandes ciudades. Abajo, las rutas más usadas por viajeros y locales, con el aeropuerto El Edén como primera opción.
-            </p>
-
-            <h3>Desde el aeropuerto El Edén (Armenia)</h3>
-            <p>
-              El aeropuerto El Edén (AXM), en Armenia, es la puerta aérea más cercana a Salento: unos 45 a 60 minutos por carretera. La opción más directa es el traslado privado en taxi desde el aeropuerto hasta Salento, con un costo aproximado de $180.000; también puedes tomar transporte hacia el terminal de Armenia y continuar en bus intermunicipal, que dura entre 30 y 45 minutos. Consulta antes de salir el estado de vías en nuestras <a href="/vias-salento-libres-acceso.html">actualizaciones de carreteras</a>.
-            </p>
-
-            <h3>Desde Armenia en bus o transporte local</h3>
-            <p>
-              Desde el terminal de Armenia el trayecto dura entre 30 y 45 minutos según el tráfico de fin de semana. Hay buses y combis frecuentes durante el día; el último regreso conviene confirmarlo en terminal porque varía en temporada alta. Si viajas con maleta grande, reserva espacio con anticipación o considera un traslado privado. Enlace útil: <a href="/landing/hotel-barato-salento/">hoteles y hospedaje económico en Salento</a>.
-            </p>
-
-            <h3>En jeep Willys desde la plaza</h3>
-            <p>
-              Los jeeps Willys son el sistema público de movilidad hacia el Valle de Cocora, Filadelfia y veredas cercanas. Salen desde la Plaza de Bolívar cuando llenan cupo, con tarifas populares por persona. Es la forma más auténtica de moverse y también el mejor preámbulo para el día de senderismo. Puntos de referencia y horarios orientativos en <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">punto de encuentro de jeeps</a>.
-            </p>
-
-            <h3>Desde Bogotá o Medellín</h3>
-            <p>
-              La opción más práctica es volar a Armenia (AXM) o Pereira (PEI) y continuar por tierra. En bus nocturno o diurno desde Bogotá se suma el trayecto al Eje Cafetero; desde Medellín, buses y vans operan con frecuencia hacia Armenia. Una vez en el corredor cafetero, el resto del viaje es corto y escénico. Planifica alojamiento con tiempo en temporada de puentes: revisa <a href="/hoteles-abiertos-salento.html">hoteles abiertos en Salento</a>.
-            </p>
-            <figure className="home-content-figure">
-              <img src="/imagenes-salento/calle.webp" alt="Calle empedrada del centro histórico de Salento con casas de colores y balcones de guadua" loading="lazy" width="1200" height="800" />
-              <figcaption>Centro histórico de Salento: calles empedradas y arquitectura tradicional</figcaption>
-            </figure>
-            <a className="home-guide-banner" href="/servicios/transporte-salento.html" aria-label="Consulta opciones de transporte en Salento">
-              <img src="/banners/banner-servicio-transporte.webp" alt="Transporte en Salento: jeeps, buses y bicicletas con contacto directo" loading="lazy" width="1440" height="900" />
-            </a>
-
+              <h2 id="como-llegar">Cómo llegar a Salento</h2>
+              <p className="home-guide-chapter-lead">Sin aeropuerto propio: la puerta aérea es El Edén (Armenia), a 45–60 minutos. Estas son las rutas más usadas.</p>
+              <div className="home-guide-cards">
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Plane size={20} strokeWidth={1.75} /></span>
+                  <h3>El Edén (Armenia)</h3>
+                  <p>AXM, la opción más directa. Traslado privado ~$180.000 o bus desde el terminal (30–45 min).</p>
+                  <a href="/vias-salento-libres-acceso.html">Estado de vías →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Bus size={20} strokeWidth={1.75} /></span>
+                  <h3>Desde Armenia</h3>
+                  <p>Buses y combis frecuentes todo el día. Confirma el último regreso en temporada alta.</p>
+                  <a href="/landing/hotel-barato-salento/">Hoteles económicos →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Car size={20} strokeWidth={1.75} /></span>
+                  <h3>Jeep Willys</h3>
+                  <p>Salen de la Plaza de Bolívar hacia Cocora y veredas cuando llenan cupo. Tarifa popular.</p>
+                  <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">Punto de encuentro →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Plane size={20} strokeWidth={1.75} /></span>
+                  <h3>Bogotá o Medellín</h3>
+                  <p>Vuela a Armenia (AXM) o Pereira (PEI) y sigue por tierra; o bus nocturno al Eje Cafetero.</p>
+                  <a href="/hoteles-abiertos-salento.html">Hoteles abiertos →</a>
+                </article>
+              </div>
+              <a className="home-guide-banner" href="/servicios/transporte-salento.html" aria-label="Consulta opciones de transporte en Salento">
+                <img src="/banners/banner-servicio-transporte.webp" alt="Transporte en Salento: jeeps, buses y bicicletas con contacto directo" loading="lazy" width="1440" height="900" />
+              </a>
             </section>
+
             <section className="home-guide-chapter" aria-labelledby="que-hacer">
-            <h2 id="que-hacer">Qué hacer en Salento</h2>
-            <p>
-              Con dos o tres días bien distribuidos se combinan naturaleza, café, cultura y descanso. Estas son las experiencias que no deberían faltar en tu ruta, con enlaces a operadores locales verificados del directorio.
-            </p>
-
-            <h3>Valle de Cocora y las palmas de cera</h3>
-            <p>
-              El sendero clásico rodea el río Quindío, cruza puentes colgantes y asciende entre niebla hasta el bosque de los Robles. Completa la vuelta en 4 a 6 horas con ritmo pausado, calzado con agarre y agua. Lleva impermeable ligero: la lluvia corta es parte del paisaje. Opciones guiadas y de entrada libre: <a href="/paginas-pautantes/valle-de-cocora-sendero-de-entrada-libre/">Valle de Cocora por entrada libre</a> y la <a href="/landing/valle-de-cocora-guia/">guía completa del Valle de Cocora</a>.
-            </p>
-            <a className="home-guide-banner" href="/landing/valle-de-cocora-guia/" aria-label="Explora atractivos y opciones de reserva en Salento">
-              <img src="/banners/banner-reservas-atractivos.webp" alt="Reserva con anticipación miradores, reservas naturales y coffee tours en Salento" loading="lazy" width="1440" height="900" />
-            </a>
-
-            <h3>Coffee tours en fincas cafeteras</h3>
-            <p>
-              Un coffee tour de media mañana enseña siembra, cosecha, despulpado y cata, casi siempre en fincas familiares de la zona. Ideal para viajeros que quieren entender el origen del café colombiano más allá de la taza. Reserva directa con pautantes como <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">Finca Don Eduardo</a> o explora más opciones en <a href="/landing/coffee-tour-salento-precio/">la guía de coffee tours</a>.
-            </p>
-            <a className="home-guide-banner" href="/landing/coffee-tour-salento-precio/" aria-label="Descubre coffee tours de origen en Salento">
-              <img src="/banners/banner-experiencia-cafe.webp" alt="Experiencia de café de origen en fincas tradicionales de Salento" loading="lazy" width="1440" height="900" />
-            </a>
-
-            <h3>Calle Real, Plaza de Bolívar y miradores</h3>
-            <p>
-              La Calle Real concentra artesanías, heladerías de sabores locales y fachadas fotogénicas. Desde la plaza sube al <a href="/paginas-pautantes/mirador-alto-de-la-cruz/">Alto de la Cruz</a> al atardecer: es la vista clásica de tejados, valle y montañas. Recorre también la <a href="/paginas-pautantes/plaza-de-bolivar-de-salento/">Plaza de Bolívar</a> y la iglesia; la ruta a pie toma menos de una hora si no te detienes en tiendas.
-            </p>
-
-            <h3>Gastronomía local y vida nocturna</h3>
-            <p>
-              Prueba trucha arcoíris, patacones, arepas de queso, sancocho y el café de la región. Para reservar o pedir sin intermediarios, usa las fichas de <a href="/categorias/restaurantes.html">restaurantes en Salento</a> y destinos como <a href="/paginas-pautantes/restaurante-don-elias/">Al Sabor de la Leña</a> o <a href="/paginas-pautantes/fonda-boquia/">Fonda Boquia</a>. La noche es tranquila: bares con música en vivo y terrazas, sin el ruido de las grandes ciudades. Más ideas en <a href="/landing/mejor-trucha-salento/">dónde comer la mejor trucha</a>.
-            </p>
-            <figure className="home-content-figure">
-              <img src="/imagenes-salento/valle-cocora-palmas-2.webp" alt="Palmas de cera gigantes en el Valle de Cocora, árbol nacional de Colombia, entre neblina" loading="lazy" width="1200" height="800" />
-              <figcaption>Palmas de cera en el Valle de Cocora, atravesadas por senderos de niebla</figcaption>
-            </figure>
-
+              <h2 id="que-hacer">Qué hacer en Salento</h2>
+              <p className="home-guide-chapter-lead">Dos o tres días bastan para combinar naturaleza, café, cultura y descanso.</p>
+              <div className="home-guide-cards">
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Palmtree size={20} strokeWidth={1.75} /></span>
+                  <h3>Valle de Cocora</h3>
+                  <p>Sendero de 4–6 horas entre puentes y palmas de cera. Lleva calzado con agarre y impermeable ligero.</p>
+                  <a href="/landing/valle-de-cocora-guia/">Guía completa →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Coffee size={20} strokeWidth={1.75} /></span>
+                  <h3>Coffee tours</h3>
+                  <p>Siembra, cosecha y cata en fincas familiares. Reserva directa sin comisiones.</p>
+                  <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">Finca Don Eduardo →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Church size={20} strokeWidth={1.75} /></span>
+                  <h3>Pueblo y miradores</h3>
+                  <p>Calle Real, Plaza de Bolívar y el Alto de la Cruz al atardecer: menos de una hora a pie.</p>
+                  <a href="/paginas-pautantes/mirador-alto-de-la-cruz/">Alto de la Cruz →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Utensils size={20} strokeWidth={1.75} /></span>
+                  <h3>Gastronomía</h3>
+                  <p>Trucha arcoíris, patacones y café de origen. Noche tranquila con música en vivo.</p>
+                  <a href="/landing/mejor-trucha-salento/">Mejor trucha →</a>
+                </article>
+              </div>
+              <a className="home-guide-banner" href="/landing/valle-de-cocora-guia/" aria-label="Explora atractivos y opciones de reserva en Salento">
+                <img src="/banners/banner-reservas-atractivos.webp" alt="Reserva con anticipación miradores, reservas naturales y coffee tours en Salento" loading="lazy" width="1440" height="900" />
+              </a>
             </section>
+
             <section className="home-guide-chapter" aria-labelledby="mejor-epoca">
-            <h2 id="mejor-epoca">Mejores épocas para visitar Salento</h2>
-            <p>
-              Salento se puede visitar todo el año; lo que cambia es el clima, la densidad de viajeros y el estado de los senderos. Estas ventanas de tiempo ayudan a elegir según tu prioridad: fotos, festival o tranquilidad.
-            </p>
+              <h2 id="mejor-epoca">Cuándo visitar</h2>
+              <p className="home-guide-chapter-lead">Todo el año se puede; cambian el clima, la gente y los senderos.</p>
+              <div className="home-guide-cards">
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Sun size={20} strokeWidth={1.75} /></span>
+                  <h3>Dic – Mar</h3>
+                  <p>Temporada seca y mañanas despejadas. Alta temporada: reserva con anticipación.</p>
+                  <a href="/landing/hotel-barato-salento/">Guía de hoteles →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><Users size={20} strokeWidth={1.75} /></span>
+                  <h3>Jul – Ago</h3>
+                  <p>Vacaciones colombianas: ambiente de plaza, lluvias de tarde cortas, más cupos en fincas.</p>
+                  <a href="/valle-cocora-accesible-100.html">Valle accesible →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><CloudRain size={20} strokeWidth={1.75} /></span>
+                  <h3>Abr–May · Oct–Nov</h3>
+                  <p>Verde intenso, cascadas con caudal y menos filas. Lleva capas y plan B.</p>
+                  <a href="/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/">Cascadas Santa Rita →</a>
+                </article>
+                <article className="home-guide-card">
+                  <span className="home-guide-card-icon" aria-hidden="true"><PartyPopper size={20} strokeWidth={1.75} /></span>
+                  <h3>Puentes y ferias</h3>
+                  <p>El centro se satura. Perfecto para ambiente; menos para senderos en solitario.</p>
+                  <a href="/categorias/eventos.html">Agenda de eventos →</a>
+                </article>
+              </div>
+              <a className="home-guide-banner" href="/servicios/reservas-hoteles.html" aria-label="Encuentra hospedajes y reserva directamente en Salento">
+                <img src="/banners/banner-reservas.webp" alt="Reserva hoteles y hostales de Salento directamente por WhatsApp" loading="lazy" width="1440" height="900" />
+              </a>
 
-            <h3>Diciembre a marzo: temporada seca y claro de estrellas</h3>
-            <p>
-              Los meses secos suelen dar las mañanas más despejadas para el Valle de Cocora y los miradores. Es alta temporada navideña y de vacaciones colombianas: reserva alojamiento con anticipación y espera más movimiento en el centro. Buen momento para combinar trekking y fotos largas al atardecer. Opciones de hospedaje: <a href="/landing/hotel-barato-salento/">guía de hoteles</a>.
-            </p>
-
-            <h3>Julio y agosto: vacaciones y ambiente local</h3>
-            <p>
-              En julio y agosto el pueblo se llena de familias colombianas; los jeeps trabajan a full y las fincas ofrecen más cupos. Las lluvias de la tarde son habituales pero cortas. Ideal si te gusta el bullicio, los grupos de coffee tour completos y la vida de plaza al anochecer. Consulta el estado de los atractivos en <a href="/valle-cocora-accesible-100.html">Valle de Cocora accesible</a>.
-            </p>
-
-            <h3>Temporada de lluvias: verde intenso y menos gente</h3>
-            <p>
-              Abril–mayo y octubre–noviembre traen más precipitación. El paisaje se vuelve más verde, las cascadas ganan caudal y hay menos filas en los senderos. Lleva funda impermeable para el celular, capas técnicas y un plan B de museo, cafés o <a href="/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/">Cascadas de Santa Rita</a> cuando el aguacero es fuerte.
-            </p>
-
-            <h3>Puentes, Semana Santa y ferias</h3>
-            <p>
-              En Semana Santa, puentes largos y ferias de artesanía el centro se satura; perfecto si buscas ambiente y eventos, menos ideal si quieres senderos en solitario. Revisa la <a href="/categorias/eventos.html">agenda de eventos</a> y llega temprano a la plaza para jeeps y estacionamiento. Para escapadas cortas de fin de semana, usa el plan de <a href="/landing/que-hacer-salento-fin-de-semana/">qué hacer en un fin de semana en Salento</a>.
-            </p>
-            <a className="home-guide-banner" href="/servicios/reservas-hoteles.html" aria-label="Encuentra hospedajes y reserva directamente en Salento">
-              <img src="/banners/banner-reservas.webp" alt="Reserva hoteles y hostales de Salento directamente por WhatsApp" loading="lazy" width="1440" height="900" />
-            </a>
-            <figure className="home-content-figure">
-              <img src="/imagenes-salento/iglesia.webp" alt="Iglesia de Nuestra Señora del Carmen y plaza principal de Salento bajo cielo despejado" loading="lazy" width="1200" height="800" />
-              <figcaption>Iglesia y plaza de Salento, punto de partida de la mayoría de rutas</figcaption>
-            </figure>
-
-            <div className="home-content-cta">
-              <h3>¿Listo para armar tu ruta?</h3>
-              <p>
-                Explora el <a href="/mapa-interactivo-salento.html">mapa interactivo</a>, filtra por categoría en el directorio de esta misma página o visita directamente las fichas de pautantes con WhatsApp de contacto. Si buscas profundidad, empieza por nuestras guías: <a href="/landing/valle-de-cocora-guia/">Valle de Cocora</a>, <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">preguntas frecuentes</a> y <a href="/seguridad-salento-emergencias.html">seguridad y emergencias</a>.
-              </p>
-            </div>
+              <div className="home-content-cta">
+                <p className="home-content-cta-eyebrow" aria-hidden="true">Siguiente paso</p>
+                <h3>¿Listo para armar tu ruta?</h3>
+                <p>
+                  Abre el <a href="/mapa-interactivo-salento.html">mapa interactivo</a> o visita las fichas de pautantes con WhatsApp directo. Para profundizar: <a href="/landing/valle-de-cocora-guia/">Valle de Cocora</a> y <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">preguntas frecuentes</a>.
+                </p>
+                <div className="home-content-cta-actions">
+                  <a className="home-content-cta-btn primary" href="/mapa-interactivo-salento.html">Abrir el mapa <ArrowRight size={16} /></a>
+                  <a className="home-content-cta-btn" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">Preguntas frecuentes</a>
+                </div>
+              </div>
             </section>
           </div>
         </section>
