@@ -59,3 +59,6 @@ portafolio-repo/
 # Reportes de Lighthouse locales
 lh-report*.json
 lighthouse-report.json
+
+# Generado en cada build (prebuild), no versionar
+public/data/safety-data.json
