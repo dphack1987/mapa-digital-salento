@@ -1206,8 +1206,8 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['itinerario', 'plan de viaje', 'plan de 3 días', 'plan de 2 días', 'plan de dias', 'cuántos días', 'cuantos dias', 'días en salento', 'ruta de varios días', 'cómo organizar', 'organizar viaje', 'qué visitar primero'],
     category: 'turismo',
     answer: {
-      es: 'Un plan clásico de 3 días en Salento: Día 1, llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía. Día 2, Valle de Cocora con guía (sale 8am) o Cascadas de Santa Rita si prefieres bosque. Día 3, coffee tour por la mañana, tarde libre para museos y vuelves a Armenia o sigues a Filandia. Si tienes más días, suma Filandia, Montenegro o el Parque Nacional del Café. ¿Cuántos días tienes?',
-      en: 'A classic 3-day plan in Salento: Day 1, arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía. Day 2, Valle de Cocora with a guide (leaves 8am) or Santa Rita Waterfalls if you prefer forest. Day 3, coffee tour in the morning, free afternoon for museums, then back to Armenia or continue to Filandia. With more days, add Filandia, Montenegro or the Coffee National Park. How many days do you have?'
+      es: 'Depende de tus días. Con 2 días: día 1 llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía; día 2, Valle de Cocora con guía (sale 8am) y por la tarde coffee tour. Con 3 días suma las Cascadas de Santa Rita o Filandia. Con más días, Montenegro y el Parque Nacional del Café. ¿Cuántos días tienes?',
+      en: 'Depends on your days. With 2 days: day 1 arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía; day 2, Valle de Cocora with a guide (leaves 8am) and a coffee tour in the afternoon. With 3 days add Santa Rita Waterfalls or Filandia. With more, Montenegro and the Coffee National Park. How many days do you have?'
     },
     followUp: ['¿Qué hacer el día 1?', '¿Cocora o Santa Rita?', '¿Hotel para 3 noches?']
   },

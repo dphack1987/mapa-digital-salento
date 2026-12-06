@@ -15,6 +15,24 @@ const WEAK_NAME_WORDS = new Set([
   'centro', 'norte', 'sur', 'oriente', 'occidente'
 ])
 
+// Palabras interrogativas/de intención: nunca identifican un lugar por nombre.
+// Sin esto, "dónde comprar artesanías" matcheaba "Restaurante Donde Laurita".
+const GENERIC_QUERY_TOKENS = new Set([
+  'donde', 'dónde', 'cuando', 'cuándo', 'como', 'cómo', 'porque', 'porqué',
+  'cuanto', 'cuánta', 'cuantos', 'cuántos', 'cuantas', 'cuántas', 'cuesta',
+  'cuestan', 'precio', 'precios', 'costo', 'costos', 'tarifa', 'valor',
+  'comprar', 'compro', 'venden', 'vender', 'hay', 'tienen', 'tiene',
+  'recomendado', 'recomiendas', 'mejor', 'mejores', 'alguno', 'alguna',
+  'algo', 'gratis', 'entrada', 'entrar', 'visitar', 'conocer', 'quiero',
+  'necesito', 'busco', 'buscando', 'ayuda', 'favor', 'porfa', 'porfavor',
+  'puedo', 'puedes', 'sabes', 'sabes', 'digame', 'dime', 'cuentame',
+  'what', 'where', 'when', 'how', 'much', 'many', 'cost', 'price', 'buy',
+  'wo', 'wann', 'wie', 'viel', 'preis', 'kaufen',
+  'ou', 'quand', 'combien', 'prix', 'acheter',
+  'onde', 'quando', 'quanto', 'preco', 'comprar',
+  'dove', 'quando', 'quanto', 'prezzo', 'comprare'
+])
+
 type NameIndexEntry = { place: Place; strong: string[]; weak: string[] }
 
 function significantTokens(name: string): { strong: string[]; weak: string[] } {
@@ -51,7 +69,9 @@ function buildIndex(places: Place[]): { entries: NameIndexEntry[]; tokenCounts: 
 export function matchPlaceByQuery(query: string, places: Place[]): Place | null {
   const q = ` ${normalizeText(query)} `
   if (!q.trim() || !places?.length) return null
-  const queryTokens = new Set(q.trim().split(' ').filter(Boolean))
+  const queryTokens = new Set(
+    q.trim().split(' ').filter(token => token && !GENERIC_QUERY_TOKENS.has(token))
+  )
   const { entries, tokenCounts } = buildIndex(places)
 
   let best: { place: Place; score: number; matched: number } | null = null
