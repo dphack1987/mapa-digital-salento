@@ -1,0 +1,22 @@
+# Salento a la Mano — Guía Turística de Salento, Quindío
+
+Guía turística digital de Salento (Quindío, Colombia): directorio de lugares, mapa interactivo, pedidos por WhatsApp y el asistente de IA Don Chucho. Candidato Nacional de los World Summit Awards 2026.
+
+## Sitio principal
+
+- [Inicio y directorio](https://www.salentoalamano.com/): buscador de restaurantes, alojamientos, coffee tours, atractivos y servicios en Salento.
+- [Mapa interactivo de Salento](https://www.salentoalamano.com/mapa-interactivo-salento.html): mapa con lugares verificados, rutas y filtros por categoría.
+- [Don Chucho — asistente turístico IA](https://www.salentoalamano.com/don-chucho-asistente.html): asistente local que responde sobre lugares, precios y cómo llegar en Salento.
+- [Realidad Aumentada en Salento](https://www.salentoalamano.com/servicios/realidad-aumentada.html): experiencias de realidad aumentada en puntos turísticos.
+
+## Información práctica
+
+- [Cómo llegar a Salento](https://www.salentoalamano.com/como-llegar-a-salento.html): transporte desde Armenia, El Edén y Bogotá/Medellín.
+- [Hoteles y hostales abiertos](https://www.salentoalamano.com/hoteles-hostales-abiertos-salento.html): oferta de alojamiento verificada.
+- [Agenda de eventos](https://www.salentoalamano.com/agenda-eventos-salento.html): eventos, mercados y actividades en Salento.
+- [Preguntas frecuentes](https://www.salentoalamano.com/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html): información oficial para turistas.
+
+## Datos estructurados
+
+- [Manifiesto ARD](https://www.salentoalamano.com/.well-known/ard.json): catálogo Agentic Resource Discovery del sitio.
+- [Datos de lugares](https://www.salentoalamano.com/data/places.json): catálogo JSON de 102 lugares verificados con contacto, precios y horarios.
