@@ -747,7 +747,9 @@ const IDENTITY = [
 const HELP = [
   'مساعدة', '助けて', '도와줘', 'ช่วยด้วย', 'giup', 'bantuan',
   'ayuda', 'help', 'hilfe', 'aide', 'ajuda', 'aiuto', 'necesito ayuda',
-  'i need help', 'informacion', 'info'
+  'i need help', 'informacion', 'info',
+  'no entiendo', 'no entiendo nada', 'no capto', 'estoy perdido',
+  'estoy perdida', 'no comprendo'
 ]
 
 const COMPLIMENTS = [

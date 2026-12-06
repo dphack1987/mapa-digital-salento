@@ -20,10 +20,11 @@ export interface KnowledgeItem {
   answer: {
     es: string
     en: string
-    de: string
-    fr: string
-    pt: string
-    it: string
+    // Opcionales: pickAnswer cae a `en` y luego a `es` si faltan.
+    de?: string
+    fr?: string
+    pt?: string
+    it?: string
     zh?: string  // chino simplificado opcional
     // Locales adicionales (opcionales): si no hay traducción se hace fallback a `es`
     ja?: string
@@ -170,7 +171,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Con limón?', '¿Fría o caliente?', '¿Con queso?']
   },
   {
-    keywords: ['breva', 'brevas arequipe', 'postre tradicional'],
+    keywords: ['breva', 'brevas arequipe', 'postre tradicional', 'arequipe', 'dulce de leche'],
     category: 'gastronomia',
     answer: {
       es: 'Las brevas con arequipe son postre de abuela. Brevas cocidas en almíbar de panela con arequipe cremoso. Contraste perfecto entre dulce y cremoso. En restaurantes tradicionales las preparan como antes.',
@@ -248,7 +249,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cómo se reconstruyó?', '¿Qué quedó dañado?', '¿Hoy está seguro?']
   },
   {
-    keywords: ['bahareque', 'arquitectura', 'casa tradicional', 'balcones', 'fachadas'],
+    keywords: ['bahareque', 'arquitectura', 'casa tradicional', 'balcones', 'fachadas', 'iglesia', 'catedral', 'iglesia del carmen', 'templo'],
     category: 'historia',
     answer: {
       es: 'La arquitectura bahareque es el alma de Salento. Casas con estructura de guadua y barro, tejados de palma, balcones de madera con flores. Cada casa es una obra de arte. La Calle Real es museo viviente.',
@@ -340,7 +341,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cómo llegar?', '¿Qué hacer?', '¿Dónde dormir?']
   },
   {
-    keywords: ['canopy', 'tirolesa', 'rapel', 'aventura extrema', 'adrenalina'],
+    keywords: ['canopy', 'tirolesa', 'rapel', 'aventura extrema', 'adrenalina', 'barranquismo', 'canyoning', 'cañón', 'cañon', 'garganta'],
     category: 'experiencias',
     answer: {
       es: '¡Para adrenalina tenemos de todo! Canopy sobre el bosque de niebla, rappel en cascadas naturales, tirolesas con vista al Valle de Cocora. Los operadores certificados garantizan seguridad.',
@@ -444,7 +445,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Mercado navideño?', '¿Qué comer en Navidad?', '¿Horarios del 24 y 25?']
   },
   {
-    keywords: ['fiestas', 'celebración', 'feria', 'evento cultural', 'evento', 'eventos'],
+    keywords: ['fiestas', 'celebración', 'feria', 'evento cultural', 'evento', 'eventos', 'semana santa', 'puente', 'festivo', 'festivos'],
     category: 'festivales',
     answer: {
       es: 'El Quindío tiene eventos todo el año. Festival del Café (junio), Yipao (octubre), Fiestas de Armenia (octubre), fiestas patronales municipales. Cada pueblo celebra sus tradiciones con música y gastronomía.',
@@ -457,7 +458,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Próximo evento?', '¿En qué pueblo?', '¿Qué incluyen?']
   },
   {
-    keywords: ['qué llevar', 'equipaje', 'ropa', 'mochila', 'preparar', 'llevo', 'llevar', 'qué llevo', 'maleta', 'maletas'],
+    keywords: ['qué llevar', 'equipaje', 'ropa', 'mochila', 'preparar', 'llevo', 'llevar', 'qué llevo', 'maleta', 'maletas', 'agua', 'botella de agua', 'botella', 'hielo', 'agua potable', 'comprar agua'],
     category: 'consejos',
     answer: {
       es: 'Para Salento lleva: ropa ligera en capas (18-24°C), zapatos de senderismo impermeables, protector solar, repelente, cámara, cargador portátil, chaqueta impermeable y botella reutilizable. Gorra para el sol.',
@@ -503,7 +504,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Temporada baja?', '¿Precio mejor?', '¿Lloverá?']
   },
   {
-    keywords: ['conectividad', 'wifi', 'señal', 'internet', 'celular'],
+    keywords: ['conectividad', 'wifi', 'señal', 'internet', 'celular', 'sim', 'chip', 'operador', 'claro', 'tigo', 'movistar', 'datos moviles', 'datos móviles'],
     category: 'consejos',
     answer: {
       es: 'Armenia y pueblos principales tienen buena cobertura 4G. Las fincas rurales pueden tener señal limitada (¡perfecto para desconectar!). WiFi gratuito en hoteles y restaurantes. Descarga mapas offline antes de ir.',
@@ -557,7 +558,7 @@ const knowledgeBase: KnowledgeItem[] = [
     relatedPlaces: [14]
   },
   {
-    keywords: ['cascadas santa rita', 'santa rita salento', 'cascada santa rita', 'santa rita'],
+    keywords: ['cascadas santa rita', 'santa rita salento', 'cascada santa rita', 'santa rita', 'cascada', 'cascadas', 'waterfall', 'waterfalls', 'caída de agua', 'caidas de agua'],
     category: 'turismo',
     answer: {
       es: 'Las Cascadas Santa Rita son una joyita en Boquía. 4.8 km de caminata por bosque, montes, valle, antigua vía de tren, túnel y puente colgante. Entrada $5.000 COP. Hay segunda cascada por cavernas y zonas de camping.',
@@ -599,7 +600,7 @@ const knowledgeBase: KnowledgeItem[] = [
     relatedPlaces: [22]
   },
   {
-    keywords: ['moto aventura 110', 'aventura 110', 'moto aventura'],
+    keywords: ['moto aventura 110', 'aventura 110', 'moto aventura', 'moto', 'motos', 'alquiler moto', 'alquiler de moto', 'scooter', 'motocicleta', 'alquilar moto', 'renta de moto'],
     category: 'experiencias',
     answer: {
       es: 'Moto Aventura 110 es una pista de minimotocross en Salento: los recorridos son únicamente dentro de la pista, en minimotos de 110 cc. Cada moto lleva 1 persona (casco, protecciones y póliza incluidos). ¿Tiempos, tarifas o cómo reservar?',
@@ -613,7 +614,7 @@ const knowledgeBase: KnowledgeItem[] = [
     relatedPlaces: [19]
   },
   {
-    keywords: ['cabalgatas cocora magic', 'cocora magic', 'cabalgatas salento', 'cabalgatas', 'caballo'],
+    keywords: ['cabalgatas cocora magic', 'cocora magic', 'cabalgatas salento', 'cabalgatas', 'cabalgata', 'caballo', 'a caballo'],
     category: 'turismo',
     answer: {
       es: 'Cabalgatas Cocora Magic es opción para vivir el Valle de Cocora de forma distinta. Experiencia, paisaje y propuesta tradicional. Incluye recorrido con caballos entrenados. ¿Horario o recomendado para familias?',
@@ -641,7 +642,7 @@ const knowledgeBase: KnowledgeItem[] = [
     relatedPlaces: [21]
   },
   {
-    keywords: ['cocora', 'valle', 'palmas', 'caballo', 'senderismo', 'hike'],
+    keywords: ['cocora', 'valle', 'palmas', 'caballo', 'senderismo', 'hike', 'entrada', 'precio de entrada', 'cuánto cuesta entrar', 'cuanto cuesta entrar', 'tarifa de entrada', 'entrada al valle'],
     category: 'turismo',
     answer: {
       es: '¡El Valle de Cocora es pura magia! Ve con Guías del Cocora - conocen cada sendero. Pueden conseguir Willys o caballos. Sal temprano (8am), lleva agua. La caminata es de 3-4 horas de pura belleza con palmas de cera de hasta 60 metros.',
@@ -668,7 +669,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cómo llegar?', '¿Mejor hora?', '¿Difícil el acceso?']
   },
   {
-    keywords: ['transporte', 'bus', 'willys', 'jeep', 'jeeps', 'taxi', 'armenia', 'muevo', 'movilidad', 'por el pueblo', 'desplazarme'],
+    keywords: ['transporte', 'bus', 'willys', 'jeep', 'jeeps', 'taxi', 'armenia', 'muevo', 'movilidad', 'por el pueblo', 'desplazarme', 'bicicleta', 'alquiler bicicleta', 'bike', 'ciclismo', 'montar en bici'],
     category: 'transporte',
     answer: {
       es: 'Para moverte: buses al terminal de Armenia (45 min). Para el Valle de Cocora, los Willys salen del parque cada 30 min. Taxis y mototaxis en el centro para algo más rápido. ¿Para dónde vas?',
@@ -681,7 +682,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿A dónde vas?', '¿Cuántas personas?', '¿Presupuesto?']
   },
   {
-    keywords: ['emergencia', 'help', 'ayuda', 'médico', 'policía', 'cruz roja', 'enfermo', 'enfermedad', 'me siento mal', 'doctor', 'hospital', 'hospitales', 'clínica'],
+    keywords: ['emergencia', 'help', 'ayuda', 'médico', 'policía', 'cruz roja', 'enfermo', 'enfermedad', 'me siento mal', 'doctor', 'hospital', 'hospitales', 'clínica', 'farmacia', 'droga', 'urgencias', 'sala de emergencias', 'medicamentos'],
     category: 'emergencias',
     answer: {
       es: 'Emergencias: marca 123 (Policía, Bomberos, Ambulancia). Cruz Roja: 132. Hospital más cercano en Armenia (39 km). Farmacias en el centro para cosas menores. ¿Qué tipo de emergencia?',
@@ -694,7 +695,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Tipo de emergencia?', '¿Dirección específica?']
   },
   {
-    keywords: ['dinero', 'cambio', 'atm', 'banco', 'efectivo', 'cajero', 'cajeros', 'sacar dinero', 'retiro', 'plata'],
+    keywords: ['dinero', 'cambio', 'atm', 'banco', 'efectivo', 'cajero', 'cajeros', 'sacar dinero', 'retiro', 'plata', 'dólar', 'dolar', 'euro', 'euros', 'trm', 'divisa', 'divisas', 'pesos colombianos', 'tarjeta internacional'],
     category: 'general',
     answer: {
       es: 'Hay cajeros en el centro pero a veces se quedan sin efectivo. Trae suficiente dinero. Algunos hoteles como Camino Nacional pueden hacer cambio de divisas. ¿Necesitas cambio específico?',
@@ -721,7 +722,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Qué época visitás?', '¿Para el valle?']
   },
   {
-    keywords: ['foto', 'selfie', 'instagram', 'postales'],
+    keywords: ['foto', 'fotos', 'selfie', 'instagram', 'postales', 'dónde tomar fotos', 'lugares para fotos'],
     category: 'turismo',
     answer: {
       es: '¡Para fotos, Salento es un estudio natural! Valle de Cocora con palmas gigantes, calles coloridas, Alto de la Cruz al atardecer. Ve temprano o tarde para evitar multitudes y tener mejor luz.',
@@ -875,7 +876,7 @@ const knowledgeBase: KnowledgeItem[] = [
   // CÓMO LLEGAR / UBICACIÓN
   // ═══════════════════════════════════════════════════════════
   {
-    keywords: ['cómo llego', 'como llego', 'llego a salento', 'llegar a salento', 'ubicación', 'dónde queda', 'donde queda', 'lejos de bogotá', 'distancia', 'kilómetros', 'cuánto está'],
+    keywords: ['cómo llego', 'como llego', 'llego a salento', 'llegar a salento', 'ubicación', 'dónde queda', 'donde queda', 'lejos de bogotá', 'distancia', 'kilómetros', 'cuánto está', 'pereira', 'aeropuerto', 'aeropuerto matecaña', 'matecaña', 'desde pereira'],
     category: 'transporte',
     answer: {
       es: 'Salento queda en las montañas del Quindío, a 1.895 metros de altura. Desde Armenia son 45 minutos por carretera pavimentada (buses cada hora desde el terminal), desde Pereira una hora y media, y desde Bogotá unas 9-10 horas por la vía al Llano o en avión hasta Armenia/Pereira. ¡El camino ya es parte de la aventura con esas vistas de montaña!',
@@ -892,7 +893,7 @@ const knowledgeBase: KnowledgeItem[] = [
   // QUÉ HACER / VISITAR
   // ═══════════════════════════════════════════════════════════
   {
-    keywords: ['qué hacer', 'que hacer', 'qué puedo hacer', 'que puedo hacer', 'visitar', 'actividades', 'planes', 'cosas que hacer', 'qué recomiendas', 'recomiendas hacer'],
+    keywords: ['qué hacer', 'que hacer', 'qué puedo hacer', 'que puedo hacer', 'visitar', 'actividades', 'planes', 'cosas que hacer', 'qué recomiendas', 'recomiendas hacer', 'me recomiendas', 'recomiéndame', 'recomienda', 'sugerencias', 'sugerencia', 'qué me sugieres'],
     category: 'turismo',
     answer: {
       es: 'En Salento no te aburres ni un segundo: cabalgatas entre palmas de cera en el Valle de Cocora, caminatas a las Cascadas de Santa Rita, tours cafeteros por las fincas, miradores con vistas de postal como el Alto de la Cruz, canopy y rafting para los aventureros, y el pueblo lleno de cafés, arte y sonrisas. ¿Tienes 1 día o una semana? ¡Te armo el plan perfecto!',
@@ -1071,7 +1072,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cuál es el mejor?', '¿Incluye cata?', '¿Hay en inglés?']
   },
   {
-    keywords: ['artesanias', 'artesania', 'comprar artesanias', 'donde comprar artesanias', 'souvenir', 'souvenirs', 'recuerdos', 'recuerdo', 'guadua', 'mochilas', 'cesteria', 'tejidos'],
+    keywords: ['artesanias', 'artesania', 'comprar artesanias', 'donde comprar artesanias', 'souvenir', 'souvenirs', 'recuerdos', 'recuerdo', 'guadua', 'mochilas', 'cesteria', 'tejidos', 'mercado', 'dónde comprar', 'donde comprar', 'tiendas', 'comprar', 'market', 'shopping'],
     category: 'artesanias',
     answer: {
       es: 'Las artesanías de Salento son memoria viva: mochilas, tejidos en lana, cestería en guadua, tallas en madera, café y chocolate local. La Calle Real y la Plaza de Bolívar concentran talleres y tiendas; también hay ferias artesanales algunos fines de semana. Lleva efectivo y compra directo al artesano. ¿Busca algo en especial?',
@@ -1200,6 +1201,42 @@ const knowledgeBase: KnowledgeItem[] = [
       it: 'Salento è un paese tranquillo e sicuro per i turisti, anche di sera in centro. Come ovunque, usa buon senso: non mostrare oggetti di valore, cammina su strade illuminate e usa taxi affidabili per i tragitti lunghi. Nella Valle di Cocora non restare dopo il tramonto senza guida. Hai una preoccupazione specifica?'
     },
     followUp: ['¿Taxi de confianza?', '¿Es seguro el valle?', '¿Número de policía?']
+  },
+  {
+    keywords: ['itinerario', 'plan de viaje', 'plan de 3 días', 'plan de 2 días', 'plan de dias', 'cuántos días', 'cuantos dias', 'días en salento', 'ruta de varios días', 'cómo organizar', 'organizar viaje', 'qué visitar primero'],
+    category: 'turismo',
+    answer: {
+      es: 'Un plan clásico de 3 días en Salento: Día 1, llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía. Día 2, Valle de Cocora con guía (sale 8am) o Cascadas de Santa Rita si prefieres bosque. Día 3, coffee tour por la mañana, tarde libre para museos y vuelves a Armenia o sigues a Filandia. Si tienes más días, suma Filandia, Montenegro o el Parque Nacional del Café. ¿Cuántos días tienes?',
+      en: 'A classic 3-day plan in Salento: Day 1, arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía. Day 2, Valle de Cocora with a guide (leaves 8am) or Santa Rita Waterfalls if you prefer forest. Day 3, coffee tour in the morning, free afternoon for museums, then back to Armenia or continue to Filandia. With more days, add Filandia, Montenegro or the Coffee National Park. How many days do you have?'
+    },
+    followUp: ['¿Qué hacer el día 1?', '¿Cocora o Santa Rita?', '¿Hotel para 3 noches?']
+  },
+  {
+    keywords: ['hoy', 'mañana', 'esta noche', 'fin de semana', 'qué hacer hoy', 'que hacer hoy', 'evento hoy', 'agenda', 'programación', 'cartelera', 'plan para hoy', 'algo que hacer hoy'],
+    category: 'festivales',
+    answer: {
+      es: 'Para ver qué pasa hoy, mañana o el fin de semana en Salento, revisa la agenda de eventos en salentoalamano.com/agenda-eventos-salento.html — ahí están las ferias, conciertos y actividades del día con fechas y horarios. Si me dices qué día es, te sugiero un plan según el clima y los eventos. ¿Qué día tienes?',
+      en: 'To see what is on today, tomorrow or this weekend in Salento, check the events agenda at salentoalamano.com/agenda-eventos-salento.html — fairs, concerts and daily activities with dates and times. Tell me which day you have and I will suggest a plan based on weather and events. Which day do you have?'
+    },
+    followUp: ['¿Clima para hoy?', '¿Plan de un día?', '¿Eventos gratis?']
+  },
+  {
+    keywords: ['agua', 'botella de agua', 'agua potable', 'hielo', 'hielera', 'comprar agua', 'tomar agua', 'beber agua', 'dónde comprar agua'],
+    category: 'consejos',
+    answer: {
+      es: 'El agua en Salento es potable y segura, pero en el pueblo y las veredas conviene llevar botella propia o comprarla en tiendas y restaurantes (muy barata). Si vas al Valle de Cocora o senderos, lleva al menos 1-2 litros por persona — en el valle no hay tiendas. El hielo para bebidas se consigue en las tiendas del centro. ¿Vas a hacer caminata?',
+      en: 'Tap water in Salento is safe to drink, but in town and rural areas it is best to bring your own bottle or buy it at shops and restaurants (very cheap). If you go to Cocora Valley or trails, carry at least 1-2 liters per person — there are no shops in the valley. Ice for drinks is available at downtown shops. Going hiking?'
+    },
+    followUp: ['¿Lleva agua a Cocora?', '¿Dónde comprar?', '¿Qué más necesito?']
+  },
+  {
+    keywords: ['bicicleta', 'alquiler bicicleta', 'bike', 'ciclismo', 'montar en bici', 'renta de bicicleta', 'bicicletas salento'],
+    category: 'transporte',
+    answer: {
+      es: 'En Salento puedes alquilar bicicletas en varios puntos del centro y fincas — pregunta en tu hotel o en la oficina de turismo (Plaza de Bolívar). Es ideal para el casco histórico y la vía a Boquía, que es plana y tranquila. Para el Valle de Cocora la bicicleta no es práctica por la pendiente: ahí mejor Willys o cabalgata. ¿Quieres recorrer el pueblo en bici?',
+      en: 'In Salento you can rent bicycles at several spots downtown and at farms — ask at your hotel or the tourist office (Plaza de Bolívar). It is ideal for the historic center and the flat, quiet road to Boquía. For Cocora Valley a bike is not practical due to the slope: there a Willys or horseback ride is better. Want to explore the town by bike?'
+    },
+    followUp: ['¿Precio por día?', '¿Ruta recomendada?', '¿Cocora en bici?']
   }
 ]
 

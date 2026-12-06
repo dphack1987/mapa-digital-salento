@@ -94,7 +94,12 @@ function extractContextualAnswer(item: KnowledgeItem, query: string, language: L
     selected = pick([/min|hora|dura|duration|hours|duree|duracao|durata/i])
   }
 
-  if (selected.length === 0) selected = sentences.slice(0, 2)
+  if (selected.length === 0) {
+    // Follow-up genérico ("más", "y qué más", "otro"): continuar la respuesta
+    // con las oraciones restantes en vez de repetir las primeras.
+    const rest = sentences.slice(2)
+    selected = rest.length > 0 ? rest.slice(0, 2) : sentences.slice(0, 2)
+  }
   return selected.slice(0, 2).join(' ').trim()
 }
 

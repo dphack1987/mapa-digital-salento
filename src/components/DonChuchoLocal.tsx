@@ -196,58 +196,11 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
   }, [conversationHistory, speechOn, language, speak])
 
   function decorateDonChuchoReply(text: string, baseReply: string): string {
-    const query = text.toLowerCase()
-    const reply = baseReply.trim()
-    if (!reply) return reply
-
-    const naturalOpeners = ['Pues mira,', 'Ay, hermano,', 'Mira nomás,', 'Eso sí te lo digo,', 'Con toda sinceridad,', 'Pues sí,', 'Aja, y aquí va la verdad,']
-    const closers = ['¿Te armo la ruta del día?', '¿Quieres que te diga qué te conviene más?', 'Si quieres, te lo dejo más sencillo.', '¿Te ayudo a elegir entre varias opciones?']
-    const localizedOpeners: Record<Language, string[]> = {
-      es: naturalOpeners,
-      en: ['Of course,', 'Here in Salento,', 'Let me help you with that,'],
-      fr: ['Bien sûr,', 'À Salento,', 'Je peux vous aider,'],
-      de: ['Gern,', 'Hier in Salento,', 'Ich helfe dir gern,'],
-      pt: ['Claro,', 'Aqui em Salento,', 'Posso te ajudar,'],
-      it: ['Certo,', 'A Salento,', 'Posso aiutarti,'],
-      zh: ['当然可以，', '在萨伦托，', '我来为你介绍，'],
-      ja: ['はい、', 'サレントでは、', 'お手伝いします、'],
-      ko: ['물론이죠,', '살렌토에서는,', '도와드릴게요,'],
-      th: ['ได้เลยครับ,', 'ที่ซาเลนโต,', 'ผมช่วยได้ครับ,'],
-      vi: ['Tất nhiên,', 'Ở Salento,', 'Tôi có thể giúp bạn,'],
-      id: ['Tentu,', 'Di Salento,', 'Saya bisa membantu,'],
-      ms: ['Sudah tentu,', 'Di Salento,', 'Saya boleh membantu,'],
-      'en-gb': ['Of course,', 'Here in Salento,', 'Let me help you with that,'],
-      ar: ['بالطبع،', 'هنا في سالينتو،', 'يمكنني مساعدتك،']
-    }
-    const localizedClosers: Record<Language, string[]> = {
-      es: closers,
-      en: ['Would you like help planning your day?', 'Would you like a few options?', 'Can I help with anything else?'],
-      fr: ['Souhaitez-vous préparer votre journée ?', 'Voulez-vous quelques options ?', 'Puis-je vous aider autrement ?'],
-      de: ['Möchtest du deinen Tag planen?', 'Möchtest du ein paar Optionen?', 'Kann ich dir noch weiterhelfen?'],
-      pt: ['Quer planejar seu dia?', 'Quer ver algumas opções?', 'Posso ajudar em mais alguma coisa?'],
-      it: ['Vuoi organizzare la tua giornata?', 'Vuoi vedere alcune opzioni?', 'Posso aiutarti con altro?'],
-      zh: ['需要我帮你规划一天吗？', '想看看几个选择吗？', '还需要了解其他信息吗？'],
-      ja: ['一日のプランをお手伝いしましょうか？', 'いくつか選択肢を見てみますか？', '他に何かお手伝いしましょうか？'],
-      ko: ['하루 일정을 도와드릴까요?', '몇 가지 옵션을 볼까요?', '더 도와드릴 게 있을까요?'],
-      th: ['ให้ผมช่วยวางแผนวันของคุณไหม?', 'อยากดูตัวเลือกสักสองสามอย่างไหม?', 'มีอะไรให้ช่วยเพิ่มไหม?'],
-      vi: ['Bạn có muốn tôi giúp lên kế hoạch cho ngày của bạn không?', 'Bạn có muốn xem vài lựa chọn không?', 'Tôi có thể giúp gì thêm không?'],
-      id: ['Ingin saya bantu merencanakan hari Anda?', 'Ingin melihat beberapa pilihan?', 'Ada lagi yang bisa saya bantu?'],
-      ms: ['Mahu saya bantu merancang hari anda?', 'Mahu lihat beberapa pilihan?', 'Ada lagi yang boleh saya bantu?'],
-      'en-gb': ['Would you like help planning your day?', 'Would you like a few options?', 'Can I help with anything else?'],
-      ar: ['هل تريد مساعدة في تخطيط يومك؟', 'هل تريد رؤية بعض الخيارات؟', 'هل أساعدك في شيء آخر؟']
-    }
-    const openers = localizedOpeners[language]
-    const localizedCloserOptions = localizedClosers[language]
-    const opener = openers[Math.floor(Math.random() * openers.length)]
-    const closer = localizedCloserOptions[Math.floor(Math.random() * localizedCloserOptions.length)]
-    const recomendacion = query.includes('recomi') || query.includes('suger') || query.includes('conviene')
-    const plan = query.includes('plan') || query.includes('qué hacer') || query.includes('ruta')
-    const busquedaLugar = /hotel|restaurante|mirador|cascada|finca|cabalgata|moto|boquía|salento/.test(query)
-
-    if (recomendacion) return `${opener} ${reply} ${closer}`
-    if (plan) return `${opener} ${reply} ${closer}`
-    if (busquedaLugar) return `${opener} ${reply} ${closer}`
-    return `${reply} ${closer}`
+    // Las respuestas de la KB ya vienen redactadas con voz de Don Chucho.
+    // Antes se anteponía un opener aleatorio y se agregaba un closer aleatorio
+    // a casi todas las respuestas → se percibía repetitivo y robótico.
+    // Ahora la respuesta se muestra tal cual: más fluida y natural.
+    return baseReply.trim()
   }
 
   function buildNaturalSuggestions(text: string, isDefensive: boolean): string[] {
