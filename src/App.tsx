@@ -1230,6 +1230,27 @@ function App() {
     document.getElementById('root')?.classList.toggle('is-notfound', notFound)
   }, [isChristmas, notFound])
 
+  useEffect(() => {
+    const eyebrow = document.getElementById('hero-eyebrow')
+    if (eyebrow) eyebrow.textContent = isChristmas
+      ? `✦ ${t('christmas.eyebrow', 'Temporada navideña')} · Salento, Quindío ✦`
+      : t('hero.eyebrow', 'Guía digital · Salento, Quindío')
+    const h1 = document.getElementById('home-hero-title')
+    if (h1) {
+      const raw = t('hero.title', 'Turismo en Salento\nen un solo lugar.')
+      const [line1, line2] = raw.split('\n')
+      h1.replaceChildren(line1)
+      if (line2) {
+        h1.appendChild(document.createElement('br'))
+        const em = document.createElement('em')
+        em.textContent = line2
+        h1.appendChild(em)
+      }
+    }
+    const lead = document.getElementById('hero-lead')
+    if (lead) lead.textContent = t('hero.lead', 'Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.')
+  }, [language, isChristmas, currency])
+
   const topSlot = document.getElementById('top-slot')
   const heroSlot = document.getElementById('hero-app')
 
@@ -1436,16 +1457,6 @@ function App() {
         </section>
         </>, topSlot)}
         {!notFound && heroSlot && createPortal(<>
-            <p className="eyebrow">{isChristmas ? `✦ ${t('christmas.eyebrow', 'Temporada navideña')} · Salento, Quindío ✦` : t('hero.eyebrow', 'Guía digital · Salento, Quindío')}</p>
-            <h1 id="home-hero-title">
-              {(() => {
-                const raw = t('hero.title', 'Turismo en Salento\nen un solo lugar.')
-                const [line1, line2] = raw.split('\n')
-                return <>{line1}{line2 ? <><br /><em dangerouslySetInnerHTML={{ __html: line2 }} /></> : null}</>
-              })()}
-            </h1>
-            <p className="home-hero-lead">{t('hero.lead', 'Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.')}</p>
-
             <Suspense fallback={null}>
               <SocialProofTicker />
             </Suspense>
