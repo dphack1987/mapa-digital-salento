@@ -120,9 +120,24 @@ export default defineConfig({
               priority: 5,
             },
             {
+              name: 'don-chucho-data',
+              test: (id: string) =>
+                id.includes('/services/donChuchoKnowledge'),
+              priority: 6,
+            },
+            {
               name: 'don-chucho',
               test: (id: string) =>
-                id.includes('/services/') && id.includes('donChucho'),
+                id.includes('/services/') &&
+                id.includes('donChucho') &&
+                !id.includes('donChuchoKnowledge'),
+              priority: 5,
+            },
+            {
+              name: 'partner-seo',
+              test: (id: string) =>
+                id.includes('/services/') &&
+                /defensiveSEOG|localBacklinks|allyRegistration|seoLandingService|backlinkStrategy/.test(id),
               priority: 5,
             },
             {
@@ -130,7 +145,7 @@ export default defineConfig({
               test: (id: string) =>
                 id.includes('/services/') &&
                 /seo|backlink|ally|schema/i.test(id),
-              priority: 5,
+              priority: 4,
             },
             {
               name: 'app-services',

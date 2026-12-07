@@ -181,10 +181,6 @@ import horsebackRidingService from './services/horsebackRidingService'
 import reviewsService from './services/reviewsService'
 import analyticsService from './services/analyticsService'
 import supportService from './services/supportService'
-import seoLandingService from './services/seoLandingService'
-import defensiveSEOGService from './services/defensiveSEOG.service'
-import localBacklinksService from './services/localBacklinks.service'
-import allyRegistrationService from './services/allyRegistration.service'
 import notificationsService from './services/notifications.service'
 import ga4Service from './services/ga4Service'
 import { getVisitorAttribution } from './services/visitorAttribution'
@@ -406,11 +402,29 @@ function initializeAllServicesSafely() {
   try { reviewsService.generateSampleReviews() } catch (e: any) { console.warn('[init] reviewsService:', e?.message || e) }
   try { analyticsService.initialize() } catch (e: any) { console.warn('[init] analyticsService:', e?.message || e) }
   try { supportService.initialize() } catch (e: any) { console.warn('[init] supportService:', e?.message || e) }
-  try { seoLandingService.initialize() } catch (e: any) { console.warn('[init] seoLandingService:', e?.message || e) }
-  try { defensiveSEOGService.initialize() } catch (e: any) { console.warn('[init] defensiveSEOGService:', e?.message || e) }
-  try { localBacklinksService.initialize() } catch (e: any) { console.warn('[init] localBacklinksService:', e?.message || e) }
+  const initPartnerSeo = () => {
+    void Promise.all([
+      import('./services/seoLandingService').then(m => m.default.initialize()),
+      import('./services/defensiveSEOG.service').then(m => m.default.initialize()),
+      import('./services/localBacklinks.service').then(m => m.default.initialize()),
+      import('./services/allyRegistration.service').then(m => m.default.initialize()),
+    ]).catch((e: any) => console.warn('[init] partner-seo services:', e?.message || e))
+  }
+  let partnerSeoScheduled = false
+  const schedulePartnerSeo = () => {
+    if (partnerSeoScheduled) return
+    partnerSeoScheduled = true
+    const events = ['pointerdown', 'keydown', 'touchstart', 'scroll']
+    const onInteract = () => {
+      events.forEach(e => window.removeEventListener(e, onInteract))
+      initPartnerSeo()
+    }
+    events.forEach(e => window.addEventListener(e, onInteract, { once: true, passive: true }))
+    setTimeout(initPartnerSeo, 20000)
+  }
+  if (document.readyState === 'complete') schedulePartnerSeo()
+  else window.addEventListener('load', schedulePartnerSeo, { once: true })
   try { internationalSEOService.initialize() } catch (e: any) { console.warn('[init] internationalSEOService:', e?.message || e) }
-  try { allyRegistrationService.initialize() } catch (e: any) { console.warn('[init] allyRegistrationService:', e?.message || e) }
   try { notificationsService.initialize() } catch (e: any) { console.warn('[init] notificationsService:', e?.message || e) }
   try { ga4Service.initialize() } catch (e: any) { console.warn('[init] ga4Service:', e?.message || e) }
   try {
