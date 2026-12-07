@@ -1,6 +1,9 @@
 import { ArrowRight, Clock3, MapPin, MessageCircle, Star, Utensils, ShoppingBag, Coffee } from 'lucide-react'
 import type { Place } from '../types'
 import { placeCtaLabel } from '../utils/placeCta'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type FeaturedHomeMenusProps = {
   places: Place[]
@@ -51,10 +54,10 @@ export default function FeaturedHomeMenus({ places }: FeaturedHomeMenusProps) {
       <div className="home-featured-menus-inner">
         <header className="home-featured-menus-header">
           <div>
-            <h2 id="home-featured-menus-title">Restaurantes con carta</h2>
+            <h2 id="home-featured-menus-title">{tr('menus.title', 'Restaurantes con carta')}</h2>
           </div>
           <a className="outline-button home-featured-menus-all" href="/categorias/restaurantes.html">
-            Ver todos <ArrowRight size={16} />
+            {tr('menus.viewAll', 'Ver todos')} <ArrowRight size={16} />
           </a>
         </header>
 
@@ -90,7 +93,7 @@ export default function FeaturedHomeMenus({ places }: FeaturedHomeMenusProps) {
 
                   {hasMenu && (
                     <div className="home-featured-menu-card-list">
-                      <h4><Utensils size={14} aria-hidden="true" /> Menú destacado</h4>
+                      <h4><Utensils size={14} aria-hidden="true" /> {tr('menus.featured', 'Menú destacado')}</h4>
                       <ul>
                         {menuItems.map((item, idx) => (
                           <li key={idx}>

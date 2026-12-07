@@ -15,6 +15,9 @@ import {
   MapPin
 } from 'lucide-react'
 import supportService from '../services/supportService'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface SupportCenterProps {
   onClose: () => void
@@ -313,7 +316,7 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
               </div>
 
               <div className="quick-actions">
-                <h4>Acciones Rápidas</h4>
+                <h4>{tr('support.quickActions', 'Acciones Rápidas')}</h4>
                 <div className="quick-actions-grid">
                   {quickActions.map((action) => (
                     <button
@@ -413,7 +416,7 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
                         type="text"
                         value={ticketForm.location}
                         onChange={(e) => setTicketForm({...ticketForm, location: e.target.value})}
-                        placeholder="Ej: Hotel Camino Nacional, Plaza Principal"
+                        placeholder={tr('support.locationPh', 'Ej: Hotel Camino Nacional, Plaza Principal')}
                       />
                     </div>
                   </div>

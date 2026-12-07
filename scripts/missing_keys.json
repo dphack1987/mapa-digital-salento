@@ -27,12 +27,56 @@
   "fb": null,
   "file": "src\\App.tsx"
  },
+ "aria.support": {
+  "fb": "Centro de Soporte",
+  "file": "src\\App.tsx"
+ },
+ "aria.shareQR": {
+  "fb": "Compartir QR",
+  "file": "src\\App.tsx"
+ },
+ "btn.delivery": {
+  "fb": "Pedir domicilio",
+  "file": "src\\App.tsx"
+ },
+ "aria.home": {
+  "fb": "Volver al inicio",
+  "file": "src\\App.tsx"
+ },
+ "aria.menu": {
+  "fb": "Abrir menú",
+  "file": "src\\App.tsx"
+ },
  "nav.coffeePremium": {
   "fb": "Café premium",
   "file": "src\\App.tsx"
  },
+ "nav.willys": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "nav.ruralTransport": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "nav.motoRental": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "nav.cocora": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "nav.see": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
  "nav.guide": {
   "fb": "Guía de viaje",
+  "file": "src\\App.tsx"
+ },
+ "nav.book": {
+  "fb": null,
   "file": "src\\App.tsx"
  },
  "intl.aria": {
@@ -83,20 +127,32 @@
   "fb": "Reintentar",
   "file": "src\\App.tsx"
  },
- "map.open": {
-  "fb": "Abrir mapa de Salento",
+ "nearby": {
+  "fb": null,
   "file": "src\\App.tsx"
  },
- "map.discover": {
-  "fb": "Para descubrir",
-  "file": "src\\App.tsx"
- },
- "map.visualAria": {
-  "fb": "Mapa interactivo de Salento con lugares destacados",
+ "directory.places": {
+  "fb": "lugares para descubrir",
   "file": "src\\App.tsx"
  },
  "orders.find": {
   "fb": "Buscar un servicio",
+  "file": "src\\App.tsx"
+ },
+ "trust.t1s": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "trust.t2s": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "trust.t3s": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "trust.t4s": {
+  "fb": null,
   "file": "src\\App.tsx"
  },
  "orders.aria": {
@@ -125,6 +181,26 @@
  },
  "orders.domiciliosDesc": {
   "fb": "Cabecera y alrededores",
+  "file": "src\\App.tsx"
+ },
+ "map": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "map.open": {
+  "fb": "Abrir mapa de Salento",
+  "file": "src\\App.tsx"
+ },
+ "map.discover": {
+  "fb": "Para descubrir",
+  "file": "src\\App.tsx"
+ },
+ "map.visualAria": {
+  "fb": "Mapa interactivo de Salento con lugares destacados",
+  "file": "src\\App.tsx"
+ },
+ "today": {
+  "fb": "Hoy en Salento",
   "file": "src\\App.tsx"
  },
  "hoy.impactDashboard": {
@@ -167,10 +243,6 @@
   "fb": "Seguridad",
   "file": "src\\App.tsx"
  },
- "directory.places": {
-  "fb": "lugares para descubrir",
-  "file": "src\\App.tsx"
- },
  "principles.mapTitle": {
   "fb": "Mapa ligero",
   "file": "src\\App.tsx"
@@ -208,7 +280,7 @@
   "file": "src\\App.tsx"
  },
  "offline.place1Title": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "offline.place1Desc": {
@@ -320,15 +392,15 @@
   "file": "src\\App.tsx"
  },
  "conservation.title": {
-  "fb": "Cada visita ayuda a proteger\n<i>el Valle de Cocora y nuestros monumentos.</i>",
+  "fb": "Cada visita ayuda a proteger\n<i>el Valle del Cocora y nuestros monumentos.</i>",
   "file": "src\\App.tsx"
  },
  "conservation.desc": {
-  "fb": "Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle de Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.",
+  "fb": "Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle del Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.",
   "file": "src\\App.tsx"
  },
  "conservation.cocora": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "conservation.cocoraDesc": {
@@ -379,8 +451,24 @@
   "fb": "Privacidad y datos",
   "file": "src\\App.tsx"
  },
+ "aria.scrollTop": {
+  "fb": "Subir arriba",
+  "file": "src\\App.tsx"
+ },
+ "aria.scrollBottom": {
+  "fb": "Bajar abajo",
+  "file": "src\\App.tsx"
+ },
  "offline.banner": {
   "fb": "Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal",
+  "file": "src\\App.tsx"
+ },
+ "detail.verifiedFile": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "detail.knowPlace": {
+  "fb": null,
   "file": "src\\App.tsx"
  },
  "donChucho.sugSafeRoute": {
@@ -443,8 +531,20 @@
   "fb": "Activar voz",
   "file": "src\\components\\DonChuchoLocal.tsx"
  },
+ "gallery.prev": {
+  "fb": "Foto anterior",
+  "file": "src\\components\\PhotoGallery.tsx"
+ },
+ "gallery.next": {
+  "fb": "Foto siguiente",
+  "file": "src\\components\\PhotoGallery.tsx"
+ },
  "gallery.showAll": {
   "fb": "Ver todas las fotos",
+  "file": "src\\components\\PhotoGallery.tsx"
+ },
+ "gallery.close": {
+  "fb": "Cerrar visor",
   "file": "src\\components\\PhotoGallery.tsx"
  }
 }

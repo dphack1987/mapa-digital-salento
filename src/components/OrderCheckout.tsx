@@ -3,6 +3,9 @@ import { X, MessageSquare, CreditCard, Banknote, Smartphone, Hotel as HotelIcon,
 import type { MenuItem } from './InteractiveMenu'
 import type { Currency, Hotel } from '../types'
 import currencyService from '../services/currencyService'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type PaymentMethod = 'efectivo' | 'nequi' | 'daviplata'
 type DeliveryType = 'hotel' | 'address'
@@ -121,46 +124,46 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
       <div className="checkout-modal" onClick={(e) => e.stopPropagation()}>
         <div className="checkout-header">
           <div>
-            <p className="checkout-eyebrow">{items.length} {items.length === 1 ? 'plato' : 'platos'} · {totalDisplay}</p>
-            <h2 className="checkout-title">Tu pedido</h2>
+            <p className="checkout-eyebrow">{items.length} {items.length === 1 ? tr('checkout.dish1', 'plato') : tr('checkout.dishN', 'platos')} · {totalDisplay}</p>
+            <h2 className="checkout-title">{tr('checkout.title', 'Tu pedido')}</h2>
           </div>
-          <button className="checkout-close" onClick={onClose} aria-label="Cerrar">
+          <button className="checkout-close" onClick={onClose} aria-label={tr('checkout.close', 'Cerrar')}>
             <X size={20} />
           </button>
         </div>
 
         <div className="checkout-body">
           <div className="checkout-section">
-            <h3 className="checkout-section-title">Tus datos</h3>
+            <h3 className="checkout-section-title">{tr('checkout.yourData', 'Tus datos')}</h3>
 
             <label className="checkout-field">
-              <span>Nombre completo</span>
+              <span>{tr('checkout.name', 'Nombre completo')}</span>
               <input
                 type="text"
                 value={buyerName}
                 onChange={(e) => setBuyerName(e.target.value)}
-                placeholder="Ej: Juan Pérez"
+                placeholder={tr('checkout.namePh', 'Ej: Juan Pérez')}
                 autoComplete="name"
               />
             </label>
 
             <label className="checkout-field">
-              <span>Teléfono</span>
+              <span>{tr('checkout.phone', 'Teléfono')}</span>
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="Ej: 300 123 4567"
+                placeholder={tr('checkout.phonePh', 'Ej: 300 123 4567')}
                 autoComplete="tel"
               />
             </label>
           </div>
 
           <div className="checkout-section">
-            <h3 className="checkout-section-title">¿Dónde te lo llevamos?</h3>
+            <h3 className="checkout-section-title">{tr('checkout.delivery', '¿Dónde te lo llevamos?')}</h3>
 
             {hotels.length > 0 && (
-              <div className="checkout-delivery-toggle" role="tablist" aria-label="Tipo de entrega">
+              <div className="checkout-delivery-toggle" role="tablist" aria-label={tr('checkout.deliveryType', 'Tipo de entrega')}>
                 <button
                   type="button"
                   role="tab"
@@ -169,7 +172,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
                   onClick={() => setDeliveryType('hotel')}
                 >
                   <HotelIcon size={16} />
-                  <span>A mi hotel</span>
+                  <span>{tr('checkout.toHotel', 'A mi hotel')}</span>
                 </button>
                 <button
                   type="button"
@@ -179,7 +182,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
                   onClick={() => setDeliveryType('address')}
                 >
                   <MapPin size={16} />
-                  <span>Otra dirección</span>
+                  <span>{tr('checkout.otherAddress', 'Otra dirección')}</span>
                 </button>
               </div>
             )}
@@ -187,32 +190,32 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
             {deliveryType === 'hotel' && hotels.length > 0 ? (
               <>
                 <label className="checkout-field">
-                  <span>Hotel o hospedaje</span>
+                  <span>{tr('checkout.hotel', 'Hotel o hospedaje')}</span>
                   <select value={hotelId} onChange={(e) => setHotelId(e.target.value)}>
-                    <option value="" disabled>Selecciona tu hospedaje</option>
+                    <option value="" disabled>{tr('checkout.selectHotel', 'Selecciona tu hospedaje')}</option>
                     {hotels.map((hotel) => (
                       <option key={hotel.id} value={hotel.id}>{hotel.name}</option>
                     ))}
                   </select>
                 </label>
                 <label className="checkout-field">
-                  <span>Habitación (opcional)</span>
+                  <span>{tr('checkout.room', 'Habitación (opcional)')}</span>
                   <input
                     type="text"
                     value={room}
                     onChange={(e) => setRoom(e.target.value)}
-                    placeholder="Ej: 204 — si no, entregamos en recepción"
+                    placeholder={tr('checkout.roomPh', 'Ej: 204 — si no, entregamos en recepción')}
                   />
                 </label>
-                <p className="checkout-hotel-note">🏨 El restaurante confirma contigo la entrega directo a tu habitación. Pago al recibir.</p>
+                <p className="checkout-hotel-note">{tr('checkout.hotelNote', '🏨 El restaurante confirma contigo la entrega directo a tu habitación. Pago al recibir.')}</p>
               </>
             ) : (
               <label className="checkout-field">
-                <span>Dirección de entrega</span>
+                <span>{tr('checkout.address', 'Dirección de entrega')}</span>
                 <textarea
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Ej: Boquía, vereda cerca al puente"
+                  placeholder={tr('checkout.addressPh', 'Ej: Boquía, vereda cerca al puente')}
                   rows={2}
                 />
               </label>
@@ -220,7 +223,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
           </div>
 
           <div className="checkout-section">
-            <h3 className="checkout-section-title">Método de pago</h3>
+            <h3 className="checkout-section-title">{tr('checkout.payment', 'Método de pago')}</h3>
             <div className="checkout-payments">
               {PAYMENT_OPTIONS.map((opt) => {
                 const Icon = opt.icon
@@ -233,7 +236,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
                     style={{ '--pay-color': opt.color } as React.CSSProperties}
                   >
                     <Icon size={18} />
-                    <span>{opt.label}</span>
+                    <span>{opt.id === 'efectivo' ? tr('checkout.cash', 'Efectivo') : opt.label}</span>
                   </button>
                 )
               })}
@@ -241,7 +244,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
           </div>
 
           <div className="checkout-section">
-            <h3 className="checkout-section-title">Resumen del pedido</h3>
+            <h3 className="checkout-section-title">{tr('checkout.summary', 'Resumen del pedido')}</h3>
             <div className="checkout-summary">
               {items.map((item) => (
                 <div key={item.id} className="checkout-summary-item">
@@ -251,7 +254,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
                 </div>
               ))}
               <div className="checkout-summary-total">
-                <span>Total</span>
+                <span>{tr('checkout.total', 'Total')}</span>
                 <span>{totalDisplay}</span>
               </div>
             </div>
@@ -259,11 +262,11 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
 
           <div className="checkout-section">
             <label className="checkout-field">
-              <span>Notas generales (opcional)</span>
+              <span>{tr('checkout.notes', 'Notas generales (opcional)')}</span>
               <textarea
                 value={generalNotes}
                 onChange={(e) => setGeneralNotes(e.target.value)}
-                placeholder="Ej: Sin picante, llegada rápida..."
+                placeholder={tr('checkout.notesPh', 'Ej: Sin picante, llegada rápida...')}
                 rows={2}
               />
             </label>
@@ -278,10 +281,10 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
             disabled={!isValid || sending}
           >
             <MessageSquare size={16} />
-            <span>{sending ? 'Abriendo WhatsApp...' : 'Enviar pedido por WhatsApp'}</span>
+            <span>{sending ? tr('checkout.sending', 'Abriendo WhatsApp...') : tr('checkout.send', 'Enviar pedido por WhatsApp')}</span>
           </button>
           {!isValid && (
-            <p className="checkout-hint">Completa nombre, teléfono y dirección para continuar</p>
+            <p className="checkout-hint">{tr('checkout.hint', 'Completa nombre, teléfono y dirección para continuar')}</p>
           )}
         </div>
       </div>

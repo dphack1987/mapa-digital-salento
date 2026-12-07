@@ -1,4 +1,7 @@
 import { Utensils, MessageSquare, Truck } from 'lucide-react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type FeatureCardsProps = {
   compact?: boolean
@@ -46,7 +49,7 @@ export default function FeatureCards({ compact = false }: FeatureCardsProps) {
   }
 
   return (
-    <section className="feature-cards" aria-label="Cómo funciona">
+    <section className="feature-cards" aria-label={tr('feature.how', 'Cómo funciona')}>
       {cards.map((card, i) => {
         const Icon = card.icon
         return (

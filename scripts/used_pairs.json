@@ -151,8 +151,8 @@
   "fb": "Compartir QR",
   "file": "src\\App.tsx"
  },
- "btn.cart": {
-  "fb": "Carrito",
+ "btn.delivery": {
+  "fb": "Pedir domicilio",
   "file": "src\\App.tsx"
  },
  "aria.home": {
@@ -252,7 +252,7 @@
   "file": "src\\App.tsx"
  },
  "hero.imgAlt": {
-  "fb": "Paisaje de Salento y el Valle de Cocora, Quindío",
+  "fb": "Paisaje de Salento y el Valle del Cocora, Quindío",
   "file": "src\\App.tsx"
  },
  "christmas.eyebrow": {
@@ -300,7 +300,7 @@
   "file": "src\\App.tsx"
  },
  "hero.chipCocora": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "hero.chipEat": {
@@ -383,72 +383,32 @@
   "fb": "Reintentar",
   "file": "src\\App.tsx"
  },
- "map.eyebrow": {
-  "fb": "Orienta tu paseo",
-  "file": "src\\App.tsx"
- },
- "map": {
+ "nearby": {
   "fb": null,
   "file": "src\\App.tsx"
  },
- "map.desc": {
-  "fb": "Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.",
+ "directory.heading": {
+  "fb": "Directorio local",
   "file": "src\\App.tsx"
  },
- "map.open": {
-  "fb": "Abrir mapa de Salento",
+ "hero.clearSearch": {
+  "fb": "Limpiar búsqueda",
   "file": "src\\App.tsx"
  },
- "map.favorites": {
-  "fb": "Favoritos locales",
+ "hero.chipVerified": {
+  "fb": "Verificados",
   "file": "src\\App.tsx"
  },
- "map.discover": {
-  "fb": "Para descubrir",
+ "directory.title": {
+  "fb": "Directorio local",
   "file": "src\\App.tsx"
  },
- "map.viewMenu": {
-  "fb": "Ver menú",
+ "directory.places": {
+  "fb": "lugares para descubrir",
   "file": "src\\App.tsx"
  },
- "map.viewReserve": {
-  "fb": "Reservar ya",
-  "file": "src\\App.tsx"
- },
- "map.viewInfo": {
-  "fb": "Ver información",
-  "file": "src\\App.tsx"
- },
- "map.visualAria": {
-  "fb": "Mapa interactivo de Salento con lugares destacados",
-  "file": "src\\App.tsx"
- },
- "wsa.imgAlt": {
-  "fb": "Logotipo oficial de Candidato Nacional WSA 2026 de Salento a la Mano",
-  "file": "src\\App.tsx"
- },
- "wsa.badgeLabel": {
-  "fb": "Candidato Nacional WSA 2026 · Colombia",
-  "file": "src\\App.tsx"
- },
- "wsa.eyebrow": {
-  "fb": "Orgullo local · WSA 2026",
-  "file": "src\\App.tsx"
- },
- "wsa.title": {
-  "fb": "Candidato Nacional de los World Summit Awards 2026",
-  "file": "src\\App.tsx"
- },
- "wsa.desc": {
-  "fb": "Salento a la Mano fue seleccionado como Candidato Nacional de los WSA 2026 por su Experto Nacional y representa a Colombia en la categoría Negocios y Comercio, el certamen de innovación digital más importante del mundo.",
-  "file": "src\\App.tsx"
- },
- "wsa.note": {
-  "fb": "Tecnología hecha en el Quindío para el mundo.",
-  "file": "src\\App.tsx"
- },
- "wsa.learnMore": {
-  "fb": "Qué es el WSA y por qué importa",
+ "directory.empty": {
+  "fb": "No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.",
   "file": "src\\App.tsx"
  },
  "orders.eyebrow": {
@@ -541,6 +501,74 @@
  },
  "orders.domiciliosDesc": {
   "fb": "Cabecera y alrededores",
+  "file": "src\\App.tsx"
+ },
+ "map.eyebrow": {
+  "fb": "Orienta tu paseo",
+  "file": "src\\App.tsx"
+ },
+ "map": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "map.desc": {
+  "fb": "Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.",
+  "file": "src\\App.tsx"
+ },
+ "map.open": {
+  "fb": "Abrir mapa de Salento",
+  "file": "src\\App.tsx"
+ },
+ "map.favorites": {
+  "fb": "Favoritos locales",
+  "file": "src\\App.tsx"
+ },
+ "map.discover": {
+  "fb": "Para descubrir",
+  "file": "src\\App.tsx"
+ },
+ "map.viewMenu": {
+  "fb": "Ver menú",
+  "file": "src\\App.tsx"
+ },
+ "map.viewReserve": {
+  "fb": "Reservar ya",
+  "file": "src\\App.tsx"
+ },
+ "map.viewInfo": {
+  "fb": "Ver información",
+  "file": "src\\App.tsx"
+ },
+ "map.visualAria": {
+  "fb": "Mapa interactivo de Salento con lugares destacados",
+  "file": "src\\App.tsx"
+ },
+ "wsa.imgAlt": {
+  "fb": "Logotipo oficial de Candidato Nacional WSA 2026 de Salento a la Mano",
+  "file": "src\\App.tsx"
+ },
+ "wsa.badgeLabel": {
+  "fb": "Candidato Nacional WSA 2026 · Colombia",
+  "file": "src\\App.tsx"
+ },
+ "wsa.eyebrow": {
+  "fb": "Orgullo local · WSA 2026",
+  "file": "src\\App.tsx"
+ },
+ "wsa.title": {
+  "fb": "Candidato Nacional de los World Summit Awards 2026",
+  "file": "src\\App.tsx"
+ },
+ "wsa.desc": {
+  "fb": "Salento a la Mano fue seleccionado como Candidato Nacional de los WSA 2026 por su Experto Nacional y representa a Colombia en la categoría Negocios y Comercio, el certamen de innovación digital más importante del mundo.",
+  "file": "src\\App.tsx"
+ },
+ "wsa.note": {
+  "fb": "Tecnología hecha en el Quindío para el mundo.",
+  "file": "src\\App.tsx"
+ },
+ "wsa.learnMore": {
+  "fb": "Qué es el WSA y por qué importa",
   "file": "src\\App.tsx"
  },
  "hoy.eyebrow": {
@@ -652,7 +680,7 @@
   "file": "src\\App.tsx"
  },
  "services.horsebackDesc": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "services.horsebackCount": {
@@ -780,7 +808,7 @@
   "file": "src\\App.tsx"
  },
  "official.cocora": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "official.security": {
@@ -805,34 +833,6 @@
  },
  "hoy.viewPautante": {
   "fb": null,
-  "file": "src\\App.tsx"
- },
- "nearby": {
-  "fb": null,
-  "file": "src\\App.tsx"
- },
- "directory.heading": {
-  "fb": "Directorio local",
-  "file": "src\\App.tsx"
- },
- "hero.clearSearch": {
-  "fb": "Limpiar búsqueda",
-  "file": "src\\App.tsx"
- },
- "hero.chipVerified": {
-  "fb": "Verificados",
-  "file": "src\\App.tsx"
- },
- "directory.title": {
-  "fb": "Directorio local",
-  "file": "src\\App.tsx"
- },
- "directory.places": {
-  "fb": "lugares para descubrir",
-  "file": "src\\App.tsx"
- },
- "directory.empty": {
-  "fb": "No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.",
   "file": "src\\App.tsx"
  },
  "principles.mapTitle": {
@@ -880,7 +880,7 @@
   "file": "src\\App.tsx"
  },
  "offline.place1Title": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "offline.place1Desc": {
@@ -1052,15 +1052,15 @@
   "file": "src\\App.tsx"
  },
  "conservation.title": {
-  "fb": "Cada visita ayuda a proteger\n<i>el Valle de Cocora y nuestros monumentos.</i>",
+  "fb": "Cada visita ayuda a proteger\n<i>el Valle del Cocora y nuestros monumentos.</i>",
   "file": "src\\App.tsx"
  },
  "conservation.desc": {
-  "fb": "Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle de Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.",
+  "fb": "Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle del Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.",
   "file": "src\\App.tsx"
  },
  "conservation.cocora": {
-  "fb": "Valle de Cocora",
+  "fb": "Valle del Cocora",
   "file": "src\\App.tsx"
  },
  "conservation.cocoraDesc": {
@@ -1168,11 +1168,11 @@
   "file": "src\\components\\ChristmasBanner.tsx"
  },
  "donChucho.welcomeChristmas": {
-  "fb": "¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle de Cocora. ¿Qué plan navideño armamos?",
+  "fb": "¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle del Cocora. ¿Qué plan navideño armamos?",
   "file": "src\\components\\DonChuchoLocal.tsx"
  },
  "donChucho.welcome": {
-  "fb": "¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle de Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?",
+  "fb": "¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle del Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?",
   "file": "src\\components\\DonChuchoLocal.tsx"
  },
  "donChucho.sugSafeRoute": {

@@ -1,4 +1,7 @@
 import { ArrowRight } from 'lucide-react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type HomeBanner = {
   id: string
@@ -372,7 +375,7 @@ export default function HomeBanners() {
       <div className="home-banners-inner">
         <header className="home-banners-header">
           <div>
-            <h2 id="home-banners-title">Pautantes de Salento</h2>
+            <h2 id="home-banners-title">{tr('banners.pautantes', 'Pautantes de Salento')}</h2>
           </div>
         </header>
 

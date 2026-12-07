@@ -1,4 +1,7 @@
 import { ArrowRight } from 'lucide-react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type ServiceBanner = {
   id: string
@@ -88,7 +91,7 @@ export default function ServiceBanners() {
 // Componente para banners secundarios (para usar en otras páginas)
 export function SecondaryServiceBanners() {
   return (
-    <section className="service-banners secondary" aria-label="Más servicios">
+    <section className="service-banners secondary" aria-label={tr('services.more', 'Más servicios')}>
       <div className="service-banners-grid">
         {SECONDARY_BANNERS.map((banner) => (
           <a

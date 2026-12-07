@@ -3,6 +3,9 @@ import { Place } from '../../types'
 import { isLikelyMaleVoice, pickVoiceForLang, sanitizeSpeechText } from '../VoiceInput'
 import { landmarkForPlace, BIRD_SPOTLIGHT, HORSE_SPOTLIGHT } from '../../services/arLandmarks'
 import './ARCameraView.css'
+import translationService from '../../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface ARCameraViewProps {
   places: Place[]
@@ -434,7 +437,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
   const edges = tracked.filter((t) => t.delta != null && Math.abs(t.delta) > HALF_FOV && Math.abs(t.delta) <= 130).slice(0, 4)
 
   return (
-    <div className="arv-overlay" role="dialog" aria-label="Salento AR — realidad aumentada">
+    <div className="arv-overlay" role="dialog" aria-label={tr('arv.aria', 'Salento AR — realidad aumentada')}>
       <video
         ref={videoRef}
         className={`arv-video${camState === 'on' ? '' : 'arv-video--off'}`}
@@ -446,21 +449,21 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       {camState !== 'on' && <div className="arv-fallback" />}
 
       <header className="arv-top">
-        <button className="arv-close" onClick={onClose} aria-label="Cerrar AR">✕</button>
+        <button className="arv-close" onClick={onClose} aria-label={tr('arv.close', 'Cerrar AR')}>✕</button>
         <div className="arv-title">
           <strong>Salento AR</strong>
-          <span>{heading != null ? `rumbo ${Math.round(heading)}° ${cardinalOf(heading)}` : 'buscando brújula…'}</span>
+          <span>{heading != null ? `${tr('arv.heading', 'rumbo')} ${Math.round(heading)}° ${cardinalOf(heading)}` : tr('arv.findingCompass', 'buscando brújula…')}</span>
         </div>
         <span className={`arv-live arv-live--${camState}`}>
-          {camState === 'on' ? '● EN VIVO' : camState === 'starting' ? '…' : 'sin cámara'}
+          {camState === 'on' ? tr('arv.live', '● EN VIVO') : camState === 'starting' ? '…' : tr('arv.noCam', 'sin cámara')}
         </span>
         {camState === 'on' && (
           <button
             className={`arv-cv-toggle${cvState === 'on' ? ' arv-cv-toggle--on' : ''}`}
             onClick={toggleCV}
             disabled={cvState === 'loading'}
-            aria-label="Detectar con visión artificial"
-            title="Detectar objetos — toca para escanear un fotograma"
+            aria-label={tr('arv.cvAria', 'Detectar con visión artificial')}
+            title={tr('arv.cvTitle', 'Detectar objetos — toca para escanear un fotograma')}
           >
             {cvState === 'loading' ? '…' : '📸'}
           </button>
@@ -550,69 +553,69 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
 
       {cvState === 'error' && (
         <div className="arv-toast arv-toast--warn">
-          <p>Visión artificial no disponible — el modelo necesita conexión la primera vez</p>
+          <p>{tr('arv.cvError', 'Visión artificial no disponible — el modelo necesita conexión la primera vez')}</p>
         </div>
       )}
 
       {spotlight && (
         <div className="arv-spotlight">
           <button className="arv-spotlight-close" onClick={() => { setSpotlight(null); if ('speechSynthesis' in window) window.speechSynthesis.cancel() }}>✕</button>
-          <p className="arv-spotlight-kicker">🔍 {spotlight.species ? `${spotlight.species.common} · ${spotlight.species.scientific}` : 'Detección en vivo'}</p>
+          <p className="arv-spotlight-kicker">🔍 {spotlight.species ? `${spotlight.species.common} · ${spotlight.species.scientific}` : tr('arv.detection', 'Detección en vivo')}</p>
           <h3>{spotlight.title}</h3>
           <p>{spotlight.story}</p>
           <ul className="arv-sheet-facts">
             {spotlight.facts.map((fact) => <li key={fact}>{fact}</li>)}
           </ul>
-          <button className="arv-spotlight-listen" onClick={() => speakSpotlight(spotlight)}>🔊 Escuchar</button>
+          <button className="arv-spotlight-listen" onClick={() => speakSpotlight(spotlight)}>🔊 {tr('arv.listen', 'Escuchar')}</button>
         </div>
       )}
 
       {compassState === 'needs-permission' && (
         <div className="arv-toast">
-          <button onClick={enableCompass}>🧭 Activar brújula</button>
-          <p>iOS pedirá permiso de movimiento</p>
+          <button onClick={enableCompass}>🧭 {tr('arv.enableCompass', 'Activar brújula')}</button>
+          <p>{tr('arv.iosPermission', 'iOS pedirá permiso de movimiento')}</p>
         </div>
       )}
 
       {!userLocation && (
         <div className="arv-toast">
-          <button onClick={onRequestLocation}>📍 Usar mi ubicación</button>
+          <button onClick={onRequestLocation}>📍 {tr('arv.useLocation', 'Usar mi ubicación')}</button>
           <button className="arv-toast-secondary" onClick={() => setPreviewLoc({ ...PLAZA_BOLIVAR })}>
-            👁️ Vista previa — Plaza de Bolívar
+            👁️ {tr('arv.previewPlaza', 'Vista previa — Plaza de Bolívar')}
           </button>
-          <p>Necesitamos tu posición para orientar los lugares</p>
+          <p>{tr('arv.needLocation', 'Necesitamos tu posición para orientar los lugares')}</p>
         </div>
       )}
 
       {userLocation && showPreviewOffer && !isPreview && (
         <button className="arv-toast-secondary arv-preview-offer" onClick={() => setPreviewLoc({ ...PLAZA_BOLIVAR })}>
-          👁️ Estás a más de 6 km de Salento — activar vista previa en la Plaza
+          👁️ {tr('arv.previewOffer', 'Estás a más de 6 km de Salento — activar vista previa en la Plaza')}
         </button>
       )}
 
       {isPreview && (
         <div className="arv-toast arv-toast--preview">
-          <p>👁️ Vista previa: ubicación simulada en la Plaza de Bolívar</p>
-          <button onClick={() => setPreviewLoc(null)}>Salir de vista previa</button>
+          <p>👁️ {tr('arv.previewActive', 'Vista previa: ubicación simulada en la Plaza de Bolívar')}</p>
+          <button onClick={() => setPreviewLoc(null)}>{tr('arv.exitPreview', 'Salir de vista previa')}</button>
         </div>
       )}
 
       {compassRelative && heading != null && !selected && (
         <div className="arv-calibrate">
-          <span>🧭 Rumbo relativo — ajusta:</span>
+          <span>🧭 {tr('arv.relativeHeading', 'Rumbo relativo — ajusta:')}</span>
           <input
             type="range" min={-180} max={180} step={1}
             value={Math.round(headingOffset)}
             onChange={(e) => setHeadingOffset(Number(e.target.value))}
-            aria-label="Desfase de brújula"
+            aria-label={tr('arv.calibrate', 'Desfase de brújula')}
           />
-          <button onClick={alignToPlaza} title="Centrar la brújula en la Plaza de Bolívar">⌖ Alinear con la Plaza</button>
+          <button onClick={alignToPlaza} title={tr('arv.alignTitle', 'Centrar la brújula en la Plaza de Bolívar')}>⌖ {tr('arv.align', 'Alinear con la Plaza')}</button>
         </div>
       )}
 
       {!selected && effectiveLoc && (
-        <div className="arv-filters" role="group" aria-label="Filtrar lugares AR">
-          {([['all', 'Todos'], ['story', '✨ Historias'], ['food', '🍽️ Comer'], ['coffee', '☕ Café'], ['jeep', '🚌 Jeeps']] as const).map(([key, label]) => (
+        <div className="arv-filters" role="group" aria-label={tr('arv.filters', 'Filtrar lugares AR')}>
+          {([['all', tr('arv.fAll', 'Todos')], ['story', '✨ ' + tr('arv.fStory', 'Historias')], ['food', '🍽️ ' + tr('arv.fFood', 'Comer')], ['coffee', '☕ ' + tr('arv.fCoffee', 'Café')], ['jeep', '🚌 ' + tr('arv.fJeep', 'Jeeps')]] as const).map(([key, label]) => (
             <button
               key={key}
               className={arFilter === key ? 'arv-filter--on' : ''}
@@ -624,19 +627,19 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
 
       {camState === 'denied' && (
         <div className="arv-toast arv-toast--warn">
-          <p>Cámara bloqueada — modo brújula activo</p>
-          <button onClick={startCamera}>Reintentar cámara</button>
+          <p>{tr('arv.camBlocked', 'Cámara bloqueada — modo brújula activo')}</p>
+          <button onClick={startCamera}>{tr('arv.retryCam', 'Reintentar cámara')}</button>
         </div>
       )}
 
       {camState === 'unsupported' && (
         <div className="arv-toast arv-toast--warn">
-          <p>Este navegador no permite la cámara — modo brújula</p>
+          <p>{tr('arv.camUnsupported', 'Este navegador no permite la cámara — modo brújula')}</p>
         </div>
       )}
 
       {!selected && effectiveLoc && tracked.length > 0 && (
-        <nav className="arv-chips" aria-label="Lugares cercanos">
+        <nav className="arv-chips" aria-label={tr('arv.nearby', 'Lugares cercanos')}>
           {tracked.slice(0, 6).map(({ place, dist }) => (
             <button key={place.id} onClick={() => select(place)}>
               {place.name} · {formatDist(dist)}
@@ -703,7 +706,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
             )
           })()}
           <div className="arv-sheet-actions">
-            <button onClick={() => speak(selected)}>🔊 Escuchar</button>
+            <button onClick={() => speak(selected)}>🔊 {tr('arv.listen', 'Escuchar')}</button>
             {selected.contact?.whatsapp && (
               <a href={`https://wa.me/${selected.contact.whatsapp}`} target="_blank" rel="noreferrer">
                 WhatsApp

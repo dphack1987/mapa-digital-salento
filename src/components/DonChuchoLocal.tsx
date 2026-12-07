@@ -477,7 +477,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
                   <button key={i} className="chucho-action-btn" onClick={() => executeAction(action)}>
                     {action.type === 'whatsapp' && <><Phone size={14} /> WhatsApp</>}
                     {action.type === 'call' && <><Phone size={14} /> Llamar</>}
-                    {action.type === 'open-map' && <><MapPin size={14} /> Cómo llegar</>}
+                    {action.type === 'open-map' && <><MapPin size={14} /> {t('donChucho.directions', 'Cómo llegar')}</>}
                     {action.type === 'navigate' && <><Compass size={14} /> Navegar</>}
                     {action.type === 'share' && <><Share2 size={14} /> Compartir</>}
                     {action.type === 'save-favorite' && <><Heart size={14} /> Guardar</>}

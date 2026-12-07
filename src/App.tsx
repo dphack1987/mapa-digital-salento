@@ -162,6 +162,8 @@ function placePageHref(place: Place): string {
 }
 import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
+
+const trStatic = (key: string, fallback?: string) => translationService.translate(key, fallback)
 // donChuchoKnowledge (161 KB) se carga bajo demanda al abrir el chat.
 let _donChuchoKnowledge: any = null
 let _donChuchoKnowledgePromise: Promise<any> | null = null
@@ -1331,11 +1333,11 @@ function App() {
       <header className="mobile-header site-header">
         <div className="identity-header">
           <div className="brand-mobile">
-            <img src="/logo_salento2026.webp" alt="Salento a la Mano - Mapa turístico digital de Salento, Quindío" className="mobile-logo" width={140} height={140} />
+            <img src="/logo_salento2026.webp" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
             <div className="brand-text">
-              <h1>Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026</h1>
-              <p className="subtitle">Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.</p>
-              <p className="no-intermediaries">Información oficial actualizada 2026: Hoteles operativos, vías libres, Valle del Cocora accesible 100%, coffee tours funcionando, senderismo disponible. Turismo seguro y verificado por Salento a la Mano.</p>
+              <h1>{t('header.title', 'Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026')}</h1>
+              <p className="subtitle">{t('header.subtitle', 'Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.')}</p>
+              <p className="no-intermediaries">{t('header.noIntermediaries', 'Información oficial actualizada 2026: Hoteles operativos, vías libres, Valle del Cocora accesible 100%, coffee tours funcionando, senderismo disponible. Turismo seguro y verificado por Salento a la Mano.')}</p>
             </div>
           </div>
           <div className="location-indicator">
@@ -1370,7 +1372,7 @@ function App() {
           {/* Don Chucho movido al botón flotante */}
           <button className="icon-button mobile-menu" aria-label={t('aria.menu', 'Abrir menú')} onClick={() => setMobileNav(!mobileNav)}><Menu size={20} /></button>
           <div className="locale-tools-mobile">
-            <select aria-label="Cambiar idioma" value={language} onChange={(event) => handleLanguageChange(event.target.value as Language)}>
+            <select aria-label={t('aria.changeLanguage', 'Cambiar idioma')} value={language} onChange={(event) => handleLanguageChange(event.target.value as Language)}>
               <option value={LanguageConst.es}>ES</option>
               <option value={LanguageConst.en}>EN</option>
               <option value={LanguageConst.fr}>FR</option>
@@ -1387,12 +1389,12 @@ function App() {
               <option value={LanguageConst.ar}>العربية</option>
               <option value={LanguageConst['en-gb']}>EN-GB</option>
             </select>
-            <select aria-label="Cambiar moneda" value={currency} onChange={(event) => setCurrency(event.target.value as Currency)}><option value="COP">COP</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
+            <select aria-label={t('aria.changeCurrency', 'Cambiar moneda')} value={currency} onChange={(event) => setCurrency(event.target.value as Currency)}><option value="COP">COP</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
           </div>
         </div>
 
         {mobileNav && (
-          <nav className="mobile-nav-panel" aria-label="Navegación móvil">
+          <nav className="mobile-nav-panel" aria-label={t('aria.mobileNav', 'Navegación móvil')}>
             <button onClick={() => scrollToSection('inicio')}>{t('nav.home')}</button>
             <button onClick={() => scrollToSection('servicios')}>{t('nav.services')}</button>
             <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
@@ -1410,7 +1412,7 @@ function App() {
         )}
       </header>
 
-      <nav className="tourist-nav sticky-nav" aria-label="Navegación para turistas">
+      <nav className="tourist-nav sticky-nav" aria-label={t('aria.touristNav', 'Navegación para turistas')}>
         <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
         <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat')}</button>
         <button onClick={() => goToCategory('Atractivos Turísticos')}>{t('nav.see')}</button>
@@ -1477,12 +1479,12 @@ function App() {
             {/* Banner promocional de función AR */}
             <div className="ar-promo-banner">
               <div className="ar-promo-content">
-                <span className="ar-promo-badge">🎯 NUEVO</span>
-                <h2>Realidad Aumentada en Salento</h2>
-                <p>Apunta tu celular y descubre lugares turísticos en tiempo real con brújula inteligente</p>
+                <span className="ar-promo-badge">{t('ar.badge', '🎯 NUEVO')}</span>
+                <h2>{t('ar.title', 'Realidad Aumentada en Salento')}</h2>
+                <p>{t('ar.subtitle', 'Apunta tu celular y descubre lugares turísticos en tiempo real con brújula inteligente')}</p>
               </div>
               <a className="ar-promo-button" href="#mapa">
-                Probar AR ahora
+                {t('ar.cta', 'Probar AR ahora')}
               </a>
             </div>
 
@@ -1718,7 +1720,7 @@ function App() {
           <div className="map-actions">
             <button className="dark-button" onClick={() => window.location.assign('/mapa-interactivo-salento.html')}><span>{t('map.open', 'Abrir mapa de Salento')}</span> <ArrowRight size={17} /></button>
             <button className="ar-toggle-button" onClick={toggleARMode} aria-pressed={arMapMode}>
-              {arMapMode ? '🗺️ AR activo' : '🎯 Activar AR'}
+              {arMapMode ? t('ar.active', '🗺️ AR activo') : t('ar.activate', '🎯 Activar AR')}
             </button>
           </div>
 
@@ -1727,8 +1729,8 @@ function App() {
           <a href="/servicios/realidad-aumentada.html" className="map-section-banner">
             <img src="/banners/banner-realidad-aumentada.webp" srcSet="/banners/banner-realidad-aumentada-400.webp 400w, /banners/banner-realidad-aumentada-800.webp 800w, /banners/banner-realidad-aumentada.webp 1424w" sizes="(max-width: 900px) 92vw, 640px" alt="Realidad Aumentada" width={1424} height={752} loading="lazy" />
             <div className="map-section-banner-content">
-              <h3>🎯 Prueba la Realidad Aumentada</h3>
-              <p>Apunta tu celular y descubre lugares turísticos en tiempo real</p>
+              <h3>{t('ar.bannerTitle', '🎯 Prueba la Realidad Aumentada')}</h3>
+              <p>{t('ar.bannerDesc', 'Apunta tu celular y descubre lugares turísticos en tiempo real')}</p>
             </div>
           </a>
 
@@ -2109,11 +2111,11 @@ function App() {
               </div>
               <p className="hoy-pautantes-note">{t('hoy.pautantesNote', '✓ WhatsApp directo · Sin comisiones · Información verificada en el catálogo local')}</p>
             </div>
-            <a className="pautantes-hero-banner" href="/servicios/pedidos-domicilio.html" aria-label="Pedidos a domicilio en Salento">
-              <span className="pautantes-hero-banner-badge">Domicilios</span>
-              <span className="pautantes-hero-banner-title">Tu comida favorita, en tu hotel</span>
-              <span className="pautantes-hero-banner-sub">Entrega directa a alojamientos y puntos turísticos. Sin intermediarios.</span>
-              <span className="pautantes-hero-banner-cta">Pedir ahora →</span>
+            <a className="pautantes-hero-banner" href="/servicios/pedidos-domicilio.html" aria-label={t('delivery.bannerAria', 'Pedidos a domicilio en Salento')}>
+              <span className="pautantes-hero-banner-badge">{t('delivery.badge', 'Domicilios')}</span>
+              <span className="pautantes-hero-banner-title">{t('delivery.title', 'Tu comida favorita, en tu hotel')}</span>
+              <span className="pautantes-hero-banner-sub">{t('delivery.sub', 'Entrega directa a alojamientos y puntos turísticos. Sin intermediarios.')}</span>
+              <span className="pautantes-hero-banner-cta">{t('delivery.cta', 'Pedir ahora →')}</span>
             </a>
             <div className="hoy-pautantes-grid">
               {featuredPautantes.map((place) => {
@@ -2150,7 +2152,7 @@ function App() {
             </div>
             <div className="directory-load-more">
               <button type="button" className="load-more-button ghost" onClick={() => { setActiveCategory('Todo'); setSearch(''); setQuickFilter('pautante'); scrollToSection('pedidos') }}>
-                Ver todos los negocios verificados <ArrowRight size={16} />
+                {t('pautantes.viewAll', 'Ver todos los negocios verificados')} <ArrowRight size={16} />
               </button>
             </div>
           </div>
@@ -2160,29 +2162,29 @@ function App() {
         <section className="coffee-premium-banner" id="cafe-premium" aria-labelledby="cafe-premium-title">
           <div className="coffee-premium-inner">
             <div className="coffee-premium-copy">
-              <p className="eyebrow">Café · venta directa</p>
-              <h2 id="cafe-premium-title">Café premium de Salento, del productor a tu casa</h2>
-              <p>Catálogo y precios oficiales de las fincas cafeteras. Pedido directo por WhatsApp, sin intermediarios ni comisiones.</p>
+              <p className="eyebrow">{t('coffee.eyebrow', 'Café · venta directa')}</p>
+              <h2 id="cafe-premium-title">{t('coffee.title', 'Café premium de Salento, del productor a tu casa')}</h2>
+              <p>{t('coffee.desc', 'Catálogo y precios oficiales de las fincas cafeteras. Pedido directo por WhatsApp, sin intermediarios ni comisiones.')}</p>
             </div>
             <div className="coffee-premium-products" role="list">
               <a className="coffee-product" role="listitem" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20Caf%C3%A9%20Premium%20de%20Don%20El%C3%ADas" target="_blank" rel="noreferrer">
-                <img src="/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp" alt="Café Premium Don Elías" loading="lazy" width={64} height={64} />
-                <span className="coffee-product-info"><strong>Café Premium · Don Elías</strong><small>Molido o grano · fermentación láctica</small></span>
+                <img src="/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp" alt={t('coffee.donElias', 'Café Premium Don Elías')} loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>{t('coffee.donEliasName', 'Café Premium · Don Elías')}</strong><small>{t('coffee.donEliasDesc', 'Molido o grano · fermentación láctica')}</small></span>
                 <span className="coffee-product-price">{formatPrice(50000, currency)}</span>
               </a>
               <a className="coffee-product" role="listitem" href="https://wa.me/573134253669?text=Hola%2C%20quiero%20pedir%20café%20Salento%20250%20g%20de%20El%20Ocaso" target="_blank" rel="noreferrer">
-                <img src="/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp" alt="Café Salento 250 g El Ocaso" loading="lazy" width={64} height={64} />
-                <span className="coffee-product-info"><strong>250 g · El Ocaso</strong><small>Tostado en finca hotel</small></span>
+                <img src="/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp" alt={t('coffee.ocaso', 'Café Salento 250 g El Ocaso')} loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>{t('coffee.ocasoName', '250 g · El Ocaso')}</strong><small>{t('coffee.ocasoDesc', 'Tostado en finca hotel')}</small></span>
                 <span className="coffee-product-price">{formatPrice(28000, currency)}</span>
               </a>
               <a className="coffee-product" role="listitem" href="https://wa.me/573103764672?text=Hola%2C%20quiero%20disponibilidad%20del%20café%20de%20El%20Recuerdo" target="_blank" rel="noreferrer">
-                <img src="/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp" alt="Café de la finca El Recuerdo" loading="lazy" width={64} height={64} />
-                <span className="coffee-product-info"><strong>De la finca · El Recuerdo</strong><small>Grano o molido · solo en finca</small></span>
-                <span className="coffee-product-price">Consultar</span>
+                <img src="/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp" alt={t('coffee.recuerdo', 'Café de la finca El Recuerdo')} loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>{t('coffee.recuerdoName', 'De la finca · El Recuerdo')}</strong><small>{t('coffee.recuerdoDesc', 'Grano o molido · solo en finca')}</small></span>
+                <span className="coffee-product-price">{t('price.confirmShort', 'Consultar')}</span>
               </a>
             </div>
             <div className="coffee-premium-actions">
-              <a className="button primary" href="/landing/cafe-premium-salento/">Ver catálogo completo <ArrowRight size={15} /></a>
+              <a className="button primary" href="/landing/cafe-premium-salento/">{t('coffee.catalog', 'Ver catálogo completo')} <ArrowRight size={15} /></a>
             </div>
           </div>
         </section>
@@ -2193,137 +2195,137 @@ function App() {
           <div className="home-content-guide-inner">
             <header className="home-guide-cover">
               <div className="home-guide-cover-copy">
-                <p className="eyebrow">Guía práctica de viaje <span>· Quindío, Colombia</span></p>
-                <h2 id="guia-salento-title">Salento,<br />a tu manera.</h2>
-                <p className="home-content-lead">La guía local para descubrir Cocora, el café y la vida del pueblo. Planea tu visita con información directa y recomendaciones de la comunidad.</p>
-                <a className="home-guide-cover-link" href="#como-llegar">Planifica tu visita <span aria-hidden="true">↓</span></a>
+                <p className="eyebrow">{t('guide.eyebrow', 'Guía práctica de viaje')} <span>· Quindío, Colombia</span></p>
+                <h2 id="guia-salento-title">{t('guide.titleA', 'Salento,')}<br />{t('guide.titleB', 'a tu manera.')}</h2>
+                <p className="home-content-lead">{t('guide.lead', 'La guía local para descubrir Cocora, el café y la vida del pueblo. Planea tu visita con información directa y recomendaciones de la comunidad.')}</p>
+                <a className="home-guide-cover-link" href="#como-llegar">{t('guide.plan', 'Planifica tu visita')} <span aria-hidden="true">↓</span></a>
               </div>
               <figure className="home-guide-cover-image">
-                <img src="/imagenes-salento/colombia-palms.webp" alt="Palmas de cera y paisaje del Valle del Cocora en Salento, Quindío" loading="lazy" width="1200" height="675" />
-                <figcaption>Valle del Cocora · Quindío</figcaption>
+                <img src="/imagenes-salento/colombia-palms.webp" alt={t('guide.imgAlt', 'Palmas de cera y paisaje del Valle del Cocora en Salento, Quindío')} loading="lazy" width="1200" height="675" />
+                <figcaption>{t('guide.caption', 'Valle del Cocora · Quindío')}</figcaption>
               </figure>
             </header>
             <div className="home-guide-intro-copy">
               <p>
-                Cocora, el café y el ritmo del pueblo en una sola guía: cómo llegar, qué hacer y cuándo ir — con enlaces directos a operadores locales verificados y WhatsApp sin intermediarios.
+                {t('guide.intro', 'Cocora, el café y el ritmo del pueblo en una sola guía: cómo llegar, qué hacer y cuándo ir — con enlaces directos a operadores locales verificados y WhatsApp sin intermediarios.')}
               </p>
             </div>
-            <nav className="home-guide-nav" aria-label="Secciones de la guía de Salento">
-              <a href="#como-llegar"><span>01</span> Cómo llegar</a>
-              <a href="#que-hacer"><span>02</span> Qué hacer</a>
-              <a href="#mejor-epoca"><span>03</span> Cuándo visitar</a>
+            <nav className="home-guide-nav" aria-label={t('guide.navAria', 'Secciones de la guía de Salento')}>
+              <a href="#como-llegar"><span>01</span> {t('guide.nav1', 'Cómo llegar')}</a>
+              <a href="#que-hacer"><span>02</span> {t('guide.nav2', 'Qué hacer')}</a>
+              <a href="#mejor-epoca"><span>03</span> {t('guide.nav3', 'Cuándo visitar')}</a>
             </nav>
 
             <section className="home-guide-chapter" aria-labelledby="como-llegar">
-              <h2 id="como-llegar">Cómo llegar a Salento</h2>
-              <p className="home-guide-chapter-lead">Sin aeropuerto propio: la puerta aérea es El Edén (Armenia), a 45–60 minutos. Estas son las rutas más usadas.</p>
+              <h2 id="como-llegar">{t('guide.how.title', 'Cómo llegar a Salento')}</h2>
+              <p className="home-guide-chapter-lead">{t('guide.how.lead', 'Sin aeropuerto propio: la puerta aérea es El Edén (Armenia), a 45–60 minutos. Estas son las rutas más usadas.')}</p>
               <div className="home-guide-cards">
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Plane size={20} strokeWidth={1.75} /></span>
                   <h3>El Edén (Armenia)</h3>
-                  <p>AXM, la opción más directa. Traslado privado ~$180.000 o bus desde el terminal (30–45 min).</p>
-                  <a href="/vias-salento-libres-acceso.html">Estado de vías →</a>
+                  <p>{t('guide.how.eden', 'AXM, la opción más directa. Traslado privado ~$180.000 o bus desde el terminal (30–45 min).')}</p>
+                  <a href="/vias-salento-libres-acceso.html">{t('guide.linkRoads', 'Estado de vías →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Bus size={20} strokeWidth={1.75} /></span>
-                  <h3>Desde Armenia</h3>
-                  <p>Buses y combis frecuentes todo el día. Confirma el último regreso en temporada alta.</p>
-                  <a href="/landing/hotel-barato-salento/">Hoteles económicos →</a>
+                  <h3>{t('guide.how.armenia', 'Desde Armenia')}</h3>
+                  <p>{t('guide.how.armeniaDesc', 'Buses y combis frecuentes todo el día. Confirma el último regreso en temporada alta.')}</p>
+                  <a href="/landing/hotel-barato-salento/">{t('guide.linkBudgetHotels', 'Hoteles económicos →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Car size={20} strokeWidth={1.75} /></span>
                   <h3>Jeep Willys</h3>
-                  <p>Salen de la Plaza de Bolívar hacia Cocora y veredas cuando llenan cupo. Tarifa popular.</p>
-                  <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">Punto de encuentro →</a>
+                  <p>{t('guide.how.jeep', 'Salen de la Plaza de Bolívar hacia Cocora y veredas cuando llenan cupo. Tarifa popular.')}</p>
+                  <a href="/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/">{t('guide.linkMeeting', 'Punto de encuentro →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Plane size={20} strokeWidth={1.75} /></span>
-                  <h3>Bogotá o Medellín</h3>
-                  <p>Vuela a Armenia (AXM) o Pereira (PEI) y sigue por tierra; o bus nocturno al Eje Cafetero.</p>
-                  <a href="/hoteles-abiertos-salento.html">Hoteles abiertos →</a>
+                  <h3>{t('guide.how.cities', 'Bogotá o Medellín')}</h3>
+                  <p>{t('guide.how.citiesDesc', 'Vuela a Armenia (AXM) o Pereira (PEI) y sigue por tierra; o bus nocturno al Eje Cafetero.')}</p>
+                  <a href="/hoteles-abiertos-salento.html">{t('guide.linkOpenHotels', 'Hoteles abiertos →')}</a>
                 </article>
               </div>
-              <a className="home-guide-banner" href="/servicios/transporte-salento.html" aria-label="Consulta opciones de transporte en Salento">
-                <img src="/banners/banner-servicio-transporte.webp" alt="Transporte en Salento: jeeps, buses y bicicletas con contacto directo" loading="lazy" width="1440" height="900" />
+              <a className="home-guide-banner" href="/servicios/transporte-salento.html" aria-label={t('guide.bannerTransportAria', 'Consulta opciones de transporte en Salento')}>
+                <img src="/banners/banner-servicio-transporte.webp" alt={t('guide.bannerTransportAlt', 'Transporte en Salento: jeeps, buses y bicicletas con contacto directo')} loading="lazy" width="1440" height="900" />
               </a>
             </section>
 
             <section className="home-guide-chapter" aria-labelledby="que-hacer">
-              <h2 id="que-hacer">Qué hacer en Salento</h2>
-              <p className="home-guide-chapter-lead">Dos o tres días bastan para combinar naturaleza, café, cultura y descanso.</p>
+              <h2 id="que-hacer">{t('guide.what.title', 'Qué hacer en Salento')}</h2>
+              <p className="home-guide-chapter-lead">{t('guide.what.lead', 'Dos o tres días bastan para combinar naturaleza, café, cultura y descanso.')}</p>
               <div className="home-guide-cards">
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Palmtree size={20} strokeWidth={1.75} /></span>
-                  <h3>Valle del Cocora</h3>
-                  <p>Sendero de 4–6 horas entre puentes y palmas de cera. Lleva calzado con agarre y impermeable ligero.</p>
-                  <a href="/landing/valle-de-cocora-guia/">Guía completa →</a>
+                  <h3>{t('guide.what.cocora', 'Valle del Cocora')}</h3>
+                  <p>{t('guide.what.cocoraDesc', 'Sendero de 4–6 horas entre puentes y palmas de cera. Lleva calzado con agarre y impermeable ligero.')}</p>
+                  <a href="/landing/valle-de-cocora-guia/">{t('guide.linkFull', 'Guía completa →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Coffee size={20} strokeWidth={1.75} /></span>
-                  <h3>Coffee tours</h3>
-                  <p>Siembra, cosecha y cata en fincas familiares. Reserva directa sin comisiones.</p>
-                  <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">Finca Don Eduardo →</a>
+                  <h3>{t('guide.what.coffee', 'Coffee tours')}</h3>
+                  <p>{t('guide.what.coffeeDesc', 'Siembra, cosecha y cata en fincas familiares. Reserva directa sin comisiones.')}</p>
+                  <a href="/paginas-pautantes/finca-don-eduardo-coffee-tour/">{t('guide.linkEduardo', 'Finca Don Eduardo →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Church size={20} strokeWidth={1.75} /></span>
-                  <h3>Pueblo y miradores</h3>
-                  <p>Calle Real, Plaza de Bolívar y el Alto de la Cruz al atardecer: menos de una hora a pie.</p>
-                  <a href="/paginas-pautantes/mirador-alto-de-la-cruz/">Alto de la Cruz →</a>
+                  <h3>{t('guide.what.town', 'Pueblo y miradores')}</h3>
+                  <p>{t('guide.what.townDesc', 'Calle Real, Plaza de Bolívar y el Alto de la Cruz al atardecer: menos de una hora a pie.')}</p>
+                  <a href="/paginas-pautantes/mirador-alto-de-la-cruz/">{t('guide.linkCruz', 'Alto de la Cruz →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Utensils size={20} strokeWidth={1.75} /></span>
-                  <h3>Gastronomía</h3>
-                  <p>Trucha arcoíris, patacones y café de origen. Noche tranquila con música en vivo.</p>
-                  <a href="/landing/mejor-trucha-salento/">Mejor trucha →</a>
+                  <h3>{t('guide.what.food', 'Gastronomía')}</h3>
+                  <p>{t('guide.what.foodDesc', 'Trucha arcoíris, patacones y café de origen. Noche tranquila con música en vivo.')}</p>
+                  <a href="/landing/mejor-trucha-salento/">{t('guide.linkTrout', 'Mejor trucha →')}</a>
                 </article>
               </div>
-              <a className="home-guide-banner" href="/landing/valle-de-cocora-guia/" aria-label="Explora atractivos y opciones de reserva en Salento">
-                <img src="/banners/banner-reservas-atractivos.webp" alt="Reserva con anticipación miradores, reservas naturales y coffee tours en Salento" loading="lazy" width="1440" height="900" />
+              <a className="home-guide-banner" href="/landing/valle-de-cocora-guia/" aria-label={t('guide.bannerAttractionsAria', 'Explora atractivos y opciones de reserva en Salento')}>
+                <img src="/banners/banner-reservas-atractivos.webp" alt={t('guide.bannerAttractionsAlt', 'Reserva con anticipación miradores, reservas naturales y coffee tours en Salento')} loading="lazy" width="1440" height="900" />
               </a>
             </section>
 
             <section className="home-guide-chapter" aria-labelledby="mejor-epoca">
-              <h2 id="mejor-epoca">Cuándo visitar</h2>
-              <p className="home-guide-chapter-lead">Todo el año se puede; cambian el clima, la gente y los senderos.</p>
+              <h2 id="mejor-epoca">{t('guide.when.title', 'Cuándo visitar')}</h2>
+              <p className="home-guide-chapter-lead">{t('guide.when.lead', 'Todo el año se puede; cambian el clima, la gente y los senderos.')}</p>
               <div className="home-guide-cards">
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Sun size={20} strokeWidth={1.75} /></span>
-                  <h3>Dic – Mar</h3>
-                  <p>Temporada seca y mañanas despejadas. Alta temporada: reserva con anticipación.</p>
-                  <a href="/landing/hotel-barato-salento/">Guía de hoteles →</a>
+                  <h3>{t('guide.when.dry', 'Dic – Mar')}</h3>
+                  <p>{t('guide.when.dryDesc', 'Temporada seca y mañanas despejadas. Alta temporada: reserva con anticipación.')}</p>
+                  <a href="/landing/hotel-barato-salento/">{t('guide.linkHotelGuide', 'Guía de hoteles →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Users size={20} strokeWidth={1.75} /></span>
-                  <h3>Jul – Ago</h3>
-                  <p>Vacaciones colombianas: ambiente de plaza, lluvias de tarde cortas, más cupos en fincas.</p>
-                  <a href="/valle-cocora-accesible-100.html">Valle accesible →</a>
+                  <h3>{t('guide.when.jul', 'Jul – Ago')}</h3>
+                  <p>{t('guide.when.julDesc', 'Vacaciones colombianas: ambiente de plaza, lluvias de tarde cortas, más cupos en fincas.')}</p>
+                  <a href="/valle-cocora-accesible-100.html">{t('guide.linkValley', 'Valle accesible →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><CloudRain size={20} strokeWidth={1.75} /></span>
-                  <h3>Abr–May · Oct–Nov</h3>
-                  <p>Verde intenso, cascadas con caudal y menos filas. Lleva capas y plan B.</p>
-                  <a href="/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/">Cascadas Santa Rita →</a>
+                  <h3>{t('guide.when.green', 'Abr–May · Oct–Nov')}</h3>
+                  <p>{t('guide.when.greenDesc', 'Verde intenso, cascadas con caudal y menos filas. Lleva capas y plan B.')}</p>
+                  <a href="/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/">{t('guide.linkFalls', 'Cascadas Santa Rita →')}</a>
                 </article>
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><PartyPopper size={20} strokeWidth={1.75} /></span>
-                  <h3>Puentes y ferias</h3>
-                  <p>El centro se satura. Perfecto para ambiente; menos para senderos en solitario.</p>
-                  <a href="/categorias/eventos.html">Agenda de eventos →</a>
+                  <h3>{t('guide.when.fairs', 'Puentes y ferias')}</h3>
+                  <p>{t('guide.when.fairsDesc', 'El centro se satura. Perfecto para ambiente; menos para senderos en solitario.')}</p>
+                  <a href="/categorias/eventos.html">{t('guide.linkEvents', 'Agenda de eventos →')}</a>
                 </article>
               </div>
-              <a className="home-guide-banner" href="/servicios/reservas-hoteles.html" aria-label="Encuentra hospedajes y reserva directamente en Salento">
-                <img src="/banners/banner-reservas.webp" alt="Reserva hoteles y hostales de Salento directamente por WhatsApp" loading="lazy" width="1440" height="900" />
+              <a className="home-guide-banner" href="/servicios/reservas-hoteles.html" aria-label={t('guide.bannerStayAria', 'Encuentra hospedajes y reserva directamente en Salento')}>
+                <img src="/banners/banner-reservas.webp" alt={t('guide.bannerStayAlt', 'Reserva hoteles y hostales de Salento directamente por WhatsApp')} loading="lazy" width="1440" height="900" />
               </a>
 
               <div className="home-content-cta">
-                <p className="home-content-cta-eyebrow" aria-hidden="true">Siguiente paso</p>
-                <h3>¿Listo para armar tu ruta?</h3>
+                <p className="home-content-cta-eyebrow" aria-hidden="true">{t('guide.ctaEyebrow', 'Siguiente paso')}</p>
+                <h3>{t('guide.ctaTitle', '¿Listo para armar tu ruta?')}</h3>
                 <p>
-                  Abre el <a href="/mapa-interactivo-salento.html">mapa interactivo</a> o visita las fichas de pautantes con WhatsApp directo. Para profundizar: <a href="/landing/valle-de-cocora-guia/">Valle del Cocora</a> y <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">preguntas frecuentes</a>.
+                  {t('guide.ctaA', 'Abre el')} <a href="/mapa-interactivo-salento.html">{t('guide.ctaMap', 'mapa interactivo')}</a> {t('guide.ctaB', 'o visita las fichas de pautantes con WhatsApp directo. Para profundizar:')} <a href="/landing/valle-de-cocora-guia/">{t('guide.what.cocora', 'Valle del Cocora')}</a> {t('guide.ctaAnd', 'y')} <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">{t('guide.ctaFaq', 'preguntas frecuentes')}</a>.
                 </p>
                 <div className="home-content-cta-actions">
-                  <a className="home-content-cta-btn primary" href="/mapa-interactivo-salento.html">Abrir el mapa <ArrowRight size={16} /></a>
-                  <a className="home-content-cta-btn" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">Preguntas frecuentes</a>
+                  <a className="home-content-cta-btn primary" href="/mapa-interactivo-salento.html">{t('guide.ctaOpenMap', 'Abrir el mapa')} <ArrowRight size={16} /></a>
+                  <a className="home-content-cta-btn" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">{t('guide.ctaFaqBtn', 'Preguntas frecuentes')}</a>
                 </div>
               </div>
             </section>
@@ -2611,7 +2613,7 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
         </div>
         <button className="detail-button" onClick={onOpen}>{ctaLabel} <ArrowRight size={16} /></button>
         <div className="card-actions-row">
-          <a className="map-link-button" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`Cómo llegar a ${place.name}`}><MapPin size={14} /> <span className="map-link-label">Cómo llegar</span></a>
+          <a className="map-link-button" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={trStatic('detail.directionsAria', 'Cómo llegar a {name}').replace('{name}', place.name)}><MapPin size={14} /> <span className="map-link-label">{trStatic('detail.directions', 'Cómo llegar')}</span></a>
           {onReviews && (
             <button className="reviews-button" onClick={onReviews} aria-label={`Ver reseñas de ${place.name}`}>
               <Star size={14} />
@@ -2658,13 +2660,13 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
         <span>{place.type}</span>
       </div>
       <div className="detail-heading">
-        <div><p className="eyebrow"><span /> {place.verified ? t('detail.verifiedFile') : 'Ficha del lugar'}</p><h1>{place.name}</h1><p>{place.accommodationDetails?.categoryLabel ?? place.foodServiceDetails?.cuisineType?.join(', ') ?? place.type}</p></div>
+        <div><p className="eyebrow"><span /> {place.verified ? t('detail.verifiedFile') : t('detail.file', 'Ficha del lugar')}</p><h1>{place.name}</h1><p>{place.accommodationDetails?.categoryLabel ?? place.foodServiceDetails?.cuisineType?.join(', ') ?? place.type}</p></div>
         <span className="detail-rating"><Star size={15} fill="currentColor" /> {place.rating}</span>
       </div>
       {photos.length > 0 && <Suspense fallback={<LoadingFallback />}><PhotoGallery label={`Fotos de ${place.name}`} photos={photos.map((photo, index) => ({ src: photo, alt: `${place.name}, foto ${index + 1}` }))} /></Suspense>}
       <div className="detail-content">
         <div>
-          <p className="eyebrow">Información</p><h2>{t('detail.knowPlace')}</h2>
+          <p className="eyebrow">{t('detail.info', 'Información')}</p><h2>{t('detail.knowPlace')}</h2>
           <p className="detail-description">{place.accommodationDetails?.description ?? place.description}</p>
           <div className="detail-meta"><span><Clock3 size={16} /> {place.timeInfo}</span><span><MapPin size={16} /> Salento, Quindío</span></div>
           {landmark && (
@@ -2678,27 +2680,27 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
           )}
         </div>
         <aside className="price-panel">
-          <p className="eyebrow">Precios y servicios</p><h2>Opciones disponibles</h2>
-          {place.experienceDetails?.tariff && <div className="price-line"><span>Tarifas verificadas</span><strong>{formatPriceRange(place.experienceDetails.tariff, currency)}</strong></div>}
-          {place.foodServiceDetails?.averagePrice && <div className="price-line"><span>Precio promedio</span><strong>{formatPriceRange(place.foodServiceDetails.averagePrice, currency)}</strong></div>}
-          {place.accommodationDetails?.bookingNotes && <div className="price-line"><span>Tarifas</span><strong>{formatPriceRange(place.accommodationDetails.bookingNotes, currency)}</strong></div>}
-          {place.accommodationDetails && <div className="price-line"><span>Check-in / Check-out</span><strong>{place.accommodationDetails.checkIn} / {place.accommodationDetails.checkOut}</strong></div>}
-          {place.experienceDetails?.duration && <div className="price-line"><span>Duración</span><strong>{place.experienceDetails.duration}</strong></div>}
-          <div className="price-line"><span>Rango de precios</span><strong>{formatPriceRange(place.priceRange, currency)}</strong></div>
-          <div className="price-line"><span>Moneda seleccionada</span><strong>{currency}</strong></div>
-          <small>El pautante confirma disponibilidad y precio final directamente contigo.</small>
+          <p className="eyebrow">{t('detail.prices', 'Precios y servicios')}</p><h2>{t('detail.options', 'Opciones disponibles')}</h2>
+          {place.experienceDetails?.tariff && <div className="price-line"><span>{t('detail.tariffs', 'Tarifas verificadas')}</span><strong>{formatPriceRange(place.experienceDetails.tariff, currency)}</strong></div>}
+          {place.foodServiceDetails?.averagePrice && <div className="price-line"><span>{t('detail.avgPrice', 'Precio promedio')}</span><strong>{formatPriceRange(place.foodServiceDetails.averagePrice, currency)}</strong></div>}
+          {place.accommodationDetails?.bookingNotes && <div className="price-line"><span>{t('detail.rates', 'Tarifas')}</span><strong>{formatPriceRange(place.accommodationDetails.bookingNotes, currency)}</strong></div>}
+          {place.accommodationDetails && <div className="price-line"><span>{t('detail.checkin', 'Check-in / Check-out')}</span><strong>{place.accommodationDetails.checkIn} / {place.accommodationDetails.checkOut}</strong></div>}
+          {place.experienceDetails?.duration && <div className="price-line"><span>{t('detail.duration', 'Duración')}</span><strong>{place.experienceDetails.duration}</strong></div>}
+          <div className="price-line"><span>{t('detail.priceRange', 'Rango de precios')}</span><strong>{formatPriceRange(place.priceRange, currency)}</strong></div>
+          <div className="price-line"><span>{t('detail.currency', 'Moneda seleccionada')}</span><strong>{currency}</strong></div>
+          <small>{t('detail.confirmNote', 'El pautante confirma disponibilidad y precio final directamente contigo.')}</small>
           <div className="detail-actions">
-            {place.contact?.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> Consultar por WhatsApp</a>}
-            {place.contact?.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> Llamar</a>}
-            {place.contact?.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> Enviar correo</a>}
+            {place.contact?.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> {t('detail.askWhatsApp', 'Consultar por WhatsApp')}</a>}
+            {place.contact?.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> {t('detail.call', 'Llamar')}</a>}
+            {place.contact?.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> {t('detail.email', 'Enviar correo')}</a>}
           </div>
         </aside>
       </div>
       {place.accommodationDetails && <div className="detail-sections">
-        <InfoList title="Servicios y comodidades" items={place.accommodationDetails.services ?? []} />
-        <InfoList title="En la habitación" items={place.accommodationDetails.roomFeatures ?? []} />
-        <InfoList title="Lugares cercanos" items={place.accommodationDetails.nearby ?? []} />
-        <InfoList title="Horarios y políticas" items={place.accommodationDetails.policies ?? []} />
+        <InfoList title={t('detail.services', 'Servicios y comodidades')} items={place.accommodationDetails.services ?? []} t={t} />
+        <InfoList title={t('detail.room', 'En la habitación')} items={place.accommodationDetails.roomFeatures ?? []} t={t} />
+        <InfoList title={t('detail.nearby', 'Lugares cercanos')} items={place.accommodationDetails.nearby ?? []} t={t} />
+        <InfoList title={t('detail.policies', 'Horarios y políticas')} items={place.accommodationDetails.policies ?? []} t={t} />
       </div>}
       {place.foodServiceDetails && (
         <div className="detail-sections">
@@ -2715,27 +2717,27 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
           </Suspense>
           <div className="detail-menu-cta">
             <a className="dark-button" href={placePageHref(place)}>{placeCtaLabel(place.type)} <ArrowRight size={15} /></a>
-            <small>La carta completa está en la página del restaurante.</small>
+            <small>{t('detail.fullMenu', 'La carta completa está en la página del restaurante.')}</small>
           </div>
         </div>
       )}
       {place.experienceDetails && <div className="detail-sections">
         {onReserveHorseback && /cabalg|horse/i.test(`${place.name} ${(place.tags || []).join(' ')}`) && (
-          <button className="dark-button" onClick={onReserveHorseback}>Reservar experiencia <ArrowRight size={14} /></button>
+          <button className="dark-button" onClick={onReserveHorseback}>{t('detail.bookExperience', 'Reservar experiencia')} <ArrowRight size={14} /></button>
         )}
-        <InfoList title="Incluye" items={place.experienceDetails.included ?? []} />
-        <InfoList title="Requisitos" items={place.experienceDetails.requirements ?? []} />
-        <InfoList title="Idiomas" items={place.experienceDetails.languages ?? []} />
+        <InfoList title={t('detail.includes', 'Incluye')} items={place.experienceDetails.included ?? []} t={t} />
+        <InfoList title={t('detail.requirements', 'Requisitos')} items={place.experienceDetails.requirements ?? []} t={t} />
+        <InfoList title={t('detail.languages', 'Idiomas')} items={place.experienceDetails.languages ?? []} t={t} />
       </div>}
       {place.sustainability && place.sustainability.length > 0 && <div className="detail-sections">
-        <InfoList title="Sostenibilidad verificada" items={place.sustainability} />
+        <InfoList title={t('detail.sustainability', 'Sostenibilidad verificada')} items={place.sustainability} t={t} />
       </div>}
     </section>
   )
 }
 
-function InfoList({ title, items }: { title: string; items: string[] }) {
-  return <section className="info-list"><p className="eyebrow">Información detallada</p><h2>{title}</h2><div className="info-list-items">{items.map((item) => <span key={item}>{item}</span>)}</div></section>
+function InfoList({ title, items, t }: { title: string; items: string[]; t?: (key: string, fallback?: string) => string }) {
+  return <section className="info-list"><p className="eyebrow">{t ? t('detail.moreInfo', 'Información detallada') : 'Información detallada'}</p><h2>{title}</h2><div className="info-list-items">{items.map((item) => <span key={item}>{item}</span>)}</div></section>
 }
 
 

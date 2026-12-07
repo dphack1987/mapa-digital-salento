@@ -3,6 +3,9 @@ import 'leaflet/dist/leaflet.css'
 import { MapPin, Minus, Plus } from 'lucide-react'
 import type { MapMarker, Place } from '../../types'
 import { markerCtaLabel } from '../../utils/placeCta'
+import translationService from '../../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type MapLabels = {
   viewMenu: string
@@ -27,9 +30,9 @@ function MapControls() {
 
   return (
     <div className="map-controls">
-      <button onClick={() => map.zoomIn()} aria-label="Acercar mapa"><Plus size={17} /></button>
-      <button onClick={() => map.zoomOut()} aria-label="Alejar mapa"><Minus size={17} /></button>
-      <button onClick={locateUser} aria-label="Usar mi ubicación"><MapPin size={17} /></button>
+      <button onClick={() => map.zoomIn()} aria-label={tr('map.zoomIn', 'Acercar mapa')}><Plus size={17} /></button>
+      <button onClick={() => map.zoomOut()} aria-label={tr('map.zoomOut', 'Alejar mapa')}><Minus size={17} /></button>
+      <button onClick={locateUser} aria-label={tr('map.myLocation', 'Usar mi ubicación')}><MapPin size={17} /></button>
     </div>
   )
 }

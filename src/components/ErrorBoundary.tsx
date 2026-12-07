@@ -1,5 +1,8 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { isChunkLoadError, reloadFresh } from '../utils/chunkRecovery'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -37,7 +40,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
           className="error-boundary"
           style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif' }}
         >
-          <h2>Algo salió mal</h2>
+          <h2>{tr('error.title', 'Algo salió mal')}</h2>
           <p>{this.state.message}</p>
           <button type="button" onClick={this.handleReset}>
             Reintentar

@@ -6,6 +6,9 @@
 import { useState, useEffect } from 'react'
 import { Globe, Eye, Clock, CheckCircle, AlertCircle, X } from 'lucide-react'
 import internationalSEOService from '../services/internationalSEO.service'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface MarketDisplay {
   country: string
@@ -197,15 +200,15 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
                   </span>
                 </div>
                 <div className="detail-row">
-                  <span className="detail-label">Idioma:</span>
+                  <span className="detail-label">{tr('intl.lang', 'Idioma:')}</span>
                   <span className="detail-value">{market.language}</span>
                 </div>
                 <div className="detail-row">
-                  <span className="detail-label">Población:</span>
+                  <span className="detail-label">{tr('intl.population', 'Población:')}</span>
                   <span className="detail-value">{market.population}</span>
                 </div>
                 <div className="detail-row">
-                  <span className="detail-label">Último crawl:</span>
+                  <span className="detail-label">{tr('intl.lastCrawl', 'Último crawl:')}</span>
                   <span className="detail-value">{market.lastCrawled}</span>
                 </div>
               </div>

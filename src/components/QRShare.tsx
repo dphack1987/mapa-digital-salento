@@ -5,6 +5,9 @@ import { useState, useEffect } from 'react'
 import { Share2, Download, Copy, X, QrCode } from 'lucide-react'
 import qrCodeGenerator from '../services/qrCodeGenerator'
 import SocialShareButtons from './SocialShareButtons'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface QRShareProps {
   onClose?: () => void
@@ -17,7 +20,7 @@ const QRShare: React.FC<QRShareProps> = ({
   onClose, 
   url = typeof window !== 'undefined' ? window.location.href : 'https://www.salentoalamano.com',
   title = 'Salento a la Mano',
-  description = 'Escané para acceder al mapa digital de Salento'
+  description = tr('qr.defaultDesc', 'Escané para acceder al mapa digital de Salento')
 }) => {
   const [qrCode, setQRCode] = useState<string>('')
   const [copied, setCopied] = useState(false)
@@ -108,13 +111,13 @@ const QRShare: React.FC<QRShareProps> = ({
           {loading ? (
             <div className="qr-loading">
               <div className="qr-spinner"></div>
-              <p>Generando código QR...</p>
+              <p>{tr('qr.generating', 'Generando código QR...')}</p>
             </div>
           ) : error ? (
             <div className="qr-error">
               <p>{error}</p>
               <button onClick={generateQRCode} className="retry-button">
-                Reintentar
+                {tr('qr.retry', 'Reintentar')}
               </button>
             </div>
           ) : (
@@ -122,7 +125,7 @@ const QRShare: React.FC<QRShareProps> = ({
               <div className="qr-code-container">
                 <img 
                   src={qrCode} 
-                  alt="Código QR de Salento a la Mano" 
+                  alt={tr('qr.alt', 'Código QR de Salento a la Mano')} 
                   className="qr-code-image"
                 />
                 <div className="qr-branding">
@@ -146,7 +149,7 @@ const QRShare: React.FC<QRShareProps> = ({
                   disabled={copied}
                 >
                   <Copy size={18} />
-                  {copied ? '¡Copiado!' : 'Copiar URL'}
+                  {copied ? tr('qr.copied', '¡Copiado!') : tr('qr.copy', 'Copiar URL')}
                 </button>
 
                 <button
@@ -154,7 +157,7 @@ const QRShare: React.FC<QRShareProps> = ({
                   onClick={handleDownload}
                 >
                   <Download size={18} />
-                  Descargar QR
+                  {tr('qr.download', 'Descargar QR')}
                 </button>
 
                 {typeof navigator.share === "function" && (
@@ -163,13 +166,13 @@ const QRShare: React.FC<QRShareProps> = ({
                     onClick={handleShare}
                   >
                     <Share2 size={18} />
-                    Compartir
+                    {tr('qr.share', 'Compartir')}
                   </button>
                 )}
               </div>
 
               <div className="social-share-section">
-                <h4>Compartir en redes sociales:</h4>
+                <h4>{tr('qr.social', 'Compartir en redes sociales:')}</h4>
                 <SocialShareButtons
                   url={url}
                   title={title}
@@ -178,12 +181,12 @@ const QRShare: React.FC<QRShareProps> = ({
               </div>
 
               <div className="qr-share-tips">
-                <h4>💡 Consejos de uso:</h4>
+                <h4>💡 {tr('qr.tips', 'Consejos de uso:')}</h4>
                 <ul>
-                  <li>Imprime el QR y colócalo en tu negocio</li>
-                  <li>Compártelo en WhatsApp con visitantes</li>
-                  <li>Úsalo en material promocional</li>
-                  <li>Ideal para menús y tarjetas de presentación</li>
+                  <li>{tr('qr.tip1', 'Imprime el QR y colócalo en tu negocio')}</li>
+                  <li>{tr('qr.tip2', 'Compártelo en WhatsApp con visitantes')}</li>
+                  <li>{tr('qr.tip3', 'Úsalo en material promocional')}</li>
+                  <li>{tr('qr.tip4', 'Ideal para menús y tarjetas de presentación')}</li>
                 </ul>
               </div>
             </>

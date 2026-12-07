@@ -1,3 +1,6 @@
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 const NotFound = () => {
   return (
     <div style={{
@@ -43,15 +46,15 @@ const NotFound = () => {
           fontSize: '1.8rem',
           fontWeight: 600,
           marginBottom: 12
-        }}>Te perdiste en el camino</h1>
+        }}>{tr('nf.title', 'Te perdiste en el camino')}</h1>
         <p style={{
           fontSize: '1rem',
           color: '#666',
           marginBottom: 32,
           lineHeight: 1.6
         }}>
-          Esta pagina no existe o fue movida.<br />
-          Pero tranquilo, Salento tiene mucho por descubrir.
+          {tr('nf.text1', 'Esta pagina no existe o fue movida.')}<br />
+          {tr('nf.text2', 'Pero tranquilo, Salento tiene mucho por descubrir.')}
         </p>
 
         <div style={{
@@ -72,7 +75,7 @@ const NotFound = () => {
             textDecoration: 'none',
             background: '#2d2a24',
             color: 'white'
-          }}>🏠 Volver al inicio</a>
+          }}>🏠 {tr('nf.home', 'Volver al inicio')}</a>
           <button onClick={() => window.history.back()} style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -85,7 +88,7 @@ const NotFound = () => {
             color: '#2d2a24',
             border: '2px solid #c8a96e',
             cursor: 'pointer'
-          }}>← Volver atras</button>
+          }}>← {tr('nf.back', 'Volver atras')}</button>
         </div>
 
         <div style={{
@@ -95,21 +98,21 @@ const NotFound = () => {
           boxShadow: '0 2px 12px rgba(0,0,0,0.06)',
           marginBottom: 32
         }}>
-          <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: 16 }}>🔍 Que buscabas?</h2>
+          <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: 16 }}>🔍 {tr('nf.searching', 'Que buscabas?')}</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: 10
           }}>
             {[
-              { icon: '🍽️', label: 'Restaurantes', href: '/categorias/restaurantes.html' },
-              { icon: '🏨', label: 'Alojamientos', href: '/categorias/alojamientos.html' },
-              { icon: '☕', label: 'Coffee Tours', href: '/categorias/coffee-tours.html' },
-              { icon: '🌴', label: 'Atractivos', href: '/categorias/atractivos-turisticos.html' },
-              { icon: '🗺️', label: 'Mapa interactivo', href: '/mapa-interactivo-salento.html' },
-              { icon: '🥾', label: 'Valle del Cocora', href: '/landing/valle-de-cocora-guia/' },
-              { icon: '🐟', label: 'Mejor trucha', href: '/landing/mejor-trucha-salento/' },
-              { icon: '❓', label: 'Preguntas frecuentes', href: '/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html' },
+              { icon: '🍽️', label: tr('categories.Restaurantes', 'Restaurantes'), href: '/categorias/restaurantes.html' },
+              { icon: '🏨', label: tr('categories.Alojamientos', 'Alojamientos'), href: '/categorias/alojamientos.html' },
+              { icon: '☕', label: tr('categories.Coffee Tours', 'Coffee Tours'), href: '/categorias/coffee-tours.html' },
+              { icon: '🌴', label: tr('categories.Atractivos Turísticos', 'Atractivos'), href: '/categorias/atractivos-turisticos.html' },
+              { icon: '🗺️', label: tr('map.interactive', 'Mapa interactivo'), href: '/mapa-interactivo-salento.html' },
+              { icon: '🥾', label: tr('nf.cocora', 'Valle del Cocora'), href: '/landing/valle-de-cocora-guia/' },
+              { icon: '🐟', label: tr('nf.trout', 'Mejor trucha'), href: '/landing/mejor-trucha-salento/' },
+              { icon: '❓', label: tr('nf.faq', 'Preguntas frecuentes'), href: '/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html' },
             ].map((item) => (
               <a key={item.href} href={item.href} style={{
                 display: 'flex',

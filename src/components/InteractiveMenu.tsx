@@ -184,14 +184,14 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
   const whatsappOk = isValidWhatsApp(whatsapp)
 
   return (
-    <section className="imenu" aria-label={`Menú de ${placeName}`}>
+    <section className="imenu" aria-label={tr('menu.aria', 'Menú de {name}').replace('{name}', placeName)}>
       <div className="imenu-header">
-        <span className="imenu-badge-live"><span className="imenu-badge-dot" /> Carta disponible</span>
-        <h2 className="imenu-title">Menú</h2>
-        <p className="imenu-subtitle">Toca para agregar. Pedido directo sin comisiones.</p>
+        <span className="imenu-badge-live"><span className="imenu-badge-dot" /> {tr('menu.live', 'Carta disponible')}</span>
+        <h2 className="imenu-title">{tr('menu.title', 'Menú')}</h2>
+        <p className="imenu-subtitle">{tr('menu.subtitle', 'Toca para agregar. Pedido directo sin comisiones.')}</p>
       </div>
 
-      <nav className="imenu-tabs" aria-label="Categorías del menú">
+      <nav className="imenu-tabs" aria-label={tr('menu.catsAria', 'Categorías del menú')}>
         {visibleCategories.map((cat) => (
           <button
             key={cat.id}

@@ -4,6 +4,9 @@
 import { useState, useEffect } from 'react'
 import { Bell, X, Check, Trash2, AlertCircle, CheckCircle, Info, Settings } from 'lucide-react'
 import notificationsService from '../services/notifications.service'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface NotificationsPanelProps {
   onClose?: () => void
@@ -93,7 +96,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
             className="icon-button"
             onClick={handleMarkAllAsRead}
             disabled={unreadCount === 0}
-            aria-label="Marcar todas como leídas"
+            aria-label={tr('notif.markAll', 'Marcar todas como leídas')}
           >
             <Check size={16} />
           </button>
@@ -183,7 +186,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
                   <button 
                     className="icon-button"
                     onClick={() => handleMarkAsRead(notification.id)}
-                    aria-label="Marcar como leída"
+                    aria-label={tr('notif.markRead', 'Marcar como leída')}
                   >
                     <Check size={14} />
                   </button>
