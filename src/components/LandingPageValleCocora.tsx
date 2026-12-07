@@ -4,6 +4,9 @@
  */
 
 import { useState, useEffect } from 'react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 import { Mountain, TreePine, Camera, MapPin, Clock, CheckCircle, AlertTriangle, X, Phone, Navigation } from 'lucide-react'
 
 interface LandingPageValleCocoraProps {
@@ -27,30 +30,30 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
   }, [])
 
   const senderismoRoutes = [
-    { nombre: "Ruta Principal", distancia: "6 km", dificultad: "Media", tiempo: "2-3 horas", estado: "100% accesible" },
-    { nombre: "Ruta Acolmonada", distancia: "12 km", dificultad: "Alta", tiempo: "4-5 horas", estado: "100% accesible" },
-    { nombre: "Ruta Bosque Nublado", distancia: "8 km", dificultad: "Media", tiempo: "3 horas", estado: "100% accesible" }
+    { nombre: tr('lpvc.r1name','Ruta Principal'), distancia: "6 km", dificultad: tr('lpvc.diffMed','Media'), tiempo: "2-3 horas", estado: tr('lpvc.accessible100','100% accesible') },
+    { nombre: tr('lpvc.r2name','Ruta Acolmonada'), distancia: "12 km", dificultad: tr('lpvc.diffHigh','Alta'), tiempo: "4-5 horas", estado: tr('lpvc.accessible100','100% accesible') },
+    { nombre: tr('lpvc.r3name','Ruta Bosque Nublado'), distancia: "8 km", dificultad: tr('lpvc.diffMed','Media'), tiempo: "3 horas", estado: tr('lpvc.accessible100','100% accesible') }
   ]
 
   const toursDisponibles = [
-    { nombre: "Tour Jeep Willys", duracion: "30 min", precio: "$8.000", estado: "Operativo" },
-    { nombre: "Tour Caballo", duracion: "2 horas", precio: "$25.000", estado: "Operativo" },
-    { nombre: "Tour Fotográfico", duracion: "3 horas", precio: "$15.000", estado: "Operativo" }
+    { nombre: tr('lpvc.t1name','Tour Jeep Willys'), duracion: "30 min", precio: "$8.000", estado: tr('lpvc.operational','Operativo') },
+    { nombre: tr('lpvc.t2name','Tour Caballo'), duracion: "2 horas", precio: "$25.000", estado: tr('lpvc.operational','Operativo') },
+    { nombre: tr('lpvc.t3name','Tour Fotográfico'), duracion: "3 horas", precio: "$15.000", estado: tr('lpvc.operational','Operativo') }
   ]
 
   const recomendaciones = [
-    "Llevar ropa cómoda y calzado adecuado para senderismo",
-    "Protector solar y repelente de insectos",
-    "Cámara para fotografiar las palmas de cera",
-    "Agua y snacks para la caminata",
-    "Llegar temprano (7:00-10:00 AM) para evitar multitudes"
+    tr('lpvc.rec1','Llevar ropa cómoda y calzado adecuado para senderismo'),
+    tr('lpvc.rec2','Protector solar y repelente de insectos'),
+    tr('lpvc.rec3','Cámara para fotografiar las palmas de cera'),
+    tr('lpvc.rec4','Agua y snacks para la caminata'),
+    tr('lpvc.rec5','Llegar temprano (7:00-10:00 AM) para evitar multitudes')
   ]
 
   if (loading) {
     return (
       <div className="landing-page-loading">
         <div className="spinner"></div>
-        <p>Cargando información del Valle del Cocora...</p>
+        <p>{tr('lpvc.loading','Cargando información del Valle del Cocora...')}</p>
       </div>
     )
   }
@@ -61,15 +64,15 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
-            <h1>Valle del Cocora Accesible 100%: Palmas de Cera y Senderismo</h1>
-            <p className="subtitle">El Valle del Cocora está completamente accesible para turismo. Disfruta de las palmas de cera más altas del mundo en condiciones óptimas.</p>
+            <h1>{tr('lpvc.title','Valle del Cocora Accesible 100%: Palmas de Cera y Senderismo')}</h1>
+            <p className="subtitle">{tr('lpvc.subtitle','El Valle del Cocora está completamente accesible para turismo. Disfruta de las palmas de cera más altas del mundo en condiciones óptimas.')}</p>
             <div className="last-update">
               <Clock size={16} />
-              <span>Última actualización: {valleData.ultimaActualizacion}</span>
+              <span>{tr('lpvc.lastUpdate','Última actualización:')} {valleData.ultimaActualizacion}</span>
             </div>
           </div>
           {onClose && (
-            <button className="close-button" onClick={onClose} aria-label="Cerrar">
+            <button className="close-button" onClick={onClose} aria-label={tr('intl.close','Cerrar')}>
               <X size={24} />
             </button>
           )}
@@ -84,7 +87,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
           </div>
           <div className="summary-data">
             <span className="summary-value">{valleData.accesibilidad}%</span>
-            <span className="summary-label">Accesible</span>
+            <span className="summary-label">{tr('lpvc.accessible','Accesible')}</span>
           </div>
         </div>
 
@@ -93,8 +96,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
             <TreePine size={32} />
           </div>
           <div className="summary-data">
-            <span className="summary-value">Sí</span>
-            <span className="summary-label">Senderismo</span>
+            <span className="summary-value">{tr('lpvc.yes','Sí')}</span>
+            <span className="summary-label">{tr('lpvc.hiking','Senderismo')}</span>
           </div>
         </div>
 
@@ -103,8 +106,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
             <Camera size={32} />
           </div>
           <div className="summary-data">
-            <span className="summary-value">Sí</span>
-            <span className="summary-label">Fotografía</span>
+            <span className="summary-value">{tr('lpvc.yes','Sí')}</span>
+            <span className="summary-label">{tr('lpvc.photo','Fotografía')}</span>
           </div>
         </div>
 
@@ -113,8 +116,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
             <Mountain size={32} />
           </div>
           <div className="summary-data">
-            <span className="summary-value">Sí</span>
-            <span className="summary-label">Tours</span>
+            <span className="summary-value">{tr('lpvc.yes','Sí')}</span>
+            <span className="summary-label">{tr('lpvc.tours','Tours')}</span>
           </div>
         </div>
       </section>
@@ -122,24 +125,22 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Información Principal */}
       <section className="main-info">
         <div className="info-card">
-          <h2>🌴 Las Palmas de Cera del Quindío</h2>
+          <h2>{tr('lpvc.palmsTitle','🌴 Las Palmas de Cera del Quindío')}</h2>
           <p>
-            El Valle del Cocora es hogar de la palma de cera del Quindío (Ceroxylon quindiuense), 
-            el árbol nacional de Colombia y la palma más alta del mundo, alcanzando hasta 60 metros de altura. 
-            Este espectacular paisaje es parte del Parque Nacional Natural Los Nevados y es accesible en su totalidad.
+            {tr('lpvc.palmsText','El Valle del Cocora es hogar de la palma de cera del Quindío (Ceroxylon quindiuense), el árbol nacional de Colombia y la palma más alta del mundo, alcanzando hasta 60 metros de altura. Este espectacular paisaje es parte del Parque Nacional Natural Los Nevados y es accesible en su totalidad.')}
           </p>
           <div className="highlights">
             <div className="highlight-item">
               <TreePine size={20} />
-              <span>Altura máxima: 60 metros</span>
+              <span>{tr('lpvc.maxHeight','Altura máxima: 60 metros')}</span>
             </div>
             <div className="highlight-item">
               <MapPin size={20} />
-              <span>Altitud: 2.400 - 3.000 m s.n.m.</span>
+              <span>{tr('lpvc.altitude','Altitud: 2.400 - 3.000 m s.n.m.')}</span>
             </div>
             <div className="highlight-item">
               <Camera size={20} />
-              <span>Ideal para fotografía</span>
+              <span>{tr('lpvc.idealPhoto','Ideal para fotografía')}</span>
             </div>
           </div>
         </div>
@@ -147,8 +148,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
       {/* Rutas de Senderismo */}
       <section className="hiking-routes">
-        <h2>🥾 Rutas de Senderismo Disponibles</h2>
-        <p className="section-description">Todas las rutas están 100% accesibles y en condiciones óptimas</p>
+        <h2>{tr('lpvc.routesTitle','🥾 Rutas de Senderismo Disponibles')}</h2>
+        <p className="section-description">{tr('lpvc.routesDesc','Todas las rutas están 100% accesibles y en condiciones óptimas')}</p>
         
         <div className="routes-grid">
           {senderismoRoutes.map((ruta, index) => (
@@ -159,21 +160,21 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               </div>
               <div className="route-details">
                 <div className="detail-item">
-                  <span className="detail-label">Distancia:</span>
+                  <span className="detail-label">{tr('lpvc.distance','Distancia:')}</span>
                   <span className="detail-value">{ruta.distancia}</span>
                 </div>
                 <div className="detail-item">
-                  <span className="detail-label">Dificultad:</span>
+                  <span className="detail-label">{tr('lpvc.difficulty','Dificultad:')}</span>
                   <span className="detail-value">{ruta.dificultad}</span>
                 </div>
                 <div className="detail-item">
-                  <span className="detail-label">Tiempo:</span>
+                  <span className="detail-label">{tr('lpvc.time','Tiempo:')}</span>
                   <span className="detail-value">{ruta.tiempo}</span>
                 </div>
               </div>
               <a className="route-button" href="/como-llegar-a-salento/">
                 <Navigation size={16} />
-                <span>Ver Ruta</span>
+                <span>{tr('lpvc.viewRoute','Ver Ruta')}</span>
               </a>
             </div>
           ))}
@@ -182,8 +183,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
       {/* Tours Disponibles */}
       <section className="tours-section">
-        <h2>🚙 Tours Operativos</h2>
-        <p className="section-description">Experiencias guiadas disponibles en el Valle del Cocora</p>
+        <h2>{tr('lpvc.toursTitle','🚙 Tours Operativos')}</h2>
+        <p className="section-description">{tr('lpvc.toursDesc','Experiencias guiadas disponibles en el Valle del Cocora')}</p>
         
         <div className="tours-grid">
           {toursDisponibles.map((tour, index) => (
@@ -201,7 +202,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               </div>
               <a className="tour-button" href="/categorias/experiencias.html">
                 <Phone size={16} />
-                <span>Reservar</span>
+                <span>{tr('nav.book','Reservar')}</span>
               </a>
             </div>
           ))}
@@ -210,7 +211,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
       {/* Recomendaciones */}
       <section className="recommendations-section">
-        <h2>📋 Recomendaciones para tu Visita</h2>
+        <h2>{tr('lpvc.recTitle','📋 Recomendaciones para tu Visita')}</h2>
         <div className="recommendations-list">
           {recomendaciones.map((rec, index) => (
             <div key={index} className="recommendation-item">
@@ -223,7 +224,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
       {/* Cómo Llegar */}
       <section className="how-to-reach">
-        <h2>🚗 Cómo Llegar al Valle del Cocora</h2>
+        <h2>{tr('lpvc.howTitle','🚗 Cómo Llegar al Valle del Cocora')}</h2>
         <div className="transport-options">
           <div className="transport-option">
             <div className="transport-icon">
@@ -231,8 +232,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
             </div>
             <div className="transport-info">
               <h3>Jeep Willys</h3>
-              <p>Desde la plaza principal de Salento. Sale cada 30 minutos.</p>
-              <span className="transport-price">$8.000 COP por trayecto</span>
+              <p>{tr('lpvc.jeepDesc','Desde la plaza principal de Salento. Sale cada 30 minutos.')}</p>
+              <span className="transport-price">{tr('lpvc.jeepPrice','$8.000 COP por trayecto')}</span>
             </div>
           </div>
           
@@ -241,9 +242,9 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               <MapPin size={32} />
             </div>
             <div className="transport-info">
-              <h3>Vehículo Propio</h3>
-              <p>20 minutos desde Salento. Parqueadero disponible.</p>
-              <span className="transport-price">Combustible aprox. $10.000 COP</span>
+              <h3>{tr('lpvc.ownVehicle','Vehículo Propio')}</h3>
+              <p>{tr('lpvc.carDesc','20 minutos desde Salento. Parqueadero disponible.')}</p>
+              <span className="transport-price">{tr('lpvc.carPrice','Combustible aprox. $10.000 COP')}</span>
             </div>
           </div>
           
@@ -252,9 +253,9 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               <TreePine size={32} />
             </div>
             <div className="transport-info">
-              <h3>Caminata Ecológica</h3>
-              <p>2 horas desde Salento. Ruta pintoresca.</p>
-              <span className="transport-price">Gratuito</span>
+              <h3>{tr('lpvc.ecoWalk','Caminata Ecológica')}</h3>
+              <p>{tr('lpvc.walkDesc','2 horas desde Salento. Ruta pintoresca.')}</p>
+              <span className="transport-price">{tr('lpvc.free','Gratuito')}</span>
             </div>
           </div>
         </div>
@@ -263,19 +264,18 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Call to Action */}
       <section className="cta-section">
         <div className="cta-content">
-          <h2>¿Listo para el Valle del Cocora?</h2>
+          <h2>{tr('lpvc.ctaTitle','¿Listo para el Valle del Cocora?')}</h2>
           <p>
-            El Valle del Cocora está 100% accesible y listo para recibir visitantes. 
-            Disfruta de este paisaje único y las majestuosas palmas de cera.
+            {tr('lpvc.ctaText','El Valle del Cocora está 100% accesible y listo para recibir visitantes. Disfruta de este paisaje único y las majestuosas palmas de cera.')}
           </p>
           <div className="cta-buttons">
             <a className="primary-button" href="/mapa-interactivo-salento.html">
               <MapPin size={18} />
-              <span>Ver Mapa</span>
+              <span>{tr('lpvc.viewMap','Ver Mapa')}</span>
             </a>
             <a className="secondary-button" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">
               <Phone size={18} />
-              <span>Información</span>
+              <span>{tr('lpvc.info','Información')}</span>
             </a>
           </div>
         </div>
@@ -284,10 +284,9 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Footer */}
       <footer className="landing-footer">
         <div className="footer-content">
-          <h3>Valle del Cocora - Salento a la Mano</h3>
+          <h3>{tr('lpvc.footerTitle','Valle del Cocora - Salento a la Mano')}</h3>
           <p>
-            Información actualizada sobre el estado del Valle del Cocora, senderismo, tours y 
-            accesibilidad. El paraíso de las palmas de cera está abierto y listo para recibirte.
+            {tr('lpvc.footerText','Información actualizada sobre el estado del Valle del Cocora, senderismo, tours y accesibilidad. El paraíso de las palmas de cera está abierto y listo para recibirte.')}
           </p>
           <div className="footer-tags">
             <span>Valle del Cocora</span>

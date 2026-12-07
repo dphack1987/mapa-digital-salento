@@ -4,6 +4,9 @@
  */
 
 import { useState, useEffect } from 'react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 import { Route, Car, MapPin, CheckCircle, AlertTriangle, X, Phone, Navigation, Clock, Construction } from 'lucide-react'
 
 interface LandingPageViasProps {
@@ -30,89 +33,89 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
       ruta: "Armenia - Salento", 
       distancia: "25 km", 
       tiempo: "40 min", 
-      estado: "Libre", 
-      observaciones: "Tránsito normal, vía pavimentada",
-      mantenimiento: "Sin mantenimiento programado"
+      estado: tr('lpvias.statusOpen','Libre'), 
+      observaciones: tr('lpvias.obs1','Tránsito normal, vía pavimentada'),
+      mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
     { 
       ruta: "Salento - Valle Cocora", 
       distancia: "11 km", 
       tiempo: "25 min", 
-      estado: "Libre", 
-      observaciones: "Jeeps operativos, vía en buen estado",
-      mantenimiento: "Sin mantenimiento programado"
+      estado: tr('lpvias.statusOpen','Libre'), 
+      observaciones: tr('lpvias.obs2','Jeeps operativos, vía en buen estado'),
+      mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
     { 
       ruta: "Salento - Filandia", 
       distancia: "15 km", 
       tiempo: "30 min", 
-      estado: "Libre", 
-      observaciones: "Vía pavimentada, tránsito fluido",
-      mantenimiento: "Sin mantenimiento programado"
+      estado: tr('lpvias.statusOpen','Libre'), 
+      observaciones: tr('lpvias.obs3','Vía pavimentada, tránsito fluido'),
+      mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
     { 
       ruta: "Acceso Norte (Pereira)", 
       distancia: "35 km", 
       tiempo: "50 min", 
-      estado: "Con precaución", 
-      observaciones: "Algunos tramos en mantenimiento",
-      mantenimiento: "Mantenimiento leve programado"
+      estado: tr('lpvias.statusCaution','Con precaución'), 
+      observaciones: tr('lpvias.obs4','Algunos tramos en mantenimiento'),
+      mantenimiento: tr('lpvias.maintScheduled','Mantenimiento leve programado')
     },
     { 
       ruta: "Circuito Vial Quindío", 
       distancia: "60 km", 
       tiempo: "1.5 horas", 
-      estado: "Libre", 
-      observaciones: "Ruta turística operativa",
-      mantenimiento: "Sin mantenimiento programado"
+      estado: tr('lpvias.statusOpen','Libre'), 
+      observaciones: tr('lpvias.obs5','Ruta turística operativa'),
+      mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     }
   ]
 
   const transporteOptions = [
     { 
-      tipo: "Jeep Willys", 
-      disponibilidad: "Alta", 
+      tipo: tr('lpvias.tJeep','Jeep Willys'), 
+      disponibilidad: tr('lpvias.availHigh','Alta'), 
       precio: "$8.000 - $15.000", 
-      estado: "Operativo",
+      estado: tr('lpvias.operational','Operativo'),
       ruta: "Salento - Valle Cocora"
     },
     { 
-      tipo: "Bus Intermunicipal", 
-      disponibilidad: "Media", 
+      tipo: tr('lpvias.tBus','Bus Intermunicipal'), 
+      disponibilidad: tr('lpvias.availMed','Media'), 
       precio: "$12.000 - $18.000", 
-      estado: "Operativo",
+      estado: tr('lpvias.operational','Operativo'),
       ruta: "Armenia - Salento"
     },
     { 
-      tipo: "Taxi/Moto", 
-      disponibilidad: "Alta", 
+      tipo: tr('lpvias.tTaxi','Taxi/Moto'), 
+      disponibilidad: tr('lpvias.availHigh','Alta'), 
       precio: "$20.000 - $35.000", 
-      estado: "Operativo",
-      ruta: "Todas las rutas"
+      estado: tr('lpvias.operational','Operativo'),
+      ruta: tr('lpvias.allRoutes','Todas las rutas')
     },
     { 
-      tipo: "Vehículo Propio", 
+      tipo: tr('lpvias.tCar','Vehículo Propio'), 
       disponibilidad: "N/A", 
-      precio: "Combustible", 
-      estado: "Recomendado",
-      ruta: "Todas las rutas"
+      precio: tr('lpvias.fuel','Combustible'), 
+      estado: tr('lpvias.recommended','Recomendado'),
+      ruta: tr('lpvias.allRoutes','Todas las rutas')
     }
   ]
 
   const recomendaciones = [
-    "Verifica el estado de las vías antes de viajar",
-    "Usa transporte oficial y reconocido",
-    "Lleva suficiente combustible para rutas largas",
-    "Conduce con precaución en zonas montañosas",
-    "Respecta las señales de tránsito y velocidades",
-    "Tiene a mano números de emergencia"
+    tr('lpvias.rec1','Verifica el estado de las vías antes de viajar'),
+    tr('lpvias.rec2','Usa transporte oficial y reconocido'),
+    tr('lpvias.rec3','Lleva suficiente combustible para rutas largas'),
+    tr('lpvias.rec4','Conduce con precaución en zonas montañosas'),
+    tr('lpvias.rec5','Respecta las señales de tránsito y velocidades'),
+    tr('lpvias.rec6','Tiene a mano números de emergencia')
   ]
 
   if (loading) {
     return (
       <div className="landing-page-loading">
         <div className="spinner"></div>
-        <p>Cargando información de vías...</p>
+        <p>{tr('lpvias.loading','Cargando información de vías...')}</p>
       </div>
     )
   }
@@ -123,15 +126,15 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
-            <h1>Vías Salento Libres: Acceso Total y Transporte Operativo</h1>
-            <p className="subtitle">Todas las vías principales hacia Salento están libres y operativas. Información actualizada sobre estado de carreteras, transporte y acceso.</p>
+            <h1>{tr('lpvias.title','Vías Salento Libres: Acceso Total y Transporte Operativo')}</h1>
+            <p className="subtitle">{tr('lpvias.subtitle','Todas las vías principales hacia Salento están libres y operativas. Información actualizada sobre estado de carreteras, transporte y acceso.')}</p>
             <div className="last-update">
               <Clock size={16} />
-              <span>Última actualización: {viasData.ultimaActualizacion}</span>
+              <span>{tr('lpvias.lastUpdate','Última actualización:')} {viasData.ultimaActualizacion}</span>
             </div>
           </div>
           {onClose && (
-            <button className="close-button" onClick={onClose} aria-label="Cerrar">
+            <button className="close-button" onClick={onClose} aria-label={tr('intl.close','Cerrar')}>
               <X size={24} />
             </button>
           )}
@@ -146,7 +149,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
           </div>
           <div className="summary-data">
             <span className="summary-value">{viasData.viasLibres}%</span>
-            <span className="summary-label">Vías Libres</span>
+            <span className="summary-label">{tr('lpvias.roadsFree','Vías Libres')}</span>
           </div>
         </div>
 
@@ -156,7 +159,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
           </div>
           <div className="summary-data">
             <span className="summary-value">Sí</span>
-            <span className="summary-label">Acceso Total</span>
+            <span className="summary-label">{tr('lpvias.fullAccess','Acceso Total')}</span>
           </div>
         </div>
 
@@ -166,7 +169,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
           </div>
           <div className="summary-data">
             <span className="summary-value">Sí</span>
-            <span className="summary-label">Transporte</span>
+            <span className="summary-label">{tr('lpvias.transport','Transporte')}</span>
           </div>
         </div>
 
@@ -176,25 +179,25 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
           </div>
           <div className="summary-data">
             <span className="summary-value">5</span>
-            <span className="summary-label">Rutas</span>
+            <span className="summary-label">{tr('lpvias.routes','Rutas')}</span>
           </div>
         </div>
       </section>
 
       {/* Estado de Vías */}
       <section className="roads-status">
-        <h2>🛣️ Estado de Vías Principales</h2>
-        <p className="section-description">Información actualizada sobre las carreteras principales</p>
+        <h2>{tr('lpvias.statusTitle','🛣️ Estado de Vías Principales')}</h2>
+        <p className="section-description">{tr('lpvias.statusDesc','Información actualizada sobre las carreteras principales')}</p>
         
         <div className="roads-table">
           <table>
             <thead>
               <tr>
-                <th>Ruta</th>
-                <th>Distancia</th>
-                <th>Tiempo</th>
-                <th>Estado</th>
-                <th>Observaciones</th>
+                <th>{tr('lpvias.colRoute','Ruta')}</th>
+                <th>{tr('lpvias.colDistance','Distancia')}</th>
+                <th>{tr('lpvias.colTime','Tiempo')}</th>
+                <th>{tr('lpvias.colStatus','Estado')}</th>
+                <th>{tr('lpvias.colNotes','Observaciones')}</th>
               </tr>
             </thead>
             <tbody>
@@ -209,14 +212,14 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
                   <td>{via.distancia}</td>
                   <td>{via.tiempo}</td>
                   <td>
-                    <span className={`road-status ${via.estado === 'Libre' ? 'open' : via.estado === 'Con precaución' ? 'caution' : 'closed'}`}>
+                    <span className={`road-status ${via.estado === tr('lpvias.statusOpen','Libre') ? 'open' : via.estado === tr('lpvias.statusCaution','Con precaución') ? 'caution' : 'closed'}`}>
                       {via.estado}
                     </span>
                   </td>
                   <td>
                     <div className="route-observations">
                       <p>{via.observaciones}</p>
-                      {via.mantenimiento !== "Sin mantenimiento programado" && (
+                      {via.mantenimiento !== tr('lpvias.noMaint','Sin mantenimiento programado') && (
                         <span className="maintenance-note">
                           <Construction size={12} />
                           {via.mantenimiento}
@@ -233,8 +236,8 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
 
       {/* Opciones de Transporte */}
       <section className="transport-section">
-        <h2>🚗 Opciones de Transporte</h2>
-        <p className="section-description">Transporte disponible y operativo para llegar a Salento</p>
+        <h2>{tr('lpvias.transportTitle','🚗 Opciones de Transporte')}</h2>
+        <p className="section-description">{tr('lpvias.transportDesc','Transporte disponible y operativo para llegar a Salento')}</p>
         
         <div className="transport-grid">
           {transporteOptions.map((option, index) => (
@@ -250,7 +253,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
                 </div>
                 <div className="transport-status">
                   <span className="availability">{option.disponibilidad}</span>
-                  <span className={`status-badge ${option.estado === 'Operativo' || option.estado === 'Recomendado' ? 'operational' : 'warning'}`}>
+                  <span className={`status-badge ${option.estado === tr('lpvias.operational','Operativo') || option.estado === tr('lpvias.recommended','Recomendado') ? 'operational' : 'warning'}`}>
                     {option.estado}
                   </span>
                 </div>
@@ -262,7 +265,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
 
       {/* Recomendaciones */}
       <section className="recommendations-section">
-        <h2>📋 Recomendaciones para el Viaje</h2>
+        <h2>{tr('lpvias.recTitle','📋 Recomendaciones para el Viaje')}</h2>
         <div className="recommendations-list">
           {recomendaciones.map((rec, index) => (
             <div key={index} className="recommendation-item">
@@ -275,16 +278,16 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
 
       {/* Puntos de Control */}
       <section className="control-points">
-        <h2>📍 Puntos de Control y Ayuda</h2>
+        <h2>{tr('lpvias.pointsTitle','📍 Puntos de Control y Ayuda')}</h2>
         <div className="control-points-grid">
           <div className="control-point">
             <div className="point-icon">
               <Phone size={24} />
             </div>
             <div className="point-content">
-              <h3>Puesto de Control Armenia</h3>
-              <p>Información vial y asistencia en la entrada al Quindío</p>
-              <span className="point-status">Operativo 24/7</span>
+              <h3>{tr('lpvias.point1','Puesto de Control Armenia')}</h3>
+              <p>{tr('lpvias.point1desc','Información vial y asistencia en la entrada al Quindío')}</p>
+              <span className="point-status">{tr('lpvias.open247','Operativo 24/7')}</span>
             </div>
           </div>
           
@@ -293,9 +296,9 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
               <MapPin size={24} />
             </div>
             <div className="point-content">
-              <h3>Puesto Salento</h3>
-              <p>Información turística y asistencia en el municipio</p>
-              <span className="point-status">Operativo 8am-8pm</span>
+              <h3>{tr('lpvias.point2','Puesto Salento')}</h3>
+              <p>{tr('lpvias.point2desc','Información turística y asistencia en el municipio')}</p>
+              <span className="point-status">{tr('lpvias.open8','Operativo 8am-8pm')}</span>
             </div>
           </div>
           
@@ -304,9 +307,9 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
               <Construction size={24} />
             </div>
             <div className="point-content">
-              <h3>INVIAS Quindío</h3>
-              <p>Coordinación vial departamental</p>
-              <span className="point-status">Operativo 24/7</span>
+              <h3>{tr('lpvias.point3','INVIAS Quindío')}</h3>
+              <p>{tr('lpvias.point3desc','Coordinación vial departamental')}</p>
+              <span className="point-status">{tr('lpvias.open247','Operativo 24/7')}</span>
             </div>
           </div>
         </div>
@@ -315,19 +318,18 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
       {/* Call to Action */}
       <section className="cta-section">
         <div className="cta-content">
-          <h2>¿Listo para Viajar a Salento?</h2>
+          <h2>{tr('lpvias.ctaTitle','¿Listo para Viajar a Salento?')}</h2>
           <p>
-            Las vías están libres y el transporte operativo. Salento es accesible 
-            y listo para recibir visitantes. Planifica tu viaje con tranquilidad.
+            {tr('lpvias.ctaText','Las vías están libres y el transporte operativo. Salento es accesible y listo para recibir visitantes. Planifica tu viaje con tranquilidad.')}
           </p>
           <div className="cta-buttons">
             <a className="primary-button" href="/como-llegar-a-salento/">
               <Navigation size={18} />
-              <span>Ver Rutas</span>
+              <span>{tr('lpvias.viewRoutes','Ver Rutas')}</span>
             </a>
             <a className="secondary-button" href="/servicios/transporte-salento.html">
               <Phone size={18} />
-              <span>Información Vial</span>
+              <span>{tr('lpvias.roadInfo','Información Vial')}</span>
             </a>
           </div>
         </div>
@@ -336,10 +338,9 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
       {/* Footer */}
       <footer className="landing-footer">
         <div className="footer-content">
-          <h3>Vías Salento - Salento a la Mano</h3>
+          <h3>{tr('lpvias.footerTitle','Vías Salento - Salento a la Mano')}</h3>
           <p>
-            Información actualizada sobre el estado de vías y transporte hacia Salento. 
-            Acceso garantizado, carreteras libres y opciones de transporte operativo.
+            {tr('lpvias.footerText','Información actualizada sobre el estado de vías y transporte hacia Salento. Acceso garantizado, carreteras libres y opciones de transporte operativo.')}
           </p>
           <div className="footer-tags">
             <span>Vías Salento</span>

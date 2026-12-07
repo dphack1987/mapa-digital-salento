@@ -4,6 +4,9 @@
  */
 
 import { useState, useEffect } from 'react'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 import { CheckCircle, AlertTriangle, Phone, MapPin, Calendar, Hotel, Route, Shield, Star, X } from 'lucide-react'
 
 interface LandingPageEstadoActualProps {
@@ -28,31 +31,31 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
   }, [])
 
   const hotelesDisponibles = [
-    { nombre: "Hotel KAWA", estado: "Abierto", capacidad: "80%", servicios: ["Spa", "Restaurante", "WiFi"] },
-    { nombre: "Brisas del Río", estado: "Abierto", capacidad: "90%", servicios: ["Bienestar", "Naturaleza", "Gastronomía"] },
-    { nombre: "La Floresta", estado: "Abierto", capacidad: "75%", servicios: ["Masajes", "Plan Pareja", "Desayuno"] },
-    { nombre: "Canela Mountain Villa", estado: "Abierto", capacidad: "85%", servicios: ["Cafetera", "Senderismo", "Yoga"] }
+    { nombre: "Hotel KAWA", estado: tr('lpea.open','Abierto'), capacidad: "80%", servicios: [tr('lpea.spa','Spa'), tr('lpea.restaurant','Restaurante'), "WiFi"] },
+    { nombre: "Brisas del Río", estado: tr('lpea.open','Abierto'), capacidad: "90%", servicios: [tr('lpea.wellness','Bienestar'), tr('lpea.nature','Naturaleza'), tr('lpea.gastronomy','Gastronomía')] },
+    { nombre: "La Floresta", estado: tr('lpea.open','Abierto'), capacidad: "75%", servicios: [tr('lpea.massages','Masajes'), tr('lpea.couplePlan','Plan Pareja'), tr('lpea.breakfast','Desayuno')] },
+    { nombre: "Canela Mountain Villa", estado: tr('lpea.open','Abierto'), capacidad: "85%", servicios: [tr('lpea.coffeeFarm','Cafetera'), tr('lpea.hiking','Senderismo'), "Yoga"] }
   ]
 
   const actividadesDisponibles = [
-    { nombre: "Valle del Cocora", estado: "100% Accesible", descripcion: "Senderismo y palmas de cera" },
-    { nombre: "Caminata Boquía", estado: "Operativo", descripcion: "Ruta ecológica tradicional" },
-    { nombre: "Tour Cafetero", estado: "Disponible", descripcion: "Experiencias en fincas cafeteras" },
-    { nombre: "Cabalgatas", estado: "Limitado", descripcion: "Rutas ajustadas por seguridad" }
+    { nombre: "Valle del Cocora", estado: tr('lpvc.accessible100','100% accesible'), descripcion: tr('lpea.act1desc','Senderismo y palmas de cera') },
+    { nombre: "Caminata Boquía", estado: tr('lpea.operational','Operativo'), descripcion: tr('lpea.act2desc','Ruta ecológica tradicional') },
+    { nombre: "Tour Cafetero", estado: tr('lpea.available','Disponible'), descripcion: tr('lpea.act3desc','Experiencias en fincas cafeteras') },
+    { nombre: "Cabalgatas", estado: tr('lpea.limited','Limitado'), descripcion: tr('lpea.act4desc','Rutas ajustadas por seguridad') }
   ]
 
   const viasEstado = [
-    { ruta: "Armenia - Salento", estado: "Libre", observaciones: "Tránsito normal" },
-    { ruta: "Salento - Valle Cocora", estado: "Libre", observaciones: "Jeeps operativos" },
-    { ruta: "Salento - Filandia", estado: "Libre", observaciones: "Vía pavimentada" },
-    { ruta: "Acceso Norte", estado: "Con precaución", observaciones: "Algunos tramos en mantenimiento" }
+    { ruta: "Armenia - Salento", estado: tr('lpvias.statusOpen','Libre'), observaciones: tr('lpea.obs1','Tránsito normal') },
+    { ruta: "Salento - Valle Cocora", estado: tr('lpvias.statusOpen','Libre'), observaciones: tr('lpea.obs2','Jeeps operativos') },
+    { ruta: "Salento - Filandia", estado: tr('lpvias.statusOpen','Libre'), observaciones: tr('lpea.obs3','Vía pavimentada') },
+    { ruta: "Acceso Norte", estado: tr('lpvias.statusCaution','Con precaución'), observaciones: tr('lpea.obs4','Algunos tramos en mantenimiento') }
   ]
 
   if (loading) {
     return (
       <div className="landing-page-loading">
         <div className="spinner"></div>
-        <p>Cargando información actualizada...</p>
+        <p>{tr('lpea.loading','Cargando información actualizada...')}</p>
       </div>
     )
   }
@@ -63,15 +66,15 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
-            <h1>Estado Actual Salento 2026: Hoteles Abiertos, Vías Libres y Turismo Seguro</h1>
-            <p className="subtitle">Información actualizada sobre la situación de Salento tras el terremoto de agosto 2026</p>
+            <h1>{tr('lpea.title','Estado Actual Salento 2026: Hoteles Abiertos, Vías Libres y Turismo Seguro')}</h1>
+            <p className="subtitle">{tr('lpea.subtitle','Información actualizada sobre la situación de Salento tras el terremoto de agosto 2026')}</p>
             <div className="last-update">
               <Calendar size={16} />
-              <span>Última actualización: {actualData.ultimaActualizacion}</span>
+              <span>{tr('lpea.lastUpdate','Última actualización:')} {actualData.ultimaActualizacion}</span>
             </div>
           </div>
           {onClose && (
-            <button className="close-button" onClick={onClose} aria-label="Cerrar">
+            <button className="close-button" onClick={onClose} aria-label={tr('intl.close','Cerrar')}>
               <X size={24} />
             </button>
           )}
@@ -86,7 +89,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
           </div>
           <div className="summary-data">
             <span className="summary-value">{actualData.hotelesAbiertos}%</span>
-            <span className="summary-label">Hoteles Abiertos</span>
+            <span className="summary-label">{tr('lpea.openHotels','Hoteles Abiertos')}</span>
           </div>
         </div>
 
@@ -96,7 +99,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
           </div>
           <div className="summary-data">
             <span className="summary-value">{actualData.viasLibres}%</span>
-            <span className="summary-label">Vías Libres</span>
+            <span className="summary-label">{tr('lpvias.roadsFree','Vías Libres')}</span>
           </div>
         </div>
 
@@ -106,7 +109,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
           </div>
           <div className="summary-data">
             <span className="summary-value">{actualData.restaurantesOperativos}%</span>
-            <span className="summary-label">Restaurantes</span>
+            <span className="summary-label">{tr('lpea.restaurants','Restaurantes')}</span>
           </div>
         </div>
 
@@ -116,7 +119,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
           </div>
           <div className="summary-data">
             <span className="summary-value">{actualData.actividadesDisponibles}%</span>
-            <span className="summary-label">Actividades</span>
+            <span className="summary-label">{tr('lpea.activities','Actividades')}</span>
           </div>
         </div>
       </section>
@@ -127,14 +130,12 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
           <CheckCircle size={48} />
         </div>
         <div className="message-content">
-          <h2>Salento Está Activo y Seguro</h2>
+          <h2>{tr('lpea.msgTitle','Salento Está Activo y Seguro')}</h2>
           <p>
-            La Alcaldía de Salento confirma que la actividad comercial y turística continúa con normalidad 
-            y no existen restricciones para su funcionamiento. Visitar, consumir y apoyar el comercio local 
-            es otra forma de contribuir a la reactivación del municipio.
+            {tr('lpea.msgText','La Alcaldía de Salento confirma que la actividad comercial y turística continúa con normalidad y no existen restricciones para su funcionamiento. Visitar, consumir y apoyar el comercio local es otra forma de contribuir a la reactivación del municipio.')}
           </p>
           <div className="message-footer">
-            <span className="authority">Alcaldía de Salento</span>
+            <span className="authority">{tr('lpea.authority','Alcaldía de Salento')}</span>
             <span className="date">Septiembre 2026</span>
           </div>
         </div>
@@ -142,25 +143,25 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
 
       {/* Hoteles Disponibles */}
       <section className="hotels-section">
-        <h2>🏨 Hoteles Abiertos en Salento</h2>
-        <p className="section-description">Alojamiento disponible y operativo para tu visita</p>
+        <h2>{tr('lpea.hotelsTitle','🏨 Hoteles Abiertos en Salento')}</h2>
+        <p className="section-description">{tr('lpea.hotelsDesc','Alojamiento disponible y operativo para tu visita')}</p>
         
         <div className="hotels-grid">
           {hotelesDisponibles.map((hotel, index) => (
             <div key={index} className="hotel-card">
               <div className="hotel-header">
                 <h3>{hotel.nombre}</h3>
-                <span className={`status-badge ${hotel.estado === 'Abierto' ? 'open' : 'closed'}`}>
+                <span className={`status-badge ${hotel.estado === tr('lpea.open','Abierto') ? 'open' : 'closed'}`}>
                   {hotel.estado}
                 </span>
               </div>
               <div className="hotel-details">
                 <div className="detail-item">
-                  <span className="detail-label">Capacidad:</span>
+                  <span className="detail-label">{tr('lpea.capacity','Capacidad:')}</span>
                   <span className="detail-value">{hotel.capacidad}</span>
                 </div>
                 <div className="detail-item">
-                  <span className="detail-label">Servicios:</span>
+                  <span className="detail-label">{tr('lpea.services','Servicios:')}</span>
                   <div className="services-list">
                     {hotel.servicios.map((servicio, i) => (
                       <span key={i} className="service-tag">{servicio}</span>
@@ -170,7 +171,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
               </div>
               <a className="contact-button" href="/categorias/alojamientos.html">
                 <Phone size={16} />
-                <span>Contactar</span>
+                <span>{tr('lpea.contact','Contactar')}</span>
               </a>
             </div>
           ))}
@@ -179,16 +180,16 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
 
       {/* Estado de Vías */}
       <section className="roads-section">
-        <h2>🛣️ Estado de Vías y Acceso</h2>
-        <p className="section-description">Información actualizada sobre las carreteras principales</p>
+        <h2>{tr('lpea.roadsTitle','🛣️ Estado de Vías y Acceso')}</h2>
+        <p className="section-description">{tr('lpvias.statusDesc','Información actualizada sobre las carreteras principales')}</p>
         
         <div className="roads-table">
           <table>
             <thead>
               <tr>
-                <th>Ruta</th>
-                <th>Estado</th>
-                <th>Observaciones</th>
+                <th>{tr('lpvias.colRoute','Ruta')}</th>
+                <th>{tr('lpvias.colStatus','Estado')}</th>
+                <th>{tr('lpvias.colNotes','Observaciones')}</th>
               </tr>
             </thead>
             <tbody>
@@ -196,7 +197,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
                 <tr key={index}>
                   <td>{via.ruta}</td>
                   <td>
-                    <span className={`road-status ${via.estado === 'Libre' ? 'open' : via.estado === 'Con precaución' ? 'caution' : 'closed'}`}>
+                    <span className={`road-status ${via.estado === tr('lpvias.statusOpen','Libre') ? 'open' : via.estado === tr('lpvias.statusCaution','Con precaución') ? 'caution' : 'closed'}`}>
                       {via.estado}
                     </span>
                   </td>
@@ -210,8 +211,8 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
 
       {/* Actividades Disponibles */}
       <section className="activities-section">
-        <h2>🎯 Actividades y Experiencias Disponibles</h2>
-        <p className="section-description">Planes turísticos operativos y seguros</p>
+        <h2>{tr('lpea.actTitle','🎯 Actividades y Experiencias Disponibles')}</h2>
+        <p className="section-description">{tr('lpea.actDesc','Planes turísticos operativos y seguros')}</p>
         
         <div className="activities-grid">
           {actividadesDisponibles.map((actividad, index) => (
@@ -221,7 +222,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
               </div>
               <div className="activity-content">
                 <h3>{actividad.nombre}</h3>
-                <span className={`activity-status ${actividad.estado === '100% Accesible' || actividad.estado === 'Operativo' || actividad.estado === 'Disponible' ? 'available' : 'limited'}`}>
+                <span className={`activity-status ${actividad.estado === tr('lpvc.accessible100','100% accesible') || actividad.estado === tr('lpea.operational','Operativo') || actividad.estado === tr('lpea.available','Disponible') ? 'available' : 'limited'}`}>
                   {actividad.estado}
                 </span>
                 <p>{actividad.descripcion}</p>
@@ -233,27 +234,27 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
 
       {/* Recomendaciones para Turistas */}
       <section className="recommendations-section">
-        <h2>📋 Recomendaciones para tu Visita</h2>
+        <h2>{tr('lpea.recTitle','📋 Recomendaciones para tu Visita')}</h2>
         <div className="recommendations-list">
           <div className="recommendation-item">
             <CheckCircle size={20} className="check-icon" />
-            <p>Verifica disponibilidad de alojamiento con anticipación</p>
+            <p>{tr('lpea.rec1','Verifica disponibilidad de alojamiento con anticipación')}</p>
           </div>
           <div className="recommendation-item">
             <CheckCircle size={20} className="check-icon" />
-            <p>Consulta el estado de las vías antes de viajar</p>
+            <p>{tr('lpea.rec2','Consulta el estado de las vías antes de viajar')}</p>
           </div>
           <div className="recommendation-item">
             <CheckCircle size={20} className="check-icon" />
-            <p>Apoya el comercio local consumiendo en restaurantes y tiendas</p>
+            <p>{tr('lpea.rec3','Apoya el comercio local consumiendo en restaurantes y tiendas')}</p>
           </div>
           <div className="recommendation-item">
             <AlertTriangle size={20} className="alert-icon" />
-            <p>Mantente informado sobre comunicados oficiales</p>
+            <p>{tr('lpea.rec4','Mantente informado sobre comunicados oficiales')}</p>
           </div>
           <div className="recommendation-item">
             <CheckCircle size={20} className="check-icon" />
-            <p>Disfruta de la experiencia Salento con normalidad</p>
+            <p>{tr('lpea.rec5','Disfruta de la experiencia Salento con normalidad')}</p>
           </div>
         </div>
       </section>
@@ -261,19 +262,18 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
       {/* Call to Action */}
       <section className="cta-section">
         <div className="cta-content">
-          <h2>¿Listo para visitar Salento?</h2>
+          <h2>{tr('lpea.ctaTitle','¿Listo para visitar Salento?')}</h2>
           <p>
-            El municipio está activo, seguro y recibiendo visitantes. Tu visita contribuye 
-            directamente a la reactivación económica de la comunidad.
+            {tr('lpea.ctaText','El municipio está activo, seguro y recibiendo visitantes. Tu visita contribuye directamente a la reactivación económica de la comunidad.')}
           </p>
           <div className="cta-buttons">
             <a className="primary-button" href="/mapa-interactivo-salento.html">
               <MapPin size={18} />
-              <span>Ver Mapa Interactivo</span>
+              <span>{tr('lpea.viewMap','Ver Mapa Interactivo')}</span>
             </a>
             <a className="secondary-button" href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">
               <Phone size={18} />
-              <span>Información Turística</span>
+              <span>{tr('lpea.touristInfo','Información Turística')}</span>
             </a>
           </div>
         </div>
@@ -282,11 +282,9 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
       {/* Footer SEO */}
       <footer className="landing-footer">
         <div className="footer-content">
-          <h3>Salento a la Mano - Tu Guía Digital 2026</h3>
+          <h3>{tr('lpea.footerTitle','Salento a la Mano - Tu Guía Digital 2026')}</h3>
           <p>
-            Información actualizada sobre el estado actual de Salento Quindío tras el terremoto de agosto 2026. 
-            Hoteles abiertos, vías libres, actividades disponibles y turismo seguro. 
-            Apoya la reactivación visitando Salento.
+            {tr('lpea.footerText','Información actualizada sobre el estado actual de Salento Quindío tras el terremoto de agosto 2026. Hoteles abiertos, vías libres, actividades disponibles y turismo seguro. Apoya la reactivación visitando Salento.')}
           </p>
           <div className="footer-tags">
             <span>Salento Quindío</span>

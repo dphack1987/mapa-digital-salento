@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { CheckCircle, Clock, MapPin, Shield, Calendar, ExternalLink, Share2, AlertTriangle } from 'lucide-react'
 import seoLandingService from '../services/seoLandingService'
+import translationService from '../services/translationService'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 interface DynamicLandingPageProps {
   slug: string
@@ -27,7 +30,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
   if (loading) {
     return (
       <div className="landing-page-loading">
-        <div className="loading-spinner">Cargando información oficial...</div>
+        <div className="loading-spinner">{tr('dlp.loading','Cargando información oficial...')}</div>
       </div>
     )
   }
@@ -36,9 +39,9 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
     return (
       <div className="landing-page-error">
         <AlertTriangle size={48} />
-        <h2>Página no encontrada</h2>
-        <p>La información que buscas no está disponible actualmente.</p>
-        {onClose && <button onClick={onClose}>Volver al inicio</button>}
+        <h2>{tr('dlp.notFound','Página no encontrada')}</h2>
+        <p>{tr('dlp.notFoundText','La información que buscas no está disponible actualmente.')}</p>
+        {onClose && <button onClick={onClose}>{tr('dlp.backHome','Volver al inicio')}</button>}
       </div>
     )
   }
@@ -94,7 +97,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
         <div className="landing-container">
           <div className="official-badge">
             <Shield size={20} />
-            <span>Información Oficial</span>
+            <span>{tr('dlp.official','Información Oficial')}</span>
           </div>
           <h1>{page.title}</h1>
           <p className="landing-description">{page.description}</p>
@@ -116,7 +119,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
 
           <div className="status-indicator">
             <span className="status-dot green"></span>
-            <span className="status-text">SITUACIÓN OPERATIVA</span>
+            <span className="status-text">{tr('dlp.operating','SITUACIÓN OPERATIVA')}</span>
           </div>
         </div>
       </div>
@@ -142,7 +145,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
           </div>
 
           <div className="landing-faq">
-            <h2>Preguntas Frecuentes</h2>
+            <h2>{tr('dlp.faq','Preguntas Frecuentes')}</h2>
             <div className="faq-list">
               {Array.isArray(schema.mainEntity) && schema.mainEntity.map((item: any, index: number) => (
                 <div key={index} className="faq-item">
@@ -157,14 +160,14 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
             <div className="official-source">
               <Shield size={24} />
               <div>
-                <h3>Información Oficial</h3>
-                <p>Esta información es proporcionada por la Red de Prestadores Turísticos de Salento, garantizando veracidad y actualización constante.</p>
+                <h3>{tr('dlp.official','Información Oficial')}</h3>
+                <p>{tr('dlp.source','Esta información es proporcionada por la Red de Prestadores Turísticos de Salento, garantizando veracidad y actualización constante.')}</p>
               </div>
             </div>
             
             <div className="contact-info">
-              <h4>¿Necesitas más información?</h4>
-              <p>Contacta directamente con nuestros aliados locales:</p>
+              <h4>{tr('dlp.needMore','¿Necesitas más información?')}</h4>
+              <p>{tr('dlp.contactAllies','Contacta directamente con nuestros aliados locales:')}</p>
               <button 
                 className="contact-button"
                 onClick={() => window.open('https://wa.me/573174426044?text=Hola%20Salento%20a%20la%20Mano%20-%20Información%20Oficial', '_blank')}
