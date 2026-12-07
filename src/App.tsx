@@ -1325,8 +1325,8 @@ function App() {
       {isChristmas && (
         <div className="christmas-alert" role="status">
           <a href="/agenda-eventos-salento.html">
-            🎄 Navidad en Salento: horarios especiales, menús navideños y ferias
-            <span className="christmas-alert-cta">Ver agenda →</span>
+            {t('christmas.bannerText', '🎄 Navidad en Salento: horarios especiales, menús navideños y ferias')}
+            <span className="christmas-alert-cta">{t('christmas.viewAgenda', 'Ver agenda →')}</span>
           </a>
         </div>
       )}
@@ -1735,7 +1735,7 @@ function App() {
           </a>
 
           {mapReady ? (
-            <Suspense fallback={<div className="map-visual map-placeholder" aria-hidden="true">Cargando mapa…</div>}>
+            <Suspense fallback={<div className="map-visual map-placeholder" aria-hidden="true">{t('map.loading', 'Cargando mapa…')}</div>}>
               <HomeMap
                 markers={visibleMarkers}
                 places={places}
@@ -1753,7 +1753,7 @@ function App() {
             </Suspense>
           ) : (
             <div className="map-visual map-placeholder" ref={mapSectionRef} aria-hidden="true">
-              <span>Cargando mapa…</span>
+              <span>{t('map.loading', 'Cargando mapa…')}</span>
             </div>
           )}
           {arMapMode && (

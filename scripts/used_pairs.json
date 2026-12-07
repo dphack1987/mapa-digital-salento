@@ -119,6 +119,22 @@
   "fb": "Dónde comer hoy",
   "file": "src\\App.tsx"
  },
+ "header.imgAlt": {
+  "fb": "Salento a la Mano - Mapa turístico digital de Salento, Quindío",
+  "file": "src\\App.tsx"
+ },
+ "header.title": {
+  "fb": "Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026",
+  "file": "src\\App.tsx"
+ },
+ "header.subtitle": {
+  "fb": "Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.",
+  "file": "src\\App.tsx"
+ },
+ "header.noIntermediaries": {
+  "fb": "Información oficial actualizada 2026: Hoteles operativos, vías libres, Valle del Cocora accesible 100%, coffee tours funcionando, senderismo disponible. Turismo seguro y verificado por Salento a la Mano.",
+  "file": "src\\App.tsx"
+ },
  "header.location": {
   "fb": "Estás en Salento",
   "file": "src\\App.tsx"
@@ -161,6 +177,18 @@
  },
  "aria.menu": {
   "fb": "Abrir menú",
+  "file": "src\\App.tsx"
+ },
+ "aria.changeLanguage": {
+  "fb": "Cambiar idioma",
+  "file": "src\\App.tsx"
+ },
+ "aria.changeCurrency": {
+  "fb": "Cambiar moneda",
+  "file": "src\\App.tsx"
+ },
+ "aria.mobileNav": {
+  "fb": "Navegación móvil",
   "file": "src\\App.tsx"
  },
  "nav.home": {
@@ -213,6 +241,10 @@
  },
  "nav.cocora": {
   "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "aria.touristNav": {
+  "fb": "Navegación para turistas",
   "file": "src\\App.tsx"
  },
  "nav.eat": {
@@ -269,6 +301,22 @@
  },
  "hero.lead": {
   "fb": "Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.",
+  "file": "src\\App.tsx"
+ },
+ "ar.badge": {
+  "fb": "🎯 NUEVO",
+  "file": "src\\App.tsx"
+ },
+ "ar.title": {
+  "fb": "Realidad Aumentada en Salento",
+  "file": "src\\App.tsx"
+ },
+ "ar.subtitle": {
+  "fb": "Apunta tu celular y descubre lugares turísticos en tiempo real con brújula inteligente",
+  "file": "src\\App.tsx"
+ },
+ "ar.cta": {
+  "fb": "Probar AR ahora",
   "file": "src\\App.tsx"
  },
  "hero.searchPlaceholder": {
@@ -519,12 +567,28 @@
   "fb": "Abrir mapa de Salento",
   "file": "src\\App.tsx"
  },
+ "ar.active": {
+  "fb": "🗺️ AR activo",
+  "file": "src\\App.tsx"
+ },
+ "ar.activate": {
+  "fb": "🎯 Activar AR",
+  "file": "src\\App.tsx"
+ },
  "map.favorites": {
   "fb": "Favoritos locales",
   "file": "src\\App.tsx"
  },
  "map.discover": {
   "fb": "Para descubrir",
+  "file": "src\\App.tsx"
+ },
+ "ar.bannerTitle": {
+  "fb": "🎯 Prueba la Realidad Aumentada",
+  "file": "src\\App.tsx"
+ },
+ "ar.bannerDesc": {
+  "fb": "Apunta tu celular y descubre lugares turísticos en tiempo real",
   "file": "src\\App.tsx"
  },
  "map.viewMenu": {
@@ -831,8 +895,356 @@
   "fb": "✓ WhatsApp directo · Sin comisiones · Información verificada en el catálogo local",
   "file": "src\\App.tsx"
  },
+ "delivery.bannerAria": {
+  "fb": "Pedidos a domicilio en Salento",
+  "file": "src\\App.tsx"
+ },
+ "delivery.badge": {
+  "fb": "Domicilios",
+  "file": "src\\App.tsx"
+ },
+ "delivery.title": {
+  "fb": "Tu comida favorita, en tu hotel",
+  "file": "src\\App.tsx"
+ },
+ "delivery.sub": {
+  "fb": "Entrega directa a alojamientos y puntos turísticos. Sin intermediarios.",
+  "file": "src\\App.tsx"
+ },
+ "delivery.cta": {
+  "fb": "Pedir ahora →",
+  "file": "src\\App.tsx"
+ },
  "hoy.viewPautante": {
   "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "pautantes.viewAll": {
+  "fb": "Ver todos los negocios verificados",
+  "file": "src\\App.tsx"
+ },
+ "coffee.eyebrow": {
+  "fb": "Café · venta directa",
+  "file": "src\\App.tsx"
+ },
+ "coffee.title": {
+  "fb": "Café premium de Salento, del productor a tu casa",
+  "file": "src\\App.tsx"
+ },
+ "coffee.desc": {
+  "fb": "Catálogo y precios oficiales de las fincas cafeteras. Pedido directo por WhatsApp, sin intermediarios ni comisiones.",
+  "file": "src\\App.tsx"
+ },
+ "coffee.donElias": {
+  "fb": "Café Premium Don Elías",
+  "file": "src\\App.tsx"
+ },
+ "coffee.donEliasName": {
+  "fb": "Café Premium · Don Elías",
+  "file": "src\\App.tsx"
+ },
+ "coffee.donEliasDesc": {
+  "fb": "Molido o grano · fermentación láctica",
+  "file": "src\\App.tsx"
+ },
+ "coffee.ocaso": {
+  "fb": "Café Salento 250 g El Ocaso",
+  "file": "src\\App.tsx"
+ },
+ "coffee.ocasoName": {
+  "fb": "250 g · El Ocaso",
+  "file": "src\\App.tsx"
+ },
+ "coffee.ocasoDesc": {
+  "fb": "Tostado en finca hotel",
+  "file": "src\\App.tsx"
+ },
+ "coffee.recuerdo": {
+  "fb": "Café de la finca El Recuerdo",
+  "file": "src\\App.tsx"
+ },
+ "coffee.recuerdoName": {
+  "fb": "De la finca · El Recuerdo",
+  "file": "src\\App.tsx"
+ },
+ "coffee.recuerdoDesc": {
+  "fb": "Grano o molido · solo en finca",
+  "file": "src\\App.tsx"
+ },
+ "price.confirmShort": {
+  "fb": "Consultar",
+  "file": "src\\App.tsx"
+ },
+ "coffee.catalog": {
+  "fb": "Ver catálogo completo",
+  "file": "src\\App.tsx"
+ },
+ "guide.eyebrow": {
+  "fb": "Guía práctica de viaje",
+  "file": "src\\App.tsx"
+ },
+ "guide.titleA": {
+  "fb": "Salento,",
+  "file": "src\\App.tsx"
+ },
+ "guide.titleB": {
+  "fb": "a tu manera.",
+  "file": "src\\App.tsx"
+ },
+ "guide.lead": {
+  "fb": "La guía local para descubrir Cocora, el café y la vida del pueblo. Planea tu visita con información directa y recomendaciones de la comunidad.",
+  "file": "src\\App.tsx"
+ },
+ "guide.plan": {
+  "fb": "Planifica tu visita",
+  "file": "src\\App.tsx"
+ },
+ "guide.imgAlt": {
+  "fb": "Palmas de cera y paisaje del Valle del Cocora en Salento, Quindío",
+  "file": "src\\App.tsx"
+ },
+ "guide.caption": {
+  "fb": "Valle del Cocora · Quindío",
+  "file": "src\\App.tsx"
+ },
+ "guide.intro": {
+  "fb": "Cocora, el café y el ritmo del pueblo en una sola guía: cómo llegar, qué hacer y cuándo ir — con enlaces directos a operadores locales verificados y WhatsApp sin intermediarios.",
+  "file": "src\\App.tsx"
+ },
+ "guide.navAria": {
+  "fb": "Secciones de la guía de Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.nav1": {
+  "fb": "Cómo llegar",
+  "file": "src\\App.tsx"
+ },
+ "guide.nav2": {
+  "fb": "Qué hacer",
+  "file": "src\\App.tsx"
+ },
+ "guide.nav3": {
+  "fb": "Cuándo visitar",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.title": {
+  "fb": "Cómo llegar a Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.lead": {
+  "fb": "Sin aeropuerto propio: la puerta aérea es El Edén (Armenia), a 45–60 minutos. Estas son las rutas más usadas.",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.eden": {
+  "fb": "AXM, la opción más directa. Traslado privado ~$180.000 o bus desde el terminal (30–45 min).",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkRoads": {
+  "fb": "Estado de vías →",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.armenia": {
+  "fb": "Desde Armenia",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.armeniaDesc": {
+  "fb": "Buses y combis frecuentes todo el día. Confirma el último regreso en temporada alta.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkBudgetHotels": {
+  "fb": "Hoteles económicos →",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.jeep": {
+  "fb": "Salen de la Plaza de Bolívar hacia Cocora y veredas cuando llenan cupo. Tarifa popular.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkMeeting": {
+  "fb": "Punto de encuentro →",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.cities": {
+  "fb": "Bogotá o Medellín",
+  "file": "src\\App.tsx"
+ },
+ "guide.how.citiesDesc": {
+  "fb": "Vuela a Armenia (AXM) o Pereira (PEI) y sigue por tierra; o bus nocturno al Eje Cafetero.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkOpenHotels": {
+  "fb": "Hoteles abiertos →",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerTransportAria": {
+  "fb": "Consulta opciones de transporte en Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerTransportAlt": {
+  "fb": "Transporte en Salento: jeeps, buses y bicicletas con contacto directo",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.title": {
+  "fb": "Qué hacer en Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.lead": {
+  "fb": "Dos o tres días bastan para combinar naturaleza, café, cultura y descanso.",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.cocora": {
+  "fb": "Valle del Cocora",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.cocoraDesc": {
+  "fb": "Sendero de 4–6 horas entre puentes y palmas de cera. Lleva calzado con agarre y impermeable ligero.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkFull": {
+  "fb": "Guía completa →",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.coffee": {
+  "fb": "Coffee tours",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.coffeeDesc": {
+  "fb": "Siembra, cosecha y cata en fincas familiares. Reserva directa sin comisiones.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkEduardo": {
+  "fb": "Finca Don Eduardo →",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.town": {
+  "fb": "Pueblo y miradores",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.townDesc": {
+  "fb": "Calle Real, Plaza de Bolívar y el Alto de la Cruz al atardecer: menos de una hora a pie.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkCruz": {
+  "fb": "Alto de la Cruz →",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.food": {
+  "fb": "Gastronomía",
+  "file": "src\\App.tsx"
+ },
+ "guide.what.foodDesc": {
+  "fb": "Trucha arcoíris, patacones y café de origen. Noche tranquila con música en vivo.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkTrout": {
+  "fb": "Mejor trucha →",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerAttractionsAria": {
+  "fb": "Explora atractivos y opciones de reserva en Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerAttractionsAlt": {
+  "fb": "Reserva con anticipación miradores, reservas naturales y coffee tours en Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.title": {
+  "fb": "Cuándo visitar",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.lead": {
+  "fb": "Todo el año se puede; cambian el clima, la gente y los senderos.",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.dry": {
+  "fb": "Dic – Mar",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.dryDesc": {
+  "fb": "Temporada seca y mañanas despejadas. Alta temporada: reserva con anticipación.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkHotelGuide": {
+  "fb": "Guía de hoteles →",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.jul": {
+  "fb": "Jul – Ago",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.julDesc": {
+  "fb": "Vacaciones colombianas: ambiente de plaza, lluvias de tarde cortas, más cupos en fincas.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkValley": {
+  "fb": "Valle accesible →",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.green": {
+  "fb": "Abr–May · Oct–Nov",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.greenDesc": {
+  "fb": "Verde intenso, cascadas con caudal y menos filas. Lleva capas y plan B.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkFalls": {
+  "fb": "Cascadas Santa Rita →",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.fairs": {
+  "fb": "Puentes y ferias",
+  "file": "src\\App.tsx"
+ },
+ "guide.when.fairsDesc": {
+  "fb": "El centro se satura. Perfecto para ambiente; menos para senderos en solitario.",
+  "file": "src\\App.tsx"
+ },
+ "guide.linkEvents": {
+  "fb": "Agenda de eventos →",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerStayAria": {
+  "fb": "Encuentra hospedajes y reserva directamente en Salento",
+  "file": "src\\App.tsx"
+ },
+ "guide.bannerStayAlt": {
+  "fb": "Reserva hoteles y hostales de Salento directamente por WhatsApp",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaEyebrow": {
+  "fb": "Siguiente paso",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaTitle": {
+  "fb": "¿Listo para armar tu ruta?",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaA": {
+  "fb": "Abre el",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaMap": {
+  "fb": "mapa interactivo",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaB": {
+  "fb": "o visita las fichas de pautantes con WhatsApp directo. Para profundizar:",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaAnd": {
+  "fb": "y",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaFaq": {
+  "fb": "preguntas frecuentes",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaOpenMap": {
+  "fb": "Abrir el mapa",
+  "file": "src\\App.tsx"
+ },
+ "guide.ctaFaqBtn": {
+  "fb": "Preguntas frecuentes",
   "file": "src\\App.tsx"
  },
  "principles.mapTitle": {
@@ -1147,9 +1559,245 @@
   "fb": null,
   "file": "src\\App.tsx"
  },
+ "detail.file": {
+  "fb": "Ficha del lugar",
+  "file": "src\\App.tsx"
+ },
+ "detail.info": {
+  "fb": "Información",
+  "file": "src\\App.tsx"
+ },
  "detail.knowPlace": {
   "fb": null,
   "file": "src\\App.tsx"
+ },
+ "detail.prices": {
+  "fb": "Precios y servicios",
+  "file": "src\\App.tsx"
+ },
+ "detail.options": {
+  "fb": "Opciones disponibles",
+  "file": "src\\App.tsx"
+ },
+ "detail.tariffs": {
+  "fb": "Tarifas verificadas",
+  "file": "src\\App.tsx"
+ },
+ "detail.avgPrice": {
+  "fb": "Precio promedio",
+  "file": "src\\App.tsx"
+ },
+ "detail.rates": {
+  "fb": "Tarifas",
+  "file": "src\\App.tsx"
+ },
+ "detail.checkin": {
+  "fb": "Check-in / Check-out",
+  "file": "src\\App.tsx"
+ },
+ "detail.duration": {
+  "fb": "Duración",
+  "file": "src\\App.tsx"
+ },
+ "detail.priceRange": {
+  "fb": "Rango de precios",
+  "file": "src\\App.tsx"
+ },
+ "detail.currency": {
+  "fb": "Moneda seleccionada",
+  "file": "src\\App.tsx"
+ },
+ "detail.confirmNote": {
+  "fb": "El pautante confirma disponibilidad y precio final directamente contigo.",
+  "file": "src\\App.tsx"
+ },
+ "detail.askWhatsApp": {
+  "fb": "Consultar por WhatsApp",
+  "file": "src\\App.tsx"
+ },
+ "detail.call": {
+  "fb": "Llamar",
+  "file": "src\\App.tsx"
+ },
+ "detail.email": {
+  "fb": "Enviar correo",
+  "file": "src\\App.tsx"
+ },
+ "detail.services": {
+  "fb": "Servicios y comodidades",
+  "file": "src\\App.tsx"
+ },
+ "detail.room": {
+  "fb": "En la habitación",
+  "file": "src\\App.tsx"
+ },
+ "detail.nearby": {
+  "fb": "Lugares cercanos",
+  "file": "src\\App.tsx"
+ },
+ "detail.policies": {
+  "fb": "Horarios y políticas",
+  "file": "src\\App.tsx"
+ },
+ "detail.fullMenu": {
+  "fb": "La carta completa está en la página del restaurante.",
+  "file": "src\\App.tsx"
+ },
+ "detail.bookExperience": {
+  "fb": "Reservar experiencia",
+  "file": "src\\App.tsx"
+ },
+ "detail.includes": {
+  "fb": "Incluye",
+  "file": "src\\App.tsx"
+ },
+ "detail.requirements": {
+  "fb": "Requisitos",
+  "file": "src\\App.tsx"
+ },
+ "detail.languages": {
+  "fb": "Idiomas",
+  "file": "src\\App.tsx"
+ },
+ "detail.sustainability": {
+  "fb": "Sostenibilidad verificada",
+  "file": "src\\App.tsx"
+ },
+ "detail.moreInfo": {
+  "fb": "Información detallada",
+  "file": "src\\App.tsx"
+ },
+ "arv.aria": {
+  "fb": "Salento AR — realidad aumentada",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.close": {
+  "fb": "Cerrar AR",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.heading": {
+  "fb": "rumbo",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.findingCompass": {
+  "fb": "buscando brújula…",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.live": {
+  "fb": "● EN VIVO",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.noCam": {
+  "fb": "sin cámara",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.cvAria": {
+  "fb": "Detectar con visión artificial",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.cvTitle": {
+  "fb": "Detectar objetos — toca para escanear un fotograma",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.cvError": {
+  "fb": "Visión artificial no disponible — el modelo necesita conexión la primera vez",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.detection": {
+  "fb": "Detección en vivo",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.listen": {
+  "fb": "Escuchar",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.enableCompass": {
+  "fb": "Activar brújula",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.iosPermission": {
+  "fb": "iOS pedirá permiso de movimiento",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.useLocation": {
+  "fb": "Usar mi ubicación",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.previewPlaza": {
+  "fb": "Vista previa — Plaza de Bolívar",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.needLocation": {
+  "fb": "Necesitamos tu posición para orientar los lugares",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.previewOffer": {
+  "fb": "Estás a más de 6 km de Salento — activar vista previa en la Plaza",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.previewActive": {
+  "fb": "Vista previa: ubicación simulada en la Plaza de Bolívar",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.exitPreview": {
+  "fb": "Salir de vista previa",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.relativeHeading": {
+  "fb": "Rumbo relativo — ajusta:",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.calibrate": {
+  "fb": "Desfase de brújula",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.alignTitle": {
+  "fb": "Centrar la brújula en la Plaza de Bolívar",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.align": {
+  "fb": "Alinear con la Plaza",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.filters": {
+  "fb": "Filtrar lugares AR",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.fAll": {
+  "fb": "Todos",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.fStory": {
+  "fb": "Historias",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.fFood": {
+  "fb": "Comer",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.fCoffee": {
+  "fb": "Café",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.fJeep": {
+  "fb": "Jeeps",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.camBlocked": {
+  "fb": "Cámara bloqueada — modo brújula activo",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.retryCam": {
+  "fb": "Reintentar cámara",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.camUnsupported": {
+  "fb": "Este navegador no permite la cámara — modo brújula",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
+ },
+ "arv.nearby": {
+  "fb": "Lugares cercanos",
+  "file": "src\\components\\ar\\ARCameraView.tsx"
  },
  "christmas.title": {
   "fb": "Navidad en Salento",
@@ -1245,6 +1893,10 @@
  },
  "donChucho.close": {
   "fb": "Cerrar asistente",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.directions": {
+  "fb": "Cómo llegar",
   "file": "src\\components\\DonChuchoLocal.tsx"
  },
  "donChucho.contact": {
@@ -1379,6 +2031,198 @@
   "fb": "Select voice",
   "file": "src\\components\\enhanced\\EnhancedDonChucho.tsx"
  },
+ "error.title": {
+  "fb": "Algo salió mal",
+  "file": "src\\components\\ErrorBoundary.tsx"
+ },
+ "feature.how": {
+  "fb": "Cómo funciona",
+  "file": "src\\components\\FeatureCards.tsx"
+ },
+ "menus.title": {
+  "fb": "Restaurantes con carta",
+  "file": "src\\components\\FeaturedHomeMenus.tsx"
+ },
+ "menus.viewAll": {
+  "fb": "Ver todos",
+  "file": "src\\components\\FeaturedHomeMenus.tsx"
+ },
+ "menus.featured": {
+  "fb": "Menú destacado",
+  "file": "src\\components\\FeaturedHomeMenus.tsx"
+ },
+ "map.zoomIn": {
+  "fb": "Acercar mapa",
+  "file": "src\\components\\home\\HomeMap.tsx"
+ },
+ "map.zoomOut": {
+  "fb": "Alejar mapa",
+  "file": "src\\components\\home\\HomeMap.tsx"
+ },
+ "map.myLocation": {
+  "fb": "Usar mi ubicación",
+  "file": "src\\components\\home\\HomeMap.tsx"
+ },
+ "banners.pautantes": {
+  "fb": "Pautantes de Salento",
+  "file": "src\\components\\HomeBanners.tsx"
+ },
+ "menu.aria": {
+  "fb": "Menú de {name}",
+  "file": "src\\components\\InteractiveMenu.tsx"
+ },
+ "menu.live": {
+  "fb": "Carta disponible",
+  "file": "src\\components\\InteractiveMenu.tsx"
+ },
+ "menu.title": {
+  "fb": "Menú",
+  "file": "src\\components\\InteractiveMenu.tsx"
+ },
+ "menu.subtitle": {
+  "fb": "Toca para agregar. Pedido directo sin comisiones.",
+  "file": "src\\components\\InteractiveMenu.tsx"
+ },
+ "menu.catsAria": {
+  "fb": "Categorías del menú",
+  "file": "src\\components\\InteractiveMenu.tsx"
+ },
+ "intl.lang": {
+  "fb": "Idioma:",
+  "file": "src\\components\\InternationalMarketsDisplay.tsx"
+ },
+ "intl.population": {
+  "fb": "Población:",
+  "file": "src\\components\\InternationalMarketsDisplay.tsx"
+ },
+ "intl.lastCrawl": {
+  "fb": "Último crawl:",
+  "file": "src\\components\\InternationalMarketsDisplay.tsx"
+ },
+ "notif.markAll": {
+  "fb": "Marcar todas como leídas",
+  "file": "src\\components\\NotificationsPanel.tsx"
+ },
+ "notif.markRead": {
+  "fb": "Marcar como leída",
+  "file": "src\\components\\NotificationsPanel.tsx"
+ },
+ "checkout.dish1": {
+  "fb": "plato",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.dishN": {
+  "fb": "platos",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.title": {
+  "fb": "Tu pedido",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.close": {
+  "fb": "Cerrar",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.yourData": {
+  "fb": "Tus datos",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.name": {
+  "fb": "Nombre completo",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.namePh": {
+  "fb": "Ej: Juan Pérez",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.phone": {
+  "fb": "Teléfono",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.phonePh": {
+  "fb": "Ej: 300 123 4567",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.delivery": {
+  "fb": "¿Dónde te lo llevamos?",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.deliveryType": {
+  "fb": "Tipo de entrega",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.toHotel": {
+  "fb": "A mi hotel",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.otherAddress": {
+  "fb": "Otra dirección",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.hotel": {
+  "fb": "Hotel o hospedaje",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.selectHotel": {
+  "fb": "Selecciona tu hospedaje",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.room": {
+  "fb": "Habitación (opcional)",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.roomPh": {
+  "fb": "Ej: 204 — si no, entregamos en recepción",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.hotelNote": {
+  "fb": "🏨 El restaurante confirma contigo la entrega directo a tu habitación. Pago al recibir.",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.address": {
+  "fb": "Dirección de entrega",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.addressPh": {
+  "fb": "Ej: Boquía, vereda cerca al puente",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.payment": {
+  "fb": "Método de pago",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.cash": {
+  "fb": "Efectivo",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.summary": {
+  "fb": "Resumen del pedido",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.total": {
+  "fb": "Total",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.notes": {
+  "fb": "Notas generales (opcional)",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.notesPh": {
+  "fb": "Ej: Sin picante, llegada rápida...",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.sending": {
+  "fb": "Abriendo WhatsApp...",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.send": {
+  "fb": "Enviar pedido por WhatsApp",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
+ "checkout.hint": {
+  "fb": "Completa nombre, teléfono y dirección para continuar",
+  "file": "src\\components\\OrderCheckout.tsx"
+ },
  "gallery.expand": {
   "fb": "Ampliar foto",
   "file": "src\\components\\PhotoGallery.tsx"
@@ -1398,5 +2242,129 @@
  "gallery.close": {
   "fb": "Cerrar visor",
   "file": "src\\components\\PhotoGallery.tsx"
+ },
+ "qr.defaultDesc": {
+  "fb": "Escané para acceder al mapa digital de Salento",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.generating": {
+  "fb": "Generando código QR...",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.retry": {
+  "fb": "Reintentar",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.alt": {
+  "fb": "Código QR de Salento a la Mano",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.copied": {
+  "fb": "¡Copiado!",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.copy": {
+  "fb": "Copiar URL",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.download": {
+  "fb": "Descargar QR",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.share": {
+  "fb": "Compartir",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.social": {
+  "fb": "Compartir en redes sociales:",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.tips": {
+  "fb": "Consejos de uso:",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.tip1": {
+  "fb": "Imprime el QR y colócalo en tu negocio",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.tip2": {
+  "fb": "Compártelo en WhatsApp con visitantes",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.tip3": {
+  "fb": "Úsalo en material promocional",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "qr.tip4": {
+  "fb": "Ideal para menús y tarjetas de presentación",
+  "file": "src\\components\\QRShare.tsx"
+ },
+ "services.more": {
+  "fb": "Más servicios",
+  "file": "src\\components\\ServiceBanners.tsx"
+ },
+ "support.quickActions": {
+  "fb": "Acciones Rápidas",
+  "file": "src\\components\\SupportCenter.tsx"
+ },
+ "support.locationPh": {
+  "fb": "Ej: Hotel Camino Nacional, Plaza Principal",
+  "file": "src\\components\\SupportCenter.tsx"
+ },
+ "nf.title": {
+  "fb": "Te perdiste en el camino",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.text1": {
+  "fb": "Esta pagina no existe o fue movida.",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.text2": {
+  "fb": "Pero tranquilo, Salento tiene mucho por descubrir.",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.home": {
+  "fb": "Volver al inicio",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.back": {
+  "fb": "Volver atras",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.searching": {
+  "fb": "Que buscabas?",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "categories.Restaurantes": {
+  "fb": "Restaurantes",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "categories.Alojamientos": {
+  "fb": "Alojamientos",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "categories.Coffee Tours": {
+  "fb": "Coffee Tours",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "categories.Atractivos Turísticos": {
+  "fb": "Atractivos",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "map.interactive": {
+  "fb": "Mapa interactivo",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.cocora": {
+  "fb": "Valle del Cocora",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.trout": {
+  "fb": "Mejor trucha",
+  "file": "src\\pages\\NotFound.tsx"
+ },
+ "nf.faq": {
+  "fb": "Preguntas frecuentes",
+  "file": "src\\pages\\NotFound.tsx"
  }
 }

@@ -206,7 +206,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
       </nav>
 
       {visibleCategories.length === 0 && (
-        <p className="imenu-empty">No hay platos disponibles.</p>
+        <p className="imenu-empty">{tr('menu.empty', 'No hay platos disponibles.')}</p>
       )}
 
       <div className="imenu-grid">
@@ -329,7 +329,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
             onClick={() => setShowCheckout(true)}
           >
             <MessageSquare size={15} />
-            <span>Pedir ahora</span>
+            <span>{tr('menu.orderNow', 'Pedir ahora')}</span>
             <ChevronRight size={15} />
           </button>
         </div>

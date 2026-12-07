@@ -649,10 +649,10 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       )}
 
       {effectiveLoc && tracked.length === 0 && (
-        <p className="arv-empty">No hay lugares verificados a menos de 6 km de ti</p>
+        <p className="arv-empty">{tr('arv.noNearby', 'No hay lugares verificados a menos de 6 km de ti')}</p>
       )}
 
-      <p className="arv-hint">Apunta el celular · toca una tarjeta para escuchar a Don Chucho</p>
+      <p className="arv-hint">{tr('arv.hint', 'Apunta el celular · toca una tarjeta para escuchar a Don Chucho')}</p>
 
       {selected && (
         <div className="arv-sheet">

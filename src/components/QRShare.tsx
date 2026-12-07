@@ -96,7 +96,7 @@ const QRShare: React.FC<QRShareProps> = ({
         <div className="qr-share-header">
           <div className="qr-share-title">
             <QrCode size={20} />
-            <span>Compartir con QR</span>
+            <span>{tr('qr.shareTitle', 'Compartir con QR')}</span>
           </div>
           <button 
             className="icon-button" 

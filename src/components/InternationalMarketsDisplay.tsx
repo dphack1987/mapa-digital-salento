@@ -104,9 +104,9 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'indexed': return 'Indexado'
-      case 'in_progress': return 'En proceso'
-      default: return 'Pendiente'
+      case 'indexed': return tr('intl.statusIndexed', 'Indexado')
+      case 'in_progress': return tr('intl.statusProgress', 'En proceso')
+      default: return tr('intl.statusPending', 'Pendiente')
     }
   }
 
@@ -127,8 +127,8 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
         <div className="header-content">
           <Globe size={24} className="header-icon" />
           <div>
-            <h3>🌍 Mercados Internacionales</h3>
-            <p>Visibilidad global sin intermediarios ni apps terceras</p>
+            <h3>{tr('intl.title', '🌍 Mercados Internacionales')}</h3>
+            <p>{tr('intl.subtitle', 'Visibilidad global sin intermediarios ni apps terceras')}</p>
           </div>
         </div>
         <div className="header-actions">
@@ -137,13 +137,13 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
             onClick={() => setShowStats(!showStats)}
           >
             <Eye size={18} />
-            {showStats ? 'Ocultar' : 'Estadísticas'}
+            {showStats ? tr('intl.hide', 'Ocultar') : tr('intl.stats', 'Estadísticas')}
           </button>
           {onClose && (
             <button
               className="close-button"
               onClick={onClose}
-              aria-label="Cerrar"
+              aria-label={tr('intl.close', 'Cerrar')}
             >
               <X size={18} />
             </button>
@@ -155,19 +155,19 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
         <div className="markets-stats">
           <div className="stat-card">
             <span className="stat-value">{markets.length}</span>
-            <span className="stat-label">Mercados Totales</span>
+            <span className="stat-label">{tr('intl.total', 'Mercados Totales')}</span>
           </div>
           <div className="stat-card">
             <span className="stat-value">{markets.filter(m => m.status === 'indexed').length}</span>
-            <span className="stat-label">Indexados</span>
+            <span className="stat-label">{tr('intl.indexed', 'Indexados')}</span>
           </div>
           <div className="stat-card">
             <span className="stat-value">{markets.filter(m => m.directAccess).length}</span>
-            <span className="stat-label">Acceso Directo</span>
+            <span className="stat-label">{tr('intl.direct', 'Acceso Directo')}</span>
           </div>
           <div className="stat-card">
             <span className="stat-value">{markets.filter(m => m.noIntermediaries).length}</span>
-            <span className="stat-label">Sin Intermediarios</span>
+            <span className="stat-label">{tr('intl.noInterm', 'Sin Intermediarios')}</span>
           </div>
         </div>
       )}
@@ -176,7 +176,7 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
         {loading ? (
           <div className="loading-markets">
             <div className="spinner"></div>
-            <p>Cargando mercados...</p>
+            <p>{tr('intl.loading', 'Cargando mercados...')}</p>
           </div>
         ) : (
           markets.map((market, index) => (
@@ -194,7 +194,7 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
 
               <div className="market-details">
                 <div className="detail-row">
-                  <span className="detail-label">Motor:</span>
+                  <span className="detail-label">{tr('intl.engine', 'Motor:')}</span>
                   <span className="detail-value" style={{ color: getSearchEngineColor(market.searchEngine) }}>
                     {market.searchEngine}
                   </span>
@@ -216,15 +216,15 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
               <div className="market-features">
                 <div className="feature">
                   <CheckCircle size={14} className="feature-icon" />
-                  <span>Acceso directo</span>
+                  <span>{tr('intl.directAccess', 'Acceso directo')}</span>
                 </div>
                 <div className="feature">
                   <CheckCircle size={14} className="feature-icon" />
-                  <span>Sin intermediarios</span>
+                  <span>{tr('intl.noIntermediaries', 'Sin intermediarios')}</span>
                 </div>
                 <div className="feature">
                   <Clock size={14} className="feature-icon" />
-                  <span>Tiempo real</span>
+                  <span>{tr('intl.realtime', 'Tiempo real')}</span>
                 </div>
               </div>
             </div>
@@ -235,7 +235,7 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
       <div className="markets-footer">
         <p className="markets-note">
           <Globe size={14} className="note-icon" />
-          Sistema de indexación directa sin intermediarios ni aplicaciones terceras
+          {tr('intl.footer', 'Sistema de indexación directa sin intermediarios ni aplicaciones terceras')}
         </p>
         <div className="engines-legend">
           <span className="legend-item">
