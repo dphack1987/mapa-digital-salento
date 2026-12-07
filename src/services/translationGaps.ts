@@ -412,6 +412,15 @@ const es: TranslationDict = {
   'dlp.source': 'Esta información es proporcionada por la Red de Prestadores Turísticos de Salento, garantizando veracidad y actualización constante.',
   'dlp.needMore': '¿Necesitas más información?',
   'dlp.contactAllies': 'Contacta directamente con nuestros aliados locales:',
+  'svcStrip.aria': 'Servicios disponibles en Salento',
+  'svcStrip.label': 'Servicios',
+  'svcStrip.delivery': 'Domicilios',
+  'svcStrip.transport': 'Transporte',
+  'svcStrip.booking': 'Reservas',
+  'svcStrip.coffee': 'Café premium',
+  'svcStrip.directory': 'Directorio',
+  'svcStrip.map': 'Mapa + AR',
+  'svcStrip.assistant': 'Asistente',
 }
 
 const en: TranslationDict = {
@@ -1054,6 +1063,15 @@ const en: TranslationDict = {
   'dlp.needMore': 'Need more information?',
   'dlp.contactAllies': 'Contact our local partners directly:',
   'lpvias.statusClosed': 'Closed',
+  'svcStrip.aria': 'Services available in Salento',
+  'svcStrip.label': 'Services',
+  'svcStrip.delivery': 'Deliveries',
+  'svcStrip.transport': 'Transport',
+  'svcStrip.booking': 'Bookings',
+  'svcStrip.coffee': 'Premium coffee',
+  'svcStrip.directory': 'Directory',
+  'svcStrip.map': 'Map + AR',
+  'svcStrip.assistant': 'Assistant',
 }
 
 const fr: TranslationDict = {
@@ -1696,6 +1714,15 @@ const fr: TranslationDict = {
   'dlp.needMore': 'Besoin de plus d’informations ?',
   'dlp.contactAllies': 'Contactez directement nos partenaires locaux :',
   'lpvias.statusClosed': 'Fermé',
+  'svcStrip.aria': 'Services disponibles à Salento',
+  'svcStrip.label': 'Services',
+  'svcStrip.delivery': 'Livraisons',
+  'svcStrip.transport': 'Transport',
+  'svcStrip.booking': 'Réservations',
+  'svcStrip.coffee': 'Café premium',
+  'svcStrip.directory': 'Annuaire',
+  'svcStrip.map': 'Carte + RA',
+  'svcStrip.assistant': 'Assistant',
 }
 
 const de: TranslationDict = {
@@ -2338,6 +2365,15 @@ const de: TranslationDict = {
   'dlp.needMore': 'Brauchen Sie mehr Informationen?',
   'dlp.contactAllies': 'Kontaktieren Sie unsere lokalen Partner direkt:',
   'lpvias.statusClosed': 'Gesperrt',
+  'svcStrip.aria': 'Verfügbare Dienste in Salento',
+  'svcStrip.label': 'Dienste',
+  'svcStrip.delivery': 'Lieferungen',
+  'svcStrip.transport': 'Transport',
+  'svcStrip.booking': 'Buchungen',
+  'svcStrip.coffee': 'Premium-Kaffee',
+  'svcStrip.directory': 'Verzeichnis',
+  'svcStrip.map': 'Karte + AR',
+  'svcStrip.assistant': 'Assistent',
 }
 
 const pt: TranslationDict = {
@@ -2980,6 +3016,15 @@ const pt: TranslationDict = {
   'dlp.needMore': 'Precisa de mais informações?',
   'dlp.contactAllies': 'Contate diretamente nossos parceiros locais:',
   'lpvias.statusClosed': 'Fechada',
+  'svcStrip.aria': 'Serviços disponíveis em Salento',
+  'svcStrip.label': 'Serviços',
+  'svcStrip.delivery': 'Entregas',
+  'svcStrip.transport': 'Transporte',
+  'svcStrip.booking': 'Reservas',
+  'svcStrip.coffee': 'Café premium',
+  'svcStrip.directory': 'Diretório',
+  'svcStrip.map': 'Mapa + RA',
+  'svcStrip.assistant': 'Assistente',
 }
 
 const it: TranslationDict = {
@@ -3622,6 +3667,15 @@ const it: TranslationDict = {
   'dlp.needMore': 'Hai bisogno di più informazioni?',
   'dlp.contactAllies': 'Contatta direttamente i nostri partner locali:',
   'lpvias.statusClosed': 'Chiusa',
+  'svcStrip.aria': 'Servizi disponibili a Salento',
+  'svcStrip.label': 'Servizi',
+  'svcStrip.delivery': 'Consegne',
+  'svcStrip.transport': 'Trasporti',
+  'svcStrip.booking': 'Prenotazioni',
+  'svcStrip.coffee': 'Caffè premium',
+  'svcStrip.directory': 'Elenco',
+  'svcStrip.map': 'Mappa + RA',
+  'svcStrip.assistant': 'Assistente',
 }
 
 const zh: TranslationDict = {
@@ -4264,6 +4318,15 @@ const zh: TranslationDict = {
   'dlp.needMore': '需要更多信息？',
   'dlp.contactAllies': '直接联系我们的本地合作伙伴：',
   'lpvias.statusClosed': '封闭',
+  'svcStrip.aria': '萨伦托可用服务',
+  'svcStrip.label': '服务',
+  'svcStrip.delivery': '外送',
+  'svcStrip.transport': '交通',
+  'svcStrip.booking': '预订',
+  'svcStrip.coffee': '精品咖啡',
+  'svcStrip.directory': '名录',
+  'svcStrip.map': '地图+AR',
+  'svcStrip.assistant': '助手',
 }
 
 export const TRANSLATION_GAPS: Partial<Record<Language, TranslationDict>> = {

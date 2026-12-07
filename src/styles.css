@@ -18,6 +18,19 @@
 .home-hero-chips button, .directory-quick-chips button { padding: 8px 13px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .home-hero-chips button:hover, .home-hero-chips button.is-active { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .home-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.services-strip { display: flex; align-items: center; gap: 14px; max-width: 1184px; margin: 0 auto; padding: 12px 28px 0; }
+.services-strip-label { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.services-strip-items { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; padding-bottom: 2px; }
+.services-strip-items::-webkit-scrollbar { display: none; }
+.services-strip-items a, .services-strip-items button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border: 1px solid #e3e0d8; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 650; text-decoration: none; cursor: pointer; white-space: nowrap; transition: border-color .15s, box-shadow .15s, transform .15s; font-family: inherit; }
+.services-strip-items a:hover, .services-strip-items button:hover { border-color: var(--coral); box-shadow: 0 4px 12px rgba(39,54,43,.08); transform: translateY(-1px); }
+.services-strip-items a span, .services-strip-items button span { font-size: 15px; }
+@media (max-width: 720px) {
+  .services-strip { padding: 10px 16px 0; gap: 10px; }
+  .services-strip-label { display: none; }
+  .services-strip-items a, .services-strip-items button { padding: 8px 13px; font-size: 12.5px; }
+}
+
 .home-hero-services { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .home-hero-services a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s; }
 .home-hero-services a:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.7); }

@@ -1453,6 +1453,19 @@ function App() {
         </div>
       </div>
 
+        <section className="services-strip" aria-label={t('svcStrip.aria', 'Servicios disponibles en Salento')}>
+          <p className="services-strip-label">{t('svcStrip.label', 'Servicios')}</p>
+          <div className="services-strip-items" role="group">
+            <a href="/servicios/pedidos-domicilio.html"><span>🛵</span> {t('svcStrip.delivery', 'Domicilios')}</a>
+            <a href="/servicios/transporte-salento.html"><span>🚐</span> {t('svcStrip.transport', 'Transporte')}</a>
+            <a href="/servicios/reservas-hoteles.html"><span>🛏️</span> {t('svcStrip.booking', 'Reservas')}</a>
+            <button type="button" onClick={() => scrollToSection('cafe-premium')}><span>☕</span> {t('svcStrip.coffee', 'Café premium')}</button>
+            <button type="button" onClick={() => scrollToSection('pedidos')}><span>🏪</span> {t('svcStrip.directory', 'Directorio')}</button>
+            <button type="button" onClick={() => scrollToSection('mapa')}><span>🗺️</span> {t('svcStrip.map', 'Mapa + AR')}</button>
+            <button type="button" onClick={() => setDonChuchoLocalOpen(true)}><span>🤖</span> {t('svcStrip.assistant', 'Asistente')}</button>
+          </div>
+        </section>
+
         <section className={`home-hero ${isChristmas ? 'home-hero--christmas' : ''}`} id="inicio" aria-labelledby="home-hero-title">
           <div className="home-hero-media">
             <picture>
