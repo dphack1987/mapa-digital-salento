@@ -345,7 +345,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['canopy', 'tirolesa', 'rapel', 'aventura extrema', 'adrenalina', 'barranquismo', 'canyoning', 'cañón', 'cañon', 'garganta'],
     category: 'experiencias',
     answer: {
-      es: '¡Para adrenalina tenemos de todo! Canopy sobre el bosque de niebla, rappel en cascadas naturales, tirolesas con vista al Valle de Cocora. Los operadores certificados garantizan seguridad.',
+      es: '¡Para adrenalina tenemos de todo! Canopy sobre el bosque de niebla, rappel en cascadas naturales, tirolesas con vista al Valle del Cocora. Los operadores certificados garantizan seguridad.',
       en: 'For adrenaline we have everything! Canopy over cloud forest, rappel in natural waterfalls, zip lines overlooking Cocora Valley. Certified operators guarantee safety.',
       de: 'Für Adrenalin haben wir alles! Canopy über dem Nebelwald, Abseilen an natürlichen Wasserseilen, Zipline mit Blick auf das Cocora-Tal. Zertifizierte Betreiber garantieren Sicherheit.',
       fr: 'Pour l\'adrénaline, nous avons tout ! Canopée au-dessus de la forêt de nuages, rappel dans des cascades naturelles, tyroliennes avec vue sur la vallée de Cocora. Les opérateurs certifiés garantissent la sécurité.',
@@ -371,7 +371,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['parapente', 'volar', 'vuelo libre', 'panorámico'],
     category: 'experiencias',
     answer: {
-      es: '¡Volar sobre el Valle de Cocora en parapente es experiencia de vida! Ves las palmas de cera desde el aire, el río y las montañas. Pilotos certificados. Vuelos de 15-30 minutos.',
+      es: '¡Volar sobre el Valle del Cocora en parapente es experiencia de vida! Ves las palmas de cera desde el aire, el río y las montañas. Pilotos certificados. Vuelos de 15-30 minutos.',
       en: 'Flying over Cocora Valley by paragliding is a life experience! See wax palms from the air, the river and mountains. Certified pilots. Flights of 15-30 minutes.',
       de: 'Über das Cocora-Tal mit dem Gleitschirm zu fliegen ist ein Erlebnis! Sehen Sie die Palmenwachsbäume aus der Luft, den Fluss und die Berge. Zertifizierte Piloten. Flüge von 15-30 Minuten.',
       fr: 'Voler au-dessus de la vallée de Cocora en parapente est une expérience de vie ! Voir les palmiers à cire depuis les airs, la rivière et les montagnes. Pilotes certifiés. Vols de 15 à 30 minutes.',
@@ -469,7 +469,7 @@ const knowledgeBase: KnowledgeItem[] = [
       pt: 'Para Salento leve: roupas leves em camadas (18-24°C), sapatos de caminhada impermeáveis, protetor solar, repelente, câmera, carregador portátil, jaqueta impermeável e garrafa reutilizável. Boné para o sol.',
       it: 'Per Salento portate: vestiti leggeri a strati (18-24°C), scarpe da trekking impermeabili, crema solare, repellente, fotocamera, caricatore portatile, giacca impermeabile e bottiglia riutilizzabile. Cappello per il sole.'
     },
-    followUp: ['¿Para el Valle de Cocora?', '¿Qué meses?', '¿Presupuesto?']
+    followUp: ['¿Para el Valle del Cocora?', '¿Qué meses?', '¿Presupuesto?']
   },
   {
     keywords: ['presupuesto', 'cuánto cuesta', 'dinero', 'gastar', 'económico'],
@@ -618,7 +618,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['cabalgatas cocora magic', 'cocora magic', 'cabalgatas salento', 'cabalgatas', 'cabalgata', 'caballo', 'a caballo'],
     category: 'turismo',
     answer: {
-      es: 'Cabalgatas Cocora Magic es opción para vivir el Valle de Cocora de forma distinta. Experiencia, paisaje y propuesta tradicional. Incluye recorrido con caballos entrenados. ¿Horario o recomendado para familias?',
+      es: 'Cabalgatas Cocora Magic es opción para vivir el Valle del Cocora de forma distinta. Experiencia, paisaje y propuesta tradicional. Incluye recorrido con caballos entrenados. ¿Horario o recomendado para familias?',
       en: 'Cabalgatas Cocora Magic is an option to experience Cocora Valley differently. Experience, landscape and traditional proposal. Includes ride with trained horses. Schedule or family-friendly?',
       de: 'Cabalgatas Cocora Magic ist eine Option, das Cocora-Tal anders zu erleben. Erlebnis, Landschaft und traditionelles Angebot. Inklusive Ride mit trainierten Pferden. Zeitplan oder familienfreundlich?',
       fr: 'Cabalgatas Cocora Magic est une option pour vivre la vallée de Cocora différemment. Expérience, paysage et proposition traditionnelle. Inclut une promenade à cheval entraînés. Horaire ou adapté aux familles ?',
@@ -646,7 +646,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['cocora', 'valle', 'palmas', 'caballo', 'senderismo', 'hike', 'entrada', 'precio de entrada', 'cuánto cuesta entrar', 'cuanto cuesta entrar', 'tarifa de entrada', 'entrada al valle'],
     category: 'turismo',
     answer: {
-      es: '¡El Valle de Cocora es pura magia! Ve con Guías del Cocora - conocen cada sendero. Pueden conseguir Willys o caballos. Sal temprano (8am), lleva agua. La caminata es de 3-4 horas de pura belleza con palmas de cera de hasta 60 metros.',
+      es: '¡El Valle del Cocora es pura magia! Ve con Guías del Cocora - conocen cada sendero. Pueden conseguir Willys o caballos. Sal temprano (8am), lleva agua. La caminata es de 3-4 horas de pura belleza con palmas de cera de hasta 60 metros.',
       en: 'Cocora Valley is pure magic! Go with Guías del Cocora - they know every path. They can get Willys or horses. Leave early (8am), bring water. The hike is 3-4 hours of pure beauty with wax palms up to 60 meters.',
       de: 'Das Cocora-Tal ist reiner Zauber! Gehen Sie mit Guías del Cocora - sie kennen jeden Weg. Sie können Willys oder Pferde organisieren. Früh los (8 Uhr), Wasser mitnehmen. Die Wanderung dauert 3-4 Stunden reine Schönheit mit Palmenwachsbäumen bis 60 Meter.',
       fr: 'La vallée de Cocora est de la pure magie ! Allez avec Guías del Cocora - ils connaissent chaque sentier. Ils peuvent vous procurer un Willys ou des chevaux. Partez tôt (8h), emportez de l\'eau. La randonnée dure 3-4 heures de pure beauté avec des palmiers à cire jusqu\'à 60 mètres.',
@@ -673,7 +673,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['transporte', 'bus', 'willys', 'jeep', 'jeeps', 'taxi', 'armenia', 'muevo', 'movilidad', 'por el pueblo', 'desplazarme', 'bicicleta', 'alquiler bicicleta', 'bike', 'ciclismo', 'montar en bici'],
     category: 'transporte',
     answer: {
-      es: 'Para moverte: buses al terminal de Armenia (45 min). Para el Valle de Cocora, los Willys salen del parque cada 30 min. Taxis y mototaxis en el centro para algo más rápido. ¿Para dónde vas?',
+      es: 'Para moverte: buses al terminal de Armenia (45 min). Para el Valle del Cocora, los Willys salen del parque cada 30 min. Taxis y mototaxis en el centro para algo más rápido. ¿Para dónde vas?',
       en: 'To get around: buses to Armenia terminal (45 min). For Cocora, Willys leave from the park every 30 min. Taxis and mototaxis downtown for faster transport. Where are you going?',
       de: 'Zum Fortbewegen: Busse zum Terminal von Armenia (45 Min.). Für Cocora fahren die Willys alle 30 Min. vom Platz ab. Taxis und Mototaxis im Zentrum für etwas Schnelleres. Wohin wollen Sie?',
       fr: 'Pour se déplacer : bus vers la gare d\'Armenia (45 min). Pour Cocora, les Willys partent de la place toutes les 30 min. Taxis et mototaxis dans le centre pour plus de rapidité. Où allez-vous ?',
@@ -726,7 +726,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['foto', 'fotos', 'selfie', 'instagram', 'postales', 'dónde tomar fotos', 'lugares para fotos'],
     category: 'turismo',
     answer: {
-      es: '¡Para fotos, Salento es un estudio natural! Valle de Cocora con palmas gigantes, calles coloridas, Alto de la Cruz al atardecer. Ve temprano o tarde para evitar multitudes y tener mejor luz.',
+      es: '¡Para fotos, Salento es un estudio natural! Valle del Cocora con palmas gigantes, calles coloridas, Alto de la Cruz al atardecer. Ve temprano o tarde para evitar multitudes y tener mejor luz.',
       en: 'For photos, Salento is a natural studio! Cocora Valley with giant palms, colorful streets, Alto de la Cruz at sunset. Go early or late to avoid crowds and have better light.',
       de: 'Für Fotos ist Salento ein natürliches Studio! Cocora-Tal mit riesigen Palmen, bunte Straßen, Alto de la Cruz bei Sonnenuntergang. Gehen Sie früh oder spät, um Menschenmassen zu vermeiden und besseres Licht zu haben.',
       fr: 'Pour les photos, Salento est un studio naturel ! Vallée de Cocora avec des palmiers géants, rues colorées, Alto de la Cruz au coucher du soleil. Allez tôt ou tard pour éviter les foules et avoir une meilleure lumière.',
@@ -739,7 +739,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['senderismo', 'caminata', 'trekking', 'bosque'],
     category: 'turismo',
     answer: {
-      es: '¡Senderismo para todos! Santa Rita en Boquía (4.8 km, moderado), Valle de Cocora (fácil), caminatas por fincas cafeteras. Todas con guías disponibles. ¿Qué nivel de dificultad prefieres?',
+      es: '¡Senderismo para todos! Santa Rita en Boquía (4.8 km, moderado), Valle del Cocora (fácil), caminatas por fincas cafeteras. Todas con guías disponibles. ¿Qué nivel de dificultad prefieres?',
       en: 'Hiking for everyone! Santa Rita in Boquía (4.8 km, moderate), Cocora Valley (easy), walks through coffee farms. All with guides available. What difficulty level do you prefer?',
       de: 'Wandern für alle! Santa Rita in Boquía (4,8 km, moderat), Cocora-Tal (leicht), Wanderungen durch Kaffeebauernhöfe. Alle mit verfügbaren Guides. Welches Schwierigkeitsniveau bevorzugen Sie?',
       fr: 'Randonnée pour tous ! Santa Rita à Boquía (4,8 km, modéré), vallée de Cocora (facile), promenades à travers les plantations de café. Toutes avec guides disponibles. Quel niveau de difficulté préférez-vous ?',
@@ -788,7 +788,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['vías cerradas', 'carreteras bloqueadas', 'no puedo llegar', 'acceso bloqueado'],
     category: 'defensivo',
     answer: {
-      es: '¡Eso no es cierto! Las vías a Salento están completamente operativas. La ruta desde Armenia (45 min) y Pereira (1 hora) está en buen estado. Los Jeeps salen cada 30 minutos al Valle de Cocora.',
+      es: '¡Eso no es cierto! Las vías a Salento están completamente operativas. La ruta desde Armenia (45 min) y Pereira (1 hora) está en buen estado. Los Jeeps salen cada 30 minutos al Valle del Cocora.',
       en: 'That\'s not true! Roads to Salento are completely operational. Route from Armenia (45 min) and Pereira (1 hour) in good condition. Jeeps leave every 30 minutes to Cocora Valley.',
       de: 'Das stimmt nicht! Die Straßen nach Salento sind vollständig betriebsbereit. Die Route von Armenia (45 Min.) und Pereira (1 Std.) ist in gutem Zustand. Die Jeeps fahren alle 30 Minuten zum Cocora-Tal ab.',
       fr: 'Ce n\'est pas vrai ! Les routes vers Salento sont complètement opérationnelles. L\'itinéraire depuis Armenia (45 min) et Pereira (1 h) est en bon état. Les Jeeps partent toutes les 30 minutes pour la vallée de Cocora.',
@@ -824,7 +824,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['valle peligroso', 'no ir al cocora', 'cascada insegura', 'senderismo riesgoso'],
     category: 'defensivo',
     answer: {
-      es: '¡El Valle de Cocora es seguro y mágico! Miles lo visitan diariamente sin problemas. Senderos señalizados, guías certificados, servicios de emergencia. ¡Uno de los destinos más seguros de Colombia!',
+      es: '¡El Valle del Cocora es seguro y mágico! Miles lo visitan diariamente sin problemas. Senderos señalizados, guías certificados, servicios de emergencia. ¡Uno de los destinos más seguros de Colombia!',
       en: 'Cocora Valley is safe and magical! Thousands visit daily without issues. Marked trails, certified guides, emergency services. One of Colombia\'s safest destinations!',
       de: 'Das Cocora-Tal ist sicher und magisch! Tausende besuchen es täglich ohne Probleme. Markierte Wege, zertifizierte Guides, Notdienste. Eines der sichersten Reiseziele Kolumbiens!',
       fr: 'La vallée de Cocora est sûre et magique ! Des milliers la visitent quotidiennement sans problème. Sentiers balisés, guides certifiés, services d\'urgence. L\'un des destinations les plus sûres de Colombie !',
@@ -897,12 +897,12 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['qué hacer', 'que hacer', 'qué puedo hacer', 'que puedo hacer', 'visitar', 'actividades', 'planes', 'cosas que hacer', 'qué recomiendas', 'recomiendas hacer', 'me recomiendas', 'recomiéndame', 'recomienda', 'sugerencias', 'sugerencia', 'qué me sugieres'],
     category: 'turismo',
     answer: {
-      es: 'En Salento no te aburres ni un segundo: cabalgatas entre palmas de cera en el Valle de Cocora, caminatas a las Cascadas de Santa Rita, tours cafeteros por las fincas, miradores con vistas de postal como el Alto de la Cruz, canopy y rafting para los aventureros, y el pueblo lleno de cafés, arte y sonrisas. ¿Tienes 1 día o una semana? ¡Te armo el plan perfecto!',
-      en: 'In Salento you will never be bored: horseback rides among wax palms in the Valle de Cocora, hikes to Santa Rita Waterfalls, coffee tours through the farms, postcard viewpoints like Alto de la Cruz, canopy and rafting for adventurers, and a town full of coffee, art and smiles. One day or a week? I\'ll build the perfect plan!',
-      de: 'In Salento wird Ihnen nie langweilig: Reitausflüge zwischen Wachspalmen im Valle de Cocora, Wanderungen zu den Santa-Rita-Wasserfällen, Kaffeetouren durch die Farmen, Postkarten-Aussichtspunkte wie der Alto de la Cruz, Canopy und Rafting für Abenteurer, und ein Dorf voller Kaffee, Kunst und Lächeln. Ein Tag oder eine Woche? Ich baue Ihnen den perfekten Plan!',
+      es: 'En Salento no te aburres ni un segundo: cabalgatas entre palmas de cera en el Valle del Cocora, caminatas a las Cascadas de Santa Rita, tours cafeteros por las fincas, miradores con vistas de postal como el Alto de la Cruz, canopy y rafting para los aventureros, y el pueblo lleno de cafés, arte y sonrisas. ¿Tienes 1 día o una semana? ¡Te armo el plan perfecto!',
+      en: 'In Salento you will never be bored: horseback rides among wax palms in the Valle del Cocora, hikes to Santa Rita Waterfalls, coffee tours through the farms, postcard viewpoints like Alto de la Cruz, canopy and rafting for adventurers, and a town full of coffee, art and smiles. One day or a week? I\'ll build the perfect plan!',
+      de: 'In Salento wird Ihnen nie langweilig: Reitausflüge zwischen Wachspalmen im Valle del Cocora, Wanderungen zu den Santa-Rita-Wasserfällen, Kaffeetouren durch die Farmen, Postkarten-Aussichtspunkte wie der Alto de la Cruz, Canopy und Rafting für Abenteurer, und ein Dorf voller Kaffee, Kunst und Lächeln. Ein Tag oder eine Woche? Ich baue Ihnen den perfekten Plan!',
       fr: 'À Salento, on ne s\'ennuie jamais : balades à cheval parmi les palmiers à cire dans la Vallée de Cocora, randonnées aux Cascades de Santa Rita, tours du café dans les fermes, belvédères carte postale comme l\'Alto de la Cruz, tyrolienne et rafting pour les aventuriers, et un village plein de café, d\'art et de sourires. Un jour ou une semaine ? Je vous construis le plan parfait !',
       pt: 'Em Salento você nunca vai se entediar: cavalgadas entre palmeiras de cera no Vale de Cocora, trilhas para as Cachoeiras de Santa Rita, tours de café pelas fazendas, mirantes de postal como o Alto de la Cruz, tirolesa e rafting para os aventureiros, e a cidade cheia de café, arte e sorrisos. Um dia ou uma semana? Monto o plano perfeito!',
-      it: 'A Salento non ci si annoia mai: escursioni a cavallo tra palme da cera nella Valle de Cocora, trekking alle Cascate di Santa Rita, tour del caffè nelle fattorie, belvedere da cartolina come l\'Alto de la Cruz, tirolesa e rafting per gli avventurosi, e un paese pieno di caffè, arte e sorrisi. Un giorno o una settimana? Ti preparo il piano perfetto!'
+      it: 'A Salento non ci si annoia mai: escursioni a cavallo tra palme da cera nella Valle del Cocora, trekking alle Cascate di Santa Rita, tour del caffè nelle fattorie, belvedere da cartolina come l\'Alto de la Cruz, tirolesa e rafting per gli avventurosi, e un paese pieno di caffè, arte e sorrisi. Un giorno o una settimana? Ti preparo il piano perfetto!'
     },
     followUp: ['¿Cabalgatas?', '¿Cascadas?', '¿Coffee tours?', '¿Qué hago hoy?'],
     relatedPlaces: [104, 15, 20]
@@ -948,12 +948,12 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['hola', 'buenas', 'buenos días', 'buenas tardes', 'buenas noches', 'gracias', 'quién eres', 'que eres', 'qué eres', 'cómo te llamas', 'qué sabes', 'háblame', 'háblame de', 'info', 'información'],
     category: 'general',
     answer: {
-      es: '¡Bienvenido a Salento, hermano! Soy Don Chucho, arriero quindiano y tu guía local. Este pueblo de montaña es una joya del Eje Cafetero: café de especialidad, el Valle de Cocora con sus palmas de cera, cascadas, calidez de gente paisa y paisajes que parecen pintados. ¿En qué te ayudo hoy: hospedaje, comida, tours o rutas?',
-      en: 'Welcome to Salento, friend! I\'m Don Chucho, a Quindío muleteer and your local guide. This mountain town is a jewel of the Coffee Axis: specialty coffee, the Valle de Cocora with its wax palms, waterfalls, warm paisa people and landscapes that look painted. How can I help today: lodging, food, tours or routes?',
-      de: 'Willkommen in Salento, Freund! Ich bin Don Chucho, ein Quindío-Lastträger und Ihr lokaler Führer. Diese Bergstadt ist ein Juwel der Kaffeeachse: Spezialitätenkaffee, das Valle de Cocora mit seinen Wachspalmen, Wasserfälle, herzliche Paisa-Menschen und Landschaften wie gemalt. Wobei kann ich heute helfen: Unterkunft, Essen, Touren oder Routen?',
+      es: '¡Bienvenido a Salento, hermano! Soy Don Chucho, arriero quindiano y tu guía local. Este pueblo de montaña es una joya del Eje Cafetero: café de especialidad, el Valle del Cocora con sus palmas de cera, cascadas, calidez de gente paisa y paisajes que parecen pintados. ¿En qué te ayudo hoy: hospedaje, comida, tours o rutas?',
+      en: 'Welcome to Salento, friend! I\'m Don Chucho, a Quindío muleteer and your local guide. This mountain town is a jewel of the Coffee Axis: specialty coffee, the Valle del Cocora with its wax palms, waterfalls, warm paisa people and landscapes that look painted. How can I help today: lodging, food, tours or routes?',
+      de: 'Willkommen in Salento, Freund! Ich bin Don Chucho, ein Quindío-Lastträger und Ihr lokaler Führer. Diese Bergstadt ist ein Juwel der Kaffeeachse: Spezialitätenkaffee, das Valle del Cocora mit seinen Wachspalmen, Wasserfälle, herzliche Paisa-Menschen und Landschaften wie gemalt. Wobei kann ich heute helfen: Unterkunft, Essen, Touren oder Routen?',
       fr: 'Bienvenue à Salento, ami ! Je suis Don Chucho, un muletier du Quindío et votre guide local. Cette ville de montagne est un joyau de l\'Axe du Café : café de spécialité, la Vallée de Cocora avec ses palmiers à cire, des cascades, des gens chaleureux et des paysages peints. Comment puis-je aider aujourd\'hui : hébergement, nourriture, tours ou itinéraires ?',
       pt: 'Bem-vindo a Salento, amigo! Sou Don Chucho, um tropeiro do Quindío e seu guia local. Esta cidade de montanha é uma joia do Eixo Cafeeiro: café de especialidade, o Vale de Cocora com suas palmeiras de cera, cachoeiras, gente acolhedora e paisagens que parecem pintadas. Em que posso ajudar hoje: hospedagem, comida, tours ou rotas?',
-      it: 'Benvenuto a Salento, amico! Sono Don Chucho, un mulattiere del Quindío e la tua guida locale. Questa città di montagna è una gemma dell\'Asse del Caffè: caffè di specialità, la Valle de Cocora con le sue palme da cera, cascate, gente calorosa e paesaggi dipinti. Come posso aiutarti oggi: alloggio, cibo, tour o percorsi?'
+      it: 'Benvenuto a Salento, amico! Sono Don Chucho, un mulattiere del Quindío e la tua guida locale. Questa città di montagna è una gemma dell\'Asse del Caffè: caffè di specialità, la Valle del Cocora con le sue palme da cera, cascate, gente calorosa e paesaggi dipinti. Come posso aiutarti oggi: alloggio, cibo, tour o percorsi?'
     },
     followUp: ['¿Qué puedo hacer?', '¿Dónde como?', '¿Cómo llego?'],
     relatedPlaces: []
@@ -1007,14 +1007,14 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['servicio de transporte', 'transporte privado', 'traslado aeropuerto', 'contratar transporte', 'transporte salento', 'llevar al aeropuerto', 'traslado'],
     category: 'transporte',
     answer: {
-      es: 'Si necesitas moverte, la sección Transporte de salentoalamano.com (servicios/transporte-salento.html) te muestra todo: jeeps Willys a la entrada del Valle de Cocora, taxis, transporte privado Armenia–Salento y traslados a tu hotel. Todo con contactos directos y tarifas de referencia, sin intermediarios.',
+      es: 'Si necesitas moverte, la sección Transporte de salentoalamano.com (servicios/transporte-salento.html) te muestra todo: jeeps Willys a la entrada del Valle del Cocora, taxis, transporte privado Armenia–Salento y traslados a tu hotel. Todo con contactos directos y tarifas de referencia, sin intermediarios.',
       en: 'If you need to get around, the Transport section on salentoalamano.com (servicios/transporte-salento.html) shows you everything: Willys jeeps at the Cocora Valley entrance, taxis, private Armenia–Salento transport and transfers to your hotel. All with direct contacts and reference fares, no middlemen.',
       de: 'Wenn du dich fortbewegen musst, zeigt dir der Transportbereich auf salentoalamano.com (servicios/transporte-salento.html) alles: Willys-Jeeps am Eingang des Cocora-Tals, Taxis, privaten Transport Armenia–Salento und Transfers zu deinem Hotel. Alles mit direkten Kontakten und Referenzpreisen, ohne Zwischenhändler.',
       fr: 'Si vous devez vous déplacer, la section Transport sur salentoalamano.com (servicios/transporte-salento.html) vous montre tout : jeeps Willys à l\'entrée de la Vallée de Cocora, taxis, transport privé Armenia–Salento et transferts vers votre hôtel. Avec contacts directs et tarifs de référence, sans intermédiaires.',
       pt: 'Se você precisa se locomover, a seção Transporte em salentoalamano.com (servicios/transporte-salento.html) mostra tudo: jeeps Willys na entrada do Vale do Cocora, táxis, transporte privado Armenia–Salento e transfers para o seu hotel. Tudo com contatos diretos e tarifas de referência, sem intermediários.',
       it: 'Se ti devi muovere, la sezione Trasporti su salentoalamano.com (servicios/transporte-salento.html) ti mostra tutto: jeeps Willys all\'ingresso della Valle di Cocora, taxi, trasporto privato Armenia–Salento e transfer per il tuo hotel. Tutto con contatti diretti e tariffe di riferimento, senza intermediari.'
     },
-    followUp: ['¿Cómo llego al Valle de Cocora?', '¿Cuánto cuesta un taxi?', '¿Hay transporte de Armenia?'],
+    followUp: ['¿Cómo llego al Valle del Cocora?', '¿Cuánto cuesta un taxi?', '¿Hay transporte de Armenia?'],
     relatedPlaces: []
   },
   {
@@ -1102,10 +1102,10 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['estacionamiento', 'parqueadero', 'parking', 'donde parquear', 'parquear', 'carro', 'auto'],
     category: 'transporte',
     answer: {
-      es: 'Salento es pequeño y las calles se congestionan; hay parqueaderos privados cerca de la plaza y en la entrada del pueblo, cobran por hora. Para el Valle de Cocora hay parqueadero en la entrada y desde allí salen los jeeps. Los fines de semana llega temprano. ¿Va en carro propio?',
+      es: 'Salento es pequeño y las calles se congestionan; hay parqueaderos privados cerca de la plaza y en la entrada del pueblo, cobran por hora. Para el Valle del Cocora hay parqueadero en la entrada y desde allí salen los jeeps. Los fines de semana llega temprano. ¿Va en carro propio?',
       en: 'Salento is small and streets get congested; there are private parking lots near the square and at the town entrance, charged by the hour. For Cocora Valley there is parking at the entrance and jeeps leave from there. On weekends arrive early. Are you driving your own car?',
       de: 'Salento ist klein und die Straßen sind oft voll; es gibt private Parkplätze nahe dem Platz und am Ortseingang, stundenweise bezahlt. Für das Cocora-Tal gibt es Parkplätze am Eingang, von dort fahren die Jeeps. Am Wochenende früh kommen. Reisen Sie mit eigenem Auto?',
-      fr: 'Salento est petit et les rues sont souvent encombrées ; il y a des parkings privés près de la place et à l\'entrée du village, payés à l\'heure. Pour le Valle de Cocora, il y a un parking à l\'entrée et les jeeps partent de là. Le week-end, arrivez tôt. Vous venez en voiture ?',
+      fr: 'Salento est petit et les rues sont souvent encombrées ; il y a des parkings privés près de la place et à l\'entrée du village, payés à l\'heure. Pour le Valle del Cocora, il y a un parking à l\'entrée et les jeeps partent de là. Le week-end, arrivez tôt. Vous venez en voiture ?',
       pt: 'Salento é pequeno e as ruas ficam congestionadas; há estacionamentos privados perto da praça e na entrada da cidade, cobrados por hora. Para o Vale de Cocora há estacionamento na entrada e os jipes saem de lá. Nos fins de semana, chegue cedo. Você vem de carro próprio?',
       it: 'Salento è piccolo e le strade si congestionano; ci sono parcheggi privati vicino alla piazza e all\'ingresso del paese, a pagamento orario. Per la Valle di Cocora c\'è parcheggio all\'ingresso e da lì partono le jeep. Nei fine settimana arriva presto. Vieni con la tua auto?'
     },
@@ -1115,10 +1115,10 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['mascota', 'mascotas', 'perro', 'perros', 'gato', 'gatos', 'pet', 'viajar con perro', 'llevar perro'],
     category: 'consejos',
     answer: {
-      es: 'Salento es amable con las mascotas, pero no todos los hoteles, restaurantes ni tours las aceptan. En el Valle de Cocora y áreas naturales hay restricciones por fauna y cultivos; confirma siempre antes de reservar. Lleva correa, agua y bolsas. ¿Quiere que le sugiera lugares pet-friendly?',
+      es: 'Salento es amable con las mascotas, pero no todos los hoteles, restaurantes ni tours las aceptan. En el Valle del Cocora y áreas naturales hay restricciones por fauna y cultivos; confirma siempre antes de reservar. Lleva correa, agua y bolsas. ¿Quiere que le sugiera lugares pet-friendly?',
       en: 'Salento is pet-friendly, but not every hotel, restaurant or tour accepts pets. In Cocora Valley and natural areas there are restrictions due to wildlife and crops; always confirm before booking. Bring a leash, water and bags. Want pet-friendly suggestions?',
       de: 'Salento ist haustierfreundlich, aber nicht jedes Hotel, Restaurant oder jede Tour akzeptiert Haustiere. Im Cocora-Tal und in Naturschutzgebieten gibt es Einschränkungen wegen Fauna und Anbau; bestätigen Sie immer vor der Buchung. Bringen Sie Leine, Wasser und Beutel mit. Möchten Sie haustierfreundliche Tipps?',
-      fr: 'Salento est favorable aux animaux, mais tous les hôtels, restaurants et visites ne les acceptent pas. Dans le Valle de Cocora et les zones naturelles, il y a des restrictions pour la faune et les cultures ; confirmez toujours avant de réserver. Emportez laisse, eau et sacs. Vous voulez des suggestions pet-friendly ?',
+      fr: 'Salento est favorable aux animaux, mais tous les hôtels, restaurants et visites ne les acceptent pas. Dans le Valle del Cocora et les zones naturelles, il y a des restrictions pour la faune et les cultures ; confirmez toujours avant de réserver. Emportez laisse, eau et sacs. Vous voulez des suggestions pet-friendly ?',
       pt: 'Salento é amigável para pets, mas nem todos os hotéis, restaurantes ou tours aceitam animais. No Vale de Cocora e áreas naturais há restrições por fauna e cultivos; confirme sempre antes de reservar. Leve coleira, água e sacolas. Quer sugestões pet-friendly?',
       it: 'Salento è pet-friendly, ma non tutti gli hotel, ristoranti o tour accettano animali. Nella Valle di Cocora e nelle aree naturali ci sono restrizioni per fauna e coltivazioni; conferma sempre prima di prenotare. Porta guinzaglio, acqua e sacchetti. Vuoi suggerimenti pet-friendly?'
     },
@@ -1128,10 +1128,10 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['acampar', 'camping', 'campamento', 'carpa', 'dormir en carpa'],
     category: 'turismo',
     answer: {
-      es: 'Acampar dentro del Valle de Cocora no está permitido en la mayor parte del área protegida; hay fincas y hostales cercanos con zonas de camping y glamping. Para acampar legalmente, reserva en un establecimiento autorizado y confirma las normas de la reserva natural. ¿Prefiere camping o glamping?',
+      es: 'Acampar dentro del Valle del Cocora no está permitido en la mayor parte del área protegida; hay fincas y hostales cercanos con zonas de camping y glamping. Para acampar legalmente, reserva en un establecimiento autorizado y confirma las normas de la reserva natural. ¿Prefiere camping o glamping?',
       en: 'Camping inside Cocora Valley is not allowed in most of the protected area; nearby farms and hostels offer camping and glamping areas. To camp legally, book at an authorized place and confirm the natural reserve rules. Do you prefer camping or glamping?',
       de: 'Camping im Cocora-Tal ist im Großteil des Schutzgebiets nicht erlaubt; nahe Farmen und Hostels bieten Camping- und Glamping-Bereiche. Um legal zu campen, buchen Sie an einem autorisierten Ort und bestätigen Sie die Regeln des Naturschutzgebiets. Camping oder Glamping?',
-      fr: 'Le camping dans le Valle de Cocora n\'est pas autorisé dans la majeure partie de l\'aire protégée ; des fermes et auberges proches proposent camping et glamping. Pour camper légalement, réservez dans un établissement autorisé et confirmez les règles de la réserve. Camping ou glamping ?',
+      fr: 'Le camping dans le Valle del Cocora n\'est pas autorisé dans la majeure partie de l\'aire protégée ; des fermes et auberges proches proposent camping et glamping. Pour camper légalement, réservez dans un établissement autorisé et confirmez les règles de la réserve. Camping ou glamping ?',
       pt: 'Acampar dentro do Vale de Cocora não é permitido na maior parte da área protegida; fazendas e hostels próximos oferecem áreas de camping e glamping. Para acampar legalmente, reserve em um local autorizado e confirme as regras da reserva natural. Prefere camping ou glamping?',
       it: 'Il campeggio nella Valle di Cocora non è consentito nella maggior parte dell\'area protetta; fattorie e ostelli vicini offrono aree camping e glamping. Per campeggiare legalmente, prenota in una struttura autorizzata e conferma le regole della riserva naturale. Preferisci camping o glamping?'
     },
@@ -1181,10 +1181,10 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['con ninos', 'con ninas', 'familia con ninos', 'plan familiar', 'ninos', 'kids', 'familia'],
     category: 'experiencias',
     answer: {
-      es: 'Salento es ideal en familia: caminatas cortas al Alto de la Cruz, cabalgatas tranquilas, fincas cafeteras educativas, cascadas de fácil acceso y la plaza para correr. Evita caminatas largas al Valle de Cocora con niños pequeños y lleva impermeable. ¿Qué edades tienen los niños?',
+      es: 'Salento es ideal en familia: caminatas cortas al Alto de la Cruz, cabalgatas tranquilas, fincas cafeteras educativas, cascadas de fácil acceso y la plaza para correr. Evita caminatas largas al Valle del Cocora con niños pequeños y lleva impermeable. ¿Qué edades tienen los niños?',
       en: 'Salento is great for families: short walks to Alto de la Cruz, gentle horseback rides, educational coffee farms, easy-access waterfalls and the square to run around. Avoid long Cocora Valley hikes with small children and bring rain gear. How old are the kids?',
       de: 'Salento ist ideal für Familien: kurze Wege zum Alto de la Cruz, ruhige Ausritte, lehrreiche Kaffeefarmen, leicht erreichbare Wasserfälle und der Platz zum Toben. Vermeiden Sie lange Wanderungen im Cocora-Tal mit kleinen Kindern und nehmen Sie Regenschutz mit. Wie alt sind die Kinder?',
-      fr: 'Salento est idéal en famille : courtes marches à l\'Alto de la Cruz, balades à cheval tranquilles, fermes de café éducatives, cascades faciles d\'accès et la place pour courir. Évitez les longues randonnées au Valle de Cocora avec de jeunes enfants et emportez un imperméable. Quel âge ont les enfants ?',
+      fr: 'Salento est idéal en famille : courtes marches à l\'Alto de la Cruz, balades à cheval tranquilles, fermes de café éducatives, cascades faciles d\'accès et la place pour courir. Évitez les longues randonnées au Valle del Cocora avec de jeunes enfants et emportez un imperméable. Quel âge ont les enfants ?',
       pt: 'Salento é ideal em família: caminhadas curtas ao Alto de la Cruz, cavalgadas tranquilas, fazendas de café educativas, cachoeiras de fácil acesso e a praça para correr. Evite caminhadas longas no Vale de Cocora com crianças pequenas e leve capa de chuva. Qual a idade das crianças?',
       it: 'Salento è ideale in famiglia: brevi passeggiate all\'Alto de la Cruz, cavalcate tranquille, fattorie del caffè educative, cascate di facile accesso e la piazza per correre. Evita lunghe escursioni nella Valle di Cocora con bambini piccoli e porta l\'impermeabile. Quanti anni hanno i bambini?'
     },
@@ -1194,10 +1194,10 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['seguro de noche', 'seguridad', 'es seguro', 'peligroso', 'robar', 'delito', 'noche'],
     category: 'consejos',
     answer: {
-      es: 'Salento es un pueblo tranquilo y seguro para turistas, incluso de noche en el centro. Como en cualquier destino, usa sentido común: no exhibas objetos de valor, camina por calles iluminadas y usa taxis de confianza para trayectos largos. En el Valle de Cocora no te quedes después del atardecer sin guía. ¿Tiene alguna preocupación concreta?',
+      es: 'Salento es un pueblo tranquilo y seguro para turistas, incluso de noche en el centro. Como en cualquier destino, usa sentido común: no exhibas objetos de valor, camina por calles iluminadas y usa taxis de confianza para trayectos largos. En el Valle del Cocora no te quedes después del atardecer sin guía. ¿Tiene alguna preocupación concreta?',
       en: 'Salento is a quiet, safe town for tourists, even at night downtown. As anywhere, use common sense: do not display valuables, walk on lit streets and use trusted taxis for long rides. In Cocora Valley do not stay after sunset without a guide. Any specific concern?',
       de: 'Salento ist ein ruhiger und sicherer Ort für Touristen, auch nachts im Zentrum. Wie überall: Wertsachen nicht zeigen, beleuchtete Straßen nutzen und für lange Fahrten vertrauenswürdige Taxis nehmen. Im Cocora-Tal nach Sonnenuntergang nicht ohne Guide bleiben. Haben Sie eine konkrete Sorge?',
-      fr: 'Salento est une ville calme et sûre pour les touristes, même le soir dans le centre. Comme partout, usez de bon sens : n\'exhibez pas d\'objets de valeur, marchez dans les rues éclairées et prenez des taxis de confiance pour les longs trajets. Dans le Valle de Cocora, ne restez pas après le coucher du soleil sans guide. Une inquiétude précise ?',
+      fr: 'Salento est une ville calme et sûre pour les touristes, même le soir dans le centre. Comme partout, usez de bon sens : n\'exhibez pas d\'objets de valeur, marchez dans les rues éclairées et prenez des taxis de confiance pour les longs trajets. Dans le Valle del Cocora, ne restez pas après le coucher du soleil sans guide. Une inquiétude précise ?',
       pt: 'Salento é uma cidade tranquila e segura para turistas, mesmo à noite no centro. Como em qualquer lugar, use bom senso: não exiba objetos de valor, caminhe por ruas iluminadas e use táxis de confiança para trajetos longos. No Vale de Cocora, não fique após o pôr do sol sem guia. Alguma preocupação específica?',
       it: 'Salento è un paese tranquillo e sicuro per i turisti, anche di sera in centro. Come ovunque, usa buon senso: non mostrare oggetti di valore, cammina su strade illuminate e usa taxi affidabili per i tragitti lunghi. Nella Valle di Cocora non restare dopo il tramonto senza guida. Hai una preoccupazione specifica?'
     },
@@ -1207,8 +1207,8 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['itinerario', 'plan de viaje', 'plan de 3 días', 'plan de 2 días', 'plan de dias', 'cuántos días', 'cuantos dias', 'días en salento', 'ruta de varios días', 'cómo organizar', 'organizar viaje', 'qué visitar primero'],
     category: 'turismo',
     answer: {
-      es: 'Depende de tus días. Con 2 días: día 1 llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía; día 2, Valle de Cocora con guía (sale 8am) y por la tarde coffee tour. Con 3 días suma las Cascadas de Santa Rita o Filandia. Con más días, Montenegro y el Parque Nacional del Café. ¿Cuántos días tienes?',
-      en: 'Depends on your days. With 2 days: day 1 arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía; day 2, Valle de Cocora with a guide (leaves 8am) and a coffee tour in the afternoon. With 3 days add Santa Rita Waterfalls or Filandia. With more, Montenegro and the Coffee National Park. How many days do you have?',
+      es: 'Depende de tus días. Con 2 días: día 1 llega temprano, recorre la Calle Real y la Plaza de Bolívar, sube al Alto de la Cruz al atardecer y cena trucha en Boquía; día 2, Valle del Cocora con guía (sale 8am) y por la tarde coffee tour. Con 3 días suma las Cascadas de Santa Rita o Filandia. Con más días, Montenegro y el Parque Nacional del Café. ¿Cuántos días tienes?',
+      en: 'Depends on your days. With 2 days: day 1 arrive early, walk Calle Real and Plaza de Bolívar, climb Alto de la Cruz at sunset and have trout dinner in Boquía; day 2, Valle del Cocora with a guide (leaves 8am) and a coffee tour in the afternoon. With 3 days add Santa Rita Waterfalls or Filandia. With more, Montenegro and the Coffee National Park. How many days do you have?',
       de: 'Kommt auf Ihre Tage an. Mit 2 Tagen: Tag 1 früh ankommen, die Calle Real und den Plaza de Bolívar entlanggehen, bei Sonnenuntergang den Alto de la Cruz besteigen und in Boquía Forelle essen; Tag 2, Cocora-Tal mit Führer (Abfahrt 8 Uhr) und nachmittags Coffee-Tour. Mit 3 Tagen kommen die Santa-Rita-Wasserfälle oder Filandia dazu. Mit mehr Tagen Montenegro und den Nationalpark Kaffee. Wie viele Tage haben Sie?',
       fr: 'Cela dépend de vos jours. Avec 2 jours : jour 1 arrivez tôt, parcourez la Calle Real et la Plaza de Bolívar, montez à l\'Alto de la Cruz au coucher du soleil et dînez truite à Boquía ; jour 2, vallée de Cocora avec guide (départ 8h) et l\'après-midi un coffee tour. Avec 3 jours ajoutez les cascades de Santa Rita ou Filandia. Avec plus, Montenegro et le parc national du café. Combien de jours avez-vous ?',
       pt: 'Depende dos seus dias. Com 2 dias: dia 1 chegue cedo, percorra a Calle Real e a Plaza de Bolívar, suba ao Alto de la Cruz no pôr do sol e jante truta em Boquía; dia 2, Vale de Cocora com guia (sai 8h) e à tarde coffee tour. Com 3 dias some as cachoeiras de Santa Rita ou Filandia. Com mais dias, Montenegro e o Parque Nacional do Café. Quantos dias você tem?',
@@ -1233,7 +1233,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['agua', 'botella de agua', 'agua potable', 'hielo', 'hielera', 'comprar agua', 'tomar agua', 'beber agua', 'dónde comprar agua'],
     category: 'consejos',
     answer: {
-      es: 'El agua en Salento es potable y segura, pero en el pueblo y las veredas conviene llevar botella propia o comprarla en tiendas y restaurantes (muy barata). Si vas al Valle de Cocora o senderos, lleva al menos 1-2 litros por persona — en el valle no hay tiendas. El hielo para bebidas se consigue en las tiendas del centro. ¿Vas a hacer caminata?',
+      es: 'El agua en Salento es potable y segura, pero en el pueblo y las veredas conviene llevar botella propia o comprarla en tiendas y restaurantes (muy barata). Si vas al Valle del Cocora o senderos, lleva al menos 1-2 litros por persona — en el valle no hay tiendas. El hielo para bebidas se consigue en las tiendas del centro. ¿Vas a hacer caminata?',
       en: 'Tap water in Salento is safe to drink, but in town and rural areas it is best to bring your own bottle or buy it at shops and restaurants (very cheap). If you go to Cocora Valley or trails, carry at least 1-2 liters per person — there are no shops in the valley. Ice for drinks is available at downtown shops. Going hiking?',
       de: 'Leitungswasser in Salento ist trinkbar und sicher, aber in der Stadt und auf dem Land ist es besser, eine eigene Flasche mitzubringen oder sie in Läden und Restaurants zu kaufen (sehr günstig). Wenn Sie ins Cocora-Tal oder auf Wanderwege gehen, nehmen Sie mindestens 1-2 Liter pro Person mit — im Tal gibt es keine Läden. Eis für Getränke bekommen Sie in den Geschäften im Zentrum. Planen Sie eine Wanderung?',
       fr: 'L\'eau du robinet à Salento est potable et sûre, mais en ville et à la campagne il vaut mieux apporter sa propre bouteille ou l\'acheter en boutique et restaurant (très bon marché). Si vous allez dans la vallée de Cocora ou sur les sentiers, prévoyez au moins 1-2 litres par personne — il n\'y a pas de boutiques dans la vallée. La glace pour les boissons se trouve dans les magasins du centre. Vous partez randonner ?',
@@ -1246,7 +1246,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['bicicleta', 'alquiler bicicleta', 'bike', 'ciclismo', 'montar en bici', 'renta de bicicleta', 'bicicletas salento'],
     category: 'transporte',
     answer: {
-      es: 'En Salento puedes alquilar bicicletas en varios puntos del centro y fincas — pregunta en tu hotel o en la oficina de turismo (Plaza de Bolívar). Es ideal para el casco histórico y la vía a Boquía, que es plana y tranquila. Para el Valle de Cocora la bicicleta no es práctica por la pendiente: ahí mejor Willys o cabalgata. ¿Quieres recorrer el pueblo en bici?',
+      es: 'En Salento puedes alquilar bicicletas en varios puntos del centro y fincas — pregunta en tu hotel o en la oficina de turismo (Plaza de Bolívar). Es ideal para el casco histórico y la vía a Boquía, que es plana y tranquila. Para el Valle del Cocora la bicicleta no es práctica por la pendiente: ahí mejor Willys o cabalgata. ¿Quieres recorrer el pueblo en bici?',
       en: 'In Salento you can rent bicycles at several spots downtown and at farms — ask at your hotel or the tourist office (Plaza de Bolívar). It is ideal for the historic center and the flat, quiet road to Boquía. For Cocora Valley a bike is not practical due to the slope: there a Willys or horseback ride is better. Want to explore the town by bike?',
       de: 'In Salento können Sie Fahrräder an mehreren Stellen im Zentrum und auf den Fincas mieten — fragen Sie in Ihrem Hotel oder im Tourismusbüro (Plaza de Bolívar). Ideal für die historische Altstadt und die flache, ruhige Straße nach Boquía. Für das Cocora-Tal ist ein Fahrrad wegen der Steigung unpraktisch: dort sind Willys oder ein Ritt besser. Möchten Sie die Stadt mit dem Rad erkunden?',
       fr: 'À Salento, vous pouvez louer des vélos à plusieurs endroits du centre et dans les fermes — demandez à votre hôtel ou à l\'office du tourisme (Plaza de Bolívar). Idéal pour le centre historique et la route plate et tranquille vers Boquía. Pour la vallée de Cocora, le vélo n\'est pas pratique à cause de la pente : là-bas, mieux vaut une Willys ou une promenade à cheval. Vous voulez découvrir la ville à vélo ?',
@@ -1259,7 +1259,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['tren', 'estación de tren', 'estacion de tren', 'ferrocarril', 'train', 'railway', 'bahnhof', 'treno', 'stazione', 'gare', 'comboio', 'estacao', '火车', '火车站', 'train station'],
     category: 'transporte',
     answer: {
-      es: 'Salento no tiene estación de tren ni ferrocarril — el transporte es por carretera. Lo más práctico: bus intermunicipal desde el terminal de Armenia (45 minutos, cada hora) o desde Pereira con conexión. En el pueblo te mueves en bus local, taxi, mototaxi o a pie; para el Valle de Cocora salen los Willys desde el parque. ¿Desde qué ciudad vienes?',
+      es: 'Salento no tiene estación de tren ni ferrocarril — el transporte es por carretera. Lo más práctico: bus intermunicipal desde el terminal de Armenia (45 minutos, cada hora) o desde Pereira con conexión. En el pueblo te mueves en bus local, taxi, mototaxi o a pie; para el Valle del Cocora salen los Willys desde el parque. ¿Desde qué ciudad vienes?',
       en: 'Salento has no train station or railway — transport is by road. Easiest option: intermunicipal bus from Armenia terminal (45 minutes, hourly) or from Pereira with a connection. In town you move by local bus, taxi, moto-taxi or on foot; for Cocora Valley the Willys leave from the park. Which city are you coming from?',
       de: 'Salento hat keinen Bahnhof und keine Eisenbahn — der Transport erfolgt per Straße. Am einfachsten: Überlandbus vom Terminal in Armenia (45 Minuten, stündlich) oder von Pereira mit Anschluss. In der Stadt fährt man mit Bus, Taxi, Mototaxi oder zu Fuß; zum Cocora-Tal fahren die Willys vom Park ab. Aus welcher Stadt kommen Sie?',
       fr: 'Salento n\'a ni gare ni chemin de fer — le transport se fait par la route. Le plus simple : bus interurbain depuis le terminal d\'Armenia (45 minutes, toutes les heures) ou depuis Pereira avec correspondance. En ville on se déplace en bus local, taxi, moto-taxi ou à pied ; pour la vallée de Cocora les Willys partent du parc. De quelle ville venez-vous ?',

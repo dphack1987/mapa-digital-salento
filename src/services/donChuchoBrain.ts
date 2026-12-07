@@ -124,7 +124,7 @@ function extractContextualAnswer(item: KnowledgeItem, query: string, language: L
 }
 
 // Etiqueta corta del tema para que los follow-ups digan de qué hablan
-// ("Sobre el Valle de Cocora: ...") y no queden huérfanos.
+// ("Sobre el Valle del Cocora: ...") y no queden huérfanos.
 function topicLabel(item: KnowledgeItem): string {
   const keyword = (item.keywords || []).find(k => k && k.length > 3 && !FOLLOW_UP_WORDS.has(k))
   return keyword ? keyword.replace(/\b\w/g, c => c.toUpperCase()) : item.category

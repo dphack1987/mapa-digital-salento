@@ -1,5 +1,5 @@
 /**
- * Landing Page: Valle de Cocora Accesible 100
+ * Landing Page: Valle del Cocora Accesible 100
  * Optimizada para keywords: "valle cocora accesible", "palmas de cera", "senderismo"
  */
 
@@ -50,7 +50,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
     return (
       <div className="landing-page-loading">
         <div className="spinner"></div>
-        <p>Cargando información del Valle de Cocora...</p>
+        <p>Cargando información del Valle del Cocora...</p>
       </div>
     )
   }
@@ -61,8 +61,8 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
-            <h1>Valle de Cocora Accesible 100%: Palmas de Cera y Senderismo</h1>
-            <p className="subtitle">El Valle de Cocora está completamente accesible para turismo. Disfruta de las palmas de cera más altas del mundo en condiciones óptimas.</p>
+            <h1>Valle del Cocora Accesible 100%: Palmas de Cera y Senderismo</h1>
+            <p className="subtitle">El Valle del Cocora está completamente accesible para turismo. Disfruta de las palmas de cera más altas del mundo en condiciones óptimas.</p>
             <div className="last-update">
               <Clock size={16} />
               <span>Última actualización: {valleData.ultimaActualizacion}</span>
@@ -124,7 +124,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         <div className="info-card">
           <h2>🌴 Las Palmas de Cera del Quindío</h2>
           <p>
-            El Valle de Cocora es hogar de la palma de cera del Quindío (Ceroxylon quindiuense), 
+            El Valle del Cocora es hogar de la palma de cera del Quindío (Ceroxylon quindiuense), 
             el árbol nacional de Colombia y la palma más alta del mundo, alcanzando hasta 60 metros de altura. 
             Este espectacular paisaje es parte del Parque Nacional Natural Los Nevados y es accesible en su totalidad.
           </p>
@@ -183,7 +183,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Tours Disponibles */}
       <section className="tours-section">
         <h2>🚙 Tours Operativos</h2>
-        <p className="section-description">Experiencias guiadas disponibles en el Valle de Cocora</p>
+        <p className="section-description">Experiencias guiadas disponibles en el Valle del Cocora</p>
         
         <div className="tours-grid">
           {toursDisponibles.map((tour, index) => (
@@ -223,7 +223,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
       {/* Cómo Llegar */}
       <section className="how-to-reach">
-        <h2>🚗 Cómo Llegar al Valle de Cocora</h2>
+        <h2>🚗 Cómo Llegar al Valle del Cocora</h2>
         <div className="transport-options">
           <div className="transport-option">
             <div className="transport-icon">
@@ -263,9 +263,9 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Call to Action */}
       <section className="cta-section">
         <div className="cta-content">
-          <h2>¿Listo para el Valle de Cocora?</h2>
+          <h2>¿Listo para el Valle del Cocora?</h2>
           <p>
-            El Valle de Cocora está 100% accesible y listo para recibir visitantes. 
+            El Valle del Cocora está 100% accesible y listo para recibir visitantes. 
             Disfruta de este paisaje único y las majestuosas palmas de cera.
           </p>
           <div className="cta-buttons">
@@ -284,13 +284,13 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
       {/* Footer */}
       <footer className="landing-footer">
         <div className="footer-content">
-          <h3>Valle de Cocora - Salento a la Mano</h3>
+          <h3>Valle del Cocora - Salento a la Mano</h3>
           <p>
-            Información actualizada sobre el estado del Valle de Cocora, senderismo, tours y 
+            Información actualizada sobre el estado del Valle del Cocora, senderismo, tours y 
             accesibilidad. El paraíso de las palmas de cera está abierto y listo para recibirte.
           </p>
           <div className="footer-tags">
-            <span>Valle de Cocora</span>
+            <span>Valle del Cocora</span>
             <span>Palmas de Cera</span>
             <span>Senderismo</span>
             <span>Salento Quindío</span>

@@ -219,8 +219,8 @@ class SchemaService {
           answer: 'Yes, the main roads to Salento are open and operational. Check Salento a la Mano for real-time updates on road conditions.'
         },
         {
-          question: 'Is Valle de Cocora accessible?',
-          answer: 'Valle de Cocora is 100% accessible. The trails are open and jeeps Willys are operating normally from Salento main square.'
+          question: 'Is Valle del Cocora accessible?',
+          answer: 'Valle del Cocora is 100% accessible. The trails are open and jeeps Willys are operating normally from Salento main square.'
         },
         {
           question: 'What is the best time to visit Salento?',
@@ -241,8 +241,8 @@ class SchemaService {
           answer: 'Oui, les routes principales vers Salento sont ouvertes et opérationnelles. Consultez Salento a la Mano pour les mises à jour en temps réel sur l\'état des routes.'
         },
         {
-          question: 'Le Valle de Cocora est-il accessible ?',
-          answer: 'Le Valle de Cocora est accessible à 100%. Les sentiers sont ouverts et les jeeps Willys fonctionnent normalement depuis la place principale de Salento.'
+          question: 'Le Valle del Cocora est-il accessible ?',
+          answer: 'Le Valle del Cocora est accessible à 100%. Les sentiers sont ouverts et les jeeps Willys fonctionnent normalement depuis la place principale de Salento.'
         },
         {
           question: 'Quelle est la meilleure période pour visiter Salento ?',
@@ -263,8 +263,8 @@ class SchemaService {
           answer: 'Ja, die Hauptstraßen nach Salento sind geöffnet und betriebsbereit. Prüfen Sie Salento a la Mano für Echtzeit-Updates zum Straßenzustand.'
         },
         {
-          question: 'Ist das Valle de Cocora zugänglich?',
-          answer: 'Das Valle de Cocora ist zu 100% zugänglich. Die Wanderwege sind geöffnet und die Jeeps Willys fahren normal von der Plaza de Salento.'
+          question: 'Ist das Valle del Cocora zugänglich?',
+          answer: 'Das Valle del Cocora ist zu 100% zugänglich. Die Wanderwege sind geöffnet und die Jeeps Willys fahren normal von der Plaza de Salento.'
         },
         {
           question: 'Wann ist die beste Zeit für einen Besuch in Salento?',
@@ -285,8 +285,8 @@ class SchemaService {
           answer: 'Sim, as estradas principais para Salento estão abertas e operacionais. Consulte Salento a la Mano para atualizações em tempo real sobre o estado das estradas.'
         },
         {
-          question: 'O Valle de Cocora está acessível?',
-          answer: 'O Valle de Cocora está 100% acessível. As trilhas estão abertas e os jeeps Willys operam normalmente da praça principal de Salento.'
+          question: 'O Valle del Cocora está acessível?',
+          answer: 'O Valle del Cocora está 100% acessível. As trilhas estão abertas e os jeeps Willys operam normalmente da praça principal de Salento.'
         },
         {
           question: 'Qual é a melhor época para visitar Salento?',
@@ -307,8 +307,8 @@ class SchemaService {
           answer: 'Sì, le strade principali per Salento sono aperte e operative. Consulta Salento a la Mano per aggiornamenti in tempo reale sullo stato delle strade.'
         },
         {
-          question: 'Il Valle de Cocora è accessibile?',
-          answer: 'Il Valle de Cocora è accessibile al 100%. I sentieri sono aperti e i jeep Willys operano normalmente dalla piazza principale di Salento.'
+          question: 'Il Valle del Cocora è accessibile?',
+          answer: 'Il Valle del Cocora è accessibile al 100%. I sentieri sono aperti e i jeep Willys operano normalmente dalla piazza principale di Salento.'
         },
         {
           question: 'Qual è il momento migliore per visitare Salento?',
@@ -351,8 +351,8 @@ class SchemaService {
           answer: 'Sí, las vías principales hacia Salento están abiertas y operativas. Consulta Salento a la Mano para actualizaciones en tiempo real sobre el estado de las vías.'
         },
         {
-          question: '¿El Valle de Cocora es accesible?',
-          answer: 'El Valle de Cocora está 100% accesible. Los senderos están abiertos y los jeeps Willys operan normalmente desde la plaza principal de Salento.'
+          question: '¿El Valle del Cocora es accesible?',
+          answer: 'El Valle del Cocora está 100% accesible. Los senderos están abiertos y los jeeps Willys operan normalmente desde la plaza principal de Salento.'
         },
         {
           question: '¿Cuál es la mejor época para visitar Salento?',

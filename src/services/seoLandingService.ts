@@ -99,18 +99,18 @@ class SEOLandingService {
       },
       {
         slug: 'valle-cocora-operativo-seguro',
-        title: 'Valle de Cocora operativo y seguro - Información Oficial',
-        description: 'Estado actual del Valle de Cocora. Información sobre acceso, actividades disponibles, cabalgatas y senderismo en condiciones seguras.',
+        title: 'Valle del Cocora operativo y seguro - Información Oficial',
+        description: 'Estado actual del Valle del Cocora. Información sobre acceso, actividades disponibles, cabalgatas y senderismo en condiciones seguras.',
         content: this.generateValleCocoraContent(),
         schema: this.generateFAQSchema([
           {
-            question: '¿Está abierto el Valle de Cocora?',
-            answer: 'Sí, el Valle de Cocora está completamente operativo. Los senderos principales están abiertos, las cabalgatas funcionan con normalidad y todos los servicios turísticos están activos.',
+            question: '¿Está abierto el Valle del Cocora?',
+            answer: 'Sí, el Valle del Cocora está completamente operativo. Los senderos principales están abiertos, las cabalgatas funcionan con normalidad y todos los servicios turísticos están activos.',
             category: 'safety',
             keywords: ['valle cocora', 'operativo', 'abierto', 'senderismo']
           },
           {
-            question: '¿Es seguro visitar el Valle de Cocora?',
+            question: '¿Es seguro visitar el Valle del Cocora?',
             answer: 'Totalmente seguro. Miles de visitantes lo recorren diariamente. Contamos con guías certificados, servicios de emergencia accesibles y protocolos de seguridad establecidos.',
             category: 'safety',
             keywords: ['seguro', 'peligro', 'visita', 'turismo']
@@ -136,7 +136,7 @@ class SEOLandingService {
           },
           {
             question: '¿Qué actividades puedo hacer hoy en Salento?',
-            answer: 'Todas las actividades principales están disponibles: visita al Valle de Cocora, cabalgatas, recorridos por el pueblo, degustación de café, artesanías, y gastronomía local.',
+            answer: 'Todas las actividades principales están disponibles: visita al Valle del Cocora, cabalgatas, recorridos por el pueblo, degustación de café, artesanías, y gastronomía local.',
             category: 'general',
             keywords: ['actividades', 'hacer', 'turismo', 'planes']
           }
@@ -149,19 +149,19 @@ class SEOLandingService {
       },
       {
         slug: 'transporte-jeeps-salento-operativo',
-        title: 'Transporte Jeeps a Salento y Valle de Cocora - Servicios Activos',
+        title: 'Transporte Jeeps a Salento y Valle del Cocora - Servicios Activos',
         description: 'Estado del servicio de transporte Willys Jeeps en Salento. Horarios, rutas disponibles y contacto directo con transportadores.',
         content: this.generateTransportContent(),
         schema: this.generateFAQSchema([
           {
-            question: '¿Están funcionando los Jeeps hacia el Valle de Cocora?',
+            question: '¿Están funcionando los Jeeps hacia el Valle del Cocora?',
             answer: 'Sí, el servicio de Willys Jeeps funciona con total normalidad. Salidas cada 30 minutos desde la plaza principal, desde las 6:00 AM hasta las 6:00 PM.',
             category: 'routes',
             keywords: ['jeeps', 'valle cocora', 'transporte', 'willys']
           },
           {
             question: '¿Cuánto cuesta el transporte en Jeep?',
-            answer: 'El tarifa oficial es de $3,000 COP por persona para el trayecto Salento-Valle de Cocora. Precios transparentes establecidos por la gremial de transportadores.',
+            answer: 'El tarifa oficial es de $3,000 COP por persona para el trayecto Salento-Valle del Cocora. Precios transparentes establecidos por la gremial de transportadores.',
             category: 'routes',
             keywords: ['precio', 'tarifa', 'costo', 'transporte']
           }
@@ -254,17 +254,17 @@ class SEOLandingService {
 
   private generateValleCocoraContent(): string {
     return `
-      <h1>Valle de Cocora Operativo y Seguro</h1>
+      <h1>Valle del Cocora Operativo y Seguro</h1>
       
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
       
       <div class="status-indicator">
         <span class="status-dot green"></span>
-        <span class="status-text">VALLE DE COCORA 100% OPERATIVO</span>
+        <span class="status-text">valle del cocora 100% OPERATIVO</span>
       </div>
 
       <h2>Estado Actual del Destino</h2>
-      <p>El Valle de Cocora, joya natural del Quindío y hogar de la palma de cera, está completamente abierto al turismo. Todas las actividades principales están disponibles con máximos estándares de seguridad.</p>
+      <p>El Valle del Cocora, joya natural del Quindío y hogar de la palma de cera, está completamente abierto al turismo. Todas las actividades principales están disponibles con máximos estándares de seguridad.</p>
 
       <h3>Actividades Disponibles</h3>
       <ul>
@@ -318,7 +318,7 @@ class SEOLandingService {
       <h2>Experiencias Disponibles</h2>
       <div class="experiences-grid">
         <div class="experience-card">
-          <h3>Valle de Cocora</h3>
+          <h3>Valle del Cocora</h3>
           <p>Senderismo y cabalgatas en paisajes únicos</p>
         </div>
         <div class="experience-card">
@@ -353,19 +353,19 @@ class SEOLandingService {
       </div>
 
       <h2>Servicio de Willys Jeeps</h2>
-      <p>El transporte tradicional en Willys Jeeps es parte fundamental de la experiencia de Salento. Este servicio funciona con total normalidad, conectando el pueblo con el Valle de Cocora y otros destinos cercanos.</p>
+      <p>El transporte tradicional en Willys Jeeps es parte fundamental de la experiencia de Salento. Este servicio funciona con total normalidad, conectando el pueblo con el Valle del Cocora y otros destinos cercanos.</p>
 
       <h3>Horarios y Tarifas</h3>
       <ul>
         <li><strong>Salida:</strong> Plaza principal de Salento</li>
         <li><strong>Frecuencia:</strong> Cada 30 minutos</li>
         <li><strong>Horario:</strong> 6:00 AM - 6:00 PM</li>
-        <li><strong>Tarifa Valle de Cocora:</strong> $3,000 COP por persona</li>
+        <li><strong>Tarifa Valle del Cocora:</strong> $3,000 COP por persona</li>
       </ul>
 
       <h2>Rutas Disponibles</h2>
       <ul>
-        <li><strong>Salento - Valle de Cocora:</strong> Ruta principal, 30 minutos</li>
+        <li><strong>Salento - Valle del Cocora:</strong> Ruta principal, 30 minutos</li>
         <li><strong>Salento - Filandia:</strong> Pueblo colonial cercano</li>
         <li><strong>Salento - Boquía:</strong> Caminatas y naturaleza</li>
         <li><strong>Rutas personalizadas:</strong> Consultar con transportadores</li>
@@ -402,7 +402,7 @@ class SEOLandingService {
         },
         {
           question: '¿Qué puedo hacer en Salento hoy?',
-          answer: 'Todas las actividades principales están disponibles: visita al Valle de Cocora, cabalgatas, senderismo, recorridos por el pueblo, degustación de café, compras de artesanías, y disfrute de la gastronomía local.',
+          answer: 'Todas las actividades principales están disponibles: visita al Valle del Cocora, cabalgatas, senderismo, recorridos por el pueblo, degustación de café, compras de artesanías, y disfrute de la gastronomía local.',
           category: 'general',
           keywords: ['actividades', 'hacer', 'planes', 'turismo']
         }
@@ -658,7 +658,7 @@ class SEOLandingService {
       ],
       'valle-cocora-operativo-seguro': [
         {
-          claim: 'El Valle de Cocora está cerrado por peligro',
+          claim: 'El Valle del Cocora está cerrado por peligro',
           appearance: [
             { "@type": "CreativeWork", "name": "Video de TikTok", "author": "Usuario no verificado" }
           ]

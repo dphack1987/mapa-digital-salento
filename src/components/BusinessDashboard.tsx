@@ -196,7 +196,7 @@ const BusinessDashboard: React.FC<BusinessDashboardProps> = ({ places, onClose }
             <div className="biz-tab">
               <h3 className="biz-h">Tecnología aplicada al contexto rural</h3>
               <div className="biz-cards-2">
-                <div className="biz-mini-card"><Shield size={22} /><strong>Offline-first</strong><span>Service Worker + IndexedDB: funciona sin señal en el Valle de Cocora</span></div>
+                <div className="biz-mini-card"><Shield size={22} /><strong>Offline-first</strong><span>Service Worker + IndexedDB: funciona sin señal en el Valle del Cocora</span></div>
                 <div className="biz-mini-card"><Globe size={22} /><strong>6 idiomas automáticos</strong><span>Detección de navegador + traducción completa ES/EN/FR/DE/PT/IT</span></div>
                 <div className="biz-mini-card"><TrendingUp size={22} /><strong>SEO estructurado</strong><span>Schema.org por lugar + FAQPage + Open Graph dinámico en cada ficha</span></div>
                 <div className="biz-mini-card"><Cpu size={22} /><strong>Don Chucho IA</strong><span>Asistente con base de conocimiento verificada local</span></div>

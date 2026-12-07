@@ -35,7 +35,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
   ]
 
   const actividadesDisponibles = [
-    { nombre: "Valle de Cocora", estado: "100% Accesible", descripcion: "Senderismo y palmas de cera" },
+    { nombre: "Valle del Cocora", estado: "100% Accesible", descripcion: "Senderismo y palmas de cera" },
     { nombre: "Caminata Boquía", estado: "Operativo", descripcion: "Ruta ecológica tradicional" },
     { nombre: "Tour Cafetero", estado: "Disponible", descripcion: "Experiencias en fincas cafeteras" },
     { nombre: "Cabalgatas", estado: "Limitado", descripcion: "Rutas ajustadas por seguridad" }
@@ -294,7 +294,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
             <span>Hoteles Abiertos</span>
             <span>Vías Libres</span>
             <span>Turismo Seguro</span>
-            <span>Valle de Cocora</span>
+            <span>Valle del Cocora</span>
           </div>
         </div>
       </footer>

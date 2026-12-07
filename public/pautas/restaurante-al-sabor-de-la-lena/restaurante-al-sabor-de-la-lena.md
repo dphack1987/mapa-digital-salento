@@ -16,7 +16,7 @@
 - Sitio web (finca): fincafeteradonelias.com.co
 - Horario: **08:00 – 15:00** · desayunos hasta las 10:30 a.m. · almuerzos hasta las 2:30 p.m.
 - Fuente ubicación: sitio oficial fincafeteradonelias.com.co/contacto ("Vda. Palestina Km 4 de Salento")
-- Nota: NO está en Valle de Cocora (dato erróneo corregido)
+- Nota: NO está en Valle del Cocora (dato erróneo corregido)
 - Nota: el número +57 313 716 0977 pertenece a Fonda Boquía, NO a este restaurante
 - Nota: el número +57 315 606 1113 es el del coffee tour/finca; el restaurante usa su propio WhatsApp
 

@@ -63,7 +63,7 @@
 ![Día Mundial de la Fotografía 2](imagenes/12.-dia-mundial-fotografia-8.webp)
 
 ### Paisajes del Valle
-![Escapada al Valle de Cocora](imagenes/2. y-si-nos-escapamos-para-el-valle-de-cocora-6.webp)
+![Escapada al Valle del Cocora](imagenes/2. y-si-nos-escapamos-para-el-valle-de-cocora-6.webp)
 
 ![Davinson Sánchez](imagenes/3.-davinson-sanchez-3.webp)
 

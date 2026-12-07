@@ -8,7 +8,7 @@
 ## Información confirmada
 - Nombre comercial: Parque Mirador La Vida es Bella
 - Categoría principal: atractivo turístico / mirador
-- Ubicación: Valle de Cocora, Salento, Quindío (primera entrada del Valle de Cocora)
+- Ubicación: Valle del Cocora, Salento, Quindío (primera entrada del Valle del Cocora)
 - Teléfono: +57 311 5550904
 - WhatsApp: https://wa.me/573115550904
 - Horario: todos los días

@@ -8,7 +8,7 @@
 
 ## Identificación corporativa
 - Nombre comercial: Cootracocora LTDA
-- Razón social: Cooperativa de Transportadores del Valle de Cocora LTDA
+- Razón social: Cooperativa de Transportadores del Valle del Cocora LTDA
 - Sigla: COOTRACOCORA LTDA
 - NIT: 9000181011-1
 - Forma jurídica: Entidad sin ánimo de lucro · organización cooperativa (ESAL)
@@ -20,7 +20,7 @@
 - Categoría principal: transporte / servicio público
 - Tipo de oferta: Empresa de Transporte Público del Municipio de Salento
 - Vehículos: Jeeps Willys tradicionales
-- Ruta principal: Salento – Valle de Cocora – Salento
+- Ruta principal: Salento – Valle del Cocora – Salento
 - Rutas adicionales: fincas cafeteras (Vereda Palestina), Filandia
 - Punto de embarque: Plaza principal de Salento (Plaza de Bolívar) – Terminal de Transporte Público Jeep Willys
 - Horario: lunes a domingo 6:00 AM – 9:00 PM
@@ -43,7 +43,7 @@ Importante: la cooperativa no publica tarifas oficiales ni horarios en internet
 - Canal principal: WhatsApp y contacto directo para coordinar salidas
 - Comisión por venta de la plataforma: 0%
 - Rol de Salento a la Mano: visibilidad y conexión directa con la cooperativa
-- Cobertura: Salento cabecera, Valle de Cocora, fincas cafeteras y Filandia
+- Cobertura: Salento cabecera, Valle del Cocora, fincas cafeteras y Filandia
 - Modalidad: transporte compartido con salidas al completar cupo
 - Pago: directo con la cooperativa (efectivo COP)
 

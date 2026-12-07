@@ -428,7 +428,7 @@ class InternationalKeywordsService {
           'Enfocarse en experiencias de lujo y exclusividad',
           'Incluir información sobre vinos y gastronomía',
           'Proporcionar información sobre aventuras y naturaleza',
-          'Destacar la belleza natural del Valle de Cocora',
+          'Destacar la belleza natural del Valle del Cocora',
           'Incluir opciones de alojamiento premium'
         ],
         culturalNotes: [

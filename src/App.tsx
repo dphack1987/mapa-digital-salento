@@ -63,10 +63,10 @@ import ChristmasSnow from './components/ChristmasSnow'
 import ChristmasBanner from './components/ChristmasBanner'
 
 const salentoImageGallery = [
-  ['destinos-75.webp', 'Paisaje del Valle de Cocora y Salento'],
+  ['destinos-75.webp', 'Paisaje del Valle del Cocora y Salento'],
   ['colombia-palms.webp', 'Palmas de cera del Eje Cafetero'],
-  ['valle-cocora-palmas-2.webp', 'Valle de Cocora con palmas de cera'],
-  ['1326163759.webp', 'Palmas de cera entre la niebla del Valle de Cocora'],
+  ['valle-cocora-palmas-2.webp', 'Valle del Cocora con palmas de cera'],
+  ['1326163759.webp', 'Palmas de cera entre la niebla del Valle del Cocora'],
   ['631026720.webp', 'Arquitectura tradicional de Salento'],
   ['631032744.webp', 'Palmas de cera en las laderas del Quindío'],
   ['1326163558.webp', 'Calle empedrada con casas de colores de Salento'],
@@ -763,7 +763,7 @@ function App() {
       }
       const effectiveCategory = selectedCategoryPage
       if (effectiveCategory && effectiveCategory !== 'Todo') {
-        return t('meta.categoryDesc', `Encuentra y reserva los mejores ${effectiveCategory.toLowerCase()} en Salento, Quindío 2026. Aliados locales verificados, contacto directo, Valle de Cocora, tours de café, cabalgatas y jeeps Willys.`).replace('{cat}', effectiveCategory.toLowerCase())
+        return t('meta.categoryDesc', `Encuentra y reserva los mejores ${effectiveCategory.toLowerCase()} en Salento, Quindío 2026. Aliados locales verificados, contacto directo, Valle del Cocora, tours de café, cabalgatas y jeeps Willys.`).replace('{cat}', effectiveCategory.toLowerCase())
       }
       return translationService.translate('meta.homeDesc')
     } catch (e) {
@@ -888,7 +888,7 @@ function App() {
       'restaurantes': t('wa.restaurantes', `¡Hola! Quiero hacer un pedido de comida a mi hotel. Hotel: ${hotelInfo?.name || 'No especificado'}, Habitación: ${hotelInfo?.room || 'No especificada'}. ¿Qué tienen disponible?`).replace('{hotel}', hotelInfo?.name || 'No especificado').replace('{room}', hotelInfo?.room || 'No especificada'),
       'supermercados': t('wa.supermercados', `¡Hola! Necesito que me lleven víveres/tiendas a mi hotel. Hotel: ${hotelInfo?.name || 'No especificado'}, Habitación: ${hotelInfo?.room || 'No especificada'}. ¿Qué pueden llevarme?`).replace('{hotel}', hotelInfo?.name || 'No especificado').replace('{room}', hotelInfo?.room || 'No especificada'),
       'transporte': t('wa.transporte', `¡Hola! Necesito transporte. ¿Dónde están ubicados y cuáles son sus tarifas?`),
-      'caballos': t('wa.caballos', `¡Hola! Me interesa hacer cabalgatas en el Valle de Cocora. ¿Qué opciones tienen y cuáles son los precios?`),
+      'caballos': t('wa.caballos', `¡Hola! Me interesa hacer cabalgatas en el Valle del Cocora. ¿Qué opciones tienen y cuáles son los precios?`),
       'guias': t('wa.guias', `¡Hola! Necesito un guía turístico para Salento. ¿Qué tours ofrecen?`),
       'operadoras': t('wa.operadoras', `¡Hola! Me interesa hacer actividades turísticas en Salento. ¿Qué paquetes tienen?`)
     }
@@ -1334,8 +1334,8 @@ function App() {
             <img src="/logo_salento2026.webp" alt="Salento a la Mano - Mapa turístico digital de Salento, Quindío" className="mobile-logo" width={140} height={140} />
             <div className="brand-text">
               <h1>Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026</h1>
-              <p className="subtitle">Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle de Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.</p>
-              <p className="no-intermediaries">Información oficial actualizada 2026: Hoteles operativos, vías libres, Valle de Cocora accesible 100%, coffee tours funcionando, senderismo disponible. Turismo seguro y verificado por Salento a la Mano.</p>
+              <p className="subtitle">Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.</p>
+              <p className="no-intermediaries">Información oficial actualizada 2026: Hoteles operativos, vías libres, Valle del Cocora accesible 100%, coffee tours funcionando, senderismo disponible. Turismo seguro y verificado por Salento a la Mano.</p>
             </div>
           </div>
           <div className="location-indicator">
@@ -1455,7 +1455,7 @@ function App() {
           <div className="home-hero-media">
             <picture>
               <source srcSet="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
-              <img src="/imagenes-salento/destinos-75.webp" srcSet="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width={1056} height={760} alt={t('hero.imgAlt', 'Paisaje de Salento y el Valle de Cocora, Quindío')} {...{ fetchpriority: 'high' }} />
+              <img src="/imagenes-salento/destinos-75.webp" srcSet="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width={1056} height={760} alt={t('hero.imgAlt', 'Paisaje de Salento y el Valle del Cocora, Quindío')} {...{ fetchpriority: 'high' }} />
             </picture>
             <div className="home-hero-scrim" aria-hidden="true" />
           </div>
@@ -1501,7 +1501,7 @@ function App() {
               <button type="button" className={quickFilter === 'all' && activeCategory === 'Todo' && !search ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'all')}>{t('hero.chipAll', 'Todo')}</button>
               <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
               <button type="button" onClick={() => applyHeroFilter('Todo', 'café', 'all')}>{t('hero.chipCoffee', 'Café')}</button>
-              <button type="button" onClick={() => applyHeroFilter('Todo', 'cocora', 'all')}>{t('hero.chipCocora', 'Valle de Cocora')}</button>
+              <button type="button" onClick={() => applyHeroFilter('Todo', 'cocora', 'all')}>{t('hero.chipCocora', 'Valle del Cocora')}</button>
               <button type="button" onClick={() => applyHeroFilter('Restaurantes', '', 'all')}>{t('hero.chipEat', 'Comer')}</button>
               <button type="button" onClick={() => applyHeroFilter('Alojamientos', '', 'all')}>{t('hero.chipStay', 'Dormir')}</button>
             </div>
@@ -1943,7 +1943,7 @@ function App() {
               <div className="service-icon">🐎</div>
               <div className="service-content">
                 <h3>{t('services.horseback', 'Cabalgatas')}</h3>
-                <p>{t('services.horsebackDesc', 'Valle de Cocora')}</p>
+                <p>{t('services.horsebackDesc', 'Valle del Cocora')}</p>
               </div>
               <div className="service-info">
                 <span className="provider-count">{places.length === 0 ? (dataError ? '—' : '…') : places.filter(p => /cabalg/i.test(p.name)).length} {t('services.horsebackCount', 'experiencias')}</span>
@@ -2085,7 +2085,7 @@ function App() {
                 href="/valle-cocora-accesible-100.html"
               >
                 <Mountain size={16} />
-                {t('official.cocora', 'Valle de Cocora')}
+                {t('official.cocora', 'Valle del Cocora')}
               </a>
               <a 
                 className="official-link" 
@@ -2199,8 +2199,8 @@ function App() {
                 <a className="home-guide-cover-link" href="#como-llegar">Planifica tu visita <span aria-hidden="true">↓</span></a>
               </div>
               <figure className="home-guide-cover-image">
-                <img src="/imagenes-salento/colombia-palms.webp" alt="Palmas de cera y paisaje del Valle de Cocora en Salento, Quindío" loading="lazy" width="1200" height="675" />
-                <figcaption>Valle de Cocora · Quindío</figcaption>
+                <img src="/imagenes-salento/colombia-palms.webp" alt="Palmas de cera y paisaje del Valle del Cocora en Salento, Quindío" loading="lazy" width="1200" height="675" />
+                <figcaption>Valle del Cocora · Quindío</figcaption>
               </figure>
             </header>
             <div className="home-guide-intro-copy">
@@ -2254,7 +2254,7 @@ function App() {
               <div className="home-guide-cards">
                 <article className="home-guide-card">
                   <span className="home-guide-card-icon" aria-hidden="true"><Palmtree size={20} strokeWidth={1.75} /></span>
-                  <h3>Valle de Cocora</h3>
+                  <h3>Valle del Cocora</h3>
                   <p>Sendero de 4–6 horas entre puentes y palmas de cera. Lleva calzado con agarre y impermeable ligero.</p>
                   <a href="/landing/valle-de-cocora-guia/">Guía completa →</a>
                 </article>
@@ -2319,7 +2319,7 @@ function App() {
                 <p className="home-content-cta-eyebrow" aria-hidden="true">Siguiente paso</p>
                 <h3>¿Listo para armar tu ruta?</h3>
                 <p>
-                  Abre el <a href="/mapa-interactivo-salento.html">mapa interactivo</a> o visita las fichas de pautantes con WhatsApp directo. Para profundizar: <a href="/landing/valle-de-cocora-guia/">Valle de Cocora</a> y <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">preguntas frecuentes</a>.
+                  Abre el <a href="/mapa-interactivo-salento.html">mapa interactivo</a> o visita las fichas de pautantes con WhatsApp directo. Para profundizar: <a href="/landing/valle-de-cocora-guia/">Valle del Cocora</a> y <a href="/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html">preguntas frecuentes</a>.
                 </p>
                 <div className="home-content-cta-actions">
                   <a className="home-content-cta-btn primary" href="/mapa-interactivo-salento.html">Abrir el mapa <ArrowRight size={16} /></a>
@@ -2337,7 +2337,7 @@ function App() {
 
         <section className="offline-guide" id="guia-offline">
           <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2>{t('offline.title', 'Salento también\n<i>se lleva guardado.</i>')}</h2><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
-          <div className="offline-guide-grid"><article><span className="offline-number">01</span><strong>{t('offline.place1Title', 'Valle de Cocora')}</strong><p>{t('offline.place1Desc', 'Sal temprano, lleva agua y confirma el transporte antes de salir.')}</p></article><article><span className="offline-number">02</span><strong>{t('offline.place2Title', 'Cascada Santa Rita')}</strong><p>{t('offline.place2Desc', 'Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.')}</p></article><article><span className="offline-number">03</span><strong>{t('offline.place3Title', 'Ayuda local')}</strong><p><a href="tel:123">{t('offline.emergency1', 'Emergencias 123')}</a><br /><a href="tel:132">{t('offline.emergency2', 'Cruz Roja 132')}</a></p></article></div>
+          <div className="offline-guide-grid"><article><span className="offline-number">01</span><strong>{t('offline.place1Title', 'Valle del Cocora')}</strong><p>{t('offline.place1Desc', 'Sal temprano, lleva agua y confirma el transporte antes de salir.')}</p></article><article><span className="offline-number">02</span><strong>{t('offline.place2Title', 'Cascada Santa Rita')}</strong><p>{t('offline.place2Desc', 'Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.')}</p></article><article><span className="offline-number">03</span><strong>{t('offline.place3Title', 'Ayuda local')}</strong><p><a href="tel:123">{t('offline.emergency1', 'Emergencias 123')}</a><br /><a href="tel:132">{t('offline.emergency2', 'Cruz Roja 132')}</a></p></article></div>
         </section>
 
         <LazyMount minHeight={380}>
@@ -2409,12 +2409,12 @@ function App() {
         <section className="conservation-section" id="conservacion" style={{background:'linear-gradient(135deg, #f0f7f0 0%, #e8f5e9 100%)',borderRadius:'16px',padding:'40px 28px',margin:'32px 0'}}>
           <div style={{maxWidth:'800px',margin:'0 auto',textAlign:'center'}}>
             <p className="eyebrow" style={{color:'var(--green,#56755b)'}}>🌿 {t('conservation.eyebrow', 'Tu turismo conserva Salento')}</p>
-            <h2 style={{fontSize:'clamp(1.5rem,4vw,2.2rem)',margin:'12px 0 8px'}}>{t('conservation.title', 'Cada visita ayuda a proteger\n<i>el Valle de Cocora y nuestros monumentos.</i>')}</h2>
-            <p style={{color:'#697568',lineHeight:'1.7',marginBottom:'24px'}}>{t('conservation.desc', 'Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle de Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.')}</p>
+            <h2 style={{fontSize:'clamp(1.5rem,4vw,2.2rem)',margin:'12px 0 8px'}}>{t('conservation.title', 'Cada visita ayuda a proteger\n<i>el Valle del Cocora y nuestros monumentos.</i>')}</h2>
+            <p style={{color:'#697568',lineHeight:'1.7',marginBottom:'24px'}}>{t('conservation.desc', 'Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle del Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.')}</p>
             <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(200px, 1fr))',gap:'16px',marginBottom:'28px'}}>
               <div style={{background:'#fff',borderRadius:'12px',padding:'20px',border:'1px solid #e0e0e0'}}>
                 <div style={{fontSize:'28px',marginBottom:'8px'}}>🌳</div>
-                <strong>{t('conservation.cocora', 'Valle de Cocora')}</strong>
+                <strong>{t('conservation.cocora', 'Valle del Cocora')}</strong>
                 <p style={{color:'#697568',fontSize:'13px',margin:'4px 0 0'}}>{t('conservation.cocoraDesc', 'Protección de palmas de cera y senderos')}</p>
               </div>
               <div style={{background:'#fff',borderRadius:'12px',padding:'20px',border:'1px solid #e0e0e0'}}>

@@ -48,7 +48,7 @@ class SupportService {
     this.faqs = [
       {
         id: 'faq1',
-        question: '¿Cómo llego al Valle de Cocora?',
+        question: '¿Cómo llego al Valle del Cocora?',
         answer: 'Puedes tomar un jeep Willy desde la plaza principal de Salento. Los jeeps salen cada 30 minutos desde las 6:00 AM hasta las 6:00 PM. El viaje dura aproximadamente 30 minutos y cuesta $3,000 COP por persona.',
         category: 'transport',
         language: 'es',
@@ -84,7 +84,7 @@ class SupportService {
       },
       {
         id: 'faq5',
-        question: '¿Qué debo llevar para el Valle de Cocora?',
+        question: '¿Qué debo llevar para el Valle del Cocora?',
         answer: 'Lleva: ropa cómoda para caminar, botas o zapatos resistentes, protector solar, sombrero, agua suficiente, snacks, impermeable (llueve frecuentemente), y cámara. Si planeas cabalgar, usa pantalón largo.',
         category: 'practical',
         language: 'es',

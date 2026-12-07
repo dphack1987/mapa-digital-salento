@@ -30,7 +30,7 @@ describe('donChuchoOsiris', () => {
   })
 
   it('detecta consultas turísticas', () => {
-    expect(isTourismQuery('actividades para visitar el Valle de Cocora')).toBe(true)
+    expect(isTourismQuery('actividades para visitar el Valle del Cocora')).toBe(true)
     expect(isTourismQuery('fix the login bug')).toBe(false)
   })
 

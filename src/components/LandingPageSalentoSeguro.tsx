@@ -235,7 +235,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
               <Shield size={24} />
             </div>
             <div className="zone-content">
-              <h3>Valle de Cocora</h3>
+              <h3>Valle del Cocora</h3>
               <p>Área natural con guardaparques y rutas monitoreadas.</p>
               <span className="zone-status">Seguro</span>
             </div>

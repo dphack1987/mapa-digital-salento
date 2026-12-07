@@ -100,7 +100,7 @@
 
 ## Distancias
 - Plaza de Salento: 5 km
-- Valle de Cocora: 16 km
+- Valle del Cocora: 16 km
 - Aeropuerto El Edén (Armenia): 40 km
 - Aeropuerto Matecaña (Pereira): ~50 km
 - Parque del Café: 40 km

@@ -17,7 +17,7 @@ const SocialProofTicker: React.FC = () => {
 
   const activities: Activity[] = [
     { user: 'Juan de Bogotá', action: 'reservó Hotel Camino Nacional', time: 'hace 2 min' },
-    { user: 'María de Argentina', action: 'visitó Valle de Cocora', time: 'hace 5 min' },
+    { user: 'María de Argentina', action: 'visitó Valle del Cocora', time: 'hace 5 min' },
     { user: 'Pedro de España', action: 'reservó coffee tour', time: 'hace 8 min' },
     { user: 'Ana de México', action: 'vio restaurantes en Salento', time: 'hace 12 min' },
     { user: 'Carlos de Chile', action: 'contactó hotel por WhatsApp', time: 'hace 15 min' },

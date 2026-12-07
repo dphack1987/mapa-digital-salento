@@ -15,7 +15,7 @@ interface SocialShareButtonsProps {
 const SocialShareButtons: React.FC<SocialShareButtonsProps> = ({
   url = typeof window !== 'undefined' ? window.location.href : 'https://www.salentoalamano.com',
   title = 'Salento a la Mano - Guía Turística Oficial de Salento, Quindío',
-  description = 'Descubre Salento con la guía oficial digital: hoteles, coffee tours, Valle de Cocora y experiencias directas sin intermediarios.',
+  description = 'Descubre Salento con la guía oficial digital: hoteles, coffee tours, Valle del Cocora y experiencias directas sin intermediarios.',
   hashtags = ['Salento', 'EjeCafetero', 'Colombia', 'TurismoColombia', 'Quindio'],
   className = ''
 }) => {

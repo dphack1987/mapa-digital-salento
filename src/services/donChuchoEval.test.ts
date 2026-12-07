@@ -4,7 +4,7 @@ import { answerDonChucho } from './donChuchoBrain'
 const QUERIES = [
   'hola', 'buenas', 'gracias',
   'qué hacer en Salento', 'plan de 3 días', 'itinerario',
-  'cómo llego a Cocora', 'cómo llego al valle de cocora', 'distancia a Cocora',
+  'cómo llego a Cocora', 'cómo llego al valle del cocora', 'distancia a Cocora',
   'cuánto cuesta el café', 'dónde comer trucha', 'mejores restaurantes',
   'hoteles baratos', 'dónde dormir', 'hostal', 'finca hotel',
   'cabalgata', 'reservar cabalgata', 'coffee tour', 'tour del café',

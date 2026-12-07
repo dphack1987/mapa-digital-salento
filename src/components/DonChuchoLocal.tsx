@@ -44,8 +44,8 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
   }
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState(isChristmasSeason()
-    ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle de Cocora. ¿Qué plan navideño armamos?')
-    : t('donChucho.welcome', '¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle de Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?'))
+    ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle del Cocora. ¿Qué plan navideño armamos?')
+    : t('donChucho.welcome', '¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle del Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?'))
   const [suggestions, setSuggestions] = useState<string[]>([])
   const [showGreeting, setShowGreeting] = useState(true)
   const [relatedPlace, setRelatedPlace] = useState<Place | null>(null)
@@ -292,7 +292,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
 
       const weatherKeywords = ['clima', 'tiempo', 'lluvia', 'frío', 'calor', 'weather', 'rain', 'cold', 'hot']
       if (weatherKeywords.some(kw => text.toLowerCase().includes(kw)) && weather) {
-        const weatherAnswer = t('donChucho.weatherAnswer', `Pues mira, el clima: Salento ${formatTemp(weather.salento.temperature)}, Valle de Cocora ${formatTemp(weather.valleCocora.temperature)}. ${weather.recommendation}`).replace('{temp}', formatTemp(weather.salento.temperature)).replace('{valleTemp}', formatTemp(weather.valleCocora.temperature)).replace('{recommendation}', weather.recommendation)
+        const weatherAnswer = t('donChucho.weatherAnswer', `Pues mira, el clima: Salento ${formatTemp(weather.salento.temperature)}, Valle del Cocora ${formatTemp(weather.valleCocora.temperature)}. ${weather.recommendation}`).replace('{temp}', formatTemp(weather.salento.temperature)).replace('{valleTemp}', formatTemp(weather.valleCocora.temperature)).replace('{recommendation}', weather.recommendation)
         setAnswer(weatherAnswer)
         setSuggestions([t('donChucho.sugValle', '¿Para el valle?'), t('donChucho.sugClothes', '¿Qué ropa llevar?'), t('donChucho.sugBestTime', '¿Mejor hora?')])
         setIsTyping(false)
@@ -363,7 +363,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
 
         if (isDefensive) {
           const actionSuggestions = defensiveActions.includes('redirect_routes_landing')
-            ? ['Estado de vías', 'Hoteles disponibles', 'Valle de Cocora']
+            ? ['Estado de vías', 'Hoteles disponibles', 'Valle del Cocora']
             : ['Ver servicios', 'Contactar comercios', 'Planear visita']
           setSuggestions(isEnglish ? ['Official info', 'Available services', 'Plan visit'] : actionSuggestions)
         } else {

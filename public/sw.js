@@ -33,7 +33,7 @@ const APP_SHELL = [
   '/imagenes-salento/destinos-75-400.webp',
   '/imagenes-salento/destinos-75-800.webp',
   '/imagenes-salento/destinos-75.webp',
-  // Landmarks Salento + Valle de Cocora para modo AR offline
+  // Landmarks Salento + Valle del Cocora para modo AR offline
   '/imagenes-salento/valle-cocora-palmas-2.webp',
   '/imagenes-salento/colombia-palms.webp',
   '/imagenes-salento/calle.webp',
@@ -60,11 +60,11 @@ const APP_SHELL = [
   '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/foto1.webp'
 ]
 
-// Área offline: Salento urbano + Boquía + Santa Rita + Valle de Cocora.
+// Área offline: Salento urbano + Boquía + Santa Rita + Valle del Cocora.
 const TILE_CACHE_NAME = 'salento-tiles-v22'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_SUBDOMAINS = ['a']
-// Cobertura completa Salento + Boquía + Santa Rita + Valle de Cocora
+// Cobertura completa Salento + Boquía + Santa Rita + Valle del Cocora
 // (~780 tiles en zooms 14-16; se descargan por lotes tolerantes a fallos).
 const TILE_BOUNDS = { north: 4.685, south: 4.612, west: -75.610, east: -75.440 }
 

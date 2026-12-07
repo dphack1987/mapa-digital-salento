@@ -507,7 +507,7 @@
         ],
         "nearby": [
           "Salento centro · 10-15 min en carro",
-          "Valle de Cocora · 20 min en carro",
+          "Valle del Cocora · 20 min en carro",
           "Cascada Santa Rita · 15 min en carro",
           "Miradores cercanos",
           "Fincas cafeteras rodeando",
@@ -590,7 +590,7 @@
         "nearby": [
           "Plaza Principal",
           "Calle Real",
-          "Valle de Cocora"
+          "Valle del Cocora"
         ],
         "policies": [
           "Reservas requeridas",
@@ -794,7 +794,7 @@
         "lat": 4.6315,
         "lng": -75.5738,
         "address": "Centro de Salento, Quindío (punto de encuentro al reservar)",
-        "landmark": "Salidas hacia el Valle de Cocora"
+        "landmark": "Salidas hacia el Valle del Cocora"
       },
       "operatingHours": {
         "notes": "Salidas diarias con reserva · cancelación gratis hasta 24 h antes"
@@ -1444,9 +1444,9 @@
     },
     {
       "id": 104,
-      "name": "Valle de Cocora — Sendero de Entrada Libre",
+      "name": "Valle del Cocora — Sendero de Entrada Libre",
       "type": "Atractivos Turísticos",
-      "description": "Sendero de entrada libre al Valle de Cocora. Paisajes de palmas de cera y bosque de niebla.",
+      "description": "Sendero de entrada libre al Valle del Cocora. Paisajes de palmas de cera y bosque de niebla.",
       "priceRange": "Gratis",
       "rating": "5.0",
       "timeInfo": "2-4 horas caminata",
@@ -1457,7 +1457,7 @@
       "location": {
         "lat": 4.629,
         "lng": -75.593,
-        "address": "Valle de Cocora, Salento, Quindío",
+        "address": "Valle del Cocora, Salento, Quindío",
         "landmark": "Entrada principal del valle"
       },
       "operatingHours": {
@@ -1558,7 +1558,7 @@
       "id": 109,
       "name": "Sendero de las Palmas (Entrada Libre Valle)",
       "type": "Atractivos Turísticos",
-      "description": "Sendero alternativo de acceso libre al Valle de Cocora que atraviesa bosques de palmas de cera. Ruta escénica con vistas espectaculares y menor afluencia de visitantes.",
+      "description": "Sendero alternativo de acceso libre al Valle del Cocora que atraviesa bosques de palmas de cera. Ruta escénica con vistas espectaculares y menor afluencia de visitantes.",
       "priceRange": "Gratis",
       "rating": "4.7",
       "timeInfo": "2-3 horas",
@@ -1569,7 +1569,7 @@
       "location": {
         "lat": 4.632,
         "lng": -75.59,
-        "address": "Valle de Cocora, Salento, Quindío",
+        "address": "Valle del Cocora, Salento, Quindío",
         "landmark": "Entrada alternativa al valle"
       },
       "operatingHours": {
@@ -1895,15 +1895,15 @@
       "location": {
         "lat": 4.647,
         "lng": -75.577,
-        "address": "Valle de Cocora, Salento, Quindío",
-        "landmark": "Primera entrada del Valle de Cocora"
+        "address": "Valle del Cocora, Salento, Quindío",
+        "landmark": "Primera entrada del Valle del Cocora"
       },
       "operatingHours": {
         "notes": "Todos los días. Tarifa: $20.000 COP por persona"
       },
       "tags": [
         "mirador",
-        "valle de cocora",
+        "valle del cocora",
         "palmas de cera",
         "casa al revés",
         "columpios",
@@ -1939,7 +1939,7 @@
           "Pet friendly"
         ],
         "nearby": [
-          "Valle de Cocora · Entrada principal",
+          "Valle del Cocora · Entrada principal",
           "Palmas de cera · Frente al mirador",
           "Río Quindío · Cercano",
           "Salento · 4.6km",
@@ -2320,7 +2320,7 @@
       "id": 39,
       "name": "Cootracocora LTDA",
       "type": "Servicios",
-      "description": "Transporte público en jeeps Willys de Salento al Valle de Cocora. Salidas desde la plaza de 6:00 a.m. a 9:00 p.m., desde $3.600 COP por persona.",
+      "description": "Transporte público en jeeps Willys de Salento al Valle del Cocora. Salidas desde la plaza de 6:00 a.m. a 9:00 p.m., desde $3.600 COP por persona.",
       "priceRange": "$",
       "rating": "",
       "timeInfo": "Lun-dom 6:00 a.m. - 9:00 p.m.",
@@ -2344,7 +2344,7 @@
       "tags": [
         "transporte",
         "jeeps willys",
-        "valle de cocora",
+        "valle del cocora",
         "terminal",
         "salento",
         "movilidad"
@@ -2465,7 +2465,7 @@
       "id": 42,
       "name": "Mirador Manos de Cocora",
       "type": "Atractivos Turísticos",
-      "description": "Mirador con 18 puntos fotográficos, deslizadora tricolor y vistas panorámicas al Valle de Cocora. Experiencia fotográfica única en Salento.",
+      "description": "Mirador con 18 puntos fotográficos, deslizadora tricolor y vistas panorámicas al Valle del Cocora. Experiencia fotográfica única en Salento.",
       "priceRange": "$$",
       "rating": "4.6",
       "timeInfo": "Entrada $20.000 · deslizadora $10.000",
@@ -2480,14 +2480,14 @@
         "lat": 4.638998,
         "lng": -75.484789,
         "address": "Valle del Cocora, Salento, Quindío",
-        "landmark": "Valle de Cocora · segundo mirador independiente"
+        "landmark": "Valle del Cocora · segundo mirador independiente"
       },
       "operatingHours": {
         "notes": "Acceso durante el día · confirmar condiciones por WhatsApp"
       },
       "tags": [
         "mirador",
-        "valle de cocora",
+        "valle del cocora",
         "fotos",
         "deslizadora tricolor",
         "paisaje"
@@ -2513,7 +2513,7 @@
       "viewUrl": "/paginas-pautantes/mirador-manos-de-cocora/",
       "experienceDetails": {
         "included": [
-          "18 puntos fotográficos con vistas al Valle de Cocora",
+          "18 puntos fotográficos con vistas al Valle del Cocora",
           "Deslizadora Tricolor (tobogán arcoíris)",
           "Fotografías digitales e impresas",
           "Pasaporte de entrada general"
@@ -2525,7 +2525,7 @@
         ],
         "duration": "1-2 horas",
         "difficulty": "Fácil",
-        "meetingPoint": "Valle de Cocora — Romerales, segundo mirador independiente",
+        "meetingPoint": "Valle del Cocora — Romerales, segundo mirador independiente",
         "languages": [
           "Español"
         ],
@@ -3027,7 +3027,7 @@
       "id": 49,
       "name": "Brunch de Salento",
       "type": "Restaurantes",
-      "description": "Popular por sus desayunos americanos y opciones internacionales. Ideal para excursionistas antes de ir al Valle de Cocora.",
+      "description": "Popular por sus desayunos americanos y opciones internacionales. Ideal para excursionistas antes de ir al Valle del Cocora.",
       "priceRange": "$$",
       "rating": "4.7",
       "timeInfo": "Lun-dom 8:00 a.m. - 9:00 p.m.",
@@ -3568,7 +3568,7 @@
       "location": {
         "lat": 4.6455,
         "lng": -75.5755,
-        "address": "Vía al Valle de Cocora, Salento",
+        "address": "Vía al Valle del Cocora, Salento",
         "landmark": "Entrada señalizada en la vía"
       },
       "tags": [
@@ -4576,7 +4576,7 @@
     },
     {
       "id": 119,
-      "name": "Vía al Valle de Cocora (Mirador)",
+      "name": "Vía al Valle del Cocora (Mirador)",
       "type": "Atractivos Turísticos",
       "description": "Punto panorámico en la carretera hacia el valle con las primeras vistas de las palmas de cera.",
       "priceRange": "Gratis",
@@ -4673,7 +4673,7 @@
         "lat": 4.6315,
         "lng": -75.5738,
         "address": "Salento, Quindío (punto de encuentro al reservar)",
-        "landmark": "Salidas hacia el Valle de Cocora y el Quindío"
+        "landmark": "Salidas hacia el Valle del Cocora y el Quindío"
       },
       "operatingHours": {
         "notes": "Salidas con reserva previa por WhatsApp"

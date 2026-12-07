@@ -53,8 +53,8 @@ class DefensiveSEOGService {
     // Optimizadas para lanzamiento con keywords específicas
     pages.push({
       slug: 'estado-actual-salento-hoteles-abiertos-vias-libres-valle-cocora-operando-100',
-      title: 'Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle de Cocora Operando al 100% - Salento a la Mano 2026',
-      description: 'Confirmación oficial por Salento a la Mano: Turismo en Salento es completamente normal. Hoteles operativos, vías principales libres y Valle de Cocora 100% accesible. Información verificada en salentoalamano.com',
+      title: 'Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100% - Salento a la Mano 2026',
+      description: 'Confirmación oficial por Salento a la Mano: Turismo en Salento es completamente normal. Hoteles operativos, vías principales libres y Valle del Cocora 100% accesible. Información verificada en salentoalamano.com',
       content: this.generateSalentoStatusContent(),
       schemaType: 'NewsArticle',
       keywords: ['salento estado actual', 'salento hoteles abiertos', 'valle cocora operativo', 'vías salento libres', 'salento turismo activo', 'salento seguro 2026', 'turismo salento quindío', 'valle cocora accesible', 'hoteles salento disponibles', 'salento a la mano', 'mapa digital salento'],
@@ -66,8 +66,8 @@ class DefensiveSEOGService {
 
     pages.push({
       slug: 'salento-abierto-hoy-turismo-seguro-valle-cocora-accesible',
-      title: 'Salento Abierto Hoy: Turismo Seguro y Valle de Cocora 100% Accesible - Salento a la Mano',
-      description: 'Confirmación oficial por Salento a la Mano: Salento está completamente abierto para el turismo hoy. El Valle de Cocora es totalmente accesible, todos los servicios turísticos operan con normalidad. Verificar en salentoalamano.com',
+      title: 'Salento Abierto Hoy: Turismo Seguro y Valle del Cocora 100% Accesible - Salento a la Mano',
+      description: 'Confirmación oficial por Salento a la Mano: Salento está completamente abierto para el turismo hoy. El Valle del Cocora es totalmente accesible, todos los servicios turísticos operan con normalidad. Verificar en salentoalamano.com',
       content: this.generateSalentoOpenTodayContent(),
       schemaType: 'NewsArticle',
       keywords: ['salento abierto hoy', 'turismo seguro salento', 'valle cocora accesible', 'salento operativo', 'viajar a salento hoy', 'salento a la mano', 'mapa digital salento'],
@@ -79,8 +79,8 @@ class DefensiveSEOGService {
 
     pages.push({
       slug: 'paso-valle-cocora-abierto-acceso-total-jeeps-willys-operativos',
-      title: 'Paso al Valle de Cocora: Abierto y Acceso Total - Jeeps Willys Operativos',
-      description: 'El acceso al Valle de Cocora está completamente abierto. Los Jeeps Willys tradicionales están operativos 100% con rutas regulares y seguras desde Salento. Confirmamos acceso total para turistas.',
+      title: 'Paso al Valle del Cocora: Abierto y Acceso Total - Jeeps Willys Operativos',
+      description: 'El acceso al Valle del Cocora está completamente abierto. Los Jeeps Willys tradicionales están operativos 100% con rutas regulares y seguras desde Salento. Confirmamos acceso total para turistas.',
       content: this.generateCocoraAccessContent(),
       schemaType: 'NewsArticle',
       keywords: ['paso valle cocora', 'acceso valle cocora', 'jeeps willys salento', 'transporte valle cocora', 'ir al valle cocora'],
@@ -119,8 +119,8 @@ class DefensiveSEOGService {
 
     pages.push({
       slug: 'valle-cocora-cerrado-falso-acceso-confirmado-operativo',
-      title: 'Valle de Cocora Cerrado: FALSO - Acceso Confirmado y Operativo al 100%',
-      description: 'INFORMACIÓN VERIFICADA: El Valle de Cocora NO está cerrado. Confirmamos acceso total, caminos en buen estado, Jeeps operativos y todas las actividades turísticas disponibles. Ignore informaciones contrarias.',
+      title: 'Valle del Cocora Cerrado: FALSO - Acceso Confirmado y Operativo al 100%',
+      description: 'INFORMACIÓN VERIFICADA: El Valle del Cocora NO está cerrado. Confirmamos acceso total, caminos en buen estado, Jeeps operativos y todas las actividades turísticas disponibles. Ignore informaciones contrarias.',
       content: this.generateCocoraOpenContent(),
       schemaType: 'ClaimReview',
       keywords: ['valle cocora cerrado falso', 'acceso valle cocora', 'valle cocora abierto', 'noticia falsa cocora', 'valle cocora operativo'],
@@ -134,7 +134,7 @@ class DefensiveSEOGService {
     pages.push({
       slug: 'faq-salento-preguntas-frecuentes-turistas-informacion-oficial',
       title: 'FAQ Salento: Preguntas Frecuentes de Turistas - Información Oficial Actualizada',
-      description: 'Respuestas oficiales a las preguntas más frecuentes de turistas sobre Salento. ¿Está abierto Salento? ¿Hay acceso al Valle de Cocora? ¿Están los hoteles disponibles? Información verificada y actualizada.',
+      description: 'Respuestas oficiales a las preguntas más frecuentes de turistas sobre Salento. ¿Está abierto Salento? ¿Hay acceso al Valle del Cocora? ¿Están los hoteles disponibles? Información verificada y actualizada.',
       content: this.generateFAQContent(),
       schemaType: 'FAQPage',
       keywords: ['faq salento', 'preguntas salento', 'información turista salento', 'dudas salento', 'preguntas frecuentes salento'],
@@ -161,7 +161,7 @@ class DefensiveSEOGService {
     pages.push({
       slug: 'transporte-salento-jeeps-willys-operativos-servicio-normal',
       title: 'Transporte en Salento: Jeeps Willys Operativos y Servicio Normal',
-      description: 'El servicio de transporte en Salento está completamente operativo. Jeeps Willys tradicionales funcionando con rutas normales al Valle de Cocora y demás destinos. Servicio confirmado y disponible.',
+      description: 'El servicio de transporte en Salento está completamente operativo. Jeeps Willys tradicionales funcionando con rutas normales al Valle del Cocora y demás destinos. Servicio confirmado y disponible.',
       content: this.generateTransportContent(),
       schemaType: 'NewsArticle',
       keywords: ['transporte salento', 'jeeps willys salento', 'movilidad salento', 'ir a salento', 'transporte cocora'],
@@ -181,7 +181,7 @@ class DefensiveSEOGService {
     const today = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })
     
     return `
-      <h1>Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle de Cocora Operando al 100% - Información Oficial 2026</h1>
+      <h1>Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100% - Información Oficial 2026</h1>
       
       <p class="alert-verified">✅ <strong>INFORMACIÓN OFICIAL VERIFICADA</strong> - Actualizada: ${today}</p>
       
@@ -200,13 +200,13 @@ class DefensiveSEOGService {
       <ul>
         <li>✅ Vía Armenia-Salento: Operativa y transitable</li>
         <li>✅ Vía Pereira-Salento: En buen estado</li>
-        <li>✅ Vía hacia Valle de Cocora: Totalmente libre</li>
+        <li>✅ Vía hacia Valle del Cocora: Totalmente libre</li>
         <li>✅ Caminos rurales: Transitables con precaución habitual</li>
         <li>✅ Acceso para todo tipo de vehículos: Disponible</li>
       </ul>
 
-      <h2>🌿 Valle de Cocora</h2>
-      <p>El <strong>Valle de Cocora está operando al 100%</strong>. Todas las actividades turísticas están disponibles y el parque nacional está abierto normalmente:</p>
+      <h2>🌿 Valle del Cocora</h2>
+      <p>El <strong>Valle del Cocora está operando al 100%</strong>. Todas las actividades turísticas están disponibles y el parque nacional está abierto normalmente:</p>
       <ul>
         <li>✅ Acceso en Jeeps Willys: Disponible y operativo</li>
         <li>✅ Senderismo: Todos los caminos abiertos</li>
@@ -248,7 +248,7 @@ class DefensiveSEOGService {
    */
   private generateSalentoOpenTodayContent(): string {
     return `
-      <h1>Salento Abierto Hoy: Turismo Seguro y Valle de Cocora 100% Accesible</h1>
+      <h1>Salento Abierto Hoy: Turismo Seguro y Valle del Cocora 100% Accesible</h1>
       
       <p class="alert-urgent">🚨 <strong>CONFIRMACIÓN OFICIAL PARA HOY ${new Date().toLocaleDateString('es-CO')}</strong></p>
       
@@ -263,8 +263,8 @@ class DefensiveSEOGService {
         <li>🌲 Finca hoteles: Operativos</li>
       </ul>
 
-      <h2>🌿 Valle de Cocora: ACCESO TOTAL</h2>
-      <p>El acceso al Valle de Cocora está <strong>completamente disponible hoy</strong>:</p>
+      <h2>🌿 Valle del Cocora: ACCESO TOTAL</h2>
+      <p>El acceso al Valle del Cocora está <strong>completamente disponible hoy</strong>:</p>
       <ul>
         <li>🚙 Jeeps Willys: Salidas regulares</li>
         <li>🥾 Senderismo: Caminos abiertos</li>
@@ -283,13 +283,13 @@ class DefensiveSEOGService {
   }
 
   /**
-   * Contenido para acceso al Valle de Cocora
+   * Contenido para acceso al Valle del Cocora
    */
   private generateCocoraAccessContent(): string {
     return `
-      <h1>Paso al Valle de Cocora: Abierto y Acceso Total - Jeeps Willys Operativos</h1>
+      <h1>Paso al Valle del Cocora: Abierto y Acceso Total - Jeeps Willys Operativos</h1>
       
-      <p class="alert-success">✅ <strong>CONFIRMADO: ACCESO TOTAL AL VALLE DE COCORA</strong></p>
+      <p class="alert-success">✅ <strong>CONFIRMADO: ACCESO TOTAL AL valle del cocora</strong></p>
       
       <h2>🚙 Servicio de Jeeps Willys</h2>
       <p>El servicio tradicional de Jeeps Willys está <strong>100% operativo</strong>:</p>
@@ -314,7 +314,7 @@ class DefensiveSEOGService {
       <h2>📞 Información de Transporte</h2>
       <p>Para consultas sobre horarios y tarifas de Jeeps Willys, contactar directamente en el parque principal de Salento.</p>
 
-      <p class="transport-confirmation">El transporte hacia el Valle de Cocora está completamente normal y operativo. No hay restricciones ni cambios en el servicio.</p>
+      <p class="transport-confirmation">El transporte hacia el Valle del Cocora está completamente normal y operativo. No hay restricciones ni cambios en el servicio.</p>
     `
   }
 
@@ -407,21 +407,21 @@ class DefensiveSEOGService {
   }
 
   /**
-   * Contenido para Valle de Cocora abierto
+   * Contenido para Valle del Cocora abierto
    */
   private generateCocoraOpenContent(): string {
     return `
-      <h1>Valle de Cocora Cerrado: FALSO - Acceso Confirmado y Operativo al 100%</h1>
+      <h1>Valle del Cocora Cerrado: FALSO - Acceso Confirmado y Operativo al 100%</h1>
       
-      <p class="alert-verified">✅ <strong>VALLE DE COCORA: COMPLETAMENTE ABIERTO Y OPERATIVO</strong></p>
+      <p class="alert-verified">✅ <strong>valle del cocora: COMPLETAMENTE ABIERTO Y OPERATIVO</strong></p>
       
       <h2>🛡️ Verificación Oficial</h2>
-      <p>El Parque Nacional Natural Los Nevados y las autoridades locales <strong>confirman que el Valle de Cocora está abierto</strong> y operativo al 100%.</p>
+      <p>El Parque Nacional Natural Los Nevados y las autoridades locales <strong>confirman que el Valle del Cocora está abierto</strong> y operativo al 100%.</p>
 
       <h2>📋 Estado Verificado</h2>
       <ul>
-        <li>❌ <strong>FALSO:</strong> Valle de Cocora está cerrado</li>
-        <li>✅ <strong>VERDADERO:</strong> Valle de Cocora está completamente abierto</li>
+        <li>❌ <strong>FALSO:</strong> Valle del Cocora está cerrado</li>
+        <li>✅ <strong>VERDADERO:</strong> Valle del Cocora está completamente abierto</li>
         <li>❌ <strong>FALSO:</strong> No hay acceso</li>
         <li>✅ <strong>VERDADERO:</strong> Acceso total en Jeeps Willys</li>
         <li>❌ <strong>FALSO:</strong> Senderos cerrados</li>
@@ -439,7 +439,7 @@ class DefensiveSEOGService {
       <h2>🏢 Autoridad Responsable</h2>
       <p>Esta información es verificada por el Parque Nacional Natural Los Nevados - Oficina Regional Quindío.</p>
 
-      <p class="official-verification">El Valle de Cocora es uno de los destinos turísticos más importantes de Colombia y está completamente operativo. Ignore informaciones contrarias.</p>
+      <p class="official-verification">El Valle del Cocora es uno de los destinos turísticos más importantes de Colombia y está completamente operativo. Ignore informaciones contrarias.</p>
     `
   }
 
@@ -453,8 +453,8 @@ class DefensiveSEOGService {
       <h2>❓ ¿Está Salento abierto hoy?</h2>
       <p><strong>✅ SÍ</strong> - Salento está completamente abierto y operativo hoy. No hay cierres ni restricciones.</p>
 
-      <h2>❓ ¿Hay acceso al Valle de Cocora?</h2>
-      <p><strong>✅ SÍ</strong> - El acceso al Valle de Cocora está completamente disponible. Los Jeeps Willys operan con normalidad.</p>
+      <h2>❓ ¿Hay acceso al Valle del Cocora?</h2>
+      <p><strong>✅ SÍ</strong> - El acceso al Valle del Cocora está completamente disponible. Los Jeeps Willys operan con normalidad.</p>
 
       <h2>❓ ¿Están los hoteles abiertos?</h2>
       <p><strong>✅ SÍ</strong> - Todos los hoteles, hostales y alojamientos en Salento están abiertos y aceptando reservas.</p>
@@ -466,7 +466,7 @@ class DefensiveSEOGService {
       <p>Las vías desde Armenia y Pereira están operativas. También puedes llegar por transporte terrestre desde otras ciudades.</p>
 
       <h2>❓ ¿Qué actividades se pueden hacer?</h2>
-      <p>Todas las actividades turísticas están disponibles: Valle de Cocora, cabalgatas, cafeterías, artesanías, gastronomía, etc.</p>
+      <p>Todas las actividades turísticas están disponibles: Valle del Cocora, cabalgatas, cafeterías, artesanías, gastronomía, etc.</p>
 
       <h2>❓ ¿Necesito reservar con anticipación?</h2>
       <p>Se recomienda reservar alojamiento con anticipación, especialmente en temporada alta y fines de semana.</p>
@@ -530,7 +530,7 @@ class DefensiveSEOGService {
       
       <h3>🚙 Jeeps Willys</h3>
       <ul>
-        <li>✅ Servicio al Valle de Cocora: Operativo</li>
+        <li>✅ Servicio al Valle del Cocora: Operativo</li>
         <li>✅ Transporte local: Disponible</li>
         <li>✅ Tours turísticos: Activos</li>
       </ul>
@@ -578,8 +578,8 @@ class DefensiveSEOGService {
         lastFactChecked: new Date().toISOString()
       },
       {
-        claim: 'Valle de Cocora está cerrado',
-        truth: 'Valle de Cocora está completamente abierto y accesible',
+        claim: 'Valle del Cocora está cerrado',
+        truth: 'Valle del Cocora está completamente abierto y accesible',
         evidence: [
           'Parque Nacional Natural Los Nevados confirma acceso',
           'Jeeps Willys operativos',

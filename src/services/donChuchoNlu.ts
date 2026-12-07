@@ -973,12 +973,12 @@ const SUGGESTIONS: SuggestionTable = {
     it: ['Dove dormire economico?', 'Hotel con colazione?', 'Fincas vicino a Salento?']
   },
   turismo: {
-    es: ['¿Qué hacer en un día?', '¿Cómo llegar al Valle de Cocora?', '¿Mejor época para visitar?'],
+    es: ['¿Qué hacer en un día?', '¿Cómo llegar al Valle del Cocora?', '¿Mejor época para visitar?'],
     en: ['What to do in one day?', 'How to get to Cocora Valley?', 'Best time to visit?'],
     de: ['Was an einem Tag tun?', 'Wie zum Cocora-Tal?', 'Beste Reisezeit?'],
-    fr: ['Que faire en un jour ?', 'Comment aller au Valle de Cocora ?', 'Meilleure période ?'],
+    fr: ['Que faire en un jour ?', 'Comment aller au Valle del Cocora ?', 'Meilleure période ?'],
     pt: ['O que fazer em um dia?', 'Como chegar ao Vale de Cocora?', 'Melhor época para visitar?'],
-    it: ['Cosa fare in un giorno?', 'Come arrivare alla Valle de Cocora?', 'Periodo migliore per visitare?']
+    it: ['Cosa fare in un giorno?', 'Come arrivare alla Valle del Cocora?', 'Periodo migliore per visitare?']
   },
   transporte: {
     es: ['¿Cómo llegar desde Armenia?', '¿Hay bus a Salento?', '¿Cuánto cuesta un taxi?'],
@@ -1005,10 +1005,10 @@ const SUGGESTIONS: SuggestionTable = {
     it: ['Cosa posso fare?', 'Dove mangiare?', 'Come arrivo?']
   },
   defensivo: {
-    es: ['¿Es seguro el Valle de Cocora?', '¿Qué llevar a la caminata?', '¿Hay señal de celular?'],
+    es: ['¿Es seguro el Valle del Cocora?', '¿Qué llevar a la caminata?', '¿Hay señal de celular?'],
     en: ['Is Cocora Valley safe?', 'What to bring on the hike?', 'Cell signal?'],
     de: ['Ist das Cocora-Tal sicher?', 'Was mitnehmen?', 'Handysignal?'],
-    fr: ['Le Valle de Cocora est-il sûr ?', 'Quoi emporter ?', 'Réseau mobile ?'],
+    fr: ['Le Valle del Cocora est-il sûr ?', 'Quoi emporter ?', 'Réseau mobile ?'],
     pt: ['O Vale de Cocora é seguro?', 'O que levar?', 'Tem sinal de celular?'],
     it: ['La Valle di Cocora è sicura?', 'Cosa portare?', 'C\'è segnale?']
   },

@@ -208,7 +208,7 @@ class SEOMonitoringService {
       },
       {
         url: 'valle-cocora-operativo-seguro',
-        title: 'Valle de Cocora operativo y seguro - Información Oficial',
+        title: 'Valle del Cocora operativo y seguro - Información Oficial',
         views: 2100,
         uniqueVisitors: 1850,
         avgTimeOnPage: 240,

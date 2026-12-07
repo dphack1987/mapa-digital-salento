@@ -84,11 +84,11 @@ class HorsebackRidingService {
           {
             id: 'R-001',
             name: 'Ruta de las Palmas',
-            description: 'Recorrido por el Valle de Cocora con vistas espectaculares de las palmas de cera',
+            description: 'Recorrido por el Valle del Cocora con vistas espectaculares de las palmas de cera',
             duration: 180,
             difficulty: 'moderado',
             distance: 8,
-            highlights: ['Valle de Cocora', 'Miradores', 'Palmas de cera gigantes'],
+            highlights: ['Valle del Cocora', 'Miradores', 'Palmas de cera gigantes'],
             pricePerPerson: 80000,
             maxPeople: 8,
             requirements: ['Mínimo 12 años', 'Calzado cerrado', 'Ropa cómoda']

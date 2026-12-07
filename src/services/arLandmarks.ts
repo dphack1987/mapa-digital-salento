@@ -37,7 +37,7 @@ export const AR_LANDMARKS: ARLandmark[] = [
     image: '/imagenes-salento/pueblo-400.webp',
     story:
       'Estás en la Plaza de Bolívar, el corazón de Salento. Desde aquí salen ' +
-      'todos los caminos: los jeeps hacia el Valle de Cocora, los senderos a ' +
+      'todos los caminos: los jeeps hacia el Valle del Cocora, los senderos a ' +
       'Boquía y las calles del casco histórico. Fíjate en el kiosco central ' +
       'y en las palmas de cera que enmarcan la plaza. Aquí se reúnen los ' +
       'campesinos del corregimiento a vender café y productos típicos.',
@@ -118,7 +118,7 @@ export function landmarkForPlace(placeId: number): ARLandmark | null {
 export const BIRD_SPOTLIGHT = {
   title: 'Avistamiento: ave detectada en cámara',
   story:
-    'La cámara está detectando un ave en este momento. En el Valle de Cocora ' +
+    'La cámara está detectando un ave en este momento. En el Valle del Cocora ' +
     'y sus miradores las especies más comunes son el cóndor de los Andes, el ' +
     'tororoi y el tapaculo. Si es un ave grande que planea en círculos sin ' +
     'batir alas, casi seguro es un cóndor: el ave voladora más grande de ' +
@@ -135,7 +135,7 @@ export const BIRD_SPOTLIGHT = {
 export const HORSE_SPOTLIGHT = {
   title: 'Posible cabalgata cerca',
   story:
-    'La cámara detecta un caballo. En Salento y el Valle de Cocora las ' +
+    'La cámara detecta un caballo. En Salento y el Valle del Cocora las ' +
     'cabalgatas son una de las experiencias más queridas: caballos criollos ' +
     'con guías locales que recorren fincas, cafetales y miradores del valle. ' +
     'Pregunta en la plaza por los paseos disponibles del día.',

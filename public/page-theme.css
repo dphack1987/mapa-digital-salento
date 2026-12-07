@@ -126,3 +126,12 @@ button, select { font: inherit; }
 .christmas-alert a:hover .christmas-alert-cta { text-decoration: underline; }
 :root[data-season='christmas'] .topbar { border-bottom: 1px solid rgba(232,163,61,.55); padding-bottom: 14px; }
 @media (max-width: 800px) { .christmas-alert a { font-size: 12px; } }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: stretch; margin-bottom: 28px; }
+.hero-copy, .hero-visual { background: var(--white); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 8px 24px rgba(39,54,43,.06); }
+.hero-copy { padding: 34px; }
+.hero-visual { min-height: 340px; background-size: cover; background-position: center; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 200px; order: -1; }
+}

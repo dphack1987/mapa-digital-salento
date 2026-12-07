@@ -258,10 +258,10 @@ class LocalBacklinksService {
         type: 'text-link',
         name: 'Texto Ancla SEO Avanzado',
         description: 'Enlace con texto ancla optimizado para búsquedas específicas',
-        code: `<a href="${baseUrl}" title="Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle de Cocora Operando" target="_blank" rel="noopener noreferrer" style="color: #27362b; text-decoration: underline; font-weight: 500;">
-  Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle de Cocora Operando al 100%
+        code: `<a href="${baseUrl}" title="Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando" target="_blank" rel="noopener noreferrer" style="color: #27362b; text-decoration: underline; font-weight: 500;">
+  Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100%
 </a>`,
-        preview: 'Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle de Cocora Operando al 100%',
+        preview: 'Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100%',
         size: 'small'
       }
     ]
@@ -460,7 +460,7 @@ class LocalBacklinksService {
 
     return {
       facebook: `🌿 Salento está ABIERTO y operativo. Información oficial confirmada: ${baseUrl}${trackingParams} #SalentoAbierto #TurismoSeguro`,
-      instagram: `🌿✅ CONFIRMACIÓN OFICIAL: Salento completamente abierto y operativo. Valle de Cocora accesible al 100%. Info verificada: ${baseUrl}${trackingParams} #Salento #ValleDeCocora #TurismoColombia`,
+      instagram: `🌿✅ CONFIRMACIÓN OFICIAL: Salento completamente abierto y operativo. Valle del Cocora accesible al 100%. Info verificada: ${baseUrl}${trackingParams} #Salento #ValleDeCocora #TurismoColombia`,
       whatsapp: `🌿 *INFORMACIÓN OFICIAL*\n\n✅ Salento: ABIERTO\n✅ Valle Cocora: OPERATIVO\n✅ Hoteles: DISPONIBLES\n\nInformación verificada: ${baseUrl}${trackingParams}`
     }
   }

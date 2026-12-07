@@ -98,8 +98,8 @@ function splitForSpeech(text: string, maxLength = 180): string[] {
 function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingComponent }: EnhancedDonChuchoProps) {
   const christmas = isChristmasSeason()
   const welcomeText = christmas
-    ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle de Cocora. ¿Qué plan navideño armamos?')
-    : t('donChucho.welcome', '¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle de Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?')
+    ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle del Cocora. ¿Qué plan navideño armamos?')
+    : t('donChucho.welcome', '¡Hola! Soy Don Chucho, arriero quindiano y tu guía local especializado en Salento. Puedo orientarte sobre el Valle del Cocora, los caminos, el café, la cultura y lo práctico para tu visita. ¿Qué quieres descubrir?')
   const initialSuggestions = christmas
     ? christmasSuggestions(language)
     : localizedSuggestions('general', language)

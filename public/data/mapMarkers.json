@@ -194,7 +194,7 @@
     },
     {
       "id": 104,
-      "label": "Valle de Cocora — Sendero de Entrada Libre",
+      "label": "Valle del Cocora — Sendero de Entrada Libre",
       "type": "Turístico",
       "placeId": 104,
       "coord": [
@@ -202,7 +202,7 @@
         -75.593
       ],
       "tone": "success",
-      "note": "Valle de Cocora — Sendero de Entrada Libre"
+      "note": "Valle del Cocora — Sendero de Entrada Libre"
     },
     {
       "id": 105,
@@ -310,7 +310,7 @@
         -75.577
       ],
       "tone": "coral",
-      "note": "Mirador Valle de Cocora con casa al revés y columpios"
+      "note": "Mirador Valle del Cocora con casa al revés y columpios"
     },
     {
       "id": 34,
@@ -1166,7 +1166,7 @@
     },
     {
       "id": 319,
-      "label": "Vía al Valle de Cocora (Mirador)",
+      "label": "Vía al Valle del Cocora (Mirador)",
       "type": "Turístico",
       "placeId": 119,
       "coord": [
