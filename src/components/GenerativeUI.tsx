@@ -3,6 +3,7 @@ import React from 'react'
 import { Place, Language, Currency } from '../types'
 import { TravelPhase } from '../hooks/useTravelContext'
 import currencyService from '../services/currencyService'
+import { thumbSrc } from '../utils/thumb'
 
 function fmtPrice(range: string | undefined, currency: Currency): string {
   return currencyService.formatPriceRange(range, currency)
@@ -43,7 +44,7 @@ function RestaurantCards({ places, language, currency = 'COP', onPlaceSelect }: 
       <div className="gen-ui-grid">
         {restaurants.map(r => (
           <div key={r.id} className="gen-ui-card" onClick={() => onPlaceSelect(r)}>
-            {r.photos?.[0] && <img src={r.photos[0]} alt={r.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
+            {r.photos?.[0] && <img src={thumbSrc(r.photos[0])} alt={r.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
             <div className="gen-ui-card-body">
               <strong>{r.name}</strong>
               <span className="gen-ui-card-meta">{r.type}</span>
@@ -74,7 +75,7 @@ function HotelCards({ places, language, currency = 'COP', onPlaceSelect }: { pla
       <div className="gen-ui-grid">
         {hotels.map(h => (
           <div key={h.id} className="gen-ui-card" onClick={() => onPlaceSelect(h)}>
-            {h.photos?.[0] && <img src={h.photos[0]} alt={h.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
+            {h.photos?.[0] && <img src={thumbSrc(h.photos[0])} alt={h.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
             <div className="gen-ui-card-body">
               <strong>{h.name}</strong>
               {h.rating && <span className="gen-ui-card-rating">⭐ {h.rating}</span>}
@@ -221,7 +222,7 @@ export function GenerativeUI({ intent, places, language, phase, currency = 'COP'
           <div className="gen-ui-grid">
             {places.filter(p => p.type === 'Atractivos Turísticos').slice(0, 4).map(p => (
               <div key={p.id} className="gen-ui-card" onClick={() => onPlaceSelect(p)}>
-                {p.photos?.[0] && <img src={p.photos[0]} alt={p.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
+                {p.photos?.[0] && <img src={thumbSrc(p.photos[0])} alt={p.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
                 <div className="gen-ui-card-body">
                   <strong>{p.name}</strong>
                   {p.priceRange && <span className="gen-ui-card-price">{fmtPrice(p.priceRange, currency)}</span>}

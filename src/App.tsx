@@ -57,6 +57,7 @@ import {
 import { Category, Language, Place, MapMarker, Hotel as HotelType, LanguageConst, Currency } from './types'
 import dataService from './services/dataService'
 import { isChristmasSeason } from './utils/season'
+import { thumbSrc } from './utils/thumb'
 import ChristmasSnow from './components/ChristmasSnow'
 import ChristmasBanner from './components/ChristmasBanner'
 
@@ -600,6 +601,9 @@ function App() {
     const open = () => {
       if (done) return
       done = true
+      try {
+        if (navigator.webdriver) return
+      } catch {}
       try {
         if (sessionStorage.getItem('salento_don_chucho_auto_opened') === '1') return
         sessionStorage.setItem('salento_don_chucho_auto_opened', '1')
@@ -1743,7 +1747,7 @@ function App() {
                   alt={t('wsa.imgAlt', 'Logotipo oficial de Candidato Nacional WSA 2026 de Salento a la Mano')}
                   width={1200}
                   height={666}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               </picture>
@@ -2079,7 +2083,7 @@ function App() {
                 return (
                   <article key={place.id} className="hoy-pautante-card">
                     <div className={`hoy-pautante-media ${photo ? 'has-photo' : place.color || 'sage'}`}>
-                      {photo && <img src={photo} alt={place.name} width={400} height={260} loading="lazy" />}
+                      {photo && <img src={thumbSrc(photo)} alt={place.name} width={400} height={260} loading="lazy" />}
                       {!photo && <span className="hoy-pautante-icon" aria-hidden="true">{place.type === 'Alojamientos' ? '🏨' : place.type === 'Coffee Tours' ? '☕' : place.type === 'Camping' ? '⛺' : place.type === 'Restaurantes' || place.type === 'Restaurante Bar' ? '🍽️' : '📍'}</span>}
                       <span className="hoy-pautante-tag">{place.type}</span>
                       {place.parentBrand && <span className="hoy-pautante-parent">{place.parentBrand}</span>}
@@ -2535,7 +2539,7 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
   return (
     <article className={`place-card${place.isPautante ? ' is-pautante' : ''}${place.verified ? ' is-verified' : ''}`}>
       <div className={`place-image ${place.color}`}>
-        {place.photos?.[0] && <img className="place-photo" src={place.photos[0]} alt={`${place.name} en Salento, Quindío - ${place.type || 'turismo'}`} width={400} height={300} loading="lazy" />}
+        {place.photos?.[0] && <img className="place-photo" src={thumbSrc(place.photos[0])} alt={`${place.name} en Salento, Quindío - ${place.type || 'turismo'}`} width={400} height={300} loading="lazy" />}
         {!place.photos?.[0] && <Icon className="place-icon" size={45} strokeWidth={1.2} aria-hidden="true" />}
         <div className="image-pattern" />
         <span className="place-badge">{place.badge}</span>

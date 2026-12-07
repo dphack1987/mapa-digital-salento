@@ -335,12 +335,20 @@
           s2.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Z70BRW660';
           document.head.appendChild(s2);
         }
+        var fallbackTimer = null;
         function schedule() {
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(loadAnalytics, { timeout: 4000 });
-          } else {
-            setTimeout(loadAnalytics, 2500);
+          // Carga perezosa: en la primera interacción real del usuario o a los
+          // 15s, lo que ocurra primero. Los eventos quedan encolados en
+          // dataLayer desde el stub, así que no se pierde el page_view.
+          var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+          function onInteract() {
+            events.forEach(function (e) { window.removeEventListener(e, onInteract); });
+            loadAnalytics();
           }
+          events.forEach(function (e) {
+            window.addEventListener(e, onInteract, { once: true, passive: true });
+          });
+          fallbackTimer = setTimeout(loadAnalytics, 15000);
         }
         if (document.readyState === 'complete') schedule();
         else window.addEventListener('load', schedule, { once: true });
