@@ -82,7 +82,7 @@ var PautanteCommon = (function() {
     var wrap = document.createElement('div');
     wrap.className = 'pc-checkout';
     wrap.innerHTML =
-      '<div class="pc-step"><span class="pc-step-num">2</span><strong>Entrega</strong></div>' +
+      '<div class="pc-steps" aria-hidden="true"><span class="pc-step-dot is-done">1</span><span>Tu pedido</span><span class="pc-step-arrow">→</span><span class="pc-step-dot is-active">2</span><span>Entrega</span><span class="pc-step-arrow">→</span><span class="pc-step-dot">3</span><span>WhatsApp</span></div>' +
       '<div class="pc-delivery" role="radiogroup" aria-label="Tipo de entrega">' +
       '<label class="pc-delivery-opt"><input type="radio" name="pcDelivery" value="pickup" checked><span><strong>🛍️ Retiro</strong><small>Recoger en el local</small></span></label>' +
       '<label class="pc-delivery-opt"><input type="radio" name="pcDelivery" value="hotel"><span><strong>🏨 A mi hotel</strong><small>Te lo llevamos a la habitación</small></span></label>' +
@@ -288,7 +288,8 @@ var PautanteCommon = (function() {
           priceHtml += '<a class="link-btn" href="' + p.href + '">Ver página →</a>';
         }
         var feat = p.featured ? '<span class="feat-tag">★ Lo más pedido</span>' : '';
-        return '<article class="menu-card' + (p.href ? ' has-link' : '') + (p.featured ? ' featured' : '') + '"' + (p.href ? ' data-href="' + p.href + '"' : '') + '>' + img + feat + '<div class="menu-card-body"><span class="cat-tag">' + p.cat + '</span><h3>' + escapeHtml(p.nombre) + '</h3><p class="desc">' + (p.desc || '') + '</p><div class="footer">' + priceHtml + controls + '</div></div></article>';
+        var itemAttr = p.href ? ' data-href="' + p.href + '"' : ' data-pc-item="' + p.id + '"';
+        return '<article class="menu-card' + (p.href ? ' has-link' : '') + (p.featured ? ' featured' : '') + '"' + itemAttr + '>' + img + feat + '<div class="menu-card-body"><span class="cat-tag">' + p.cat + '</span><h3>' + escapeHtml(p.nombre) + '</h3><p class="desc">' + (p.desc || '') + '</p><div class="footer">' + priceHtml + controls + '</div></div></article>';
       }).join('');
       if (!grid.classList.contains('menu-settled')) {
         clearTimeout(grid._settleTimer);
@@ -302,6 +303,95 @@ var PautanteCommon = (function() {
       renderCarritoModal(carrito, items, moneda, baseCurrency);
     }
 
+    var sheetEl = null;
+    var sheetQty = 1;
+    var sheetItemId = null;
+    var toastTimer = null;
+
+    function ensureItemSheet() {
+      if (sheetEl || typeof document === 'undefined') return sheetEl;
+      sheetEl = document.createElement('div');
+      sheetEl.className = 'pc-sheet-overlay';
+      sheetEl.innerHTML =
+        '<div class="pc-sheet" role="dialog" aria-modal="true" aria-label="Detalle del plato">' +
+        '<button type="button" class="pc-sheet-close" aria-label="Cerrar">×</button>' +
+        '<div class="pc-sheet-media"></div>' +
+        '<div class="pc-sheet-body">' +
+        '<span class="pc-sheet-cat"></span>' +
+        '<h3 class="pc-sheet-name"></h3>' +
+        '<p class="pc-sheet-desc"></p>' +
+        '<div class="pc-sheet-foot">' +
+        '<div class="pc-sheet-price"></div>' +
+        '<div class="pc-sheet-qty"><button type="button" data-q="-1" aria-label="Menos">−</button><span>1</span><button type="button" data-q="1" aria-label="Más">+</button></div>' +
+        '<button type="button" class="pc-sheet-add">Agregar al pedido</button>' +
+        '</div></div></div>';
+      document.body.appendChild(sheetEl);
+      sheetEl.addEventListener('click', function(e) {
+        if (e.target === sheetEl || e.target.closest('.pc-sheet-close')) { closeItemSheet(); return; }
+        var q = e.target.closest('[data-q]');
+        if (q) {
+          sheetQty = Math.max(1, Math.min(20, sheetQty + Number(q.dataset.q)));
+          sheetEl.querySelector('.pc-sheet-qty span').textContent = sheetQty;
+          return;
+        }
+        if (e.target.closest('.pc-sheet-add')) {
+          var it = items.find(function(x) { return x.id === sheetItemId; });
+          if (!it) return;
+          carrito[it.id] = (carrito[it.id] || 0) + sheetQty;
+          trackPautante('menu_item_add', { item_id: it.id, item_name: it.nombre, item_cat: it.cat, unit_price: it.precio > 0 ? it.precio : undefined, qty: sheetQty });
+          refreshChrome();
+          showToast('✓ ' + it.nombre + ' ×' + sheetQty);
+          closeItemSheet();
+        }
+      });
+      return sheetEl;
+    }
+
+    function openItemSheet(id) {
+      var p = items.find(function(x) { return x.id === id; });
+      if (!p) return;
+      var el = ensureItemSheet();
+      sheetItemId = id;
+      sheetQty = 1;
+      var inCart = carrito[id] || 0;
+      var media = el.querySelector('.pc-sheet-media');
+      media.innerHTML = p.img
+        ? '<img src="' + p.img + '" alt="' + escapeHtml(p.nombre) + '"/>'
+        : '<div class="pc-sheet-emoji">' + (p.emoji || '🍽️') + '</div>';
+      el.querySelector('.pc-sheet-cat').textContent = p.cat;
+      el.querySelector('.pc-sheet-name').textContent = p.nombre;
+      el.querySelector('.pc-sheet-desc').textContent = (p.desc || '') + (inCart > 0 ? '  ·  Ya tienes ' + inCart + ' en tu pedido' : '');
+      var priceEl = el.querySelector('.pc-sheet-price');
+      if (esConsultar(p.precio)) {
+        priceEl.innerHTML = '<span class="price consult">Consultar precio</span>';
+      } else {
+        var lbl = p.pl || (precioLabel === 'por noche' ? (p.cat === 'habitaciones' ? 'por noche' : '') : (precioLabel === 'por persona' ? (p.cat === 'habitaciones' ? 'por noche' : ((p.cat === 'productos' || p.cat === 'cafe') ? 'c/u' : 'por persona')) : (precioLabel || '')));
+        priceEl.innerHTML = '<span class="price">' + fmt(p.precio, moneda) + (lbl ? ' <small>' + lbl + '</small>' : '') + '</span>';
+      }
+      el.querySelector('.pc-sheet-qty span').textContent = sheetQty;
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeItemSheet() {
+      if (sheetEl) sheetEl.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('pcToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'pcToast';
+        t.className = 'pc-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2000);
+    }
+
     document.addEventListener('click', function(e) {
       var t = e.target.closest('[data-action]');
       if (t) {
@@ -311,6 +401,7 @@ var PautanteCommon = (function() {
           carrito[id] = (carrito[id] || 0) + 1;
           var item = items.find(function(x) { return x.id === id; });
           trackPautante('menu_item_add', { item_id: id, item_name: item ? item.nombre : undefined, item_cat: item ? item.cat : undefined, unit_price: item && item.precio > 0 ? item.precio : undefined });
+          if (item) showToast('✓ ' + item.nombre);
         }
         if (action === 'dec') {
           carrito[id] = (carrito[id] || 0) - 1;
@@ -322,6 +413,11 @@ var PautanteCommon = (function() {
       var linkedCard = e.target.closest('.menu-card[data-href]');
       if (linkedCard && !e.target.closest('button, a')) {
         window.location.href = linkedCard.dataset.href;
+        return;
+      }
+      var itemCard = e.target.closest('.menu-card[data-pc-item]');
+      if (itemCard && !e.target.closest('button, a')) {
+        openItemSheet(Number(itemCard.dataset.pcItem));
         return;
       }
       var tab = e.target.closest('.menu-tab[data-cat]');
@@ -358,7 +454,7 @@ var PautanteCommon = (function() {
         floatInfo.className = 'cart-float-info';
         while (cartFloat.firstChild) {
           var node = cartFloat.firstChild;
-          if (node.nodeType === 3 && /ver pedido|→/i.test(node.textContent)) { cartFloat.removeChild(node); continue; }
+          if ((node.nodeType === 3 && /ver pedido|→/i.test(node.textContent)) || (node.nodeType === 1 && node.children.length === 0 && /ver pedido|→/i.test(node.textContent))) { cartFloat.removeChild(node); continue; }
           floatInfo.appendChild(node);
         }
         var floatCta = document.createElement('span');

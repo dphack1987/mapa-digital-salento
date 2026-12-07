@@ -47,6 +47,26 @@ const puppeteer = require('puppeteer-core');
     return { bar: document.querySelector('#cartTotal').textContent, item: document.querySelector('.menu-card .price').textContent };
   });
   console.log('USD:', JSON.stringify(usd));
+  await p.keyboard.press('Escape');
+  await p.click('#closeCart').catch(() => {});
+  await p.evaluate(() => document.getElementById('cartModal').classList.remove('open'));
+  await p.click('.menu-card[data-pc-item="2"] .menu-card-body h3');
+  await new Promise(r => setTimeout(r, 400));
+  const sheet = await p.evaluate(() => ({
+    open: !!document.querySelector('.pc-sheet-overlay.open'),
+    name: document.querySelector('.pc-sheet-name') && document.querySelector('.pc-sheet-name').textContent,
+    price: document.querySelector('.pc-sheet-price') && document.querySelector('.pc-sheet-price').textContent.trim()
+  }));
+  console.log('item sheet:', JSON.stringify(sheet));
+  await p.click('.pc-sheet-qty [data-q="1"]');
+  await p.click('.pc-sheet-add');
+  await new Promise(r => setTimeout(r, 500));
+  const after = await p.evaluate(() => ({
+    toast: document.getElementById('pcToast') && document.getElementById('pcToast').textContent,
+    bar: document.getElementById('cartTotal').textContent,
+    sheetClosed: !document.querySelector('.pc-sheet-overlay.open')
+  }));
+  console.log('after add:', JSON.stringify(after));
   console.log('errors:', errs.length ? errs : 'none');
   await b.close();
 })();
