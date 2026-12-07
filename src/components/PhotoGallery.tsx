@@ -84,12 +84,11 @@ export default function PhotoGallery({ photos, label, initialLimit }: PhotoGalle
   return (
     <>
       <div className="pg-reel-wrap">
-        <div className="pg-reel" ref={reelRef} role="list" aria-label={label} onScroll={updateProgress}>
+        <div className="pg-reel" ref={reelRef} role="group" aria-label={label} onScroll={updateProgress}>
           {visiblePhotos.map((photo, index) => (
             <button
               key={`${photo.src}-${index}`}
               type="button"
-              role="listitem"
               className="pg-card"
               onClick={() => setOpenIndex(index)}
               aria-label={`${tr('gallery.expand', 'Ampliar foto')}: ${photo.alt}`}

@@ -593,13 +593,26 @@ function App() {
   const [showSupport, setShowSupport] = useState(false)
   const [showLandingPage, setShowLandingPage] = useState<string | null>(null)
   const [showHotelModal, setShowHotelModal] = useState(false)
-  const [showDonChuchoAI, setShowDonChuchoAI] = useState(() => {
-    try { return sessionStorage.getItem('salento_don_chucho_auto_opened') !== '1' }
-    catch { return true }
-  })
+  const [showDonChuchoAI, setShowDonChuchoAI] = useState(false)
   const [donChuchoLocalOpen, setDonChuchoLocalOpen] = useState(false)
   useEffect(() => {
-    try { sessionStorage.setItem('salento_don_chucho_auto_opened', '1') } catch {}
+    let done = false
+    const open = () => {
+      if (done) return
+      done = true
+      try {
+        if (sessionStorage.getItem('salento_don_chucho_auto_opened') === '1') return
+        sessionStorage.setItem('salento_don_chucho_auto_opened', '1')
+      } catch {}
+      setShowDonChuchoAI(true)
+    }
+    const fallback = setTimeout(open, 12000)
+    if (document.readyState === 'complete') {
+      setTimeout(open, 900)
+    } else {
+      window.addEventListener('load', () => setTimeout(open, 900), { once: true })
+    }
+    return () => clearTimeout(fallback)
   }, [])
 
   useEffect(() => {
@@ -2106,18 +2119,18 @@ function App() {
               <h2 id="cafe-premium-title">{t('coffee.title', 'Café premium de Salento, del productor a tu casa')}</h2>
               <p>{t('coffee.desc', 'Catálogo y precios oficiales de las fincas cafeteras. Pedido directo por WhatsApp, sin intermediarios ni comisiones.')}</p>
             </div>
-            <div className="coffee-premium-products" role="list">
-              <a className="coffee-product" role="listitem" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20Caf%C3%A9%20Premium%20de%20Don%20El%C3%ADas" target="_blank" rel="noreferrer">
+            <div className="coffee-premium-products" role="group" aria-label={t('coffee.productsAria', 'Cafés premium disponibles')}>
+              <a className="coffee-product" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20Caf%C3%A9%20Premium%20de%20Don%20El%C3%ADas" target="_blank" rel="noreferrer">
                 <img src="/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp" alt={t('coffee.donElias', 'Café Premium Don Elías')} loading="lazy" width={64} height={64} />
                 <span className="coffee-product-info"><strong>{t('coffee.donEliasName', 'Café Premium · Don Elías')}</strong><small>{t('coffee.donEliasDesc', 'Molido o grano · fermentación láctica')}</small></span>
                 <span className="coffee-product-price">{formatPrice(50000, currency)}</span>
               </a>
-              <a className="coffee-product" role="listitem" href="https://wa.me/573134253669?text=Hola%2C%20quiero%20pedir%20café%20Salento%20250%20g%20de%20El%20Ocaso" target="_blank" rel="noreferrer">
+              <a className="coffee-product" href="https://wa.me/573134253669?text=Hola%2C%20quiero%20pedir%20café%20Salento%20250%20g%20de%20El%20Ocaso" target="_blank" rel="noreferrer">
                 <img src="/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp" alt={t('coffee.ocaso', 'Café Salento 250 g El Ocaso')} loading="lazy" width={64} height={64} />
                 <span className="coffee-product-info"><strong>{t('coffee.ocasoName', '250 g · El Ocaso')}</strong><small>{t('coffee.ocasoDesc', 'Tostado en finca hotel')}</small></span>
                 <span className="coffee-product-price">{formatPrice(28000, currency)}</span>
               </a>
-              <a className="coffee-product" role="listitem" href="https://wa.me/573103764672?text=Hola%2C%20quiero%20disponibilidad%20del%20café%20de%20El%20Recuerdo" target="_blank" rel="noreferrer">
+              <a className="coffee-product" href="https://wa.me/573103764672?text=Hola%2C%20quiero%20disponibilidad%20del%20café%20de%20El%20Recuerdo" target="_blank" rel="noreferrer">
                 <img src="/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp" alt={t('coffee.recuerdo', 'Café de la finca El Recuerdo')} loading="lazy" width={64} height={64} />
                 <span className="coffee-product-info"><strong>{t('coffee.recuerdoName', 'De la finca · El Recuerdo')}</strong><small>{t('coffee.recuerdoDesc', 'Grano o molido · solo en finca')}</small></span>
                 <span className="coffee-product-price">{t('price.confirmShort', 'Consultar')}</span>
