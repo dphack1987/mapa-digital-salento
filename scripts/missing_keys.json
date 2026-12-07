@@ -1,0 +1,450 @@
+{
+ "meta.whatsappAvailable": {
+  "fb": "WhatsApp disponible",
+  "file": "src\\App.tsx"
+ },
+ "wa.restaurantes": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "wa.supermercados": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "wa.transporte": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "wa.caballos": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "wa.guias": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "wa.operadoras": {
+  "fb": null,
+  "file": "src\\App.tsx"
+ },
+ "nav.coffeePremium": {
+  "fb": "Café premium",
+  "file": "src\\App.tsx"
+ },
+ "nav.guide": {
+  "fb": "Guía de viaje",
+  "file": "src\\App.tsx"
+ },
+ "intl.aria": {
+  "fb": "Mercados internacionales",
+  "file": "src\\App.tsx"
+ },
+ "intl.flagsAria": {
+  "fb": "Banderas de mercados internacionales",
+  "file": "src\\App.tsx"
+ },
+ "intl.moreAria": {
+  "fb": "Más mercados internacionales",
+  "file": "src\\App.tsx"
+ },
+ "hero.servicesAria": {
+  "fb": "Servicios rápidos",
+  "file": "src\\App.tsx"
+ },
+ "hero.svcDelivery": {
+  "fb": "Solicitar domicilios",
+  "file": "src\\App.tsx"
+ },
+ "hero.svcTransport": {
+  "fb": "Necesitas transporte",
+  "file": "src\\App.tsx"
+ },
+ "hero.svcBooking": {
+  "fb": "Realiza tus reservas",
+  "file": "src\\App.tsx"
+ },
+ "events.back": {
+  "fb": "Volver al directorio",
+  "file": "src\\App.tsx"
+ },
+ "category.back": {
+  "fb": "Volver al directorio",
+  "file": "src\\App.tsx"
+ },
+ "category.available": {
+  "fb": "lugares disponibles",
+  "file": "src\\App.tsx"
+ },
+ "data.error": {
+  "fb": "No pudimos cargar el directorio. Revisa tu conexión e inténtalo de nuevo.",
+  "file": "src\\App.tsx"
+ },
+ "data.retry": {
+  "fb": "Reintentar",
+  "file": "src\\App.tsx"
+ },
+ "map.open": {
+  "fb": "Abrir mapa de Salento",
+  "file": "src\\App.tsx"
+ },
+ "map.discover": {
+  "fb": "Para descubrir",
+  "file": "src\\App.tsx"
+ },
+ "map.visualAria": {
+  "fb": "Mapa interactivo de Salento con lugares destacados",
+  "file": "src\\App.tsx"
+ },
+ "orders.find": {
+  "fb": "Buscar un servicio",
+  "file": "src\\App.tsx"
+ },
+ "orders.aria": {
+  "fb": "Beneficios del servicio directo",
+  "file": "src\\App.tsx"
+ },
+ "orders.pedidos": {
+  "fb": "Pedidos",
+  "file": "src\\App.tsx"
+ },
+ "orders.pedidosDesc": {
+  "fb": "Comida y productos",
+  "file": "src\\App.tsx"
+ },
+ "orders.reservas": {
+  "fb": "Reservas",
+  "file": "src\\App.tsx"
+ },
+ "orders.reservasDesc": {
+  "fb": "Experiencias y hospedaje",
+  "file": "src\\App.tsx"
+ },
+ "orders.domicilios": {
+  "fb": "Domicilios",
+  "file": "src\\App.tsx"
+ },
+ "orders.domiciliosDesc": {
+  "fb": "Cabecera y alrededores",
+  "file": "src\\App.tsx"
+ },
+ "hoy.impactDashboard": {
+  "fb": "Impacto de la plataforma",
+  "file": "src\\App.tsx"
+ },
+ "services.coffeeTourBadge": {
+  "fb": "ESPECIAL",
+  "file": "src\\App.tsx"
+ },
+ "services.coffeeTour": {
+  "fb": "Coffee Tour",
+  "file": "src\\App.tsx"
+ },
+ "services.coffeeTourDesc": {
+  "fb": "Fincas y tours de café",
+  "file": "src\\App.tsx"
+ },
+ "services.coffeeTourCount": {
+  "fb": "coffee tours",
+  "file": "src\\App.tsx"
+ },
+ "events.showcaseTitle": {
+  "fb": "Eventos en Salento",
+  "file": "src\\App.tsx"
+ },
+ "events.upcomingCount": {
+  "fb": "eventos próximos",
+  "file": "src\\App.tsx"
+ },
+ "official.vias": {
+  "fb": "Estado de Vías",
+  "file": "src\\App.tsx"
+ },
+ "official.alojamientos": {
+  "fb": "Alojamientos",
+  "file": "src\\App.tsx"
+ },
+ "official.security": {
+  "fb": "Seguridad",
+  "file": "src\\App.tsx"
+ },
+ "directory.places": {
+  "fb": "lugares para descubrir",
+  "file": "src\\App.tsx"
+ },
+ "principles.mapTitle": {
+  "fb": "Mapa ligero",
+  "file": "src\\App.tsx"
+ },
+ "principles.mapDesc": {
+  "fb": "Encuentra sin perderte",
+  "file": "src\\App.tsx"
+ },
+ "principles.deliveryTitle": {
+  "fb": "Entrega local",
+  "file": "src\\App.tsx"
+ },
+ "principles.deliveryDesc": {
+  "fb": "Directo a tu hospedaje",
+  "file": "src\\App.tsx"
+ },
+ "principles.barrierTitle": {
+  "fb": "Sin barreras",
+  "file": "src\\App.tsx"
+ },
+ "principles.barrierDesc": {
+  "fb": "Idioma y moneda a tu medida",
+  "file": "src\\App.tsx"
+ },
+ "principles.economyTitle": {
+  "fb": "Economía local",
+  "file": "src\\App.tsx"
+ },
+ "principles.economyDesc": {
+  "fb": "Compra directo en Salento",
+  "file": "src\\App.tsx"
+ },
+ "offline.signal": {
+  "fb": "Cuando baja la señal",
+  "file": "src\\App.tsx"
+ },
+ "offline.place1Title": {
+  "fb": "Valle de Cocora",
+  "file": "src\\App.tsx"
+ },
+ "offline.place1Desc": {
+  "fb": "Sal temprano, lleva agua y confirma el transporte antes de salir.",
+  "file": "src\\App.tsx"
+ },
+ "offline.place2Title": {
+  "fb": "Cascada Santa Rita",
+  "file": "src\\App.tsx"
+ },
+ "offline.place2Desc": {
+  "fb": "Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.",
+  "file": "src\\App.tsx"
+ },
+ "offline.place3Title": {
+  "fb": "Ayuda local",
+  "file": "src\\App.tsx"
+ },
+ "offline.emergency1": {
+  "fb": "Emergencias 123",
+  "file": "src\\App.tsx"
+ },
+ "offline.emergency2": {
+  "fb": "Cruz Roja 132",
+  "file": "src\\App.tsx"
+ },
+ "photos.aria": {
+  "fb": "Paisajes de Salento",
+  "file": "src\\App.tsx"
+ },
+ "photos.lead": {
+  "fb": "Esto no es una galería: es un día real en Salento. La niebla de las seis, el café antes de abrir el mapa, la plaza que suena a mediodía y el oro cayendo sobre los tejados. Desliza y recórrelo como si estuvieras aquí.",
+  "file": "src\\App.tsx"
+ },
+ "photos.hint": {
+  "fb": "Desliza para recorrer",
+  "file": "src\\App.tsx"
+ },
+ "gallery.aria": {
+  "fb": "Galería de imágenes de Salento",
+  "file": "src\\App.tsx"
+ },
+ "ads.tag1": {
+  "fb": "Gastronomía",
+  "file": "src\\App.tsx"
+ },
+ "ads.card1Title": {
+  "fb": "Tu sabor, en el mapa.",
+  "file": "src\\App.tsx"
+ },
+ "ads.card1Desc": {
+  "fb": "Ficha + ubicación + pedidos",
+  "file": "src\\App.tsx"
+ },
+ "ads.tag2": {
+  "fb": "Comercio local",
+  "file": "src\\App.tsx"
+ },
+ "ads.card2Title": {
+  "fb": "Lo local se encuentra.",
+  "file": "src\\App.tsx"
+ },
+ "ads.card2Desc": {
+  "fb": "Ficha + ubicación + contacto",
+  "file": "src\\App.tsx"
+ },
+ "ads.tag3": {
+  "fb": "Experiencias",
+  "file": "src\\App.tsx"
+ },
+ "ads.card3Title": {
+  "fb": "El plan empieza aquí.",
+  "file": "src\\App.tsx"
+ },
+ "ads.card3Desc": {
+  "fb": "Ficha + reservas + rutas",
+  "file": "src\\App.tsx"
+ },
+ "partners.aria": {
+  "fb": "Sitios aliados",
+  "file": "src\\App.tsx"
+ },
+ "partners.mapaTitle": {
+  "fb": "Mapa Turístico del Quindío",
+  "file": "src\\App.tsx"
+ },
+ "partners.mapaDesc": {
+  "fb": "70+ negocios en todo el departamento · Armenia, Circasia, Calarcá, Filandia y más",
+  "file": "src\\App.tsx"
+ },
+ "partners.mapaCta": {
+  "fb": "Visitar sitio →",
+  "file": "src\\App.tsx"
+ },
+ "partners.salentoTitle": {
+  "fb": "Salento a la Mano",
+  "file": "src\\App.tsx"
+ },
+ "partners.salentoCta": {
+  "fb": "Estás aquí",
+  "file": "src\\App.tsx"
+ },
+ "stay.cta": {
+  "fb": "Personalizar mi visita",
+  "file": "src\\App.tsx"
+ },
+ "conservation.eyebrow": {
+  "fb": "Tu turismo conserva Salento",
+  "file": "src\\App.tsx"
+ },
+ "conservation.title": {
+  "fb": "Cada visita ayuda a proteger\n<i>el Valle de Cocora y nuestros monumentos.</i>",
+  "file": "src\\App.tsx"
+ },
+ "conservation.desc": {
+  "fb": "Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle de Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.",
+  "file": "src\\App.tsx"
+ },
+ "conservation.cocora": {
+  "fb": "Valle de Cocora",
+  "file": "src\\App.tsx"
+ },
+ "conservation.cocoraDesc": {
+  "fb": "Protección de palmas de cera y senderos",
+  "file": "src\\App.tsx"
+ },
+ "conservation.church": {
+  "fb": "Iglesia Colonial",
+  "file": "src\\App.tsx"
+ },
+ "conservation.churchDesc": {
+  "fb": "Restauración y mantenimiento histórico",
+  "file": "src\\App.tsx"
+ },
+ "conservation.plaza": {
+  "fb": "Plaza de Bolívar",
+  "file": "src\\App.tsx"
+ },
+ "conservation.plazaDesc": {
+  "fb": "Espacios públicos y mobiliario urbano",
+  "file": "src\\App.tsx"
+ },
+ "conservation.waMessage": {
+  "fb": "Quiero contribuir a la conservación de Salento. ¿Cómo puedo donar?",
+  "file": "src\\App.tsx"
+ },
+ "conservation.donate": {
+  "fb": "Contribuir ahora",
+  "file": "src\\App.tsx"
+ },
+ "conservation.learnMore": {
+  "fb": "Conoce más",
+  "file": "src\\App.tsx"
+ },
+ "conservation.note": {
+  "fb": "100% de tu contribución va directo a la conservación. Salento a la Mano no recibe comisión.",
+  "file": "src\\App.tsx"
+ },
+ "footer.ally": {
+  "fb": "Página aliada: ",
+  "file": "src\\App.tsx"
+ },
+ "footer.made": {
+  "fb": "Hecho con cariño en el Quindío",
+  "file": "src\\App.tsx"
+ },
+ "footer.privacy": {
+  "fb": "Privacidad y datos",
+  "file": "src\\App.tsx"
+ },
+ "offline.banner": {
+  "fb": "Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal",
+  "file": "src\\App.tsx"
+ },
+ "donChucho.sugSafeRoute": {
+  "fb": "¿Te ayudo con la ruta segura?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugHotelOptions": {
+  "fb": "¿Quieres ver opciones de hoteles?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugRelaxed": {
+  "fb": "¿Prefieres plan tranquilo?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.weatherAnswer": {
+  "fb": null,
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugValle": {
+  "fb": "¿Para el valle?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugClothes": {
+  "fb": "¿Qué ropa llevar?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugBestTime": {
+  "fb": "¿Mejor hora?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.eventAnswer": {
+  "fb": null,
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugDetails": {
+  "fb": "¿Más detalles?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugWhere": {
+  "fb": "¿Dónde son?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.sugTimes": {
+  "fb": "¿Horarios?",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.relatedPlaces": {
+  "fb": "Lugares relacionados:",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.whatsappMessage": {
+  "fb": null,
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.mute": {
+  "fb": "Silenciar voz",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "donChucho.unmute": {
+  "fb": "Activar voz",
+  "file": "src\\components\\DonChuchoLocal.tsx"
+ },
+ "gallery.showAll": {
+  "fb": "Ver todas las fotos",
+  "file": "src\\components\\PhotoGallery.tsx"
+ }
+}

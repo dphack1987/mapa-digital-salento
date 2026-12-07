@@ -1,6 +1,7 @@
 // Servicio de traducción simplificado para compatibilidad TypeScript
 import { Language } from '../types'
 import { TRANSLATION_EXTRAS } from './translationExtras'
+import { TRANSLATION_GAPS } from './translationGaps'
 
 interface TranslationDict {
   [key: string]: string
@@ -2582,6 +2583,13 @@ class TranslationService {
 
   constructor() {
     for (const [code, dict] of Object.entries(TRANSLATION_EXTRAS)) {
+      const language = code as Language
+      this.translations[language] = {
+        ...(this.translations[language] || {}),
+        ...(dict || {})
+      }
+    }
+    for (const [code, dict] of Object.entries(TRANSLATION_GAPS)) {
       const language = code as Language
       this.translations[language] = {
         ...(this.translations[language] || {}),
