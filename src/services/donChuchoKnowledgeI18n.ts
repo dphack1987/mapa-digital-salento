@@ -1,6 +1,12 @@
 import type { Language } from '../types'
 import type { KnowledgeItem } from './donChuchoKnowledge'
 import { normalizeText } from './donChuchoNlu'
+import { EXTRA_ANSWERS_JA, EXTRA_ANSWERS_KO } from './donChuchoKnowledgeI18nExtra'
+import { EXTRA_ANSWERS_TH } from './donChuchoKnowledgeI18nTh'
+import { EXTRA_ANSWERS_VI } from './donChuchoKnowledgeI18nVi'
+import { EXTRA_ANSWERS_ID } from './donChuchoKnowledgeI18nId'
+import { EXTRA_ANSWERS_MS } from './donChuchoKnowledgeI18nMs'
+import { EXTRA_ANSWERS_AR } from './donChuchoKnowledgeI18nAr'
 
 // Traducciones suplementarias para idiomas sin campo propio en KnowledgeItem.answer.
 // Clave: keyword normalizado (sin acentos, minúsculas) del item.
@@ -95,7 +101,14 @@ export const EXTRA_ANSWERS: Partial<Record<Language, Record<string, string>>> = 
     hola: '欢迎来到萨伦托，朋友！我是Don Chucho，金迪奥骡夫和你的当地向导。这个山间小镇是咖啡轴的瑰宝：精品咖啡、科科拉谷的蜡棕树、瀑布、热情的巴伊萨人和如画的风景。今天需要我帮你什么：住宿、美食、旅游还是路线？',
     'donde queda salento': '萨伦托是哥伦比亚咖啡轴心脏金迪奥省的小镇。距省会亚美尼亚45分钟、佩雷拉1小时、波哥大开车约9-10小时。海拔1895米，坐落在青山之间——所以气候凉爽、景色壮丽。',
     tren: '萨伦托没有火车站也没有铁路——交通靠公路。最方便的方式：从亚美尼亚汽车站乘城际大巴（45分钟，每小时一班），或从佩雷拉转车。镇内可坐本地公交、出租车、摩托出租或步行；去科科拉谷的威利斯吉普从公园出发。你从哪个城市来？'
-  }
+  },
+  ja: EXTRA_ANSWERS_JA,
+  ko: EXTRA_ANSWERS_KO,
+  th: EXTRA_ANSWERS_TH,
+  vi: EXTRA_ANSWERS_VI,
+  id: EXTRA_ANSWERS_ID,
+  ms: EXTRA_ANSWERS_MS,
+  ar: EXTRA_ANSWERS_AR
 }
 
 // Devuelve la traducción suplementaria para un item, si existe.
