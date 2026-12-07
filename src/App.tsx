@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
-// Leaflet se carga bajo demanda al acercarse a la sección del mapa
 import './components/map/ARMapControllerApp.css'
 import {
   ArrowDown,
@@ -57,7 +56,6 @@ import {
 } from 'lucide-react'
 import { Category, Language, Place, MapMarker, Hotel as HotelType, LanguageConst, Currency } from './types'
 import dataService from './services/dataService'
-// Temporada navideña: banner y nieve (nov–ene)
 import { isChristmasSeason } from './utils/season'
 import ChristmasSnow from './components/ChristmasSnow'
 import ChristmasBanner from './components/ChristmasBanner'
@@ -147,7 +145,6 @@ const serviceCardImageSets = {
 
 function rotateServiceImage(set: readonly string[], tick: number): string {
   const src = set[tick % set.length]
-  // Variante 400 px: las tarjetas se muestran a ~190 px (2x en móvil).
   return src.replace(/\.webp$/i, '-400.webp')
 }
 
@@ -164,7 +161,6 @@ import { placeCtaLabel, markerCtaLabel } from './utils/placeCta'
 import translationService from './services/translationService'
 
 const trStatic = (key: string, fallback?: string) => translationService.translate(key, fallback)
-// donChuchoKnowledge (161 KB) se carga bajo demanda al abrir el chat.
 let _donChuchoKnowledge: any = null
 let _donChuchoKnowledgePromise: Promise<any> | null = null
 const loadDonChuchoKnowledge = () => {
@@ -192,10 +188,7 @@ import notificationsService from './services/notifications.service'
 import ga4Service from './services/ga4Service'
 import { getVisitorAttribution } from './services/visitorAttribution'
 import schemaService from './services/schemaService'
-// Integración Open Source para turismo
-// Buscando alternativas a OSIRIS específicas para turismo
 
-// Lazy loaded components - optimización de bundle
 const ARCameraView = lazy(() => import('./components/ar/ARCameraView'))
 const HomeMap = lazy(() => import('./components/home/HomeMap'))
 const EnhancedDonChucho = lazy(() => import('./components/enhanced/EnhancedDonChucho'))
@@ -224,8 +217,6 @@ const FeatureCards = lazy(() => import('./components/FeatureCards'))
 const FeaturedHomeMenus = lazy(() => import('./components/FeaturedHomeMenus'))
 const HomeBanners = lazy(() => import('./components/HomeBanners'))
 const InteractiveMenu = lazy(() => import('./components/InteractiveMenu'))
-// Chat local de Don Chucho: fuera del bundle crítico (arranca al montar,
-// pero se evalúa después del primer render).
 const DonChucho = lazy(() => import('./components/DonChuchoLocal'))
 
 function LoadingFallback() {
@@ -236,7 +227,6 @@ function LoadingFallback() {
   )
 }
 
-// Mapeo de iconos para compatibilidad con estructura JSON
 const iconMap: Record<string, any> = {
   Coffee,
   Utensils,
@@ -277,12 +267,10 @@ const iconMap: Record<string, any> = {
   Clock3,
 }
 
-// Función para convertir iconos de string a componentes Lucide
 function getIconComponent(iconName: string): any {
   return iconMap[iconName] || Coffee // Fallback a Coffee
 }
 
-// Función de adaptación para compatibilidad con componente existente
 function adaptPlaceForCompatibility(place: Place): any {
   return {
     ...place,
@@ -342,7 +330,6 @@ function getCountryFlag(country: string): string {
 }
 
 function placePriority(place: Place): number {
-  // Pautantes con assets en /pautas/ son lo más importante del catálogo
   const hasPautas = (place.photos || []).some((src) => String(src).startsWith('/pautas/'))
   if (hasPautas) return 4
   if (place.isPautante) return 3
@@ -437,7 +424,6 @@ function cleanupAllServicesSafely() {
   try { currencyService.cleanup() } catch (e: any) { console.warn('[cleanup] currencyService:', e?.message || e) }
 }
 
-// Función para formatear precios - movida fuera del componente App para ser accesible
 function formatPrice(cop: number, currency: Currency) {
   return currencyService.formatAmount(currencyService.convertFromCOP(cop, currency), currency)
 }
@@ -446,8 +432,6 @@ function formatPriceRange(range: string | undefined, currency: Currency): string
   return currencyService.formatPriceRange(range, currency)
 }
 
-// Validador de WhatsApp Colombia (57 + 9-10 dígitos). Solo observa: avisa en
-// consola sin romper el flujo, para detectar datos de contacto corruptos.
 function isValidWhatsAppCO(value?: string): boolean {
   return /^57\d{9,10}$/.test((value ?? '').replace(/\D/g, ''))
 }
@@ -456,8 +440,6 @@ function formatTemp(celsius: number): string {
   return `${Math.round(celsius)}°C`
 }
 
-// Monta el contenido solo cuando se acerca al viewport (ahorra render y descargas
-// iniciales en datos móviles). El placeholder conserva altura para no mover el scroll.
 function LazyMount({ children, minHeight = 120, watchId }: { children: ReactNode; minHeight?: number; watchId?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(false)
@@ -477,7 +459,6 @@ function LazyMount({ children, minHeight = 120, watchId }: { children: ReactNode
     window.addEventListener('hashchange', checkHash)
     return () => { io?.disconnect(); window.removeEventListener('hashchange', checkHash) }
   }, [watchId])
-  // Si el montaje fue por un enlace ancla (#id), asegurar que el scroll llegue al destino.
   useEffect(() => {
     if (mounted && watchId && window.location.hash === '#' + watchId) {
       document.getElementById(watchId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -492,16 +473,13 @@ function App() {
     if (prerender) prerender.remove()
   }, [])
 
-  // Temporada navideña: activa de noviembre a enero, se apaga en febrero
   const isChristmas = isChristmasSeason()
   useEffect(() => {
     document.documentElement.setAttribute('data-season', isChristmas ? 'christmas' : 'default')
   }, [isChristmas])
 
-  // Atribución de visitante (QR/pendones/campañas) — se calcula una vez por carga
   const visitorAttribution = useMemo(() => getVisitorAttribution(), [])
 
-  // GA4: registrar landing con atribución si viene de campaña/QR
   useEffect(() => {
     if (visitorAttribution.tracked) {
       ga4Service.trackEvent('campaign_landing_view', {
@@ -513,8 +491,6 @@ function App() {
     }
   }, [visitorAttribution])
 
-  // GA4: evidencia de visualización de la sección de nominación WSA (para el jurado).
-  // La sección se monta después del loading inicial: se reintenta hasta encontrarla.
   useEffect(() => {
     let observer: IntersectionObserver | null = null
     let attempts = 0
@@ -565,7 +541,6 @@ function App() {
 
   const [activeCategory, setActiveCategory] = useState<Category>('Todo')
 
-  // Rotación de imágenes de las service cards: todos los pautantes reciben el mismo tiempo en pantalla
   const [serviceTick, setServiceTick] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -579,13 +554,11 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
     try {
-      // Primero el parámetro ?lang= (enlaces compartibles sin carpeta estática)
       if (typeof window !== 'undefined') {
         const queryLang = new URLSearchParams(window.location.search).get('lang')
         if (queryLang && (Object.values(LanguageConst) as string[]).includes(queryLang)) {
           return queryLang as Language
         }
-        // Luego la ruta con locale (e.g., /en/, /de/)
         const path = window.location.pathname
         const localeMatch = path.match(/^\/(en|de|fr|pt|it|zh|ja|ko|th|vi|id|ms|ar)\//)
         if (localeMatch) {
@@ -620,7 +593,6 @@ function App() {
   const [showSupport, setShowSupport] = useState(false)
   const [showLandingPage, setShowLandingPage] = useState<string | null>(null)
   const [showHotelModal, setShowHotelModal] = useState(false)
-  // Estado para Don Chucho IA mejorado
   const [showDonChuchoAI, setShowDonChuchoAI] = useState(() => {
     try { return sessionStorage.getItem('salento_don_chucho_auto_opened') !== '1' }
     catch { return true }
@@ -630,15 +602,12 @@ function App() {
     try { sessionStorage.setItem('salento_don_chucho_auto_opened', '1') } catch {}
   }, [])
 
-  // Pre-cargar la base de conocimiento de Don Chucho cuando el chat se abre
-  // (antes nunca se invocaba loadDonChuchoKnowledge → _donChuchoKnowledge null).
   useEffect(() => {
     if (showDonChuchoAI || donChuchoLocalOpen) {
       loadDonChuchoKnowledge().catch(() => {})
     }
   }, [showDonChuchoAI, donChuchoLocalOpen])
 
-  // GA4: primer evento del embudo — apertura de Don Chucho
   const chuchoTrackedRef = useRef(false)
   useEffect(() => {
     if ((showDonChuchoAI || donChuchoLocalOpen) && !chuchoTrackedRef.current) {
@@ -648,7 +617,6 @@ function App() {
       })
     }
   }, [showDonChuchoAI, donChuchoLocalOpen, visitorAttribution])
-  // Estado para modo AR en mapa
   const [arMapMode, setARMapMode] = useState(false)
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null)
   const [pendingOrderCategory, setPendingOrderCategory] = useState<string | null>(null)
@@ -662,7 +630,6 @@ function App() {
   const [showAllyRegistrationForm, setShowAllyRegistrationForm] = useState(false)
   const [showInternationalMarkets, setShowInternationalMarkets] = useState(false)
 
-  // Solicitar ubicación del usuario para AR
   const [locationError, setLocationError] = useState<string | null>(null)
   const requestUserLocation = () => {
     if (!navigator.geolocation) {
@@ -693,7 +660,6 @@ function App() {
     )
   }
 
-  // Activar modo AR cuando usuario lo solicita
   const toggleARMode = () => {
     if (!arMapMode) {
       ga4Service.trackEvent('ar_mode_activated', {
@@ -720,7 +686,6 @@ function App() {
 
   const isEnglish = language === 'en' || language === 'en-gb'
 
-  // Mapeo de locales para Open Graph y hreflang
   const localeMap: Record<string, string> = {
     es: 'es_CO',
     en: 'en_US',
@@ -804,7 +769,6 @@ function App() {
     return `${base}${currentPath.replace(/\/$/, '')}/`
   }, [selectedPlace, selectedCategoryPage])
 
-  // Schema.org dinámico para SEO - Agregado para WSA 2026
   const dynamicSchema = useMemo(() => {
     if (selectedPlace) {
       return schemaService.generatePlaceSchema(selectedPlace, language)
@@ -815,13 +779,11 @@ function App() {
     return null
   }, [selectedPlace, selectedCategoryPage, language, places])
 
-  // Open Graph dinámico para SEO - Agregado para WSA 2026
   const ogImage = useMemo(() => {
     if (selectedPlace && selectedPlace.photos && selectedPlace.photos.length > 0) {
       return selectedPlace.photos[0]
     }
     if (selectedCategoryPage) {
-      // Imágenes por categoría
       const categoryImages: Record<string, string> = {
         'Alojamientos': '/imagenes-salento/1326163558.webp',
         'Restaurantes': '/imagenes-salento/trucha%20y%20patacon.webp',
@@ -841,11 +803,8 @@ function App() {
     }
   }, [places])
   
-  // Función helper para obtener traducciones
   const t = (key: string, fallback?: string) => translationService.translate(key, fallback)
 
-  // Funciones que dependen de 't' - movidas aquí después de su declaración
-  // Función para manejar acciones del modal de pautantes - useCallback para performance
   const handleProviderAction = useCallback((providerId: number, action: 'reserve' | 'order' | 'contact') => {
     const provider = places.find(p => p.id === providerId)
     if (!provider) return
@@ -875,11 +834,9 @@ function App() {
     }
   }, [places, t])
 
-  // Pedidos directos por WhatsApp con datos de hotel (flujo de domicilios a hotel) - useCallback para performance
   const handleDirectOrder = useCallback((category: string, hotelInfo?: { name: string; room: string }) => {
     const deliveryCategories = ['restaurantes', 'supermercados']
 
-    // Si es una categoría que requiere entrega a hotel y no hay info de hotel, mostrar modal
     if (deliveryCategories.includes(category) && !hotelInfo) {
       setPendingOrderCategory(category)
       setShowHotelModal(true)
@@ -897,7 +854,6 @@ function App() {
 
     const message = categoryMessages[category as keyof typeof categoryMessages] || categoryMessages['restaurantes']
 
-    // Buscar el primer contacto disponible de esa categoría
     const categoryPlaces = places.filter(p => p.type.toLowerCase().includes(category.toLowerCase()))
     const contactPlace = categoryPlaces[0]
 
@@ -908,12 +864,10 @@ function App() {
       const whatsappUrl = `https://wa.me/${contactPlace.contact.whatsapp}?text=${encodeURIComponent(message)}`
       window.open(whatsappUrl, '_blank')
     } else {
-      // Sin número válido — no enviar
       alert(t('wa.noContact'))
     }
   }, [places, t])
 
-  // Manejar el envío del modal de hotel - useCallback para performance
   const handleHotelInfoSubmit = useCallback((hotelInfo: { name: string; room: string; phone?: string }) => {
     if (pendingOrderCategory) {
       handleDirectOrder(pendingOrderCategory, hotelInfo)
@@ -922,7 +876,6 @@ function App() {
     setShowHotelModal(false)
   }, [pendingOrderCategory, handleDirectOrder])
 
-  // Función para cargar datos - movida fuera del useEffect y con useCallback
   const loadData = useCallback(async () => {
     try {
       setLoading(true)
@@ -982,12 +935,10 @@ function App() {
     }
   }, [])
 
-  // Cargar datos al montar el componente
   useEffect(() => {
     initializeAllServicesSafely()
     loadData()
 
-    // Check for landing page in URL
     try {
       const hash = window.location.hash.replace('#', '')
       if (hash && (hash.startsWith('estado-') || hash.startsWith('hoteles-') || hash.startsWith('valle-') || hash.startsWith('turismo-') || hash.startsWith('transporte-'))) {
@@ -995,16 +946,13 @@ function App() {
       }
     } catch (e) { console.warn('[App] URL parse skip:', e) }
 
-    // Monitorear estado de conexión
     let cleanupConnectionListener: (() => void) | null = null
     try {
       cleanupConnectionListener = offlineStorage.onConnectionChange((online) => {
         setIsOffline(!online)
         if (online) {
           console.log('Connection restored, syncing data...')
-          // Sincronizar datos frescos del servidor cuando vuelve la conexión
           loadData().then(() => {
-            // Forzar actualización de marcadores del mapa
             dataService.getMapMarkers().then(markers => {
               setMapMarkers(markers)
             }).catch(() => {})
@@ -1013,7 +961,6 @@ function App() {
       })
     } catch (e) { console.warn('[App] connection listener skip:', e) }
 
-    // Cleanup al desmontar
     return () => {
       try { if (cleanupConnectionListener) cleanupConnectionListener() } catch (e) { console.warn('[App] conn cleanup skip:', e) }
       try { cleanupAllServicesSafely() } catch (e) { console.warn('[App] services cleanup skip:', e) }
@@ -1057,7 +1004,6 @@ function App() {
     }
   }, [])
 
-  // Contador defensivo para las tarjetas de servicios: '…' cargando, '—' si falló.
   const svcCount = (type: string): number | string =>
     places.length === 0 ? (dataError ? '—' : '…') : places.filter(p => p.type === type).length
 
@@ -1073,15 +1019,12 @@ function App() {
   }, [places, dataError, t])
 
   const featuredPautantes = useMemo(() => {
-    // Prioridad: assets en /pautas/ > orden editorial > resto de pautantes (todos, sin cortar)
     const wanted = ['CocoraTrek', 'Cabalgatas Cocora Magic', 'Moto Aventura 110', 'Finca Don Eduardo Coffee Tour', 'Fonda Boquía', 'Reserva Natural Cascadas de Santa Rita', 'El Recuerdo Coffee Tour']
     const withPautasAssets = places.filter(p => p.isPautante && (p.photos || []).some(src => String(src).startsWith('/pautas/')))
     const byName = withPautasAssets.filter(p => wanted.includes(p.name))
     const byNameRest = withPautasAssets.filter(p => !wanted.includes(p.name))
     const order = [...byName, ...byNameRest]
     const rest = places.filter(p => p.isPautante && !withPautasAssets.includes(p))
-    // Home: mostrar un top curado (los de /pautas/ primero) para no saturar.
-    // El resto de pautantes se descubre en el Directorio local con el filtro "Verificados".
     const HOME_PAUTANTES_LIMIT = 8
     return [...order, ...rest].slice(0, HOME_PAUTANTES_LIMIT)
   }, [places])
@@ -1127,7 +1070,6 @@ function App() {
 
   const visibleMarkers = useMemo(() => mapMarkers.filter((marker) => activeCategory === 'Todo' || marker.type === categoryToMapType(activeCategory)), [activeCategory, mapMarkers])
 
-  // Carga diferida del mapa: Leaflet solo se descarga al acercarse a la sección.
   const mapSectionRef = useRef<HTMLDivElement>(null)
   const [mapReady, setMapReady] = useState(false)
   useEffect(() => {
@@ -1156,13 +1098,9 @@ function App() {
     return result.sort((a, b) => placePriority(b) - placePriority(a))
   }, [places, selectedCategoryPage])
 
-  // Manejar cambio de idioma — actualiza URL para SEO y shareability - useCallback para performance
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     setLanguage(newLanguage)
     translationService.setLanguage(newLanguage as any)
-    // Update URL to reflect language (SPA-friendly, no full navigation)
-    // Las claves de `Language` son minúsculas y solo los locales con carpeta
-    // estática propia actualizan la URL (evita 404 en locales sin páginas).
     const localeMap: Partial<Record<Language, string>> = {
       es: '/', en: '/en/', de: '/de/', fr: '/fr/', pt: '/pt/', it: '/it/', zh: '/zh/'
     }
@@ -1176,13 +1114,11 @@ function App() {
           window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
         }
       } else {
-        // Sin carpeta estática: enlace compartible vía ?lang=xx
         url.pathname = '/'
         url.searchParams.set('lang', newLanguage)
         window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
       }
     }
-    // GA4 Tracking - Agregado para WSA 2026
     ga4Service.trackLanguageChange(newLanguage, language)
   }, [language])
 
@@ -1191,8 +1127,6 @@ function App() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } else if (id) {
-      // La sección puede estar dentro de un LazyMount sin montar: el hash
-      // dispara su montaje (watchId) y el scroll lo hace el propio LazyMount.
       window.location.hash = id
     }
     setMobileNav(false)
@@ -1205,7 +1139,6 @@ function App() {
     setSearch(term)
     setQuickFilter('all')
     setTimeout(() => scrollToSection('pedidos'), 0)
-    // GA4 Tracking - Agregado para WSA 2026
     ga4Service.trackSearch(term, 0, 'all')
   }, [scrollToSection])
 
@@ -1216,11 +1149,9 @@ function App() {
     setSearch(term)
     setQuickFilter(filter)
     setTimeout(() => scrollToSection('pedidos'), 0)
-    // GA4 Tracking - Agregado para WSA 2026
     ga4Service.trackCategoryFilter(category)
   }, [scrollToSection])
 
-  // GA4 Tracking wrapper para categoría - Agregado para WSA 2026 - useCallback para performance
   const handleCategoryChange = useCallback((category: Category) => {
     setActiveCategory(category)
     ga4Service.trackCategoryFilter(category)
@@ -1263,7 +1194,6 @@ function App() {
 
   return (
     <div className="app-shell">
-      {/* Skip Links para accesibilidad - navegación por teclado */}
       <a href="#main-content" className="skip-link" aria-label="Saltar al contenido principal">
         Saltar al contenido principal
       </a>
@@ -1315,7 +1245,6 @@ function App() {
           "inLanguage": language,
           "isPartOf": { "@type": "WebSite", "name": "Salento a la Mano", "url": "https://www.salentoalamano.com/" }
         })}</script>
-        {/* Schema.org dinámico para SEO - Agregado para WSA 2026 */}
         {dynamicSchema && (
           <script type="application/ld+json">
             {schemaService.schemaToString(dynamicSchema)}
@@ -1369,7 +1298,6 @@ function App() {
           <button className="header-home-button" onClick={scrollToHome} aria-label={t('aria.home', 'Volver al inicio')}>
             <Home size={18} />
           </button>
-          {/* Don Chucho movido al botón flotante */}
           <button className="icon-button mobile-menu" aria-label={t('aria.menu', 'Abrir menú')} onClick={() => setMobileNav(!mobileNav)}><Menu size={20} /></button>
           <div className="locale-tools-mobile">
             <select aria-label={t('aria.changeLanguage', 'Cambiar idioma')} value={language} onChange={(event) => handleLanguageChange(event.target.value as Language)}>
@@ -1489,7 +1417,6 @@ function App() {
               <SocialProofTicker />
             </Suspense>
 
-            {/* Banner promocional de función AR */}
             <div className="ar-promo-banner">
               <div className="ar-promo-content">
                 <span className="ar-promo-badge">{t('ar.badge', '🎯 NUEVO')}</span>
@@ -2477,7 +2404,6 @@ function App() {
         {showReviews && selectedPlaceForReviews && <Reviews placeId={showReviews} placeName={selectedPlaceForReviews.name} placeType={selectedPlaceForReviews.type} onClose={() => setShowReviews(null)} language={language as 'es' | 'en'} />}
         {showSupport && <SupportCenter onClose={() => setShowSupport(false)} language={language as 'es' | 'en'} />}
         {showLandingPage && <DynamicLandingPage slug={showLandingPage} onClose={() => setShowLandingPage(null)} />}
-        {/* Don Chucho IA mejorado - producción (fallback al chat local si no hay backend) */}
         {showDonChuchoAI && (
           <EnhancedDonChucho
             language={language}
@@ -2590,7 +2516,7 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
       const next = isFavorite ? favs.filter((id) => id !== Number(place.id)) : [...favs, Number(place.id)]
       localStorage.setItem('salento_favorites', JSON.stringify(next))
       setIsFavorite(!isFavorite)
-    } catch { /* almacenamiento no disponible */ }
+    } catch { }
   }
 
   return (
@@ -2754,7 +2680,6 @@ function InfoList({ title, items, t }: { title: string; items: string[]; t?: (ke
 }
 
 
-// ---------- TIPOS PARA PEDIDO DIRECTO POR WHATSAPP ----------
 export type PaymentMethod = 'efectivo' | 'transferencia' | 'tarjeta'
 
 export interface OrderItem {
@@ -2775,18 +2700,15 @@ export interface OrderDetails {
   recipientName?: string
 }
 
-// Tipo para el selector de moneda
 const currencyLabels: Record<Currency, string> = {
   COP: 'Pesos Colombianos (COP)',
   USD: 'Dólares (USD)',
   EUR: 'Euros (EUR)',
 }
 
-// ---------- GENERADOR DE MENSAJE WHATSAPP ----------
 function generateWhatsAppMessage(details: OrderDetails): string {
   const { items, totalCop, totalUsd, totalEur, currency, address, paymentMethod, recipientName } = details
 
-  // Buscar el tipo de cambio correspondiente
   let totalDisplay = totalCop
   let currencySymbol = 'COP'
 
@@ -2798,7 +2720,6 @@ function generateWhatsAppMessage(details: OrderDetails): string {
     currencySymbol = 'EUR'
   }
 
-  // Construir lista de items (solo precio en COP, pero nota sobre moneda)
   const itemsList = items
     .map(
       (item) =>
@@ -2806,19 +2727,16 @@ function generateWhatsAppMessage(details: OrderDetails): string {
     )
     .join('\n')
 
-  // Formato del mensaje
   let message = `¡Hola! Quiero hacer un pedido:\n\n`
 
   message += `🍽️ PEDIDO:\n${itemsList}\n\n`
 
   message += `💰 TOTAL: ${totalDisplay} ${currencySymbol}\n\n`
 
-  // Dirección
   if (address) {
     message += `📍 DIRECCIÓN: ${address}\n\n`
   }
 
-  // Método de pago
   if (paymentMethod) {
     const methodLabels: Record<PaymentMethod, string> = {
       efectivo: 'Efectivo',
@@ -2828,7 +2746,6 @@ function generateWhatsAppMessage(details: OrderDetails): string {
     message += `💳 METODO PAGO: ${methodLabels[paymentMethod]}\n\n`
   }
 
-  // A nombre de
   if (recipientName) {
     message += `👤 A NOMBRE DE: ${recipientName}\n`
   }
@@ -2836,7 +2753,6 @@ function generateWhatsAppMessage(details: OrderDetails): string {
   return message
 }
 
-// ---------- ABRIR WHATSAPP CON MENSAJE PRE-LLENADO ----------
 function openWhatsAppWithOrder(place: Place, details: OrderDetails): void {
   const whatsappNumber = place.contact?.whatsapp
   if (!whatsappNumber) {
@@ -2851,8 +2767,6 @@ function openWhatsAppWithOrder(place: Place, details: OrderDetails): void {
   window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
 }
 
-// ---------- ORDENES PARA RESTAURANTES (MENÚ SIMPLE EN COP) ----------
-// Definir items de menú por tipo de lugar - precio en COP solo
 const getMenuItems = (placeType: string): OrderItem[] => {
   if (placeType.includes('Restaurante') || placeType.includes('Bar')) {
     return [
@@ -2878,7 +2792,6 @@ const getMenuItems = (placeType: string): OrderItem[] => {
   return []
 }
 
-// ---------- EXPORTAR PARA USO EN COMPONENTES ----------
 export { generateWhatsAppMessage, openWhatsAppWithOrder, getMenuItems, currencyLabels }
 
 export default App
