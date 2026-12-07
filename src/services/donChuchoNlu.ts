@@ -138,7 +138,82 @@ const PHRASE_MAP: Array<[string, string]> = [
   ['cosa si puo fare', 'que hacer turismo'],
   ['quanto costa', 'cuanto cuesta precio'],
   ['sta piovendo', 'esta lloviendo clima'],
-  ['che tempo fa', 'clima tiempo']
+  ['che tempo fa', 'clima tiempo'],
+  ['was kann ich in salento machen', 'que hacer turismo salento'],
+  ['was kann man in salento machen', 'que hacer turismo salento'],
+  ['was kann ich in salento unternehmen', 'que hacer turismo salento'],
+  ['was gibt es in salento zu sehen', 'que hacer turismo salento'],
+  ['was gibt es zu sehen in salento', 'que hacer turismo salento'],
+  ['was kann ich dort machen', 'que hacer turismo salento'],
+  ['was kann ich hier machen', 'que hacer turismo salento'],
+  ['was kann ich dort unternehmen', 'que hacer turismo salento'],
+  ['was tun in salento', 'que hacer turismo salento'],
+  ['was gibt es zu tun in salento', 'que hacer turismo salento'],
+  ['que faire a salento', 'que hacer turismo salento'],
+  ['que faire en salento', 'que hacer turismo salento'],
+  ['que puis je faire a salento', 'que hacer turismo salento'],
+  ['que peut on faire a salento', 'que hacer turismo salento'],
+  ['que faire a salento colombie', 'que hacer turismo salento'],
+  ['que faire dans le salento', 'que hacer turismo salento'],
+  ['que faire au salento', 'que hacer turismo salento'],
+  ['o que fazer em salento', 'que hacer turismo salento'],
+  ['o que posso fazer em salento', 'que hacer turismo salento'],
+  ['o que fazer no salento', 'que hacer turismo salento'],
+  ['cosa fare a salento', 'que hacer turismo salento'],
+  ['cosa posso fare a salento', 'que hacer turismo salento'],
+  ['cosa si puo fare a salento', 'que hacer turismo salento'],
+  ['cosa fare nel salento', 'que hacer turismo salento'],
+  ['what to do in salento', 'que hacer turismo salento'],
+  ['what can i do in salento', 'que hacer turismo salento'],
+  ['what to see in salento', 'que hacer turismo salento'],
+  ['what can i see in salento', 'que hacer turismo salento'],
+  ['que hacer en salento', 'que hacer turismo salento'],
+  ['que hacer en salento colombia', 'que hacer turismo salento'],
+  ['que puedo hacer en salento', 'que hacer turismo salento'],
+  ['que se puede hacer en salento', 'que hacer turismo salento'],
+  ['quand partir a salento', 'mejor epoca visitar salento'],
+  ['quand partir pour salento', 'mejor epoca visitar salento'],
+  ['quand dois je partir a salento', 'mejor epoca visitar salento'],
+  ['quand est le meilleur moment pour salento', 'mejor epoca visitar salento'],
+  ['quand est la meilleure saison pour salento', 'mejor epoca visitar salento'],
+  ['quelle est la meilleure periode pour salento', 'mejor epoca visitar salento'],
+  ['wann soll ich nach salento kommen', 'mejor epoca visitar salento'],
+  ['wann ist die beste zeit fur salento', 'mejor epoca visitar salento'],
+  ['wann ist die beste reisezeit fur salento', 'mejor epoca visitar salento'],
+  ['wann nach salento reisen', 'mejor epoca visitar salento'],
+  ['quando devo ir a salento', 'mejor epoca visitar salento'],
+  ['quando e a melhor epoca para salento', 'mejor epoca visitar salento'],
+  ['quando andare a salento', 'mejor epoca visitar salento'],
+  ['qual e la melhor epoca para salento', 'mejor epoca visitar salento'],
+  ['when should i go to salento', 'mejor epoca visitar salento'],
+  ['when is the best time to visit salento', 'mejor epoca visitar salento'],
+  ['best time to visit salento', 'mejor epoca visitar salento'],
+  ['best season to visit salento', 'mejor epoca visitar salento'],
+  ['cuándo ir a salento', 'mejor epoca visitar salento'],
+  ['mejor época para ir a salento', 'mejor epoca visitar salento'],
+  ['where is the pharmacy', 'farmacia emergencia'],
+  ['where is a pharmacy', 'farmacia emergencia'],
+  ['nearest pharmacy', 'farmacia emergencia'],
+  ['pharmacy near me', 'farmacia emergencia'],
+  ['wo ist die apotheke', 'farmacia emergencia'],
+  ['wo finde ich eine apotheke', 'farmacia emergencia'],
+  ['wo ist die naechste apotheke', 'farmacia emergencia'],
+  ['apotheke in salento', 'farmacia emergencia'],
+  ['ou est la pharmacie', 'farmacia emergencia'],
+  ['ou trouver une pharmacie', 'farmacia emergencia'],
+  ['ou est la pharmacie la plus proche', 'farmacia emergencia'],
+  ['pharmacie a salento', 'farmacia emergencia'],
+  ['onde fica a farmacia', 'farmacia emergencia'],
+  ['onde tem farmacia', 'farmacia emergencia'],
+  ['farmacia perto de mim', 'farmacia emergencia'],
+  ['dove e la farmacia', 'farmacia emergencia'],
+  ['dove si trova la farmacia', 'farmacia emergencia'],
+  ['farmacia piu vicina', 'farmacia emergencia'],
+  ['donde queda la farmacia', 'farmacia emergencia'],
+  ['donde esta la farmacia', 'farmacia emergencia'],
+  ['donde hay una farmacia', 'farmacia emergencia'],
+  ['farmacia mas cercana', 'farmacia emergencia'],
+  ['hay farmacia en salento', 'farmacia emergencia']
 ]
 
 const WORD_MAP: Record<string, string> = {
@@ -278,6 +353,7 @@ const WORD_MAP: Record<string, string> = {
   emergency: 'emergencia',
   doctor: 'medico',
   hospital: 'hospital',
+  pharmacy: 'farmacia',
   police: 'policia',
   help: 'ayuda',
   safe: 'seguro',
@@ -336,6 +412,7 @@ const WORD_MAP: Record<string, string> = {
   notfall: 'emergencia',
   arzt: 'medico',
   krankenhaus: 'hospital',
+  apotheke: 'farmacia',
   polizei: 'policia',
   hilfe: 'ayuda',
   sicher: 'seguro',
@@ -390,6 +467,7 @@ const WORD_MAP: Record<string, string> = {
   urgence: 'emergencia',
   medecin: 'medico',
   hopital: 'hospital',
+  pharmacie: 'farmacia',
   aide: 'ayuda',
   sur: 'seguro',
   securite: 'seguridad',
@@ -1104,4 +1182,45 @@ export function fallbackReply(language: Language): string {
     it: 'Non ho trovato una risposta esatta, amico. Posso aiutare con cibo locale, caffè, tour, alloggio, trasporti, meteo, artigianato, pagamenti o consigli di viaggio. Può riformulare o scegliere un tema?'
   }
   return table[base]
+}
+
+const QUERY_SCRIPT_LANGS: Array<[RegExp, Language]> = [
+  [/[぀-ヿ]/, 'ja'],
+  [/[가-힯ᄀ-ᇿ]/, 'ko'],
+  [/[一-鿿]/, 'zh'],
+  [/[؀-ۿݐ-ݿ]/, 'ar'],
+  [/[฀-๿]/, 'th']
+]
+
+const QUERY_LATIN_HINTS: Array<[Language, Set<string>]> = [
+  ['de', new Set('ich und ist nicht wie wo was kann danke bitte auch sehr noch wann warum welche gibt machen sehen kommen fahren brauche mochte wurden wollen haben sind war bei nach uber unter vor zwischen ohne gegen durch am im ans zum zur beim vom hier dort sehr schon das der die den dem ein eine einen einem einer einen einem einen einem'.split(' '))],
+  ['fr', new Set('je tu vous est sont pas pour avec comment ou merci bonjour salut aussi encore ici tres pouvez voudrais voudriez combien quand pourquoi quel quelle peux puis dois faire aller voir venir aimerais cherche trouver proche loin coute tres'.split(' '))],
+  ['pt', new Set('voce nao obrigado obrigada estou quero queria muito tambem agora aqui onde quando quanto pode posso podemos gostaria por favor ola oi sim os as dos das nos nas para com sem ate depois antes hoje amanha ontem sempre nunca ja ainda so mais menos pouco todo toda todos todas este esta esse essa isso isto fazer ir ver vir saber procurar encontrar perto longe custa voce nao'.split(' '))],
+  ['it', new Set('sono dove quando posso vorrei questo questa anche molto per favore ciao salve allora adesso qui il gli dei delle non una del in su senza fino dopo prima oggi domani ieri sempre mai gia ancora solo piu meno tutto tutta quello quella cosa come quanto quanta fare andare vedere venire sapere cercare trovare vicino lontano costa'.split(' '))],
+  ['es', new Set('quiero donde cuando cuanto cuanta hola gracias aqui alli este esta eso aquel como pero tambien ahora despues antes hoy manana ayer siempre nunca ya todavia solo mas menos todo toda para con sin sobre entre hasta desde hacer ir ver venir saber buscar encontrar cerca lejos cuesta estan estoy tienen tiene hay muy mucho poco algo nada nadie alguien entonces ademas aunque porque pues quien quienes cual cuales ahi aca alla dentro fuera encima debajo delante detras alrededor junto aparte adelante atras arriba abajo derecha izquierda norte oeste centro'.split(' '))],
+  ['en', new Set('the is are was were you we they he she my your our their what where when how much many can could do does did want would like please thanks thank hello hi yes not and but if then so very too also just only more most some any all each other another here there now today tomorrow yesterday always never still already again once well right left on at to for with without from by of off out about after before between through until while because since although though however therefore meanwhile instead rather quite really actually probably maybe perhaps almost nearly enough both few little several own same such even back away ahead behind beside except inside outside near next past upon within find looking visit travel trip'.split(' '))]
+]
+
+export function detectQueryLanguage(query: string): Language | null {
+  const q = query.toLowerCase()
+  for (const [re, lang] of QUERY_SCRIPT_LANGS) {
+    if (re.test(q)) return lang
+  }
+  const norm = normalizeText(q).split(/\s+/)
+  let best: Language | null = null
+  let bestScore = 0
+  let secondScore = 0
+  for (const [lang, hints] of QUERY_LATIN_HINTS) {
+    let score = 0
+    for (const tok of norm) if (hints.has(tok)) score++
+    if (score > bestScore) {
+      secondScore = bestScore
+      bestScore = score
+      best = lang
+    } else if (score > secondScore) {
+      secondScore = score
+    }
+  }
+  if (best && bestScore >= 1 && bestScore > secondScore) return best
+  return null
 }

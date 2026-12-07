@@ -4,6 +4,7 @@ import { extraAnswerFor } from './donChuchoKnowledgeI18n'
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from './donChuchoPlaceAnswer'
 import {
   detectKnowledgeIntent,
+  detectQueryLanguage,
   detectSmallTalk,
   fallbackReply,
   localizedSuggestions,
@@ -156,11 +157,12 @@ export function answerDonChucho(
     }
   }
 
+  const replyLanguage = detectQueryLanguage(cleaned) || language
   const smallTalk = detectSmallTalk(cleaned)
   if (smallTalk) {
     return {
-      text: smallTalkReply(smallTalk, language),
-      suggestions: localizedSuggestions('general', language),
+      text: smallTalkReply(smallTalk, replyLanguage),
+      suggestions: localizedSuggestions('general', replyLanguage),
       relatedPlaceIds: [],
       category: 'general',
       intent: smallTalk,
@@ -171,14 +173,14 @@ export function answerDonChucho(
   }
 
   const contextReply = (item: KnowledgeItem): DonChuchoReply => {
-    const extracted = extractContextualAnswer(item, cleaned, language)
+    const extracted = extractContextualAnswer(item, cleaned, replyLanguage)
     const topic = topicLabel(item)
     const prefixes: Partial<Record<Language, string>> = {
       es: `Sobre ${topic}:`, en: `About ${topic}:`, de: `Zu ${topic}:`,
       fr: `À propos de ${topic} :`, pt: `Sobre ${topic}:`, it: `Su ${topic}:`,
       zh: `关于${topic}：`
     }
-    const prefix = prefixes[language] || prefixes.en!
+    const prefix = prefixes[replyLanguage] || prefixes.en!
     const noData: Partial<Record<Language, string>> = {
       es: `No tengo ese dato puntual sobre ${topic}, pero esto es lo que sé:`,
       en: `I don't have that specific detail on ${topic}, but here's what I know:`,
@@ -200,11 +202,11 @@ export function answerDonChucho(
     const text = extracted
       ? `${prefix} ${extracted}`
       : asksSpecificAspect(cleaned)
-        ? `${noData[language] || noData.en!} ${pickAnswer(item, language)}`
-        : (done[language] || done.en!)
+        ? `${noData[replyLanguage] || noData.en!} ${pickAnswer(item, replyLanguage)}`
+        : (done[replyLanguage] || done.en!)
     return {
       text,
-      suggestions: donChuchoKnowledge.getFollowUpSuggestions(item.keywords[0], language),
+      suggestions: donChuchoKnowledge.getFollowUpSuggestions(item.keywords[0], replyLanguage),
       relatedPlaceIds: item.relatedPlaces || [],
       category: item.category,
       intent: 'followup',
@@ -222,12 +224,12 @@ export function answerDonChucho(
   // en vez de inventar una respuesta sobre un tema aleatorio.
   if (!context.lastItem && isBareFollowUpQuery(cleaned)) {
     return {
-      text: language === 'es'
+      text: replyLanguage === 'es'
         ? '¿Precio, horario o dirección de qué? Dime el tema — Cocora, un restaurante, un tour, un hotel — y te doy el dato exacto.'
-        : language === 'zh'
+        : replyLanguage === 'zh'
           ? '想问什么的价格、时间或地址？告诉我主题——科科拉谷、餐厅、旅游或酒店——我给你准确答案。'
           : 'Price, hours or address of what? Tell me the topic — Cocora, a restaurant, a tour, a hotel — and I\'ll give you the exact detail.',
-      suggestions: localizedSuggestions('general', language),
+      suggestions: localizedSuggestions('general', replyLanguage),
       relatedPlaceIds: [],
       category: 'general',
       intent: 'clarify',
@@ -243,8 +245,8 @@ export function answerDonChucho(
     const matchedPlace = matchPlaceByQuery(cleaned, places)
     if (matchedPlace) {
       return {
-        text: buildPlaceAnswer(matchedPlace, language, cleaned),
-        suggestions: placeFollowUpSuggestions(language, matchedPlace.name),
+        text: buildPlaceAnswer(matchedPlace, replyLanguage, cleaned),
+        suggestions: placeFollowUpSuggestions(replyLanguage, matchedPlace.name),
         relatedPlaceIds: [matchedPlace.id],
         category: matchedPlace.type || 'place',
         intent: 'place',
@@ -255,7 +257,7 @@ export function answerDonChucho(
     }
   }
 
-  const results = donChuchoKnowledge.searchWithScore(cleaned, language)
+  const results = donChuchoKnowledge.searchWithScore(cleaned, replyLanguage)
   const top = results[0]
   const second = results[1]
   const margin = top && second ? top.score - second.score : Number.POSITIVE_INFINITY
@@ -265,8 +267,8 @@ export function answerDonChucho(
   if (confident && top) {
     const item = top.item
     return {
-      text: pickAnswer(item, language),
-      suggestions: donChuchoKnowledge.getFollowUpSuggestions(cleaned, language),
+      text: pickAnswer(item, replyLanguage),
+      suggestions: donChuchoKnowledge.getFollowUpSuggestions(cleaned, replyLanguage),
       relatedPlaceIds: item.relatedPlaces || [],
       category: item.category,
       intent: detectKnowledgeIntent(cleaned) || item.category,
@@ -283,8 +285,8 @@ export function answerDonChucho(
   if (top && top.score >= 6) {
     const item = top.item
     return {
-      text: pickAnswer(item, language),
-      suggestions: donChuchoKnowledge.getFollowUpSuggestions(cleaned, language),
+      text: pickAnswer(item, replyLanguage),
+      suggestions: donChuchoKnowledge.getFollowUpSuggestions(cleaned, replyLanguage),
       relatedPlaceIds: item.relatedPlaces || [],
       category: item.category,
       intent: detectKnowledgeIntent(cleaned) || item.category,
@@ -295,8 +297,8 @@ export function answerDonChucho(
   }
 
   return {
-    text: fallbackReply(language),
-    suggestions: localizedSuggestions('general', language),
+    text: fallbackReply(replyLanguage),
+    suggestions: localizedSuggestions('general', replyLanguage),
     relatedPlaceIds: [],
     category: 'general',
     intent: 'fallback',
