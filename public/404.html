@@ -202,6 +202,32 @@
         Salento a la Mano · <a href="https://www.mapaturisticodelquindio.com">Mapa Turístico del Quindío</a>
       </p>
     </div>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/'
+        var REDIRECTS = {
+          '/estado-vias-salento-hoy.html': '/estado-actual-salento-hoteles-abiertos-vias-libres-valle-cocora-operando-100.html',
+          '/estado-vias-salento-hoy': '/estado-actual-salento-hoteles-abiertos-vias-libres-valle-cocora-operando-100.html',
+          '/paso-valle-cocora-abierto-acceso-total-jeeps-willys-operativos.html': '/valle-cocora-accesible-100.html',
+          '/paso-valle-cocora-abierto-acceso-total-jeeps-willys-operativos': '/valle-cocora-accesible-100.html',
+          '/experiencias.html': '/categorias/atractivos-turisticos.html',
+          '/categorias/experiencias.html': '/categorias/atractivos-turisticos.html',
+          '/pautas/mirador-manos-de-cocora': '/paginas-pautantes/mirador-manos-de-cocora/'
+        }
+        var target = REDIRECTS[path] || REDIRECTS[path + '.html']
+        if (target) { window.location.replace(target); return }
+        var m = path.match(/^\/pautantes\/([a-z0-9-]+?)(?:\.html)?$/i)
+        if (m) {
+          var cand = '/paginas-pautantes/' + m[1].toLowerCase() + '/'
+          fetch(cand, { method: 'HEAD' }).then(function (r) {
+            if (r.ok) window.location.replace(cand)
+          }).catch(function () {})
+          return
+        }
+        m = path.match(/^\/paginas-pautantes\/([a-z0-9-]+?)\.html$/i)
+        if (m) { window.location.replace('/paginas-pautantes/' + m[1].toLowerCase() + '/'); return }
+      })()
+    </script>
     <script src="/quick-nav.js" defer></script>
 </body>
 </html>
