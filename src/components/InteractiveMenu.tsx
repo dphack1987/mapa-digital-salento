@@ -1,6 +1,6 @@
 import { useMemo, useState, useRef, useCallback } from 'react'
 import { Minus, Plus, ShoppingBag, Star, ChevronRight, MessageSquare, StickyNote } from 'lucide-react'
-import type { Currency, MenuItemData } from '../types'
+import type { Currency, Hotel, MenuItemData } from '../types'
 import currencyService from '../services/currencyService'
 import translationService from '../services/translationService'
 import OrderCheckout from './OrderCheckout'
@@ -70,9 +70,10 @@ type InteractiveMenuProps = {
   menuItems?: MenuItemData[]
   specialties?: string[]
   currency?: Currency
+  hotels?: Hotel[]
 }
 
-export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, menuItems, specialties = [], currency = 'COP' }: InteractiveMenuProps) {
+export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, menuItems, specialties = [], currency = 'COP', hotels = [] }: InteractiveMenuProps) {
   const [activeCategory, setActiveCategory] = useState('destacados')
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [notes, setNotes] = useState<Record<string, string>>({})
@@ -319,7 +320,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
             <span className="imenu-cart-icon"><ShoppingBag size={18} /></span>
             <div className="imenu-cart-text">
               <strong>{totalCount} {totalCount === 1 ? 'plato' : 'platos'}</strong>
-              <span>{formatCOP(totalCOP)} COP</span>
+              <span>{formatCOP(totalCOP)} COP · 🏨 a tu hotel</span>
             </div>
           </div>
           <button
@@ -340,6 +341,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
           totalCOP={totalCOP}
           placeName={placeName}
           whatsapp={whatsapp ?? ''}
+          hotels={hotels}
           onClose={() => setShowCheckout(false)}
         />
       )}

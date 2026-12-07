@@ -5909,9 +5909,16 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
 
 .checkout-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
 .checkout-field span { font-size: 12px; font-weight: 600; color: #55604f; }
-.checkout-field input, .checkout-field textarea { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; resize: none; }
-.checkout-field input:focus, .checkout-field textarea:focus { border-color: var(--coral); }
+.checkout-field input, .checkout-field textarea, .checkout-field select { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; resize: none; width: 100%; }
+.checkout-field input:focus, .checkout-field textarea:focus, .checkout-field select:focus { border-color: var(--coral); }
 .checkout-field input::placeholder, .checkout-field textarea::placeholder { color: #bbb; }
+
+/* Tipo de entrega: hotel vs dirección */
+.checkout-delivery-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.checkout-delivery-option { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; transition: all .15s; }
+.checkout-delivery-option:hover { border-color: var(--coral); }
+.checkout-delivery-option.is-selected { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 8%, #fff); color: var(--coral); box-shadow: 0 0 0 1px var(--coral); }
+.checkout-hotel-note { font-size: 12px; color: #55604f; background: #f4f1ea; border-radius: 10px; padding: 9px 12px; margin: 4px 0 0; }
 
 /* Métodos de pago */
 .checkout-payments { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -7155,8 +7162,14 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
 .coffee-premium-copy .eyebrow { color: #e8bb58; }
 .coffee-premium-copy h2 { font-size: 34px; line-height: 1.02; margin: 6px 0 8px; color: #fff; }
 .coffee-premium-copy p { color: rgba(255, 255, 255, .82); font-size: 14.5px; line-height: 1.5; margin: 0; }
-.coffee-premium-products { display: flex; flex-direction: column; gap: 8px; }
-.coffee-premium-products span { display: flex; justify-content: space-between; gap: 12px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px; padding: 9px 13px; font-size: 13px; }
+.coffee-premium-products { display: flex; flex-direction: column; gap: 9px; }
+.coffee-product { display: flex; align-items: center; gap: 11px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); border-radius: 13px; padding: 8px 12px 8px 8px; text-decoration: none; color: #fff; transition: background .15s ease, transform .15s ease, border-color .15s ease; }
+.coffee-product:hover { background: rgba(255, 255, 255, .14); border-color: rgba(232, 187, 88, .55); transform: translateX(3px); }
+.coffee-product img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #3a2a1c; flex-shrink: 0; }
+.coffee-product-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.coffee-product-info strong { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.coffee-product-info small { font-size: 11px; color: rgba(255, 255, 255, .62); line-height: 1.3; }
+.coffee-product-price { font-size: 13px; font-weight: 800; color: #e8bb58; white-space: nowrap; }
 .coffee-premium-actions { display: flex; flex-direction: column; gap: 9px; }
 .coffee-premium-actions .button { white-space: nowrap; justify-content: center; }
 
@@ -7172,6 +7185,8 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
   .coffee-premium-inner { grid-template-columns: 1fr; gap: 18px; }
   .coffee-premium-copy h2 { font-size: 27px; }
   .coffee-premium-actions { flex-direction: row; flex-wrap: wrap; }
+  .coffee-product { padding: 7px 10px 7px 7px; }
+  .coffee-product img { width: 44px; height: 44px; }
   .directory-load-more { flex-direction: column; align-items: stretch; }
   .load-more-button { justify-content: center; }
 }

@@ -267,8 +267,6 @@ const iconMap: Record<string, any> = {
   Mail,
   MessageCircle,
   MessageSquare,
-  Minus,
-  Plus,
   Send,
   Shield,
   Globe,
@@ -560,7 +558,6 @@ function App() {
   }, [])
 
   const [activeCategory, setActiveCategory] = useState<Category>('Todo')
-  const [cartCount, setCartCount] = useState(0)
 
   // Rotación de imágenes de las service cards: todos los pautantes reciben el mismo tiempo en pantalla
   const [serviceTick, setServiceTick] = useState(0)
@@ -570,7 +567,6 @@ function App() {
     return () => window.clearInterval(id)
   }, [])
 
-  const [showCart, setShowCart] = useState(false)
   const [search, setSearch] = useState('')
   const [quickFilter, setQuickFilter] = useState<'all' | 'whatsapp' | 'pautante'>('all')
   const [directoryLimit, setDirectoryLimit] = useState(12)
@@ -1184,10 +1180,6 @@ function App() {
     ga4Service.trackLanguageChange(newLanguage, language)
   }, [language])
 
-  const addToCart = useCallback(() => {
-    setCartCount((count) => count + 1)
-  }, [])
-
   const scrollToSection = useCallback((id: string) => {
     const element = document.getElementById(id)
     if (element) {
@@ -1364,10 +1356,9 @@ function App() {
             <Share2 size={18} />
             <span className="button-label">{t('btn.shareQR', 'Compartir QR')}</span>
           </button>
-          <button className="cart-button" onClick={() => setShowCart(true)}>
-            <ShoppingBag size={16} />
-            <b>{cartCount}</b>
-            <span>{t('btn.cart', 'Carrito')}</span>
+          <button className="cart-button" onClick={() => scrollToSection('pedidos')}>
+            <Bike size={16} />
+            <span>{t('btn.delivery', 'Pedir domicilio')}</span>
           </button>
           <button className="header-home-button" onClick={scrollToHome} aria-label={t('aria.home', 'Volver al inicio')}>
             <Home size={18} />
@@ -1608,7 +1599,6 @@ function App() {
                 <PlaceCard
                   key={place.id}
                   place={adaptPlaceForCompatibility(place)}
-                  onAdd={addToCart}
                   onOpen={() => window.location.assign(placePageHref(place))}
                   onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }}
                 />
@@ -1619,7 +1609,7 @@ function App() {
               <div className="empty-state">{t('category.empty', 'Todavía no hay servicios disponibles en esta categoría. Prueba otra opción del mapa.')}</div>
             )}
           </section>
-        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} /> : (
+        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} hotels={hotels} /> : (
           <>
         {dataError && places.length === 0 && (
           <div className="empty-state" role="alert" style={{ margin: '16px auto', maxWidth: '560px' }}>
@@ -1664,7 +1654,7 @@ function App() {
           </div>
           <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
           <div className="place-grid">
-            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onAdd={addToCart} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
+            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
             {filteredPlaces.length === 0 && (
               <div className="empty-state">
                 {places.length === 0 && dataError
@@ -1684,6 +1674,38 @@ function App() {
             </div>
           )}
         </section>
+
+
+        <section className="direct-orders-banner" id="pedidos-directos" aria-labelledby="direct-orders-title">
+          <div className="direct-orders-copy">
+            <p className="eyebrow">{t('orders.eyebrow', 'Compra local, directo')}</p>
+            <h2 id="direct-orders-title">{t('orders.title', 'Pide, reserva y solicita servicios desde aquí.')}</h2>
+            <p>{t('orders.desc', 'Encuentra negocios de Salento, arma tu pedido o reserva y contacta directamente al comerciante por WhatsApp, sin intermediarios ni comisiones por venta.')}</p>
+            <div className="direct-orders-actions">
+              <button className="dark-button" onClick={() => scrollToSection('pedidos')}><ShoppingBag size={17} /> {t('orders.explore', 'Explorar pedidos')}</button>
+              <button className="outline-button" onClick={() => setShowProviderModal(true)}><MessageCircle size={17} /> {t('orders.find', 'Buscar un servicio')}</button>
+            </div>
+            <small className="cta-microcopy">{t('banner.microcopy')}</small>
+            <div className="trust-strip" aria-label={t('trust.aria')}>
+              <div className="trust-item"><span className="trust-icon"><Shield size={16} /></span><div><strong>{t('trust.t1t')}</strong><small>{t('trust.t1s')}</small></div></div>
+              <div className="trust-item"><span className="trust-icon"><Zap size={16} /></span><div><strong>{t('trust.t2t')}</strong><small>{t('trust.t2s')}</small></div></div>
+              <div className="trust-item"><span className="trust-icon"><Star size={16} /></span><div><strong>{t('trust.t3t')}</strong><small>{t('trust.t3s')}</small></div></div>
+              <div className="trust-item"><span className="trust-icon"><MessageCircle size={16} /></span><div><strong>{t('trust.t4t')}</strong><small>{t('trust.t4s')}</small></div></div>
+            </div>
+            <p className="money-promise"><Heart size={13} /> {t('money.promise')}</p>
+          </div>
+          <div className="direct-orders-points" aria-label={t('orders.aria', 'Beneficios del servicio directo')}>
+            <div><span className="direct-orders-icon"><ShoppingBag size={18} /></span><strong>{t('orders.pedidos', 'Pedidos')}</strong><small>{t('orders.pedidosDesc', 'Comida y productos')}</small></div>
+            <div><span className="direct-orders-icon"><Clock3 size={18} /></span><strong>{t('orders.reservas', 'Reservas')}</strong><small>{t('orders.reservasDesc', 'Experiencias y hospedaje')}</small></div>
+            <div><span className="direct-orders-icon"><Bike size={18} /></span><strong>{t('orders.domicilios', 'Domicilios')}</strong><small>{t('orders.domiciliosDesc', 'Cabecera y alrededores')}</small></div>
+          </div>
+        </section>
+
+        <LazyMount minHeight={200}>
+          <Suspense fallback={<LoadingFallback />}>
+            <FeatureCards />
+          </Suspense>
+        </LazyMount>
 
         <section className="map-section" id="mapa">
           <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
@@ -1791,36 +1813,6 @@ function App() {
           </Suspense>
         </LazyMount>
 
-        <section className="direct-orders-banner" id="pedidos-directos" aria-labelledby="direct-orders-title">
-          <div className="direct-orders-copy">
-            <p className="eyebrow">{t('orders.eyebrow', 'Compra local, directo')}</p>
-            <h2 id="direct-orders-title">{t('orders.title', 'Pide, reserva y solicita servicios desde aquí.')}</h2>
-            <p>{t('orders.desc', 'Encuentra negocios de Salento, arma tu pedido o reserva y contacta directamente al comerciante por WhatsApp, sin intermediarios ni comisiones por venta.')}</p>
-            <div className="direct-orders-actions">
-              <button className="dark-button" onClick={() => scrollToSection('pedidos')}><ShoppingBag size={17} /> {t('orders.explore', 'Explorar pedidos')}</button>
-              <button className="outline-button" onClick={() => setShowProviderModal(true)}><MessageCircle size={17} /> {t('orders.find', 'Buscar un servicio')}</button>
-            </div>
-            <small className="cta-microcopy">{t('banner.microcopy')}</small>
-            <div className="trust-strip" aria-label={t('trust.aria')}>
-              <div className="trust-item"><span className="trust-icon"><Shield size={16} /></span><div><strong>{t('trust.t1t')}</strong><small>{t('trust.t1s')}</small></div></div>
-              <div className="trust-item"><span className="trust-icon"><Zap size={16} /></span><div><strong>{t('trust.t2t')}</strong><small>{t('trust.t2s')}</small></div></div>
-              <div className="trust-item"><span className="trust-icon"><Star size={16} /></span><div><strong>{t('trust.t3t')}</strong><small>{t('trust.t3s')}</small></div></div>
-              <div className="trust-item"><span className="trust-icon"><MessageCircle size={16} /></span><div><strong>{t('trust.t4t')}</strong><small>{t('trust.t4s')}</small></div></div>
-            </div>
-            <p className="money-promise"><Heart size={13} /> {t('money.promise')}</p>
-          </div>
-          <div className="direct-orders-points" aria-label={t('orders.aria', 'Beneficios del servicio directo')}>
-            <div><span className="direct-orders-icon"><ShoppingBag size={18} /></span><strong>{t('orders.pedidos', 'Pedidos')}</strong><small>{t('orders.pedidosDesc', 'Comida y productos')}</small></div>
-            <div><span className="direct-orders-icon"><Clock3 size={18} /></span><strong>{t('orders.reservas', 'Reservas')}</strong><small>{t('orders.reservasDesc', 'Experiencias y hospedaje')}</small></div>
-            <div><span className="direct-orders-icon"><Bike size={18} /></span><strong>{t('orders.domicilios', 'Domicilios')}</strong><small>{t('orders.domiciliosDesc', 'Cabecera y alrededores')}</small></div>
-          </div>
-        </section>
-
-        <LazyMount minHeight={200}>
-          <Suspense fallback={<LoadingFallback />}>
-            <FeatureCards />
-          </Suspense>
-        </LazyMount>
 
         <section className="hoy-salento" id="hoy-salento" aria-labelledby="hoy-salento-title">
           <div className="hoy-salento-inner">
@@ -2168,13 +2160,24 @@ function App() {
               <p>Catálogo y precios oficiales de las fincas cafeteras. Pedido directo por WhatsApp, sin intermediarios ni comisiones.</p>
             </div>
             <div className="coffee-premium-products" role="list">
-              <span role="listitem"><strong>Café Premium · Don Elías</strong> $50.000</span>
-              <span role="listitem"><strong>250 g · El Ocaso</strong> $28.000</span>
-              <span role="listitem"><strong>De la finca · El Recuerdo</strong> Consultar</span>
+              <a className="coffee-product" role="listitem" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20Caf%C3%A9%20Premium%20de%20Don%20El%C3%ADas" target="_blank" rel="noreferrer">
+                <img src="/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp" alt="Café Premium Don Elías" loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>Café Premium · Don Elías</strong><small>Molido o grano · fermentación láctica</small></span>
+                <span className="coffee-product-price">$50.000</span>
+              </a>
+              <a className="coffee-product" role="listitem" href="https://wa.me/573134253669?text=Hola%2C%20quiero%20pedir%20café%20Salento%20250%20g%20de%20El%20Ocaso" target="_blank" rel="noreferrer">
+                <img src="/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp" alt="Café Salento 250 g El Ocaso" loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>250 g · El Ocaso</strong><small>Tostado en finca hotel</small></span>
+                <span className="coffee-product-price">$28.000</span>
+              </a>
+              <a className="coffee-product" role="listitem" href="https://wa.me/573103764672?text=Hola%2C%20quiero%20disponibilidad%20del%20café%20de%20El%20Recuerdo" target="_blank" rel="noreferrer">
+                <img src="/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp" alt="Café de la finca El Recuerdo" loading="lazy" width={64} height={64} />
+                <span className="coffee-product-info"><strong>De la finca · El Recuerdo</strong><small>Grano o molido · solo en finca</small></span>
+                <span className="coffee-product-price">Consultar</span>
+              </a>
             </div>
             <div className="coffee-premium-actions">
-              <a className="button primary" href="/landing/cafe-premium-salento/">Ver catálogo</a>
-              <a className="button" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20café%20de%20Salento" target="_blank" rel="noreferrer">Pedir por WhatsApp</a>
+              <a className="button primary" href="/landing/cafe-premium-salento/">Ver catálogo completo <ArrowRight size={15} /></a>
             </div>
           </div>
         </section>
@@ -2448,7 +2451,6 @@ function App() {
           <span><a href="/privacidad-datos.html" className="footer-link">{t('footer.privacy', 'Privacidad y datos')}</a></span>
         </div>
       </footer>
-      {showCart && <Cart count={cartCount} currency={currency} onClose={() => setShowCart(false)} onAdd={addToCart} hotels={hotels} />}
       <Suspense fallback={<LoadingFallback />}>
         {showNotifications && <NotificationsPanel onClose={() => setShowNotifications(false)} />}
         {showHorsebackRiding && <HorsebackRiding onClose={() => setShowHorsebackRiding(false)} language={language as 'es' | 'en'} />}
@@ -2550,7 +2552,7 @@ function categoryToMapType(category: Category) {
   return 'Turístico'
 }
 
-function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => void; onOpen: () => void; onReviews?: () => void }) {
+function PlaceCard({ place, onOpen, onReviews }: { place: Place; onOpen: () => void; onReviews?: () => void }) {
   const Icon = place.icon
   const stats = reviewsService.getPlaceStats(String(place.id))
   const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(place.location?.address || `${place.name} Salento`)}`
@@ -2639,7 +2641,7 @@ function PlaceCard({ place, onOpen, onReviews }: { place: Place; onAdd?: () => v
   )
 }
 
-function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void }) {
+function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = [] }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void; hotels?: HotelType[] }) {
   const photos = place.photos ?? []
   const landmark = landmarkForPlace(Number(place.id))
   return (
@@ -2701,6 +2703,7 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
               menuItems={place.foodServiceDetails.menuItems}
               specialties={place.foodServiceDetails.specialties ?? []}
               currency={currency}
+              hotels={hotels}
             />
           </Suspense>
           <div className="detail-menu-cta">
@@ -2726,78 +2729,6 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
 
 function InfoList({ title, items }: { title: string; items: string[] }) {
   return <section className="info-list"><p className="eyebrow">Información detallada</p><h2>{title}</h2><div className="info-list-items">{items.map((item) => <span key={item}>{item}</span>)}</div></section>
-}
-
-function Cart({ count, currency, onClose, onAdd, hotels }: { count: number; currency: Currency; onClose: () => void; onAdd: () => void; hotels: HotelType[] }) {
-  const [checkout, setCheckout] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const [isOffline, setIsOffline] = useState(!navigator.onLine)
-  const [syncStatus, setSyncStatus] = useState<{ pending: number }>({ pending: 0 })
-
-  // Escuchar cambios de conexión
-  useEffect(() => {
-    const handleOnline = () => setIsOffline(false)
-    const handleOffline = () => setIsOffline(true)
-
-    window.addEventListener('online', handleOnline)
-    window.addEventListener('offline', handleOffline)
-
-    // Verificar estado inicial de sincronización
-
-    return () => {
-      window.removeEventListener('online', handleOnline)
-      window.removeEventListener('offline', handleOffline)
-    }
-  }, [])
-
-  async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const hotel = String(data.get('hotel') ?? '')
-    const room = String(data.get('room') ?? '')
-    const phone = String(data.get('phone') ?? '')
-    const directions = String(data.get('directions') ?? '')
-
-    const orderData = {
-      hotel,
-      room,
-      phone,
-      directions,
-      items: [
-        { name: 'Arepa de chocolo con café filtrado', quantity: 1 },
-        { name: 'Selección de café local', quantity: 1 }
-      ],
-      total: formatPrice(48000, currency),
-      currency,
-      timestamp: new Date().toISOString()
-    }
-
-    if (isOffline) {
-      // Modo offline: guardar en IndexedDB para sincronizar después
-      offlineStorage.saveOrder({
-        id: `PEDIDO-SAL-${Date.now()}`,
-        timestamp: Date.now(),
-        status: 'pending',
-        orderData,
-        retryCount: 0
-      }).catch(err => console.error('Error saving offline order:', err))
-      setSubmitted(true)
-    } else {
-      // Modo online: enviar por WhatsApp directamente
-      const message = [
-        'Hola, quiero hacer este pedido:',
-        '2 productos: 1x Arepa de chocolo con café filtrado y 1x Selección de café local',
-        `Entrega: ${hotel} - Habitación ${room}`,
-        `Celular: ${phone}`,
-        directions ? `Indicaciones: ${directions}` : '',
-        `Total estimado: ${formatPrice(48000, currency)}`,
-      ].filter(Boolean).join('\n')
-      alert('Pedido guardado. Próximamente podrás enviar tu pedido directamente por WhatsApp.')
-      setSubmitted(true)
-    }
-  }
-
-  return <div className="cart-overlay" onClick={onClose}><aside className="cart-drawer" onClick={(event) => event.stopPropagation()}>{submitted ? <div className="order-success"><div className="success-mark"><Bike size={28} /></div><p className="eyebrow">Pedido recibido</p><h2>Ya vamos en camino.</h2><p>{isOffline ? 'Pedido guardado en modo offline. Se sincronizará cuando haya conexión.' : 'Se abrió WhatsApp con el pedido listo para enviar al comercio.'}</p>{isOffline && syncStatus.pending > 0 && <p className="cart-footnote">{syncStatus.pending} pedidos pendientes de sincronización</p>}<strong className="order-code">PEDIDO #SAL-024</strong><button className="checkout-button" onClick={onClose}>Volver a explorar <ArrowRight size={18} /></button></div> : <><div className="drawer-head"><div><p className="eyebrow">Tu selección</p><h2>{checkout ? '¿Dónde te lo llevamos?' : 'Mi pedido'}</h2></div><button className="icon-button" onClick={onClose} aria-label="Cerrar pedido"><X size={20} /></button></div>{isOffline && <div className="offline-warning"><span>⚠️</span>Modo offline activo. El pedido se guardará y sincronizará cuando haya conexión.</div>}{checkout ? <form className="checkout-form" onSubmit={submitOrder}><label>Hotel aliado<select name="hotel" required defaultValue=""><option value="" disabled>Selecciona tu hospedaje</option>{hotels.map(hotel => <option key={hotel.id} value={hotel.name}>{hotel.name}</option>)}</select></label><label>Habitación<input name="room" required placeholder="Ej. 204" /></label><label>Celular de contacto<input name="phone" required type="tel" placeholder="300 000 0000" /></label><label>Indicaciones para llegar<textarea name="directions" placeholder="Recepción, cabaña o punto de encuentro" rows={3} /></label><div className="delivery-note"><Bike size={19} /><span><strong>Pago al recibir</strong><br />El domicilio se confirma contigo antes de salir.</span></div><button className="checkout-button" type="submit">{isOffline ? 'Guardar pedido (offline)' : 'Enviar pedido por WhatsApp'} <MessageSquare size={18} /></button><button className="back-button" type="button" onClick={() => setCheckout(false)}>Volver al resumen</button></form> : <><div className="cart-place"><div className="mini-thumb terracotta"><Coffee size={24} /></div><div><strong>Brunch de Salento</strong><span>Arepa de chocolo · Café filtrado</span></div><div className="quantity"><button aria-label="Restar"><Minus size={13} /></button><span>1</span><button onClick={onAdd} aria-label="Sumar"><Plus size={13} /></button></div></div><div className="cart-place"><div className="mini-thumb sage"><ShoppingBasket size={24} /></div><div><strong>Canasto Quindiano</strong><span>Selección de café local</span></div><div className="quantity"><button aria-label="Restar"><Minus size={13} /></button><span>1</span><button onClick={onAdd} aria-label="Sumar"><Plus size={13} /></button></div></div><div className="delivery-note"><Bike size={19} /><span><strong>Entrega en tu hospedaje</strong><br />Calcularemos la tarifa al confirmar tu dirección.</span></div><div className="cart-total"><span>Total estimado</span><strong>{formatPrice(48000, currency)}</strong></div><button className="checkout-button" onClick={() => setCheckout(true)}>Continuar con el pedido <ArrowRight size={18} /></button><p className="cart-footnote">{count} productos seleccionados · Pago al recibir</p></>}</>}</aside></div>
 }
 
 

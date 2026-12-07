@@ -1,8 +1,10 @@
 import { useState } from 'react'
-import { X, MessageSquare, CreditCard, Banknote, Smartphone } from 'lucide-react'
+import { X, MessageSquare, CreditCard, Banknote, Smartphone, Hotel as HotelIcon, MapPin } from 'lucide-react'
 import type { MenuItem } from './InteractiveMenu'
+import type { Hotel } from '../types'
 
 type PaymentMethod = 'efectivo' | 'nequi' | 'daviplata'
+type DeliveryType = 'hotel' | 'address'
 
 type CheckoutItem = MenuItem & { quantity: number; note?: string; price: number }
 
@@ -11,6 +13,7 @@ type OrderCheckoutProps = {
   totalCOP: number
   placeName: string
   whatsapp: string
+  hotels?: Hotel[]
   onClose: () => void
 }
 
@@ -76,21 +79,31 @@ function buildOrderMessage(
   return lines.join('\n')
 }
 
-export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, onClose }: OrderCheckoutProps) {
+export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, hotels = [], onClose }: OrderCheckoutProps) {
   const [buyerName, setBuyerName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
+  const [deliveryType, setDeliveryType] = useState<DeliveryType>(hotels.length > 0 ? 'hotel' : 'address')
+  const [hotelId, setHotelId] = useState('')
+  const [room, setRoom] = useState('')
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('efectivo')
   const [generalNotes, setGeneralNotes] = useState('')
   const [sending, setSending] = useState(false)
 
-  const isValid = buyerName.trim().length > 2 && phone.trim().length >= 7 && address.trim().length > 3
+  const selectedHotel = hotels.find((h) => h.id === hotelId)
+  const deliveryAddress = deliveryType === 'hotel'
+    ? [selectedHotel?.name, room.trim() ? `Hab. ${room.trim()}` : 'Recepción'].filter(Boolean).join(' · ')
+    : address.trim()
+
+  const isValid = buyerName.trim().length > 2
+    && phone.trim().length >= 7
+    && (deliveryType === 'hotel' ? Boolean(selectedHotel) : address.trim().length > 3)
 
   function handleSend() {
     if (!isValid || sending) return
     setSending(true)
 
-    const message = buildOrderMessage(items, totalCOP, placeName, buyerName.trim(), phone.trim(), address.trim(), paymentMethod, generalNotes.trim())
+    const message = buildOrderMessage(items, totalCOP, placeName, buyerName.trim(), phone.trim(), deliveryAddress, paymentMethod, generalNotes.trim())
     const digits = whatsapp.replace(/\D/g, '')
     window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
 
@@ -112,7 +125,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, on
 
         <div className="checkout-body">
           <div className="checkout-section">
-            <h3 className="checkout-section-title">Datos de entrega</h3>
+            <h3 className="checkout-section-title">Tus datos</h3>
 
             <label className="checkout-field">
               <span>Nombre completo</span>
@@ -135,16 +148,69 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, on
                 autoComplete="tel"
               />
             </label>
+          </div>
 
-            <label className="checkout-field">
-              <span>Dirección de entrega</span>
-              <textarea
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="Ej: Boquía, vereda cerca al puente"
-                rows={2}
-              />
-            </label>
+          <div className="checkout-section">
+            <h3 className="checkout-section-title">¿Dónde te lo llevamos?</h3>
+
+            {hotels.length > 0 && (
+              <div className="checkout-delivery-toggle" role="tablist" aria-label="Tipo de entrega">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={deliveryType === 'hotel'}
+                  className={`checkout-delivery-option${deliveryType === 'hotel' ? ' is-selected' : ''}`}
+                  onClick={() => setDeliveryType('hotel')}
+                >
+                  <HotelIcon size={16} />
+                  <span>A mi hotel</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={deliveryType === 'address'}
+                  className={`checkout-delivery-option${deliveryType === 'address' ? ' is-selected' : ''}`}
+                  onClick={() => setDeliveryType('address')}
+                >
+                  <MapPin size={16} />
+                  <span>Otra dirección</span>
+                </button>
+              </div>
+            )}
+
+            {deliveryType === 'hotel' && hotels.length > 0 ? (
+              <>
+                <label className="checkout-field">
+                  <span>Hotel o hospedaje</span>
+                  <select value={hotelId} onChange={(e) => setHotelId(e.target.value)}>
+                    <option value="" disabled>Selecciona tu hospedaje</option>
+                    {hotels.map((hotel) => (
+                      <option key={hotel.id} value={hotel.id}>{hotel.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="checkout-field">
+                  <span>Habitación (opcional)</span>
+                  <input
+                    type="text"
+                    value={room}
+                    onChange={(e) => setRoom(e.target.value)}
+                    placeholder="Ej: 204 — si no, entregamos en recepción"
+                  />
+                </label>
+                <p className="checkout-hotel-note">🏨 El restaurante confirma contigo la entrega directo a tu habitación. Pago al recibir.</p>
+              </>
+            ) : (
+              <label className="checkout-field">
+                <span>Dirección de entrega</span>
+                <textarea
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Ej: Boquía, vereda cerca al puente"
+                  rows={2}
+                />
+              </label>
+            )}
           </div>
 
           <div className="checkout-section">

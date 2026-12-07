@@ -50,11 +50,18 @@ class CurrencyService {
       }
 
       const data = await response.json()
-      
+
+      // La API devuelve tasas base COP: rates.USD = USD por 1 COP (~0.00024)
+      const usd = Number(data?.rates?.USD)
+      const eur = Number(data?.rates?.EUR)
+      if (!usd || !eur || usd <= 0 || eur <= 0) {
+        throw new Error('Invalid exchange rates payload')
+      }
+
       return {
         COP: 1,
-        USD: 1 / data.rates.USD,
-        EUR: 1 / data.rates.EUR
+        USD: usd,
+        EUR: eur
       }
     } catch (error) {
       logger.error('Error fetching exchange rates:', error)
@@ -121,9 +128,10 @@ class CurrencyService {
    */
   formatAmount(amount: number, currency: Currency): string {
     const info = CURRENCY_INFO[currency]
-    const formatted = amount.toLocaleString('es-CO', {
+    const isForeign = currency !== 'COP'
+    const formatted = amount.toLocaleString(isForeign ? 'en-US' : 'es-CO', {
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0
+      maximumFractionDigits: isForeign && amount < 100 ? 2 : 0
     })
     return `${info.symbol}${formatted}`
   }
@@ -173,8 +181,11 @@ class CurrencyService {
       const stored = localStorage.getItem('salento_exchange_rates')
       if (stored) {
         const data = JSON.parse(stored)
-        this.rates = data.rates
-        this.lastUpdate = data.lastUpdate
+        // Descartar tasas corruptas de versiones anteriores (USD/EUR deben ser < 1 por COP)
+        if (data?.rates?.USD > 0 && data.rates.USD < 1 && data?.rates?.EUR > 0 && data.rates.EUR < 1) {
+          this.rates = data.rates
+          this.lastUpdate = data.lastUpdate
+        }
       }
     } catch (error) {
       console.error('Error loading rates from storage:', error)

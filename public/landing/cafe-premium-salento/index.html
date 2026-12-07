@@ -27,19 +27,105 @@
     <link rel="stylesheet" href="/pautante-theme.css" />
     <link rel="stylesheet" href="/page-theme.css" />
     <style>
-      .catalogo-grid { grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
-      .catalogo-grid .menu-card-img { height: 116px; }
-      .catalogo-grid .menu-card-body { padding: 10px 12px; gap: 4px; }
-      .catalogo-grid .menu-card h3 { font-size: 0.92rem; line-height: 1.25; }
-      .catalogo-grid .menu-card .desc { font-size: 12px; line-height: 1.4; }
-      .catalogo-grid .menu-card .price { font-size: 1rem; }
+      .catalogo-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+      .catalogo-grid .menu-card-img { height: 168px; }
+      .catalogo-grid .menu-card-body { padding: 16px 16px 14px; gap: 8px; }
+      .catalogo-grid .menu-card h3 { font-size: 16.5px; line-height: 1.3; }
+      .catalogo-grid .menu-card .desc { font-size: 13px; line-height: 1.5; }
+      .catalogo-grid .menu-card .price { font-size: 19px; }
       .catalogo-grid .menu-card .price small { font-size: 10px; }
-      .catalogo-grid .menu-card .footer { margin-top: 6px; }
-      .catalogo-grid .menu-card .button { font-size: 11px; padding: 7px 11px; }
+      .catalogo-grid .menu-card .footer { margin-top: 10px; padding-top: 12px; }
+      .catalogo-grid .menu-card .button { font-size: 12.5px; padding: 9px 16px; }
       .tag-don-elias { background: #efe3cf !important; color: #6b4a26; }
       .tag-recuerdo { background: #e2ede4 !important; color: #2f5d45; }
       .tag-ocaso { background: #e3ecf5 !important; color: #2e4a68; }
-      @media (max-width: 560px) { .catalogo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .catalogo-grid .menu-card-img { height: 96px; } }
+      @media (max-width: 560px) { .catalogo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .catalogo-grid .menu-card-img { height: 110px; } }
+
+      /* ===== Rediseño premium del catálogo ===== */
+      :root { --cafe-ink:#241a12; --cafe-paper:#faf6ef; --cafe-caramel:#c98a3d; --cafe-leaf:#56755b; --cafe-line:#e7ddcb; }
+      body { background: var(--cafe-paper); }
+      .container { max-width: 1240px; }
+
+      /* Hero con imagen y profundidad */
+      .hero { position: relative; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg,#2b1c12 0%,#4a2f1b 55%,#6b4423 100%); color:#fff; padding: 0; min-height: 340px; display: flex; align-items: stretch; }
+      .hero::after { content:''; position:absolute; inset:0; background: radial-gradient(600px 300px at 85% 10%, rgba(232,187,88,.22), transparent 60%); pointer-events:none; }
+      .hero-copy { position: relative; z-index:1; padding: 56px 48px; max-width: 640px; }
+      .hero .eyebrow { display:inline-block; background:rgba(232,187,88,.16); border:1px solid rgba(232,187,88,.4); color:#e8bb58; border-radius:999px; padding:6px 14px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+      .hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.02; letter-spacing:-.02em; margin: 18px 0 14px; color:#fff; }
+      .hero .lead { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.85); max-width: 520px; }
+      .hero .highlights { display:flex; flex-wrap:wrap; gap:10px; margin-top: 26px; }
+      .hero .highlight { background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); border-radius:999px; padding: 8px 16px; font-size: 12.5px; font-weight:600; color:#fff; }
+      .hero-img { position:absolute; right:0; top:0; bottom:0; width: 44%; min-width: 320px; background-size: cover; background-position: center; }
+      .hero-img::before { content:''; position:absolute; inset:0; background: linear-gradient(90deg, #4a2f1b 0%, rgba(74,47,27,.55) 30%, transparent 65%); }
+
+      /* Encabezados de sección */
+      .section h2 { font-size: clamp(26px,3.2vw,36px); letter-spacing:-.02em; position:relative; padding-left: 0; }
+      .section h2::after { content:''; display:block; width:56px; height:4px; border-radius:2px; background: linear-gradient(90deg,var(--cafe-caramel),#e8bb58); margin-top:12px; }
+      .section > .muted { color:#6b5d4b; }
+
+      /* Tarjetas de producto premium */
+      .catalogo-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+      .menu-card { background:#fff; border:1px solid var(--cafe-line); border-radius: 20px; overflow:hidden; display:flex; flex-direction:column; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+      .menu-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -18px rgba(43,28,18,.28); border-color: #dcc9a8; }
+      .menu-card-img { height: 168px; width:100%; object-fit:cover; display:block; transition: transform .5s ease; }
+      .menu-card:hover .menu-card-img { transform: scale(1.05); }
+      .menu-card-body { padding: 16px 16px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+      .menu-card .cat-tag { align-self:flex-start; font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:5px 11px; }
+      .menu-card h3 { font-size: 16.5px; line-height:1.3; letter-spacing:-.01em; }
+      .menu-card .desc { font-size: 13px; line-height:1.5; color:#6b5d4b; flex:1; }
+      .menu-card .footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; padding-top:12px; border-top:1px dashed var(--cafe-line); }
+      .menu-card .price { font-size: 19px; font-weight:800; color:var(--cafe-ink); letter-spacing:-.01em; }
+      .menu-card .price small { display:block; font-size:10px; font-weight:600; color:#9a8a72; text-transform:uppercase; letter-spacing:.06em; }
+      .menu-card .button { border-radius:999px; font-weight:700; font-size:12.5px; padding:9px 16px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition: transform .15s ease, box-shadow .15s ease; }
+      .menu-card .button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -8px rgba(201,138,61,.6); }
+      .menu-card .button.primary { background: linear-gradient(135deg,#c98a3d,#a96f27); color:#fff; border:none; }
+      .tag-don-elias { background:#f3e6cf; color:#6b4a26; }
+      .tag-recuerdo { background:#e4efe5; color:#2f5d45; }
+      .tag-ocaso { background:#e2ecf6; color:#2e4a68; }
+
+      /* Cómo pedir: pasos visuales */
+      .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      .step { background:#fff; border:1px solid var(--cafe-line); border-radius:18px; padding:22px 20px; position:relative; }
+      .step::before { content: attr(data-step); position:absolute; top:-13px; left:18px; background:var(--cafe-ink); color:#e8bb58; font-size:11px; font-weight:800; letter-spacing:.1em; border-radius:999px; padding:4px 12px; }
+      .step strong { display:block; font-size:15px; margin:6px 0 6px; }
+      .step p { font-size:13px; color:#6b5d4b; line-height:1.55; margin:0; }
+
+      /* Tabla comparativa */
+      .compare-table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--cafe-line); border-radius:18px; overflow:hidden; }
+      .compare-table th, .compare-table td { padding:15px 18px; text-align:left; font-size:14px; }
+      .compare-table thead th { background:var(--cafe-ink); color:#fff; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; }
+      .compare-table tbody tr { border-top:1px solid var(--cafe-line); }
+      .compare-table tbody tr:hover { background:#faf4e8; }
+      .compare-table td:first-child { font-weight:700; }
+
+      /* FAQ */
+      .faq-item { background:#fff; border:1px solid var(--cafe-line); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+      .faq-item summary { cursor:pointer; padding:16px 20px; font-weight:700; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+      .faq-item summary::after { content:'+'; font-size:20px; color:var(--cafe-caramel); transition: transform .2s; }
+      .faq-item[open] summary::after { transform: rotate(45deg); }
+      .faq-item p { padding:0 20px 16px; color:#6b5d4b; font-size:14px; line-height:1.6; margin:0; }
+
+      /* CTA final */
+      .cta-final { background: linear-gradient(120deg,#2b1c12,#4a2f1b); color:#fff; border-radius:22px; padding:44px 40px; text-align:center; position:relative; overflow:hidden; }
+      .cta-final::after { content:''; position:absolute; inset:0; background: radial-gradient(500px 240px at 50% -20%, rgba(232,187,88,.25), transparent 60%); pointer-events:none; }
+      .cta-final h2 { color:#fff; font-size:clamp(24px,3vw,34px); margin:0 0 10px; position:relative; }
+      .cta-final p { color:rgba(255,255,255,.8); max-width:520px; margin:0 auto 24px; position:relative; }
+      .cta-final .button { position:relative; }
+
+      /* Barra CTA móvil fija */
+      .sticky-cta { display:none; }
+      @media (max-width: 720px) {
+        .hero { min-height: 0; }
+        .hero-img { display:none; }
+        .hero-copy { padding: 36px 22px; }
+        .steps { grid-template-columns:1fr; }
+        .sticky-cta { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:60; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(250,246,239,.92); backdrop-filter:blur(10px); border-top:1px solid var(--cafe-line); }
+        .sticky-cta .button { flex:1; justify-content:center; }
+        body { padding-bottom: 76px; }
+      }
+      @media (min-width: 721px) {
+        .compare-table-wrap { overflow-x:auto; }
+      }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Café Premium de Salento 2026 | Del Productor a Tu Casa","description":"Café premium de Salento del productor a tu casa. Catálogo y precios oficiales de Finca Don Elías, El Recuerdo y Finca El Ocaso.","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]},"inLanguage":"es-CO"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Café premium de Salento a la venta","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Café Premium (molido o grano)","description":"Café premium con fermentación láctica controlada. Disponible molido o en grano, según cosecha.","image":"https://www.salentoalamano.com/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/484042363_664478162683303_2341224993788835150_n.webp","brand":{"@type":"Brand","name":"Finca Cafetera Don Elías"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"50000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Café Salento 250 g","description":"Tostado en la finca hotel El Ocaso. Consulta disponibilidad antes de pedir.","image":"https://www.salentoalamano.com/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp","brand":{"@type":"Brand","name":"Finca Hotel El Ocaso"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"28000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Café de la finca El Recuerdo","description":"Grano o molido de finca familiar en la Vereda Palestina. Solo en la finca: precio y disponibilidad por WhatsApp.","image":"https://www.salentoalamano.com/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp","brand":{"@type":"Brand","name":"El Recuerdo Coffee Tour"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/"}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Café Salento 500 g","description":"Tostado en la finca hotel El Ocaso. Consulta disponibilidad antes de pedir.","image":"https://www.salentoalamano.com/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/70745761_1531879180294837_6850314778028539904_n.webp","brand":{"@type":"Brand","name":"Finca Hotel El Ocaso"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"47000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Taza Colombia","description":"Presentación económica para llevar el sabor de Salento en tu taza.","image":"https://www.salentoalamano.com/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/692728292_18069951644670095_2829106976592801887_n.webp","brand":{"@type":"Brand","name":"Finca Cafetera Don Elías"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"18000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Colección especial (8 × 100 g)","description":"Ocho cafés especiales de la finca en bolsas de 100 g. Edición especial, consulta disponibilidad.","image":"https://www.salentoalamano.com/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/481534166_4078810902268306_2545503502227403231_n.webp","brand":{"@type":"Brand","name":"Finca Hotel El Ocaso"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"180000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Bourbon Rosado Honey Lactic 125 g","description":"Micro-lote de la finca hotel El Ocaso. Consulta disponibilidad.","image":"https://www.salentoalamano.com/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/70767370_1531879373628151_6694873185667514368_n.webp","brand":{"@type":"Brand","name":"Finca Hotel El Ocaso"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"40000","priceCurrency":"COP","availability":"https://schema.org/InStock","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Café Natural Premium (pre-orden)","description":"La selección premium del proceso natural de la finca.","image":"https://www.salentoalamano.com/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-natural-premium.webp","brand":{"@type":"Brand","name":"Finca Cafetera Don Elías"},"url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","offers":{"price":"75000","priceCurrency":"COP","availability":"https://schema.org/PreOrder","@type":"Offer","url":"https://www.salentoalamano.com/landing/cafe-premium-salento/","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"9000","priceCurrency":"COP"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":2,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":5,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"}}}}]}</script>
@@ -53,6 +139,7 @@
       </header>
 
       <section class="hero">
+        <div class="hero-img" style="background-image:url('/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp')" role="img" aria-label="Café de especialidad de Finca Don Elías"></div>
         <div class="hero-copy">
           <div class="eyebrow">Café · venta directa</div>
           <h1>Café Premium de Salento</h1>
@@ -175,44 +262,37 @@
       </section>
 
       <section class="section">
-        <h2>Cómo Pedir</h2>
-        <div class="two-col">
-          <div>
-            <p class="trust"><strong>1. Elige tu café:</strong> Revisa el catálogo de Don Elías con precios oficiales o consulta disponibilidad con El Recuerdo y El Ocaso.</p>
-            <p class="trust"><strong>2. Escribe por WhatsApp:</strong> Cada botón abre la conversación directa con la finca. Envía tu pedido y tu dirección de envío.</p>
+        <h2>Cómo Pedir en 3 Pasos</h2>
+        <div class="steps" style="margin-top:24px">
+          <div class="step" data-step="PASO 1">
+            <strong>Elige tu café</strong>
+            <p>Revisa el catálogo de Don Elías con precios oficiales o consulta disponibilidad con El Recuerdo y El Ocaso.</p>
           </div>
-          <div>
-            <p class="trust"><strong>3. Confirma envío y pago:</strong> La finca te confirma disponibilidad, costo de envío y forma de pago. Todo directo con el productor.</p>
-            <p class="verified">✓ Café recién tostado, del productor a tu casa</p>
+          <div class="step" data-step="PASO 2">
+            <strong>Escribe por WhatsApp</strong>
+            <p>Cada botón abre la conversación directa con la finca. Envía tu pedido y tu dirección de envío.</p>
+          </div>
+          <div class="step" data-step="PASO 3">
+            <strong>Recibe en tu puerta</strong>
+            <p>La finca confirma disponibilidad, costo de envío y forma de pago. Todo directo con el productor, sin comisiones.</p>
           </div>
         </div>
+        <p class="verified" style="margin-top:20px">✓ Café recién tostado, del productor a tu casa</p>
       </section>
 
       <section class="section">
         <h2>Tabla Comparativa</h2>
-        <div style="overflow-x:auto">
-          <div class="facts" style="display:block">
-            <div class="fact" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:14px;padding:14px 0">
-              <strong style="text-transform:uppercase;font-size:11px;color:var(--muted)">Finca</strong>
-              <strong style="text-transform:uppercase;font-size:11px;color:var(--muted)">Precio</strong>
-              <strong style="text-transform:uppercase;font-size:11px;color:var(--muted)">Pedido</strong>
-            </div>
-            <div class="fact" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:14px;padding:14px 0;border-bottom:1px solid var(--line)">
-              <span><strong>Finca Don Elías</strong></span>
-              <span>Desde $18.000 COP</span>
-              <span>WhatsApp directo</span>
-            </div>
-            <div class="fact" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:14px;padding:14px 0;border-bottom:1px solid var(--line)">
-              <span><strong>El Recuerdo</strong></span>
-              <span>Consultar en finca</span>
-              <span>Solo en la finca · WhatsApp</span>
-            </div>
-            <div class="fact" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:14px;padding:14px 0">
-              <span><strong>Finca El Ocaso</strong></span>
-              <span>Desde $28.000 COP</span>
-              <span>WhatsApp · sujeto a disponibilidad</span>
-            </div>
-          </div>
+        <div class="compare-table-wrap" style="margin-top:20px">
+          <table class="compare-table">
+            <thead>
+              <tr><th>Finca</th><th>Precio</th><th>Pedido</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Finca Don Elías</td><td>Desde $18.000 COP</td><td>WhatsApp directo</td></tr>
+              <tr><td>El Recuerdo</td><td>Consultar en finca</td><td>Solo en la finca · WhatsApp</td></tr>
+              <tr><td>Finca El Ocaso</td><td>Desde $28.000 COP</td><td>WhatsApp · sujeto a disponibilidad</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -236,12 +316,23 @@
         </details>
       </section>
 
+      <section class="cta-final" style="margin-top:36px">
+        <h2>Lleva el sabor de Salento contigo</h2>
+        <p>Café recién tostado, directo de la finca a tu casa o a tu hotel. Sin intermediarios, sin comisiones — solo el productor y tú.</p>
+        <a class="button primary" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20café%20de%20Salento" target="_blank" rel="noreferrer">Pedir café por WhatsApp</a>
+      </section>
+
       <nav class="bottom-nav" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">
         <a class="button primary" href="/">Volver al inicio</a>
         <a class="button" href="/categorias/coffee-tours.html">Ver tours</a>
         <a class="button" href="/landing/coffee-tour-salento-precio/">Coffee Tours</a>
         <a class="button" href="/paginas-pautantes/finca-cafetera-don-elias/">Finca Don Elías</a>
       </nav>
+
+      <div class="sticky-cta" aria-hidden="false">
+        <a class="button" href="/categorias/coffee-tours.html">Ver tours</a>
+        <a class="button primary" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20café%20de%20Salento" target="_blank" rel="noreferrer">Pedir por WhatsApp</a>
+      </div>
     </main>
     <script src="/quick-nav.js" defer></script>
 </body>

@@ -291,7 +291,6 @@
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/f12.webp",
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/WhatsApp Image 2026-09-07 at 08.38.39.webp",
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/foto1.webp",
-        "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/f10.webp",
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/WhatsApp Image 2026-09-07 at 08.37.29.webp",
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/f7.webp",
         "/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/f11.webp",
@@ -1438,8 +1437,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/iglesia.webp",
-        "/imagenes-salento/1326163759.webp"
+        "/imagenes-salento/iglesia.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/iglesia-de-nuestra-senora-del-carmen-de-salento/"
@@ -1476,8 +1474,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/valle-cocora-palmas-2.webp",
-        "/imagenes-salento/653410779.webp"
+        "/imagenes-salento/valle-cocora-palmas-2.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/valle-de-cocora-sendero-de-entrada-libre/"
@@ -1514,7 +1511,6 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/salento-landscape.webp",
         "/imagenes-salento/colombia-palms.webp"
       ],
       "isPautante": true,
@@ -1553,7 +1549,7 @@
       "isFree": true,
       "photos": [
         "/imagenes-salento/destinos-75.webp",
-        "/imagenes-salento/calle.webp"
+        "/imagenes-salento/valle-cocora-palmas-2.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/puente-de-boquia-sendero-cercano/"
@@ -1590,8 +1586,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/colombia-palms.webp",
-        "/imagenes-salento/653410779.webp"
+        "/imagenes-salento/colombia-palms.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/sendero-de-las-palmas-entrada-libre-valle/"
@@ -1628,7 +1623,6 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/631026720.webp",
         "/imagenes-salento/1326163558.webp"
       ],
       "isPautante": true,
@@ -1666,8 +1660,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/pueblo.webp",
-        "/imagenes-salento/1326163759.webp"
+        "/imagenes-salento/1326163558.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/oficina-de-informacion-turistica-de-salento/"
@@ -1704,7 +1697,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/destinos-75.webp"
+        "/imagenes-salento/calle.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/terminal-de-transporte-de-salento-acceso-peatonal/"
@@ -1741,8 +1734,7 @@
       "active": true,
       "isFree": true,
       "photos": [
-        "/imagenes-salento/pueblo.webp",
-        "/imagenes-salento/destinos-75.webp"
+        "/imagenes-salento/pueblo.webp"
       ],
       "isPautante": true,
       "viewUrl": "/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/"
@@ -4726,8 +4718,8 @@
         "landmark": "Escaleras Mirador Alto de la Cruz · Calle Real alta"
       },
       "photos": [
-        "/pautas/atardecer_de_salento/imagenes/colombia-palms.webp",
-        "/pautas/atardecer_de_salento/imagenes/calle.webp"
+        "/imagenes-salento/653410779.webp",
+        "/imagenes-salento/631032744.webp"
       ],
       "operatingHours": {
         "notes": "Recepción 24 horas"
