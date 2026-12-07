@@ -777,7 +777,7 @@
     {
       "id": 20,
       "name": "Cabalgatas Cocora Magic",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Operador de cabalgatas en Salento (Cocora Magic): Mirador Navarco, Barcinales, Río Boquerón, Río montaña y bosque, Coffee Tour Finca Las Acacias, Cascada Santarrita y Carbonera. Guía, tickets, seguro y casco incluidos.",
       "priceRange": "$120.000–$480.000 COP",
       "rating": "4.9",
@@ -2039,7 +2039,7 @@
     {
       "id": 36,
       "name": "Downhill Bike Salento",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Downhill en bicicleta desde la montaña (3.600 msnm) hasta Salento: 26 km de descenso, caminata por el Valle de Palmas en La Carbonera y descanso con café. También hiking y cabalgatas.",
       "priceRange": "$$",
       "rating": "4.7",
@@ -2232,7 +2232,7 @@
     {
       "id": 38,
       "name": "Ruta Navarco",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Ruta Comunitaria Navarco y sus Tesoros: recorrido en Willys por 4 fincas de la vereda Navarco: La Rubiela (queso artesanal), La Unión (trapiche y cafetera), La Colina (bienestar sensorial) y La Chamberlain (cascada).",
       "priceRange": "$$$",
       "rating": "4.9",
@@ -3119,7 +3119,7 @@
     {
       "id": 52,
       "name": "Billares Danubio",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Lugar tradicional donde los locales juegan billar y escuchan música antigua. Un viaje en el tiempo a la cultura cafetera.",
       "priceRange": "$",
       "rating": "4.4",
@@ -3147,7 +3147,7 @@
     {
       "id": 53,
       "name": "Tejo Los Amigos",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Lugar auténtico para jugar tejo (deporte nacional con pólvora). Cerveza fría y mucha diversión local.",
       "priceRange": "$",
       "rating": "4.6",
@@ -3259,7 +3259,7 @@
     {
       "id": 57,
       "name": "Finca Las Acacias Coffee Tour",
-      "type": "Experiencias",
+      "type": "Coffee Tours",
       "description": "Tour del café en una finca tradicional con hermosos jardines y proceso orgánico.",
       "priceRange": "$$",
       "rating": "4.8",
@@ -3397,7 +3397,7 @@
     {
       "id": 62,
       "name": "Paso del Quindío Tours",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Agencia de viajes especializada en trekking de alta montaña y expediciones al Nevado del Tolima.",
       "priceRange": "$$$",
       "rating": "4.9",
@@ -3425,7 +3425,7 @@
     {
       "id": 63,
       "name": "Salento Cycling",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Alquiler de bicicletas de montaña y tours guiados por las trochas del Eje Cafetero.",
       "priceRange": "$$",
       "rating": "4.7",
@@ -3759,7 +3759,7 @@
     {
       "id": 75,
       "name": "Finca Luger Coffee Tour",
-      "type": "Experiencias",
+      "type": "Coffee Tours",
       "description": "Experiencia cafetera boutique con enfoque educativo y catación dirigida por expertos.",
       "priceRange": "$$",
       "rating": "4.8",
@@ -4186,7 +4186,7 @@
     {
       "id": 91,
       "name": "Finca La Victoria Coffee Tour",
-      "type": "Experiencias",
+      "type": "Coffee Tours",
       "description": "Finca histórica con maquinaria del siglo XIX aún operativa. Tour único por la historia del café.",
       "priceRange": "$$",
       "rating": "4.7",
@@ -4665,7 +4665,7 @@
     {
       "id": 122,
       "name": "CocoraTrek",
-      "type": "Experiencias",
+      "type": "Atractivos Turísticos",
       "description": "Operador local de caminatas y tours en Salento: Bosque de Palmas, Acaime, Morrogacho, Carbonera, bicicleta, inmersión cafetera, mono aullador y pueblos del Quindío. Guía, transporte, entradas y seguro incluidos.",
       "priceRange": "Consultar al reservar",
       "rating": "4.9",

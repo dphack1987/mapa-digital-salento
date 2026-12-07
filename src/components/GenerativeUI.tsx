@@ -96,8 +96,8 @@ function RoutePlanner({ places, language, phase }: { places: Place[]; language: 
     p.type === 'Coffee Tours'
   ).slice(0, 2)
   
-  const afternoonPlaces = places.filter(p => 
-    p.type === 'Atractivos Turísticos' || p.type === 'Experiencias'
+  const afternoonPlaces = places.filter(p =>
+    p.type === 'Atractivos Turísticos'
   ).slice(0, 2)
   
   const eveningPlaces = places.filter(p => 
@@ -219,9 +219,9 @@ export function GenerativeUI({ intent, places, language, phase, onPlaceSelect, o
     case 'explore-activities':
       return (
         <div className="gen-ui-activities">
-          <h4>{language === 'es' ? '🌄 Experiencias' : '🌄 Experiences'}</h4>
+          <h4>{language === 'es' ? '🌄 Atractivos Turísticos' : '🌄 Tourist Attractions'}</h4>
           <div className="gen-ui-grid">
-            {places.filter(p => p.type === 'Experiencias').slice(0, 4).map(p => (
+            {places.filter(p => p.type === 'Atractivos Turísticos').slice(0, 4).map(p => (
               <div key={p.id} className="gen-ui-card" onClick={() => onPlaceSelect(p)}>
                 {p.photos?.[0] && <img src={p.photos[0]} alt={p.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
                 <div className="gen-ui-card-body">

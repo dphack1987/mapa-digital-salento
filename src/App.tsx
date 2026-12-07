@@ -381,9 +381,8 @@ const CATEGORY_KEYWORDS: Record<Category, string[]> = {
   'Coffee Tours': ['coffee tour', 'tour cafe', 'finca cafetera', 'cafeteria tour', 'coffee farm', 'tour de cafe'],
   Artesanías: ['artesania', 'artesanias', 'manualidad', 'tejido', 'fibras', 'craft', 'handmade', 'regalo', 'souvenir'],
   Tiendas: ['tienda', 'shop', 'comercio', 'mercado', 'venta', 'boutique', 'store', 'souvenir'],
-  Experiencias: ['cabalgata', 'caballo', 'equitacion', 'horse', 'ride', 'guia', 'tour', 'ruta', 'senderismo', 'adventure', 'guide', 'experiencia'],
   Eventos: ['evento', 'eventos', 'boda', 'celebracion', 'corporativo', 'matrimonio', 'fiesta', 'salon de eventos', 'reunion'],
-  'Atractivos Turísticos': ['atractivo', 'atractivos', 'mirador', 'miradores', 'cascada', 'sendero', 'parque', 'natural', 'reserva', 'turistico', 'vista', 'attraction', 'cabalgata', 'cabalgatas', 'caballo', 'caballos', 'moto', 'motos', 'alquiler de moto', 'minimoto', 'jeep', 'willys', 'cocora', 'iglesia', 'plaza', 'calle real', 'puente', 'palmas', 'oficina', 'terminal'],
+  'Atractivos Turísticos': ['atractivo', 'atractivos', 'mirador', 'miradores', 'cascada', 'sendero', 'parque', 'natural', 'reserva', 'turistico', 'vista', 'attraction', 'cabalgata', 'cabalgatas', 'caballo', 'caballos', 'equitacion', 'horse', 'ride', 'guia', 'tour', 'ruta', 'senderismo', 'adventure', 'guide', 'experiencia', 'moto', 'motos', 'alquiler de moto', 'minimoto', 'jeep', 'willys', 'cocora', 'iglesia', 'plaza', 'calle real', 'puente', 'palmas', 'oficina', 'terminal', 'bicicleta', 'bike', 'downhill', 'trekking', 'cycling', 'tejo', 'billar', 'navarco'],
   Servicios: ['transporte', 'moto', 'jeep', 'taxi', 'movilidad', 'transfer', 'transport', 'vehicle', 'servicio'],
   Camping: ['camping', 'campamento', 'carpa', 'tienda de campaña', 'glamping', 'al aire libre', 'outdoor', 'campsite', 'cabin']
 }
@@ -826,7 +825,7 @@ function App() {
         'Restaurantes': '/imagenes-salento/trucha%20y%20patacon.webp',
         'Cafés': '/imagenes-salento/destinos-75.webp',
         'Coffee Tours': '/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/724493520_18074799854670095_3547519742275705982_n.webp',
-        'Experiencias': '/imagenes-salento/valle-cocora-palmas-2.webp',
+        'Atractivos Turísticos': '/imagenes-salento/valle-cocora-palmas-2.webp',
       }
       return categoryImages[selectedCategoryPage] || '/imagenes-salento/destinos-75.webp'
     }
@@ -1108,7 +1107,7 @@ function App() {
         icon: '🌿',
         title: t('hoy.afternoonTitle', 'Tarde de naturaleza'),
         desc: t('hoy.afternoonDesc', 'Senderos, cascadas y experiencias guiadas.'),
-        items: pick(['Atractivos Turísticos', 'Experiencias', 'Camping'], 3),
+        items: pick(['Atractivos Turísticos', 'Camping'], 3),
         href: '/categorias/atractivos-turisticos.html',
         cta: t('hoy.afternoonCta', 'Explorar atractivos'),
       },
@@ -1244,7 +1243,6 @@ function App() {
       Artesanías: 'artesanias',
       Tiendas: 'tiendas',
       'Coffee Tours': 'coffee-tours',
-      Experiencias: 'experiencias',
       Eventos: 'eventos',
       'Atractivos Turísticos': 'atractivos-turisticos',
       Servicios: 'servicios',
@@ -1420,7 +1418,7 @@ function App() {
       <nav className="tourist-nav sticky-nav" aria-label="Navegación para turistas">
         <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
         <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat')}</button>
-        <button onClick={() => goToCategory('Experiencias')}>{t('nav.see')}</button>
+        <button onClick={() => goToCategory('Atractivos Turísticos')}>{t('nav.see')}</button>
         <a href="#mapa">{t('nav.map')}</a>
         <a href="#guia-salento">{t('nav.guide', 'Guía de viaje')}</a>
         <a href="#cafe-premium">{t('nav.coffeePremium', 'Café premium')}</a>
@@ -1636,6 +1634,57 @@ function App() {
             <button type="button" className="visitor-banner-close" aria-label="Cerrar" onClick={() => setVisitorBannerDismissed(true)}>✕</button>
           </div>
         )}
+        <section className="quick-section" id="pedidos">
+          <div className="section-heading"><div><p className="eyebrow">{t('nearby')}</p><h2>{t('directory.heading', 'Directorio local')}</h2></div><button className="text-button" onClick={() => { setActiveCategory('Todo'); setSearch(''); setQuickFilter('all'); scrollToSection('pedidos') }}>Ver todo <ArrowRight size={16} /></button></div>
+          <div className="directory-search search-box">
+            <Search size={17} aria-hidden="true" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={t('hero.searchPlaceholder', '¿Qué buscas hoy? café, trucha, artesanía…')}
+              aria-label={t('hero.searchAria', 'Buscar lugares en Salento')}
+            />
+            {search && (
+              <button type="button" className="directory-search-clear" onClick={() => setSearch('')} aria-label={t('hero.clearSearch', 'Limpiar búsqueda')}><X size={15} /></button>
+            )}
+          </div>
+          <div className="directory-quick-chips" role="group">
+            <button type="button" className={quickFilter === 'all' ? 'is-active' : ''} onClick={() => setQuickFilter('all')}>{t('hero.chipAll', 'Todo')}</button>
+            <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => setQuickFilter('whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
+            <button type="button" className={quickFilter === 'pautante' ? 'is-active' : ''} onClick={() => setQuickFilter('pautante')}>✓ {t('hero.chipVerified', 'Verificados')}</button>
+          </div>
+          <div className="category-row">
+            {(['Todo', 'Alojamientos', 'Restaurantes', 'Restaurante Bar', 'Cafés', 'Coffee Tours', 'Artesanías', 'Tiendas', 'Eventos', 'Atractivos Turísticos', 'Servicios', 'Camping'] as Category[]).map((category) => (
+              <button key={category} className={activeCategory === category ? 'category active' : 'category'} onClick={() => handleCategoryChange(category)}>
+                {category === 'Todo' && <Sparkles size={17} />}{category === 'Alojamientos' && <Hotel size={17} />}{category === 'Restaurantes' && <Utensils size={17} />}{category === 'Restaurante Bar' && <MessageSquare size={17} />}{category === 'Cafés' && <Coffee size={17} />}{category === 'Coffee Tours' && <Coffee size={17} />}{category === 'Artesanías' && <ShoppingBasket size={17} />}{category === 'Tiendas' && <Store size={17} />}{category === 'Eventos' && <Bell size={17} />}{category === 'Atractivos Turísticos' && <Mountain size={17} />}{category === 'Servicios' && <Bike size={17} />}{category === 'Camping' && <Flame size={17} />}
+                {t(`categories.${category}`)}
+              </button>
+            ))}
+          </div>
+          <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
+          <div className="place-grid">
+            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onAdd={addToCart} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
+            {filteredPlaces.length === 0 && (
+              <div className="empty-state">
+                {places.length === 0 && dataError
+                  ? <>{t('data.error', 'No pudimos cargar el directorio. Revisa tu conexión e inténtalo de nuevo.')} <button type="button" className="load-more-button" onClick={() => loadData()}>{t('data.retry', 'Reintentar')}</button></>
+                  : t('directory.empty', 'No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.')}
+              </div>
+            )}
+          </div>
+          {filteredPlaces.length > directoryLimit && (
+            <div className="directory-load-more">
+              <button type="button" className="load-more-button" onClick={() => setDirectoryLimit((limit) => limit + 12)}>
+                Ver más lugares ({filteredPlaces.length - directoryLimit} restantes) <ArrowRight size={16} />
+              </button>
+              <button type="button" className="load-more-button ghost" onClick={() => setDirectoryLimit(filteredPlaces.length)}>
+                Ver los {filteredPlaces.length} lugares
+              </button>
+            </div>
+          )}
+        </section>
+
         <section className="map-section" id="mapa">
           <div className="map-copy"><p className="eyebrow">{t('map.eyebrow', 'Orienta tu paseo')}</p><h2>{t('map')}</h2><p>{t('map.desc', 'Descubre rutas a pie, lugares favoritos y recomendaciones de quienes hacen de Salento su casa.')}</p>
 
@@ -1892,7 +1941,7 @@ function App() {
               </div>
             </button>
 
-            <button className="service-card horseback-riding featured" style={{ backgroundImage: `url(${rotateServiceImage(serviceCardImageSets.horseback, serviceTick + 4)})` }} onClick={() => goToCategory('Experiencias')}>
+            <button className="service-card horseback-riding featured" style={{ backgroundImage: `url(${rotateServiceImage(serviceCardImageSets.horseback, serviceTick + 4)})` }} onClick={() => goToCategory('Atractivos Turísticos')}>
               <div className="service-badge">⭐ {t('services.featured', 'ESPECIAL')}</div>
               <div className="service-icon">🐎</div>
               <div className="service-content">
@@ -1900,7 +1949,7 @@ function App() {
                 <p>{t('services.horsebackDesc', 'Valle de Cocora')}</p>
               </div>
               <div className="service-info">
-                <span className="provider-count">{svcCount('Experiencias')} {t('services.horsebackCount', 'experiencias')}</span>
+                <span className="provider-count">{places.length === 0 ? (dataError ? '—' : '…') : places.filter(p => /cabalg/i.test(p.name)).length} {t('services.horsebackCount', 'experiencias')}</span>
                 <ChevronRight size={16} />
               </div>
             </button>
@@ -2079,7 +2128,7 @@ function App() {
                   <article key={place.id} className="hoy-pautante-card">
                     <div className={`hoy-pautante-media ${photo ? 'has-photo' : place.color || 'sage'}`}>
                       {photo && <img src={photo} alt={place.name} width={400} height={260} loading="lazy" />}
-                      {!photo && <span className="hoy-pautante-icon" aria-hidden="true">{place.type === 'Alojamientos' ? '🏨' : place.type === 'Coffee Tours' ? '☕' : place.type === 'Experiencias' ? '🐎' : place.type === 'Camping' ? '⛺' : place.type === 'Restaurantes' || place.type === 'Restaurante Bar' ? '🍽️' : '📍'}</span>}
+                      {!photo && <span className="hoy-pautante-icon" aria-hidden="true">{place.type === 'Alojamientos' ? '🏨' : place.type === 'Coffee Tours' ? '☕' : place.type === 'Camping' ? '⛺' : place.type === 'Restaurantes' || place.type === 'Restaurante Bar' ? '🍽️' : '📍'}</span>}
                       <span className="hoy-pautante-tag">{place.type}</span>
                       {place.parentBrand && <span className="hoy-pautante-parent">{place.parentBrand}</span>}
                     </div>
@@ -2130,56 +2179,6 @@ function App() {
           </div>
         </section>
 
-        <section className="quick-section" id="pedidos">
-          <div className="section-heading"><div><p className="eyebrow">{t('nearby')}</p><h2>{t('directory.heading', 'Directorio local')}</h2></div><button className="text-button" onClick={() => { setActiveCategory('Todo'); setSearch(''); setQuickFilter('all'); scrollToSection('pedidos') }}>Ver todo <ArrowRight size={16} /></button></div>
-          <div className="directory-search search-box">
-            <Search size={17} aria-hidden="true" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={t('hero.searchPlaceholder', '¿Qué buscas hoy? café, trucha, artesanía…')}
-              aria-label={t('hero.searchAria', 'Buscar lugares en Salento')}
-            />
-            {search && (
-              <button type="button" className="directory-search-clear" onClick={() => setSearch('')} aria-label={t('hero.clearSearch', 'Limpiar búsqueda')}><X size={15} /></button>
-            )}
-          </div>
-          <div className="directory-quick-chips" role="group">
-            <button type="button" className={quickFilter === 'all' ? 'is-active' : ''} onClick={() => setQuickFilter('all')}>{t('hero.chipAll', 'Todo')}</button>
-            <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => setQuickFilter('whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
-            <button type="button" className={quickFilter === 'pautante' ? 'is-active' : ''} onClick={() => setQuickFilter('pautante')}>✓ {t('hero.chipVerified', 'Verificados')}</button>
-          </div>
-          <div className="category-row">
-            {(['Todo', 'Alojamientos', 'Restaurantes', 'Restaurante Bar', 'Cafés', 'Coffee Tours', 'Artesanías', 'Tiendas', 'Experiencias', 'Eventos', 'Atractivos Turísticos', 'Servicios', 'Camping'] as Category[]).map((category) => (
-              <button key={category} className={activeCategory === category ? 'category active' : 'category'} onClick={() => handleCategoryChange(category)}>
-                {category === 'Todo' && <Sparkles size={17} />}{category === 'Alojamientos' && <Hotel size={17} />}{category === 'Restaurantes' && <Utensils size={17} />}{category === 'Restaurante Bar' && <MessageSquare size={17} />}{category === 'Cafés' && <Coffee size={17} />}{category === 'Coffee Tours' && <Coffee size={17} />}{category === 'Artesanías' && <ShoppingBasket size={17} />}{category === 'Tiendas' && <Store size={17} />}{category === 'Experiencias' && <Compass size={17} />}{category === 'Eventos' && <Bell size={17} />}{category === 'Atractivos Turísticos' && <Mountain size={17} />}{category === 'Servicios' && <Bike size={17} />}{category === 'Camping' && <Flame size={17} />}
-                {t(`categories.${category}`)}
-              </button>
-            ))}
-          </div>
-          <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
-          <div className="place-grid">
-            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onAdd={addToCart} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
-            {filteredPlaces.length === 0 && (
-              <div className="empty-state">
-                {places.length === 0 && dataError
-                  ? <>{t('data.error', 'No pudimos cargar el directorio. Revisa tu conexión e inténtalo de nuevo.')} <button type="button" className="load-more-button" onClick={() => loadData()}>{t('data.retry', 'Reintentar')}</button></>
-                  : t('directory.empty', 'No encontramos ese plan todavía. Prueba con “café”, “artesanía” o “trucha”.')}
-              </div>
-            )}
-          </div>
-          {filteredPlaces.length > directoryLimit && (
-            <div className="directory-load-more">
-              <button type="button" className="load-more-button" onClick={() => setDirectoryLimit((limit) => limit + 12)}>
-                Ver más lugares ({filteredPlaces.length - directoryLimit} restantes) <ArrowRight size={16} />
-              </button>
-              <button type="button" className="load-more-button ghost" onClick={() => setDirectoryLimit(filteredPlaces.length)}>
-                Ver los {filteredPlaces.length} lugares
-              </button>
-            </div>
-          )}
-        </section>
 
         <LazyMount minHeight={1400} watchId="guia-salento">
         <section className="home-content-guide" id="guia-salento" aria-labelledby="guia-salento-title">
@@ -2711,7 +2710,7 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback }: { place
         </div>
       )}
       {place.experienceDetails && <div className="detail-sections">
-        {place.type === 'Experiencias' && onReserveHorseback && (
+        {onReserveHorseback && /cabalg|horse/i.test(`${place.name} ${(place.tags || []).join(' ')}`) && (
           <button className="dark-button" onClick={onReserveHorseback}>Reservar experiencia <ArrowRight size={14} /></button>
         )}
         <InfoList title="Incluye" items={place.experienceDetails.included ?? []} />

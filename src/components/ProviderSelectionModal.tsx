@@ -47,8 +47,7 @@ const categoryToTypes: Record<Category, string[]> = {
   'Coffee Tours': ['coffee', 'tour', 'café', 'finca', 'cafetera'],
   'Artesanías': ['artesanía', 'tienda', 'comercio'],
   'Tiendas': ['tienda', 'supermercado', 'comercio'],
-  'Experiencias': ['tour', 'guía', 'actividad', 'experiencia', 'cabalgata', 'caballo'],
-  'Atractivos Turísticos': ['atractivo', 'mirador', 'cascada', 'sendero', 'parque', 'natural', 'reserva', 'turístico'],
+  'Atractivos Turísticos': ['atractivo', 'mirador', 'cascada', 'sendero', 'parque', 'natural', 'reserva', 'turístico', 'tour', 'guía', 'actividad', 'experiencia', 'cabalgata', 'caballo'],
   'Servicios': ['servicio', 'transporte', 'guía']
 }
 
@@ -63,7 +62,6 @@ const categoryIcons: Record<Category, string> = {
   'Coffee Tours': '☕',
   'Artesanías': '🎨',
   'Tiendas': '🛒',
-  'Experiencias': '🧭',
   'Atractivos Turísticos': '🏔️',
   'Servicios': '🛠️'
 }
@@ -79,7 +77,6 @@ const categoryActions: Record<Category, 'reserve' | 'order' | 'contact'> = {
   'Cafés': 'order',
   'Artesanías': 'contact',
   'Tiendas': 'contact',
-  'Experiencias': 'reserve',
   'Atractivos Turísticos': 'contact',
   'Servicios': 'contact'
 }

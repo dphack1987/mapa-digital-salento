@@ -70,7 +70,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomía', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Historia', emoji: '📜', category: 'historia' },
       { label: 'Municipios', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiencias', emoji: '🌄', category: 'experiencias' },
+      { label: 'Experiencias', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Consejos', emoji: '💡', category: 'consejos' },
       { label: 'Festivales', emoji: '🎉', category: 'festivales' }
     ],
@@ -78,7 +78,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomy', emoji: '🍽️', category: 'gastronomia' },
       { label: 'History', emoji: '📜', category: 'historia' },
       { label: 'Municipalities', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiences', emoji: '🌄', category: 'experiencias' },
+      { label: 'Experiences', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Practical Tips', emoji: '💡', category: 'consejos' },
       { label: 'Festivals', emoji: '🎉', category: 'festivales' }
     ],
@@ -86,7 +86,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomie', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Geschichte', emoji: '📜', category: 'historia' },
       { label: 'Gemeinden', emoji: '🏘️', category: 'municipios' },
-      { label: 'Erlebnisse', emoji: '🌄', category: 'experiencias' },
+      { label: 'Erlebnisse', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Tipps', emoji: '💡', category: 'consejos' },
       { label: 'Festivals', emoji: '🎉', category: 'festivales' }
     ],
@@ -94,7 +94,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomie', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Histoire', emoji: '📜', category: 'historia' },
       { label: 'Communes', emoji: '🏘️', category: 'municipios' },
-      { label: 'Expériences', emoji: '🌄', category: 'experiencias' },
+      { label: 'Expériences', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Conseils', emoji: '💡', category: 'consejos' },
       { label: 'Festivals', emoji: '🎉', category: 'festivales' }
     ],
@@ -102,7 +102,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomia', emoji: '🍽️', category: 'gastronomia' },
       { label: 'História', emoji: '📜', category: 'historia' },
       { label: 'Municípios', emoji: '🏘️', category: 'municipios' },
-      { label: 'Experiências', emoji: '🌄', category: 'experiencias' },
+      { label: 'Experiências', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Dicas', emoji: '💡', category: 'consejos' },
       { label: 'Festivais', emoji: '🎉', category: 'festivales' }
     ],
@@ -110,7 +110,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Gastronomia', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Storia', emoji: '📜', category: 'historia' },
       { label: 'Comuni', emoji: '🏘️', category: 'municipios' },
-      { label: 'Esperienze', emoji: '🌄', category: 'experiencias' },
+      { label: 'Esperienze', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Consigli', emoji: '💡', category: 'consejos' },
       { label: 'Festival', emoji: '🎉', category: 'festivales' }
     ],
@@ -118,7 +118,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'グルメ', emoji: '🍽️', category: 'gastronomia' },
       { label: '歴史', emoji: '📜', category: 'historia' },
       { label: '町々', emoji: '🏘️', category: 'municipios' },
-      { label: '体験', emoji: '🌄', category: 'experiencias' },
+      { label: '体験', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: '旅のヒント', emoji: '💡', category: 'consejos' },
       { label: '祭り', emoji: '🎉', category: 'festivales' }
     ],
@@ -126,7 +126,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: '미식', emoji: '🍽️', category: 'gastronomia' },
       { label: '역사', emoji: '📜', category: 'historia' },
       { label: '마을', emoji: '🏘️', category: 'municipios' },
-      { label: '체험', emoji: '🌄', category: 'experiencias' },
+      { label: '체험', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: '여행 팁', emoji: '💡', category: 'consejos' },
       { label: '축제', emoji: '🎉', category: 'festivales' }
     ],
@@ -134,7 +134,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'المأكولات', emoji: '🍽️', category: 'gastronomia' },
       { label: 'التاريخ', emoji: '📜', category: 'historia' },
       { label: 'البلديات', emoji: '🏘️', category: 'municipios' },
-      { label: 'التجارب', emoji: '🌄', category: 'experiencias' },
+      { label: 'التجارب', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'نصائح السفر', emoji: '💡', category: 'consejos' },
       { label: 'المهرجانات', emoji: '🎉', category: 'festivales' }
     ],
@@ -142,7 +142,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'อาหาร', emoji: '🍽️', category: 'gastronomia' },
       { label: 'ประวัติศาสตร์', emoji: '📜', category: 'historia' },
       { label: 'เมืองต่าง ๆ', emoji: '🏘️', category: 'municipios' },
-      { label: 'ประสบการณ์', emoji: '🌄', category: 'experiencias' },
+      { label: 'ประสบการณ์', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'เคล็ดลับการเดินทาง', emoji: '💡', category: 'consejos' },
       { label: 'เทศกาล', emoji: '🎉', category: 'festivales' }
     ],
@@ -150,7 +150,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Ẩm thực', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Lịch sử', emoji: '📜', category: 'historia' },
       { label: 'Các thị trấn', emoji: '🏘️', category: 'municipios' },
-      { label: 'Trải nghiệm', emoji: '🌄', category: 'experiencias' },
+      { label: 'Trải nghiệm', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Mẹo du lịch', emoji: '💡', category: 'consejos' },
       { label: 'Lễ hội', emoji: '🎉', category: 'festivales' }
     ],
@@ -158,7 +158,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Kuliner', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Sejarah', emoji: '📜', category: 'historia' },
       { label: 'Kota-kota', emoji: '🏘️', category: 'municipios' },
-      { label: 'Pengalaman', emoji: '🌄', category: 'experiencias' },
+      { label: 'Pengalaman', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Tips perjalanan', emoji: '💡', category: 'consejos' },
       { label: 'Festival', emoji: '🎉', category: 'festivales' }
     ],
@@ -166,7 +166,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
       { label: 'Masakan', emoji: '🍽️', category: 'gastronomia' },
       { label: 'Sejarah', emoji: '📜', category: 'historia' },
       { label: 'Bandar-bandar', emoji: '🏘️', category: 'municipios' },
-      { label: 'Pengalaman', emoji: '🌄', category: 'experiencias' },
+      { label: 'Pengalaman', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Tip perjalanan', emoji: '💡', category: 'consejos' },
       { label: 'Festival', emoji: '🎉', category: 'festivales' }
     ]
