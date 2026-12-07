@@ -7391,3 +7391,20 @@ footer { max-width: 1184px; margin: auto; border-top: 1px solid var(--line); dis
   .brand-text h1 { font-size: 15px; line-height: 1.2; }
   .brand-text .subtitle, .brand-text .no-intermediaries { display: none; }
 }
+
+.place-card,
+.hoy-pautante-card,
+.gen-ui-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+.image-inventory-section,
+.partner-sites-section,
+.conservation-section,
+.advertising-section,
+.site-footer,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
