@@ -440,6 +440,10 @@ function formatPrice(cop: number, currency: Currency) {
   return currencyService.formatAmount(currencyService.convertFromCOP(cop, currency), currency)
 }
 
+function formatPriceRange(range: string | undefined, currency: Currency): string {
+  return currencyService.formatPriceRange(range, currency)
+}
+
 // Validador de WhatsApp Colombia (57 + 9-10 dígitos). Solo observa: avisa en
 // consola sin romper el flujo, para detectar datos de contacto corruptos.
 function isValidWhatsAppCO(value?: string): boolean {
@@ -1599,6 +1603,7 @@ function App() {
                 <PlaceCard
                   key={place.id}
                   place={adaptPlaceForCompatibility(place)}
+                  currency={currency}
                   onOpen={() => window.location.assign(placePageHref(place))}
                   onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }}
                 />
@@ -1654,7 +1659,7 @@ function App() {
           </div>
           <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
           <div className="place-grid">
-            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
+            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} currency={currency} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
             {filteredPlaces.length === 0 && (
               <div className="empty-state">
                 {places.length === 0 && dataError
@@ -2129,7 +2134,7 @@ function App() {
                       <p>{(place.description || '').slice(0, 110)}{(place.description || '').length > 110 ? '…' : ''}</p>
                       <div className="hoy-pautante-highlights">
                         {place.rating && <span>★ {place.rating}</span>}
-                        {place.priceRange && <span>{place.priceRange}</span>}
+                        {place.priceRange && <span>{formatPriceRange(place.priceRange, currency)}</span>}
                         {place.location?.landmark && <span>{place.location.landmark.slice(0, 28)}</span>}
                       </div>
                       <div className="hoy-pautante-actions">
@@ -2163,12 +2168,12 @@ function App() {
               <a className="coffee-product" role="listitem" href="https://wa.me/573156061113?text=Hola%2C%20quiero%20pedir%20Caf%C3%A9%20Premium%20de%20Don%20El%C3%ADas" target="_blank" rel="noreferrer">
                 <img src="/pautas/coffee-tour-finca-cafetera-don-elias/imagenes/cafe-don-elias.webp" alt="Café Premium Don Elías" loading="lazy" width={64} height={64} />
                 <span className="coffee-product-info"><strong>Café Premium · Don Elías</strong><small>Molido o grano · fermentación láctica</small></span>
-                <span className="coffee-product-price">$50.000</span>
+                <span className="coffee-product-price">{formatPrice(50000, currency)}</span>
               </a>
               <a className="coffee-product" role="listitem" href="https://wa.me/573134253669?text=Hola%2C%20quiero%20pedir%20café%20Salento%20250%20g%20de%20El%20Ocaso" target="_blank" rel="noreferrer">
                 <img src="/pautas/coffee-tour-alojamiento-finca-hotel-el-ocaso/imagenes/494003217_1143514637789918_206663534016497371_n.webp" alt="Café Salento 250 g El Ocaso" loading="lazy" width={64} height={64} />
                 <span className="coffee-product-info"><strong>250 g · El Ocaso</strong><small>Tostado en finca hotel</small></span>
-                <span className="coffee-product-price">$28.000</span>
+                <span className="coffee-product-price">{formatPrice(28000, currency)}</span>
               </a>
               <a className="coffee-product" role="listitem" href="https://wa.me/573103764672?text=Hola%2C%20quiero%20disponibilidad%20del%20café%20de%20El%20Recuerdo" target="_blank" rel="noreferrer">
                 <img src="/pautas/el_recuerdo_coffee_tour/imagenes/recuerdocafetal1.webp" alt="Café de la finca El Recuerdo" loading="lazy" width={64} height={64} />
@@ -2499,6 +2504,7 @@ function App() {
             onDirectOrder={handleProviderAction}
             onProviderSelect={handleProviderSelect}
             language={language as 'es' | 'en'}
+            currency={currency}
           />
         )}
         {showAllyVerification && selectedAllyForVerification && (
@@ -2529,6 +2535,7 @@ function App() {
         places={places}
         weather={weather}
         todayEvents={todayEvents}
+        currency={currency}
         open={donChuchoLocalOpen}
         onOpenChange={setDonChuchoLocalOpen}
         onOpenEnhanced={() => {
@@ -2552,12 +2559,12 @@ function categoryToMapType(category: Category) {
   return 'Turístico'
 }
 
-function PlaceCard({ place, onOpen, onReviews }: { place: Place; onOpen: () => void; onReviews?: () => void }) {
+function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Place; onOpen: () => void; onReviews?: () => void; currency?: Currency }) {
   const Icon = place.icon
   const stats = reviewsService.getPlaceStats(String(place.id))
   const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(place.location?.address || `${place.name} Salento`)}`
   const ctaLabel = placeCtaLabel(place.type)
-  const priceFrom = place.priceRange && place.priceRange !== 'Gratis' ? place.priceRange : place.price
+  const priceFrom = place.priceRange && place.priceRange !== 'Gratis' ? formatPriceRange(place.priceRange, currency) : formatPriceRange(place.price, currency)
   const [isFavorite, setIsFavorite] = useState(() => {
     try { return JSON.parse(localStorage.getItem('salento_favorites') || '[]').includes(Number(place.id)) } catch { return false }
   })
@@ -2672,12 +2679,12 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
         </div>
         <aside className="price-panel">
           <p className="eyebrow">Precios y servicios</p><h2>Opciones disponibles</h2>
-          {place.experienceDetails?.tariff && <div className="price-line"><span>Tarifas verificadas</span><strong>{place.experienceDetails.tariff}</strong></div>}
-          {place.foodServiceDetails?.averagePrice && <div className="price-line"><span>Precio promedio</span><strong>{place.foodServiceDetails.averagePrice}</strong></div>}
-          {place.accommodationDetails?.bookingNotes && <div className="price-line"><span>Tarifas</span><strong>{place.accommodationDetails.bookingNotes}</strong></div>}
+          {place.experienceDetails?.tariff && <div className="price-line"><span>Tarifas verificadas</span><strong>{formatPriceRange(place.experienceDetails.tariff, currency)}</strong></div>}
+          {place.foodServiceDetails?.averagePrice && <div className="price-line"><span>Precio promedio</span><strong>{formatPriceRange(place.foodServiceDetails.averagePrice, currency)}</strong></div>}
+          {place.accommodationDetails?.bookingNotes && <div className="price-line"><span>Tarifas</span><strong>{formatPriceRange(place.accommodationDetails.bookingNotes, currency)}</strong></div>}
           {place.accommodationDetails && <div className="price-line"><span>Check-in / Check-out</span><strong>{place.accommodationDetails.checkIn} / {place.accommodationDetails.checkOut}</strong></div>}
           {place.experienceDetails?.duration && <div className="price-line"><span>Duración</span><strong>{place.experienceDetails.duration}</strong></div>}
-          <div className="price-line"><span>Rango de precios</span><strong>{place.priceRange}</strong></div>
+          <div className="price-line"><span>Rango de precios</span><strong>{formatPriceRange(place.priceRange, currency)}</strong></div>
           <div className="price-line"><span>Moneda seleccionada</span><strong>{currency}</strong></div>
           <small>El pautante confirma disponibilidad y precio final directamente contigo.</small>
           <div className="detail-actions">

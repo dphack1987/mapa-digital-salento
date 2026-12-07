@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { X, MessageSquare, CreditCard, Banknote, Smartphone, Hotel as HotelIcon, MapPin } from 'lucide-react'
 import type { MenuItem } from './InteractiveMenu'
-import type { Hotel } from '../types'
+import type { Currency, Hotel } from '../types'
+import currencyService from '../services/currencyService'
 
 type PaymentMethod = 'efectivo' | 'nequi' | 'daviplata'
 type DeliveryType = 'hotel' | 'address'
@@ -14,6 +15,7 @@ type OrderCheckoutProps = {
   placeName: string
   whatsapp: string
   hotels?: Hotel[]
+  currency?: Currency
   onClose: () => void
 }
 
@@ -79,7 +81,7 @@ function buildOrderMessage(
   return lines.join('\n')
 }
 
-export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, hotels = [], onClose }: OrderCheckoutProps) {
+export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, hotels = [], currency = 'COP', onClose }: OrderCheckoutProps) {
   const [buyerName, setBuyerName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -99,6 +101,10 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
     && phone.trim().length >= 7
     && (deliveryType === 'hotel' ? Boolean(selectedHotel) : address.trim().length > 3)
 
+  const totalDisplay = currency === 'COP'
+    ? `${formatCOP(totalCOP)} COP`
+    : `${currencyService.formatAmount(currencyService.convertFromCOP(totalCOP, currency), currency)} ≈ ${formatCOP(totalCOP)} COP`
+
   function handleSend() {
     if (!isValid || sending) return
     setSending(true)
@@ -115,7 +121,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
       <div className="checkout-modal" onClick={(e) => e.stopPropagation()}>
         <div className="checkout-header">
           <div>
-            <p className="checkout-eyebrow">{items.length} {items.length === 1 ? 'plato' : 'platos'} · {formatCOP(totalCOP)} COP</p>
+            <p className="checkout-eyebrow">{items.length} {items.length === 1 ? 'plato' : 'platos'} · {totalDisplay}</p>
             <h2 className="checkout-title">Tu pedido</h2>
           </div>
           <button className="checkout-close" onClick={onClose} aria-label="Cerrar">
@@ -246,7 +252,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
               ))}
               <div className="checkout-summary-total">
                 <span>Total</span>
-                <span>{formatCOP(totalCOP)} COP</span>
+                <span>{totalDisplay}</span>
               </div>
             </div>
           </div>

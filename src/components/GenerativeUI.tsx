@@ -1,9 +1,12 @@
-// Generative UI - Renderiza componentes dinámicos según intención del usuario
-// Cada intención genera una UI diferente y optimizada
 
 import React from 'react'
-import { Place, Language } from '../types'
+import { Place, Language, Currency } from '../types'
 import { TravelPhase } from '../hooks/useTravelContext'
+import currencyService from '../services/currencyService'
+
+function fmtPrice(range: string | undefined, currency: Currency): string {
+  return currencyService.formatPriceRange(range, currency)
+}
 
 export type UserIntent = 
   | 'explore-restaurants'
@@ -24,10 +27,10 @@ interface GenerativeUIProps {
   phase: TravelPhase
   onPlaceSelect: (place: Place) => void
   onWhatsApp: (phone: string, message: string) => void
+  currency?: Currency
 }
 
-// Componente: Cards de restaurantes optimizadas
-function RestaurantCards({ places, language, onPlaceSelect }: { places: Place[]; language: Language; onPlaceSelect: (p: Place) => void }) {
+function RestaurantCards({ places, language, currency = 'COP', onPlaceSelect }: { places: Place[]; language: Language; currency?: Currency; onPlaceSelect: (p: Place) => void }) {
   const restaurants = places.filter(p => 
     p.type === 'Restaurantes' || p.type === 'Restaurante Bar' || p.type === 'Cafés'
   ).slice(0, 4)
@@ -44,7 +47,7 @@ function RestaurantCards({ places, language, onPlaceSelect }: { places: Place[];
             <div className="gen-ui-card-body">
               <strong>{r.name}</strong>
               <span className="gen-ui-card-meta">{r.type}</span>
-              {r.priceRange && <span className="gen-ui-card-price">{r.priceRange}</span>}
+              {r.priceRange && <span className="gen-ui-card-price">{fmtPrice(r.priceRange, currency)}</span>}
               {r.contact?.whatsapp && (
                 <button className="gen-ui-card-action" onClick={(e) => { e.stopPropagation(); }}>
                   WhatsApp
@@ -58,8 +61,7 @@ function RestaurantCards({ places, language, onPlaceSelect }: { places: Place[];
   )
 }
 
-// Componente: Cards de hoteles optimizadas
-function HotelCards({ places, language, onPlaceSelect }: { places: Place[]; language: Language; onPlaceSelect: (p: Place) => void }) {
+function HotelCards({ places, language, currency = 'COP', onPlaceSelect }: { places: Place[]; language: Language; currency?: Currency; onPlaceSelect: (p: Place) => void }) {
   const hotels = places.filter(p => 
     p.type === 'Alojamientos'
   ).slice(0, 3)
@@ -76,7 +78,7 @@ function HotelCards({ places, language, onPlaceSelect }: { places: Place[]; lang
             <div className="gen-ui-card-body">
               <strong>{h.name}</strong>
               {h.rating && <span className="gen-ui-card-rating">⭐ {h.rating}</span>}
-              {h.priceRange && <span className="gen-ui-card-price">{h.priceRange}</span>}
+              {h.priceRange && <span className="gen-ui-card-price">{fmtPrice(h.priceRange, currency)}</span>}
               {h.contact?.whatsapp && (
                 <button className="gen-ui-card-action" onClick={(e) => { e.stopPropagation(); }}>
                   Reservar
@@ -90,7 +92,6 @@ function HotelCards({ places, language, onPlaceSelect }: { places: Place[]; lang
   )
 }
 
-// Componente: Ruta del día optimizada
 function RoutePlanner({ places, language, phase }: { places: Place[]; language: Language; phase: TravelPhase }) {
   const morningPlaces = places.filter(p => 
     p.type === 'Coffee Tours'
@@ -143,7 +144,6 @@ function RoutePlanner({ places, language, phase }: { places: Place[]; language: 
   )
 }
 
-// Componente: Buscador de transporte
 function TransportFinder({ language }: { language: Language }) {
   return (
     <div className="gen-ui-transport">
@@ -175,7 +175,6 @@ function TransportFinder({ language }: { language: Language }) {
   )
 }
 
-// Componente: Pedido rápido por WhatsApp
 function QuickOrder({ places, language, onWhatsApp }: { places: Place[]; language: Language; onWhatsApp: (phone: string, msg: string) => void }) {
   const foodPlaces = places.filter(p => 
     p.type === 'Restaurantes' || p.type === 'Restaurante Bar' || p.type === 'Cafés'
@@ -203,13 +202,12 @@ function QuickOrder({ places, language, onWhatsApp }: { places: Place[]; languag
   )
 }
 
-// Componente principal GenerativeUI
-export function GenerativeUI({ intent, places, language, phase, onPlaceSelect, onWhatsApp }: GenerativeUIProps) {
+export function GenerativeUI({ intent, places, language, phase, currency = 'COP', onPlaceSelect, onWhatsApp }: GenerativeUIProps) {
   switch (intent) {
     case 'explore-restaurants':
-      return <RestaurantCards places={places} language={language} onPlaceSelect={onPlaceSelect} />
+      return <RestaurantCards places={places} language={language} currency={currency} onPlaceSelect={onPlaceSelect} />
     case 'explore-hotels':
-      return <HotelCards places={places} language={language} onPlaceSelect={onPlaceSelect} />
+      return <HotelCards places={places} language={language} currency={currency} onPlaceSelect={onPlaceSelect} />
     case 'plan-route':
       return <RoutePlanner places={places} language={language} phase={phase} />
     case 'find-transport':
@@ -226,7 +224,7 @@ export function GenerativeUI({ intent, places, language, phase, onPlaceSelect, o
                 {p.photos?.[0] && <img src={p.photos[0]} alt={p.name} className="gen-ui-card-img" width={280} height={80} loading="lazy" />}
                 <div className="gen-ui-card-body">
                   <strong>{p.name}</strong>
-                  {p.priceRange && <span className="gen-ui-card-price">{p.priceRange}</span>}
+                  {p.priceRange && <span className="gen-ui-card-price">{fmtPrice(p.priceRange, currency)}</span>}
                 </div>
               </div>
             ))}
@@ -238,7 +236,6 @@ export function GenerativeUI({ intent, places, language, phase, onPlaceSelect, o
   }
 }
 
-// Función para detectar intención del usuario desde texto
 export function detectIntent(text: string): UserIntent {
   const lower = text.toLowerCase()
   

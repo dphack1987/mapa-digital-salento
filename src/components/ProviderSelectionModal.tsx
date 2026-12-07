@@ -1,5 +1,3 @@
-// Modal de Selección de Pautantes
-// Muestra pautantes filtrados por categoría con información detallada y botones específicos
 
 import { useState } from 'react'
 import { 
@@ -19,7 +17,8 @@ import {
   CheckCircle,
   ChevronRight
 } from 'lucide-react'
-import { Place, Category } from '../types'
+import { Place, Category, Currency } from '../types'
+import currencyService from '../services/currencyService'
 import InteractiveMenu from './InteractiveMenu'
 
 function providerSlug(name: string) {
@@ -34,6 +33,7 @@ interface ProviderSelectionModalProps {
   onDirectOrder: (providerId: number, action: 'reserve' | 'order' | 'contact') => void
   onProviderSelect: (providerId: number) => void
   language: 'es' | 'en'
+  currency?: Currency
 }
 
 const categoryToTypes: Record<Category, string[]> = {
@@ -96,19 +96,16 @@ const categoryActionLabels: Record<string, Record<'es' | 'en', string>> = {
   }
 }
 
-function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrder, onProviderSelect, language }: ProviderSelectionModalProps) {
+function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrder, onProviderSelect, language, currency = 'COP' }: ProviderSelectionModalProps) {
   const [selectedProvider, setSelectedProvider] = useState<Place | null>(null)
   const [showDetail, setShowDetail] = useState(false)
 
   if (!isOpen) return null
 
-  // Filtrar pautantes por categoría - uso igualdad exacta primero, fallback a keywords
   const relevantTypes = categoryToTypes[category] || []
   const categoryProviders = places.filter(place => {
-    // Primero intentar igualdad exacta con el nombre de categoría
     if (place.type === category) return true
     
-    // Fallback a keywords para categorías compuestas
     return relevantTypes.some(type => place.type.toLowerCase().includes(type.toLowerCase()))
   })
 
@@ -344,7 +341,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
               menuHighlights={provider.foodServiceDetails.menuHighlights ?? []}
               menuItems={provider.foodServiceDetails.menuItems}
               specialties={provider.foodServiceDetails.specialties ?? []}
-              currency="COP"
+              currency={currency}
             />
             <div className="food-details">
               <div className="detail-row">
@@ -353,7 +350,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
               </div>
               <div className="detail-row">
                 <span className="detail-label">{language === 'es' ? 'Precio promedio:' : 'Average price:'}</span>
-                <span>{provider.foodServiceDetails.averagePrice || (language === 'es' ? 'No disponible' : 'Not available')}</span>
+                <span>{provider.foodServiceDetails.averagePrice ? currencyService.formatPriceRange(provider.foodServiceDetails.averagePrice, currency) : (language === 'es' ? 'No disponible' : 'Not available')}</span>
               </div>
             </div>
           </div>

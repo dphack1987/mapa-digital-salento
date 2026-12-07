@@ -320,7 +320,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
             <span className="imenu-cart-icon"><ShoppingBag size={18} /></span>
             <div className="imenu-cart-text">
               <strong>{totalCount} {totalCount === 1 ? 'plato' : 'platos'}</strong>
-              <span>{formatCOP(totalCOP)} COP · 🏨 a tu hotel</span>
+              <span>{displayPrice(totalCOP)}{currency !== 'COP' ? ` · ${formatCOP(totalCOP)} COP` : ' COP'} · 🏨 a tu hotel</span>
             </div>
           </div>
           <button
@@ -342,6 +342,7 @@ export default function InteractiveMenu({ placeName, whatsapp, menuHighlights, m
           placeName={placeName}
           whatsapp={whatsapp ?? ''}
           hotels={hotels}
+          currency={currency}
           onClose={() => setShowCheckout(false)}
         />
       )}

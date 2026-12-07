@@ -11,7 +11,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react'
-import { Language, Place } from '../types'
+import { Language, Place, Currency } from '../types'
 import { useTravelContext, getContextualMessage } from '../hooks/useTravelContext'
 import { GenerativeUI, detectIntent, UserIntent } from './GenerativeUI'
 import { VoiceInput, useSpeechSynthesis, SPEECH_LOCALES } from './VoiceInput'
@@ -35,7 +35,7 @@ function formatTemp(celsius: number): string {
   return `${Math.round(celsius)}°C`
 }
 
-export default function DonChucho({ language, t, places, weather, todayEvents, open: openProp, onOpenChange, onOpenEnhanced }: { language: Language; t: (key: string, fallback?: string) => string; places: Place[]; weather: any; todayEvents: any[]; open?: boolean; onOpenChange?: (open: boolean) => void; onOpenEnhanced?: () => void }) {
+export default function DonChucho({ language, t, places, weather, todayEvents, currency = 'COP', open: openProp, onOpenChange, onOpenEnhanced }: { language: Language; t: (key: string, fallback?: string) => string; places: Place[]; weather: any; todayEvents: any[]; currency?: Currency; open?: boolean; onOpenChange?: (open: boolean) => void; onOpenEnhanced?: () => void }) {
   const [openInternal, setOpenInternal] = useState(false)
   const open = openProp ?? openInternal
   const setOpen = (value: boolean) => {
@@ -459,6 +459,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, o
                 intent={currentIntent}
                 places={places}
                 language={language}
+                currency={currency}
                 phase={travelContext.phase}
                 onPlaceSelect={(place) => {
                   setRelatedPlace(place)
