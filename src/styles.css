@@ -7408,3 +7408,8 @@ footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
 }
+
+#root.is-notfound .home-hero,
+#root.is-notfound #top-slot {
+  display: none;
+}

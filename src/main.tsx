@@ -10,12 +10,12 @@ import './styles.css'
 // cacheado), recargar con cache-buster en lugar de mostrar pantalla de error.
 setupChunkErrorRecovery()
 
-const rootElement = document.getElementById('root')
+const rootElement = document.getElementById('app-main') || document.getElementById('root')
 if (!rootElement) {
   console.error('Root element not found')
   // Crear elemento root si no existe
   const rootDiv = document.createElement('div')
-  rootDiv.id = 'root'
+  rootDiv.id = 'app-main'
   document.body.appendChild(rootDiv)
 }
 

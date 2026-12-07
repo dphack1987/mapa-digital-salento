@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
 import './components/map/ARMapControllerApp.css'
@@ -1223,14 +1224,23 @@ function App() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
   }
 
+  useEffect(() => {
+    const hero = document.getElementById('inicio')
+    hero?.classList.toggle('home-hero--christmas', isChristmas)
+    document.getElementById('root')?.classList.toggle('is-notfound', notFound)
+  }, [isChristmas, notFound])
+
+  const topSlot = document.getElementById('top-slot')
+  const heroSlot = document.getElementById('hero-app')
+
   return (
-    <div className="app-shell">
+    <>
       <a href="#main-content" className="skip-link" aria-label="Saltar al contenido principal">
         Saltar al contenido principal
       </a>
-      
+
       {notFound && <NotFound />}
-      {!notFound && (<>
+      {!notFound && topSlot && createPortal(<>
       <Helmet>
         <title>{helmetTitle}</title>
         <meta name="description" content={helmetDescription} />
@@ -1424,16 +1434,8 @@ function App() {
             <button type="button" onClick={() => setDonChuchoLocalOpen(true)}><span>🤖</span> {t('svcStrip.assistant', 'Asistente')}</button>
           </div>
         </section>
-
-        <section className={`home-hero ${isChristmas ? 'home-hero--christmas' : ''}`} id="inicio" aria-labelledby="home-hero-title">
-          <div className="home-hero-media">
-            <picture>
-              <source srcSet="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
-              <img src="/imagenes-salento/destinos-75.webp" srcSet="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width={1056} height={760} alt={t('hero.imgAlt', 'Paisaje de Salento y el Valle del Cocora, Quindío')} {...{ fetchpriority: 'high' }} />
-            </picture>
-            <div className="home-hero-scrim" aria-hidden="true" />
-          </div>
-          <div className="home-hero-content">
+        </>, topSlot)}
+        {!notFound && heroSlot && createPortal(<>
             <p className="eyebrow">{isChristmas ? `✦ ${t('christmas.eyebrow', 'Temporada navideña')} · Salento, Quindío ✦` : t('hero.eyebrow', 'Guía digital · Salento, Quindío')}</p>
             <h1 id="home-hero-title">
               {(() => {
@@ -1487,9 +1489,9 @@ function App() {
               <a href="/servicios/transporte-salento.html">🚐 {t('hero.svcTransport', 'Necesitas transporte')}</a>
               <a href="/servicios/reservas-hoteles.html">🛏️ {t('hero.svcBooking', 'Realiza tus reservas')}</a>
             </div>
-          </div>
-        </section>
+        </>, heroSlot)}
 
+        {!notFound && (<>
         {isChristmas && <ChristmasBanner onExploreMap={() => scrollToSection('mapa')} />}
 
         {showWeatherBanner && weather && (
@@ -2521,7 +2523,7 @@ function App() {
         <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}</span>
       </div>}
       </>)}
-    </div>
+    </>
   )
 }
 

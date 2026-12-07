@@ -397,9 +397,10 @@
     <title>Salento, Quindío: Guía turística oficial 2026 | Salento a la Mano</title>
   </head>
   <body>
-    <!-- Shell estático del hero: LCP pinta antes de que React cargue.
-         createRoot(#root) lo reemplaza al montar; la imagen ya está en cache. -->
-    <div id="root"><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
+    <!-- Shell estático permanente: el hero y sus slots nunca los toca React
+         ( portals ), así la imagen LCP pinta una sola vez y no se reemplaza
+         al montar la app. -->
+    <div id="root"><div class="app-shell"><div id="top-slot"></div><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
       <div class="home-hero-media">
         <picture>
           <source srcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
@@ -407,12 +408,8 @@
         </picture>
         <div class="home-hero-scrim" aria-hidden="true"></div>
       </div>
-      <div class="home-hero-content">
-        <p class="eyebrow">Guía digital · Salento, Quindío</p>
-        <h1 id="home-hero-title">Turismo en Salento<br /><em>en un solo lugar.</em></h1>
-        <p class="home-hero-lead">Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.</p>
-      </div>
-    </section></div>
+      <div class="home-hero-content" id="hero-content"><div id="hero-app"></div></div>
+    </section><div id="app-main"></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
