@@ -61,6 +61,19 @@
     .cta-band .button { background:var(--coral); border-color:var(--coral); color:#fff; flex:0 0 auto; }
     @media (max-width:800px) { .provider-grid { grid-template-columns:1fr 1fr; } .cta-band { flex-direction:column; align-items:flex-start; } }
     @media (max-width:560px) { .provider-grid { grid-template-columns:1fr; } }
+    .matcher { background:#f7f5ef; border:1px solid #e6e2d6; border-radius:18px; padding:18px 20px; margin:0 0 26px; }
+    .matcher-group { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 0; border-bottom:1px dashed #e0dccd; }
+    .matcher-group:last-of-type { border-bottom:none; }
+    .matcher-label { font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#4d5a4f; min-width:110px; }
+    .matcher-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .m-chip { padding:8px 14px; border:1.5px solid #d8d4c6; border-radius:999px; background:#fff; font-size:.85rem; font-weight:600; color:#3d4a41; cursor:pointer; transition:all .15s; font-family:inherit; }
+    .m-chip:hover { border-color:var(--coral); }
+    .m-chip.is-active { background:var(--ink,#27362b); border-color:var(--ink,#27362b); color:#fff; }
+    .matcher-result { margin:10px 0 0; font-size:.85rem; font-weight:700; color:var(--coral-strong,#c4502e); min-height:1.2em; }
+    .match-badge { display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg,#2e7d4f,#43a866); color:#fff; font-size:.72rem; font-weight:800; padding:4px 10px; border-radius:999px; margin-left:6px; vertical-align:middle; }
+    .match-badge.partial { background:linear-gradient(135deg,#b8860b,#d4a017); }
+    .provider-card.is-hidden { display:none; }
+    .provider-card { transition:opacity .2s; }
   </style>
 </head>
 <body>
@@ -94,9 +107,45 @@
     <section class="section" id="alojamientos">
       <p class="eyebrow">Alojamientos verificados</p>
       <h2>¿Dónde te hospedas?</h2>
+      <p style="color:#59665f; margin:0 0 4px;">Cuéntanos qué buscas y te mostramos los alojamientos que mejor se adaptan a ti.</p>
+
+      <div class="matcher" id="matcher">
+        <div class="matcher-group">
+          <span class="matcher-label">Presupuesto</span>
+          <div class="matcher-chips" data-group="budget">
+            <button type="button" class="m-chip is-active" data-value="">Todos</button>
+            <button type="button" class="m-chip" data-value="$">Económico</button>
+            <button type="button" class="m-chip" data-value="$$">Medio</button>
+            <button type="button" class="m-chip" data-value="$$$">Alto</button>
+          </div>
+        </div>
+        <div class="matcher-group">
+          <span class="matcher-label">Tipo</span>
+          <div class="matcher-chips" data-group="type">
+            <button type="button" class="m-chip is-active" data-value="">Todos</button>
+            <button type="button" class="m-chip" data-value="hotel">Hotel</button>
+            <button type="button" class="m-chip" data-value="hostal">Hostal</button>
+            <button type="button" class="m-chip" data-value="camping">Camping / Naturaleza</button>
+          </div>
+        </div>
+        <div class="matcher-group">
+          <span class="matcher-label">¿Qué necesitas?</span>
+          <div class="matcher-chips" data-group="tag">
+            <button type="button" class="m-chip" data-value="pareja">En pareja</button>
+            <button type="button" class="m-chip" data-value="familia">Con familia</button>
+            <button type="button" class="m-chip" data-value="mascotas">Con mascotas</button>
+            <button type="button" class="m-chip" data-value="centro">Cerca del centro</button>
+            <button type="button" class="m-chip" data-value="naturaleza">Naturaleza</button>
+            <button type="button" class="m-chip" data-value="spa">Spa / bienestar</button>
+            <button type="button" class="m-chip" data-value="coworking">Coworking</button>
+          </div>
+        </div>
+        <p class="matcher-result" id="matcherResult"></p>
+      </div>
+
       <p style="color:#59665f; margin:0 0 4px;">Cada ficha tiene fotos reales, habitaciones, amenidades y reserva directa por WhatsApp.</p>
-      <div class="provider-grid">
-        <article class="provider-card">
+      <div class="provider-grid" id="providerGrid">
+        <article class="provider-card" data-budget="$$$" data-type="hotel" data-tags="pareja,spa,centro">
           <div class="card-image" style="background-image:url('/pautas/hotel_salento_real/imagenes/hotel-salento-real-confort.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Hotel boutique</span><span class="rating">★ 4.8</span></div>
@@ -109,7 +158,7 @@
             </div>
           </div>
         </article>
-        <article class="provider-card">
+        <article class="provider-card" data-budget="$$$" data-type="hotel" data-tags="centro,pareja">
           <div class="card-image" style="background-image:url('/pautas/hotel_camino_nacional/imagenes/arte-hotel-camino-nacional.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Hotel céntrico</span><span class="rating">★ 4.8</span></div>
@@ -122,7 +171,7 @@
             </div>
           </div>
         </article>
-        <article class="provider-card">
+        <article class="provider-card" data-budget="$$" data-type="hotel" data-tags="familia,spa,coworking,centro">
           <div class="card-image" style="background-image:url('/pautas/hotel_la_floresta_salento/imagenes/Foto%20de%20portada%20del%20hotel.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Hotel familiar</span><span class="rating">★ 4.6</span></div>
@@ -135,7 +184,7 @@
             </div>
           </div>
         </article>
-        <article class="provider-card">
+        <article class="provider-card" data-budget="$$" data-type="hotel" data-tags="mascotas,centro">
           <div class="card-image" style="background-image:url('/pautas/hotel-green-house/imagenes/green-house-real-1.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Hotel céntrico</span><span class="pill">Mascotas</span></div>
@@ -148,7 +197,7 @@
             </div>
           </div>
         </article>
-        <article class="provider-card">
+        <article class="provider-card" data-budget="$$$" data-type="hostal" data-tags="pareja,naturaleza">
           <div class="card-image" style="background-image:url('/pautas/mahalo_hostel/imagenes/151829511_115398783872298_53747583158063699_n.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Hostal</span><span class="rating">★ Recomendado</span></div>
@@ -161,7 +210,7 @@
             </div>
           </div>
         </article>
-        <article class="provider-card">
+        <article class="provider-card" data-budget="$" data-type="camping" data-tags="naturaleza,familia">
           <div class="card-image" style="background-image:url('/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-1.webp')"></div>
           <div class="card-body">
             <div class="card-meta"><span class="pill">Camping</span><span class="rating">★ 4.6</span></div>
@@ -243,5 +292,68 @@
   </div>
   <script src="/quick-nav.js" defer></script>
   <script src="/pautante-analytics.js" defer></script>
+  <script>
+  (function(){
+    var state = { budget:'', type:'', tags:[] };
+    var grid = document.getElementById('providerGrid');
+    var result = document.getElementById('matcherResult');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.provider-card'));
+
+    document.querySelectorAll('.matcher-chips').forEach(function(group){
+      group.addEventListener('click', function(e){
+        var btn = e.target.closest('.m-chip');
+        if(!btn) return;
+        var g = group.getAttribute('data-group');
+        var val = btn.getAttribute('data-value');
+        if(g === 'tag'){
+          btn.classList.toggle('is-active');
+          state.tags = Array.prototype.slice.call(group.querySelectorAll('.m-chip.is-active')).map(function(b){return b.getAttribute('data-value')}).filter(Boolean);
+        } else {
+          group.querySelectorAll('.m-chip').forEach(function(b){b.classList.remove('is-active')});
+          btn.classList.add('is-active');
+          state[g] = val;
+        }
+        apply();
+      });
+    });
+
+    function apply(){
+      var visible = 0, best = [];
+      cards.forEach(function(card){
+        var budget = card.getAttribute('data-budget') || '';
+        var type = card.getAttribute('data-type') || '';
+        var tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
+        var hardFail = (state.budget && budget !== state.budget) || (state.type && type !== state.type);
+        if(hardFail){ card.classList.add('is-hidden'); return; }
+        var matched = state.tags.filter(function(t){return tags.indexOf(t) > -1});
+        var score = state.tags.length ? Math.round(matched.length / state.tags.length * 100) : 100;
+        var badge = card.querySelector('.match-badge');
+        if(state.tags.length){
+          if(!badge){
+            badge = document.createElement('span');
+            badge.className = 'match-badge';
+            var meta = card.querySelector('.card-meta');
+            if(meta) meta.appendChild(badge);
+          }
+          badge.textContent = 'Match ' + score + '%';
+          badge.classList.toggle('partial', score < 60);
+          badge.style.display = '';
+        } else if(badge){ badge.style.display = 'none'; }
+        card.classList.remove('is-hidden');
+        visible++;
+        best.push({card:card, score:score});
+      });
+      best.sort(function(a,b){return b.score - a.score});
+      best.forEach(function(item){ grid.appendChild(item.card); });
+      if(visible === 0){
+        result.textContent = 'Ningún alojamiento coincide con todos los filtros. Prueba ampliar el presupuesto o quitar alguna preferencia.';
+      } else if(state.tags.length || state.budget || state.type){
+        result.textContent = visible + (visible === 1 ? ' alojamiento coincide' : ' alojamientos coinciden') + ' con tu búsqueda' + (state.tags.length ? ' — ordenados por compatibilidad' : '') + '.';
+      } else {
+        result.textContent = '';
+      }
+    }
+  })();
+  </script>
 </body>
 </html>
