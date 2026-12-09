@@ -236,6 +236,7 @@ export default function MapaInteractivo() {
   const [trailPts, setTrailPts] = useState<[number, number][] | null>(null)
   const [trailLoading, setTrailLoading] = useState(false)
   const [trailNonce, setTrailNonce] = useState(0)
+  const [satOn, setSatOn] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -360,6 +361,14 @@ export default function MapaInteractivo() {
           >
             🥾 {trailLoading ? 'Cargando…' : 'Sendero Santa Rita'}
           </button>
+          <button
+            type="button"
+            className={`salmap-chip${satOn && online ? ' is-active' : ''}`}
+            onClick={() => setSatOn((v) => !v)}
+            title={online ? 'Capa satelital (Esri)' : 'Satélite disponible solo con conexión'}
+          >
+            🛰️ Satélite
+          </button>
         </div>
         {locMsg && <p className="salmap-locmsg">{locMsg}</p>}
       </div>
@@ -372,11 +381,19 @@ export default function MapaInteractivo() {
           </div>
         ) : (
           <MapContainer center={DEFAULT_CENTER} zoom={15} scrollWheelZoom style={{ height: '100%', width: '100%' }} className="salmap-leaflet">
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              maxZoom={19}
-            />
+            {satOn && online ? (
+              <TileLayer
+                attribution='Imagery © Esri, Maxar, Earthstar Geographics'
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                maxZoom={19}
+              />
+            ) : (
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                maxZoom={19}
+              />
+            )}
             <FitBounds points={points} nonce={fitNonce} />
             <ZoomCap online={online} />
             <LocationTracker
@@ -400,7 +417,8 @@ export default function MapaInteractivo() {
                 ? (() => {
                     const d = haversineM(userLoc[0], userLoc[1], marker.coord[0], marker.coord[1])
                     const b = bearingDeg(userLoc[0], userLoc[1], marker.coord[0], marker.coord[1])
-                    return { dist: formatDist(d), card: cardinalOf(b) }
+                    const walkMin = Math.max(1, Math.round(d / 83)) // ~5 km/h en sendero
+                    return { dist: formatDist(d), card: cardinalOf(b), walkMin }
                   })()
                 : null
               return (
@@ -411,7 +429,7 @@ export default function MapaInteractivo() {
                       <strong className="salmap-popup-title">{marker.label}</strong>
                       {photo && <img className="salmap-popup-photo" src={photo} alt={marker.label} loading="lazy" />}
                       {marker.note && <p className="salmap-popup-note">{marker.note}</p>}
-                      {geo && <p className="salmap-popup-geo">📍 A {geo.dist} · rumbo {geo.card}</p>}
+                      {geo && <p className="salmap-popup-geo">📍 A {geo.dist} · rumbo {geo.card} · ~{geo.walkMin} min a pie</p>}
                       <div className="salmap-popup-actions">
                         {place && (
                           <a className="salmap-popup-btn primary" href={placePageHref(place)}>Ver ficha →</a>

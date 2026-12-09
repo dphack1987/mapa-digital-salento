@@ -387,6 +387,19 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     setHeadingOffset((((brg - heading) % 360) + 360) % 360)
   }
 
+  // Centra en pantalla el lugar con historia más cercano al centro del
+  // encuadre: ajusta el offset para que su delta sea 0 sin tocar el slider.
+  const alignNearestStory = () => {
+    if (heading == null) return
+    let best: (typeof tracked)[number] | null = null
+    for (const t of tracked) {
+      if (t.delta == null || !landmarkForPlace(t.place.id)) continue
+      if (!best || Math.abs(t.delta) < Math.abs(best.delta as number)) best = t
+    }
+    if (!best || best.delta == null) return
+    setHeadingOffset(norm180(headingOffset + best.delta))
+  }
+
   // ── Scroll bloqueado + TTS cleanup ──────────────────────────────
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -468,6 +481,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     .sort((a, b) => (landmarkForPlace(b.place.id) ? 1 : 0) - (landmarkForPlace(a.place.id) ? 1 : 0) || a.dist - b.dist)
     .slice(0, MAX_VISIBLE_POIS)
   const edges = tracked.filter((t) => t.delta != null && Math.abs(t.delta) > HALF_FOV && Math.abs(t.delta) <= 130).slice(0, 4)
+  const hasStoryCandidate = tracked.some((t) => t.delta != null && Math.abs(t.delta) <= HALF_FOV && landmarkForPlace(t.place.id))
 
   return (
     <div className="arv-overlay" role="dialog" aria-label={tr('arv.aria', 'Salento AR — realidad aumentada')}>
@@ -643,6 +657,9 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
             aria-label={tr('arv.calibrate', 'Desfase de brújula')}
           />
           <button onClick={alignToPlaza} title={tr('arv.alignTitle', 'Centrar la brújula en la Plaza de Bolívar')}>⌖ {tr('arv.align', 'Alinear con la Plaza')}</button>
+          {hasStoryCandidate && (
+            <button onClick={alignNearestStory} title={tr('arv.alignStoryTitle', 'Centrar el lugar con historia más cercano a la pantalla')}>🎯 {tr('arv.alignStory', 'Centrar historia')}</button>
+          )}
         </div>
       )}
 

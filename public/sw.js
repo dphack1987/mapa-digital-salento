@@ -1,4 +1,7 @@
-const CACHE_NAME = 'salento-a-la-mano-v26'
+const CACHE_NAME = 'salento-a-la-mano-v27'
+// Pesos del modelo coco-ssd (visión artificial AR) — cache-first para que
+// la detección de objetos funcione sin internet tras la primera carga.
+const CV_MODEL_CACHE = 'salento-cv-model-v1'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'avif', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -121,7 +124,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v26 - Salento offline tiles')
+    console.log('[SW] Installing service worker v27 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -189,7 +192,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v26 - Salento offline')
+  console.log('[SW] Activating service worker v27 - Salento offline')
   event.waitUntil(
     caches.keys().then(async (keys) => {
       // Si esto es una actualización (existía caché de una versión anterior),
@@ -198,7 +201,7 @@ self.addEventListener('activate', (event) => {
       const isUpgrade = keys.some((key) => key.startsWith('salento-a-la-mano-v') && key !== CACHE_NAME)
       await Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME && key !== TILE_CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== TILE_CACHE_NAME && key !== CV_MODEL_CACHE)
           .map((key) => {
             console.log('[SW] Deleting old cache:', key)
             return caches.delete(key)
@@ -221,6 +224,28 @@ self.addEventListener('fetch', (event) => {
 
   // Ignorar extensiones chrome
   if (url.protocol === 'chrome-extension:') return
+
+  // Pesos del modelo TF.js (coco-ssd para la AR) — cache-first permanente.
+  // tfjs-coco-ssd descarga model.json + shards desde storage.googleapis.com;
+  // al cachearlos aquí, la visión artificial funciona offline después de
+  // la primera activación con conexión.
+  if (url.hostname === 'storage.googleapis.com' || url.hostname.endsWith('.googleapis.com')) {
+    event.respondWith(
+      caches.open(CV_MODEL_CACHE).then((cvCache) =>
+        cvCache.match(request).then((cached) => {
+          if (cached) return cached
+          return fetch(request).then((response) => {
+            if (response.ok) {
+              const clone = response.clone()
+              cvCache.put(request, clone)
+            }
+            return response
+          }).catch(() => new Response('Offline', { status: 503 }))
+        })
+      )
+    )
+    return
+  }
 
   // Tiles de OpenStreetMap - cache first para offline (con fallback runtime)
   if (url.hostname.includes('tile.openstreetmap.org')) {
