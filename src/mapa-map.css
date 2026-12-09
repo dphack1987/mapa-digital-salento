@@ -116,6 +116,7 @@
 }
 .salmap-popup-btn.primary { background: #2b241a; color: #fff; }
 .salmap-popup-btn.wa { background: #25d366; color: #fff; }
+.salmap-popup-btn.ar { background: linear-gradient(135deg, #6d28d9, #3b82f6); color: #fff; }
 .salmap-popup-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); }
 
 /* Leaflet chrome */

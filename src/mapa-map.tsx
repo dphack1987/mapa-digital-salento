@@ -5,6 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import './mapa-map.css'
 import { dataService } from './services/dataService'
 import OfflinePack from './components/OfflinePack'
+import { AR_PALM_MODEL_URL, isIOSDevice } from './utils/platform'
 import type { MapMarker, Place } from './types'
 
 const TYPE_META: Record<string, { emoji: string; color: string }> = {
@@ -228,6 +229,7 @@ export default function MapaInteractivo() {
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [fitNonce, setFitNonce] = useState(0)
+  const iosDevice = useMemo(() => isIOSDevice(), [])
   const [userLoc, setUserLoc] = useState<[number, number] | null>(null)
   const [userAcc, setUserAcc] = useState<number | null>(null)
   const [locMsg, setLocMsg] = useState<string | null>(null)
@@ -434,6 +436,9 @@ export default function MapaInteractivo() {
                       <div className="salmap-popup-actions">
                         {place && (
                           <a className="salmap-popup-btn primary" href={placePageHref(place)}>Ver ficha →</a>
+                        )}
+                        {iosDevice && (
+                          <a className="salmap-popup-btn ar" href={AR_PALM_MODEL_URL} rel="ar" aria-label="Ver palma de cera en realidad aumentada">🥥 AR</a>
                         )}
                         {wa && (
                           <a className="salmap-popup-btn wa" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>

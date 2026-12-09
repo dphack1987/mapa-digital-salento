@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Place } from '../../types'
 import { isLikelyMaleVoice, pickVoiceForLang, sanitizeSpeechText } from '../VoiceInput'
 import { landmarkForPlace, BIRD_SPOTLIGHT, HORSE_SPOTLIGHT } from '../../services/arLandmarks'
+import { AR_PALM_MODEL_URL, isIOSDevice } from '../../utils/platform'
 import './ARCameraView.css'
 import translationService from '../../services/translationService'
 
@@ -145,6 +146,9 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     const DOE = (window as any).DeviceOrientationEvent
     return !!DOE && typeof DOE.requestPermission === 'function'
   }, [])
+
+  // AR Quick Look (USDZ) solo existe en iOS — en Android/desktop se oculta
+  const canQuickLook = useMemo(() => isIOSDevice(), [])
 
   // ── Cámara ──────────────────────────────────────────────────────
   const startCamera = useCallback(async () => {
@@ -757,6 +761,11 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
           })()}
           <div className="arv-sheet-actions">
             <button onClick={() => speak(selected)}>🔊 {tr('arv.listen', 'Escuchar')}</button>
+            {canQuickLook && (
+              <a href={AR_PALM_MODEL_URL} rel="ar" aria-label={tr('arv.viewAR', 'Ver en realidad aumentada')}>
+                🥥 {tr('arv.viewAR', 'Ver en AR')}
+              </a>
+            )}
             {selected.contact?.whatsapp && (
               <a href={`https://wa.me/${selected.contact.whatsapp}`} target="_blank" rel="noreferrer">
                 WhatsApp

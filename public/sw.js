@@ -21,6 +21,7 @@ const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/models/salento-palm.usdz',
   '/logo_salento2026.webp',
   '/avatar-don-chucho.webp',
   '/don-chucho-boton.webp',
