@@ -178,6 +178,7 @@ import currencyService from './services/currencyService'
 import hotelQRService from './services/qrHotelService'
 
 import offlineStorage from './services/offlineStorage'
+import OfflinePack from './components/OfflinePack'
 import horsebackRidingService from './services/horsebackRidingService'
 import reviewsService from './services/reviewsService'
 import analyticsService from './services/analyticsService'
@@ -2442,6 +2443,7 @@ function App() {
           <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="footer-link">Mapa Turístico del Quindío</a></span>
           <span>{t('footer.made', 'Hecho con cariño en el Quindío')}</span>
           <span><a href="/privacidad-datos.html" className="footer-link">{t('footer.privacy', 'Privacidad y datos')}</a></span>
+          <span className="footer-offpack"><OfflinePack /></span>
         </div>
       </footer>
       <Suspense fallback={<LoadingFallback />}>

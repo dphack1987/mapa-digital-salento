@@ -2474,6 +2474,13 @@
 .footer-title { font: 600 18px Fraunces; color: var(--yellow); margin: 0 0 8px; }
 .footer-subtitle { font-size: 13px; color: #bdc7bd; margin: 0; }
 .footer-brand { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #bdc7bd; }
+.footer-offpack { margin-top: 8px; }
+.footer-offpack .offpack-btn {
+  background: transparent; border-color: rgba(242,192,106,.5); color: #f2c06a;
+}
+.footer-offpack .offpack-btn:hover { border-color: #f2c06a; background: rgba(242,192,106,.08); }
+.footer-offpack .offpack-label { color: #e8f0e6; }
+.footer-offpack .offpack-done { color: #9fd6a8; }
 @media (min-width: 768px) {
   .footer-brand { flex-direction: row; justify-content: center; gap: 16px; }
 }

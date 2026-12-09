@@ -1,0 +1,61 @@
+.offpack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: inherit;
+}
+
+.offpack-btn {
+  border: 1px solid #d8c9a8;
+  background: #fffdf7;
+  color: #4c3d28;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .18s ease;
+  white-space: nowrap;
+}
+.offpack-btn:hover {
+  border-color: #c98a3d;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(120, 90, 40, .35);
+}
+.offpack-btn:active { transform: translateY(0); }
+
+.offpack-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3e5a3a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.offpack-label strong { color: #2b241a; }
+
+.offpack-bar {
+  display: block;
+  width: 220px;
+  max-width: 60vw;
+  height: 8px;
+  border-radius: 999px;
+  background: #e9e2d2;
+  overflow: hidden;
+}
+.offpack-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #56755b, #8aa873);
+  transition: width .4s ease;
+}
+
+.offpack-done {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2e6b3f;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

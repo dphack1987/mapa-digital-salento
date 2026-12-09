@@ -145,13 +145,34 @@ self.addEventListener('install', (event) => {
       return caches.open(TILE_CACHE_NAME).then((tileCache) => {
         const tileUrls = getTileUrls()
         console.log(`[SW] Caching ${tileUrls.length} map tiles for offline`)
-        // Cachear en lot atómicos para completar más rápido en primera carga
-        return cacheTilesInBatches(tileCache, tileUrls, 10).then(() => {
+        // Cachear en lot atómicos para completar más rápido en primera carga.
+        // Reportar progreso a todas las ventanas (incl. no controladas aún)
+        // para que la UI muestre la descarga real del paquete offline.
+        const reportProgress = (done, total) => {
+          self.clients
+            .matchAll({ includeUncontrolled: true, type: 'window' })
+            .then((clients) => {
+              clients.forEach((client) => {
+                try { client.postMessage({ type: 'offlinePack:progress', done, total }) } catch (e) {}
+              })
+            })
+            .catch(() => {})
+        }
+        return cacheTilesInBatches(tileCache, tileUrls, 10, reportProgress).then(() => {
           // Post-caching: intentar cachear tiles adicionales en segundo plano
           // sin bloquear el waiting del SW
           tryTilesRuntimeCache(tileCache).catch(err =>
             console.log('[SW] Runtime tile caching skipped or failed:', err)
           )
+          // Avisar a las ventanas que el paquete inicial quedó completo
+          self.clients
+            .matchAll({ includeUncontrolled: true, type: 'window' })
+            .then((clients) => {
+              clients.forEach((client) => {
+                try { client.postMessage({ type: 'offlinePack:done', done: tileUrls.length, total: tileUrls.length }) } catch (e) {}
+              })
+            })
+            .catch(() => {})
         })
       })
     })
@@ -178,7 +199,8 @@ async function tryTilesRuntimeCache(tileCache) {
   }
 }
 
-async function cacheTilesInBatches(cache, urls, batchSize) {
+async function cacheTilesInBatches(cache, urls, batchSize, onProgress) {
+  let done = 0
   for (let i = 0; i < urls.length; i += batchSize) {
     const batch = urls.slice(i, i + batchSize)
     const promises = batch.map(url => 
@@ -187,6 +209,8 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
         .catch(() => null) // Ignorar errores de red
     )
     await Promise.all(promises)
+    done += batch.length
+    if (onProgress) onProgress(done, urls.length)
   }
   console.log('[SW] Tile caching complete')
 }
@@ -368,16 +392,81 @@ self.addEventListener('fetch', (event) => {
   }
 })
 
+// ── Paquete offline bajo demanda ──────────────────────────────────────
+// El usuario puede pedir explícitamente la descarga del mapa offline.
+// Progreso derivado de la caché de tiles (sobrevive reinicios del SW).
+let packRunning = false
+
+async function tilePackProgress() {
+  try {
+    const cache = await caches.open(TILE_CACHE_NAME)
+    const keys = await cache.keys()
+    const target = new Set(getTileUrls())
+    const done = keys.filter((r) => target.has(r.url)).length
+    return { done, total: target.size }
+  } catch {
+    return { done: 0, total: getTileUrls().length }
+  }
+}
+
+async function runOfflinePack(client) {
+  if (packRunning) return
+  packRunning = true
+  try {
+    const cache = await caches.open(TILE_CACHE_NAME)
+    const urls = getTileUrls()
+    const total = urls.length
+    const target = new Set(urls)
+    const existing = new Set((await cache.keys()).map((r) => r.url).filter((u) => target.has(u)))
+    const pending = urls.filter((u) => !existing.has(u))
+    let fetched = 0
+    const BATCH = 12
+    for (let i = 0; i < pending.length; i += BATCH) {
+      const batch = pending.slice(i, i + BATCH)
+      await Promise.all(
+        batch.map((url) =>
+          fetch(url)
+            .then((r) => (r.ok ? cache.put(url, r) : null))
+            .catch(() => null)
+        )
+      )
+      fetched += batch.length
+      client?.postMessage({
+        type: 'offlinePack:progress',
+        done: existing.size + fetched,
+        total,
+      })
+    }
+    // Datos JSON del directorio (places/hotels/markers) por si no estaban
+    const appCache = await caches.open(CACHE_NAME)
+    await Promise.allSettled(DATA_SHELL.map((u) => fetch(u).then((r) => (r.ok ? appCache.put(u, r) : null)).catch(() => null)))
+    client?.postMessage({ type: 'offlinePack:done', done: total, total })
+  } finally {
+    packRunning = false
+  }
+}
+
 // Mensajes desde la app
 self.addEventListener('message', (event) => {
-  if (event.data === 'skipWaiting') {
+  const data = event.data
+  if (data === 'skipWaiting') {
     self.skipWaiting()
   }
-  if (event.data === 'cacheTiles') {
+  if (data === 'cacheTiles') {
     // Permitir que la app Solicite cachear tiles adicionales
     caches.open(TILE_CACHE_NAME).then(cache => {
       const tileUrls = getTileUrls()
       cacheTilesInBatches(cache, tileUrls, 20)
     })
+  }
+  if (data && data.type === 'offlinePack:start') {
+    event.waitUntil(runOfflinePack(event.source))
+  }
+  if (data && data.type === 'offlinePack:status') {
+    event.waitUntil(
+      tilePackProgress().then((p) => {
+        try { event.source?.postMessage({ type: 'offlinePack:status', ...p }) } catch (e) {}
+      })
+    )
   }
 })

@@ -4,6 +4,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './mapa-map.css'
 import { dataService } from './services/dataService'
+import OfflinePack from './components/OfflinePack'
 import type { MapMarker, Place } from './types'
 
 const TYPE_META: Record<string, { emoji: string; color: string }> = {
@@ -455,6 +456,7 @@ export default function MapaInteractivo() {
 
       <div className="salmap-footer">
         <span><strong>{filtered.length}</strong> de {markers.length} lugares</span>
+        <OfflinePack />
         <span className="salmap-offline">{online ? '🟢 Con conexión' : '📴 Sin internet — modo offline'}</span>
       </div>
     </div>
