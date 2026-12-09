@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v25'
+const CACHE_NAME = 'salento-a-la-mano-v26'
 const CACHE_STRATEGIES = {
   static: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg', 'webp', 'avif', 'ico', 'gif'],
   shell: ['html', 'js', 'css']
@@ -61,12 +61,18 @@ const APP_SHELL = [
 ]
 
 // Área offline: Salento urbano + Boquía + Santa Rita + Valle del Cocora.
-const TILE_CACHE_NAME = 'salento-tiles-v22'
+const TILE_CACHE_NAME = 'salento-tiles-v23'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const TILE_SUBDOMAINS = ['a']
 // Cobertura completa Salento + Boquía + Santa Rita + Valle del Cocora
-// (~780 tiles en zooms 14-16; se descargan por lotes tolerantes a fallos).
-const TILE_BOUNDS = { north: 4.685, south: 4.612, west: -75.610, east: -75.440 }
+// (~1117 tiles en zooms 14-16; se descargan por lotes tolerantes a fallos).
+// Norte ampliado a 4.72 para cubrir el Valle del Cocora (destino turístico
+// principal: los jeeps salen de Salento hacia ~4.68-4.72).
+const TILE_BOUNDS = { north: 4.72, south: 4.612, west: -75.610, east: -75.440 }
+// Núcleo urbano a zoom 17 (detalle de calles) — solo la zona donde el
+// turista camina; zoom 18+ queda para uso con conexión.
+const CORE_BOUNDS = { north: 4.668, south: 4.645, west: -75.590, east: -75.550 }
+const CORE_ZOOMS = [17]
 
 function lonToTileX(lon, z) {
   return Math.floor(((lon + 180) / 360) * Math.pow(2, z))
@@ -80,15 +86,13 @@ function latToTileY(lat, z) {
   )
 }
 
-function getTileUrls() {
+function tileUrlsForBounds(bounds, zooms, margin) {
   const urls = []
-  const margin = 1
-
-  for (let z = 14; z <= 16; z++) {
-    const minX = lonToTileX(TILE_BOUNDS.west, z) - margin
-    const maxX = lonToTileX(TILE_BOUNDS.east, z) + margin
-    const minY = latToTileY(TILE_BOUNDS.north, z) - margin
-    const maxY = latToTileY(TILE_BOUNDS.south, z) + margin
+  for (const z of zooms) {
+    const minX = lonToTileX(bounds.west, z) - margin
+    const maxX = lonToTileX(bounds.east, z) + margin
+    const minY = latToTileY(bounds.north, z) - margin
+    const maxY = latToTileY(bounds.south, z) + margin
 
     for (let x = minX; x <= maxX; x++) {
       for (let y = minY; y <= maxY; y++) {
@@ -107,8 +111,17 @@ function getTileUrls() {
   return urls
 }
 
+function getTileUrls() {
+  const margin = 1
+  // Zooms 14-16: toda el área (Salento + Boquía + Santa Rita + Cocora)
+  const urls = tileUrlsForBounds(TILE_BOUNDS, [14, 15, 16], margin)
+  // Zoom 17: solo núcleo urbano (detalle de calles donde el turista camina)
+  urls.push(...tileUrlsForBounds(CORE_BOUNDS, CORE_ZOOMS, margin))
+  return urls
+}
+
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v25 - Salento offline tiles')
+    console.log('[SW] Installing service worker v26 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -176,7 +189,7 @@ async function cacheTilesInBatches(cache, urls, batchSize) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v25 - Salento offline')
+  console.log('[SW] Activating service worker v26 - Salento offline')
   event.waitUntil(
     caches.keys().then(async (keys) => {
       // Si esto es una actualización (existía caché de una versión anterior),

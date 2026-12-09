@@ -235,10 +235,13 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
   }, [iosNeedsPermission, orientGranted, startOrientation])
 
   // ── Visión artificial (coco-ssd, carga perezosa, escaneo bajo demanda) ──
+  const detectingRef = useRef(false)
+
   const runDetection = useCallback(async () => {
     const model = modelRef.current
     const video = videoRef.current
-    if (!model || !video || video.readyState < 2 || !video.videoWidth) return
+    if (!model || !video || video.readyState < 2 || !video.videoWidth || detectingRef.current) return
+    detectingRef.current = true
     try {
       const preds = await model.detect(video, 4, 0.45)
       const mapped: CvDetection[] = (preds || [])
@@ -266,23 +269,46 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       }, 5000)
     } catch {
       /* frame no listo */
+    } finally {
+      detectingRef.current = false
     }
   }, [])
 
+  const stopScanning = useCallback(() => {
+    if (detectTimerRef.current) {
+      window.clearInterval(detectTimerRef.current)
+      detectTimerRef.current = null
+    }
+  }, [])
+
+  const startScanning = useCallback(() => {
+    stopScanning()
+    detectTimerRef.current = window.setInterval(() => { void runDetection() }, 1600)
+  }, [runDetection, stopScanning])
+
+  // Espejo del estado CV para el handler de visibilidad (efecto sin deps)
+  const cvStateRef = useRef<CvState>('off')
+  useEffect(() => { cvStateRef.current = cvState }, [cvState])
+
   const toggleCV = async () => {
     if (cvState === 'loading') return
-    // Si ya está cargado: un toque = un escaneo de un solo fotograma
+    // Escaneo activo: un toque lo detiene (el modelo queda cargado para reactivar rápido)
     if (cvState === 'on') {
-      await runDetection()
+      stopScanning()
+      setDetections([])
+      setCvState('off')
       return
     }
     setCvState('loading')
     try {
-      await import('@tensorflow/tfjs')
-      const cocoSsd = await import('@tensorflow-models/coco-ssd')
-      const model = await cocoSsd.load()
-      modelRef.current = model
+      if (!modelRef.current) {
+        await import('@tensorflow/tfjs')
+        const cocoSsd = await import('@tensorflow-models/coco-ssd')
+        modelRef.current = await cocoSsd.load()
+      }
       await runDetection()
+      setCvState('on')
+      startScanning()
     } catch (error) {
       console.error('CV model failed:', error)
       setCvState('error')
@@ -330,23 +356,30 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }
 
-  // ── Pausar cámara y TTS al ocultar la pestaña (ahorro de batería) ──
+  // ── Pausar cámara, escaneo CV y TTS al ocultar la pestaña (batería) ──
   useEffect(() => {
     const onVis = () => {
       const hidden = document.hidden
       if (hidden) {
         streamRef.current?.getTracks().forEach((t) => { t.enabled = false })
         try { videoRef.current?.pause() } catch { /* noop */ }
+        if (detectTimerRef.current) {
+          window.clearInterval(detectTimerRef.current)
+          detectTimerRef.current = null
+        }
         if ('speechSynthesis' in window) window.speechSynthesis.cancel()
         setSpeaking(false)
       } else {
         streamRef.current?.getTracks().forEach((t) => { t.enabled = true })
         try { void videoRef.current?.play().catch(() => {}) } catch { /* noop */ }
+        if (cvStateRef.current === 'on' && modelRef.current) {
+          detectTimerRef.current = window.setInterval(() => { void runDetection() }, 1600)
+        }
       }
     }
     document.addEventListener('visibilitychange', onVis)
     return () => document.removeEventListener('visibilitychange', onVis)
-  }, [])
+  }, [runDetection])
 
   const alignToPlaza = () => {
     if (!effectiveLoc || heading == null) return

@@ -43,5 +43,13 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       .catch((registrationError) => {
         console.log('SW registration failed: ', registrationError)
       })
+    // Pedir persistencia de storage: evita que el navegador evicte la
+    // caché offline (tiles, datos, app shell) en usuarios que la necesitan
+    // en zonas sin señal. Se solicita una sola vez tras el registro.
+    if (navigator.storage?.persist) {
+      navigator.storage.persist().then((persisted) => {
+        if (persisted) console.log('[storage] persist granted')
+      }).catch(() => {})
+    }
   })
 }

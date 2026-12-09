@@ -105,6 +105,217 @@ export const AR_LANDMARKS: ARLandmark[] = [
       'Casas de bahareque y adobe del siglo XIX',
       'Eje del Paisaje Cultural Cafetero (UNESCO)'
     ]
+  },
+  {
+    placeId: 104,
+    kicker: 'El Valle del Cocora',
+    title: 'Valle del Cocora — el bosque de palmas de cera',
+    image: '/imagenes-salento/valle-cocora-palmas-2-400.webp',
+    story:
+      'Estás frente al Valle del Cocora, el paisaje más famoso del Quindío. ' +
+      'Imagina un mar verde de palmas de cera que se pierde entre las ' +
+      'montañas andinas. Este valle es el hábitat natural de la palma más ' +
+      'alta del mundo y fue declarado Patrimonio Natural de Colombia. La ' +
+      'entrada al sendero es libre: solo necesitas buen calzado y agua. ' +
+      'Los jeeps Willys salen de la plaza de Salento cada mañana.',
+    facts: [
+      'Entrada al sendero gratuita',
+      'A ~40 min en jeep desde la plaza',
+      'Mejor época: diciembre a marzo (menos lluvia)',
+      'Lleva agua y calzado de montaña'
+    ]
+  },
+  {
+    placeId: 15,
+    kicker: 'Naturaleza cerca del pueblo',
+    title: 'Cascadas de Santa Rita',
+    image: '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-1.webp',
+    story:
+      'A pocos minutos de Salento está la reserva natural de Santa Rita, ' +
+      'famosa por sus cascadas y pozos naturales de agua fría. El sendero ' +
+      'cruza puentes colgantes, cuevas y bosque de guadua. Es la caminata ' +
+      'perfecta para una mañana: dos kilómetros entre la naturaleza más ' +
+      'verde del corregimiento. El camping junto a la reserva permite ' +
+      'quedarse a dormir entre el sonido del río.',
+    facts: [
+      'Sendero de ~2,5 km (ida y vuelta)',
+      'Puentes colgantes y cuevas en el recorrido',
+      'Pozos naturales de agua fría',
+      'Camping disponible en la reserva'
+    ]
+  },
+  {
+    placeId: 14,
+    kicker: 'Mirador icónico',
+    title: 'Mirador Las Manos de Dios',
+    image: '/pautas/mirador_mano_de_dios/imagenes/atardecer-mirador-400.webp',
+    story:
+      'Este mirador es uno de los rincones más fotografiados de Salento. ' +
+      'Desde la terraza de piedra se ve el valle completo del Quindío con ' +
+      'sus fincas cafeteras en escalera hasta perderse en la cordillera. ' +
+      'Al atardecer el cielo se pinta de naranja y violeta sobre las ' +
+      'palmas de cera. Es el lugar ideal para cerrar el día después de ' +
+      'caminar por el casco histórico.',
+    facts: [
+      'Vista panorámica del valle del Quindío',
+      'Atardecer espectacular',
+      'Acceso caminando desde el centro',
+      'Ideal para fotos de viaje'
+    ]
+  },
+  {
+    placeId: 113,
+    kicker: 'La experiencia Willys',
+    title: 'Punto de encuentro de los jeeps Willys',
+    image: '/pautas/cootracocora_ltda/imagenes/artecootracoocora-400.webp',
+    story:
+      'En esta plaza se reúnen los famosos jeeps Willys, los vehículos ' +
+      'azules y blancos que son el transporte tradicional del Quindío. ' +
+      'Cada mañana salen convoyes hacia el Valle del Cocora, Boquía y las ' +
+      'fincas cafeteras. El Willys es más que un carro: es la forma en que ' +
+      'los quindianos han movido personas y café por las montañas durante ' +
+      'décadas. Toma el tuyo temprano: el camino se llena de niebla y ' +
+      'paisaje.',
+    facts: [
+      'Salidas hacia el Cocora cada mañana',
+      'Operados por la cooperativa Cootracocora',
+      'El transporte emblemático del Quindío',
+      'Viaje de ~40-50 min hasta el valle'
+    ]
+  },
+  {
+    placeId: 20,
+    kicker: 'Tradición cafetera',
+    title: 'Cabalgatas Cocora Magic',
+    image: '/pautas/cabalgatas_cocora_magica/imagenes/Caballos-400.webp',
+    story:
+      'Las cabalgatas son la forma más antigua de recorrer las montañas ' +
+      'del Quindío. A lomos de caballos criollos, los guías locales ' +
+      'conducen por fincas cafeteras, miradores y senderos donde no ' +
+      'llega ningún vehículo. Es la experiencia que más se repite en las ' +
+      'reseñas de los viajeros: ver el valle desde arriba, escuchar el ' +
+      'canto de los pájaros y sentir el ritmo lento de la montaña.',
+    facts: [
+      'Paseos de 1 a 4 horas con guía local',
+      'Rutas por fincas y miradores del Cocora',
+      'Caballos criollos adiestrados',
+      'Reserva directa sin intermediarios'
+    ]
+  },
+  {
+    placeId: 36,
+    kicker: 'Aventura en dos ruedas',
+    title: 'Downhill Bike Salento',
+    image: '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-1-400.webp',
+    story:
+      'Si buscas adrenalina, el downhill en Salento baja por senderos de ' +
+      'montaña entre cafetales y bosque de montana. Las bicicletas de ' +
+      'montaña bajan por rutas de dificultad variada: desde bajadas ' +
+      'suaves para familias hasta trazados técnicos para riders ' +
+      'experimentados. Es la forma más rápida de sentir la velocidad del ' +
+      'valle — con casco, guantes y la mejor vista al final de la bajada.',
+    facts: [
+      'Bicicletas de montaña y equipo incluido',
+      'Rutas para todos los niveles',
+      'Guías locales en cada salida',
+      'Ideal para tardes activas'
+    ]
+  },
+  {
+    placeId: 42,
+    kicker: 'Mirador del Cocora',
+    title: 'Mirador Manos de Cocora',
+    image: '/pautas/mirador-manos-de-cocora/imagenes/14. colores-manos-de-cocora-1-400.webp',
+    story:
+      'En lo alto del Valle del Cocora, este mirador ofrece la vista más ' +
+      'imponente del paisaje quindiano: las palmas de cera alineadas como ' +
+      'un ejército verde frente a las paredes de roca de la cordillera. ' +
+      'Es el punto donde las cabalgatas y las caminatas se detienen a ' +
+      'descansar. Si el cielo está despejado, se alcanzan a ver los ' +
+      'nevados del Quindío a lo lejos.',
+    facts: [
+      'Vista directa al mar de palmas de cera',
+      'Parada típica de cabalgatas',
+      'Nevados visibles en días claros',
+      'Acceso por sendero o a caballo'
+    ]
+  },
+  {
+    placeId: 33,
+    kicker: 'Mirador del casco urbano',
+    title: 'Parque Mirador La Vida es Bella',
+    image: '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0769-400.webp',
+    story:
+      'Sube a este mirador y entenderás por qué los salentinos lo llaman ' +
+      '"La Vida es Bella": desde arriba se ve todo el pueblo de Salento ' +
+      'con sus techos de teja, la iglesia del Carmen y la plaza de ' +
+      'Bolívar, rodeados de montañas verdes. Es el lugar perfecto para ' +
+      'orientarte al llegar: aquí se entiende la escala del pueblo y por ' +
+      'dónde salen los caminos hacia el Cocora y Boquía.',
+    facts: [
+      'Vista panorámica de todo Salento',
+      'Ideal para ubicarse al llegar al pueblo',
+      'Acceso a pie en ~15 min desde la plaza',
+      'Parque con zonas de descanso'
+    ]
+  },
+  {
+    placeId: 23,
+    kicker: 'Cultura del café',
+    title: 'Finca Don Eduardo Coffee Tour',
+    image: '/pautas/coffee-tour-finca-don-eduardo/imagenes/37871343_700885936911553_5359681979212103680_n-400.webp',
+    story:
+      'El Quindío es la tierra del café y las fincas familiares son sus ' +
+      'bibliotecas vivientes. En un coffee tour visitas una finca real: ' +
+      'ves los cafetales en producción, aprendes cómo se cosecha el grano ' +
+      'rojo y pruebas el café recién colado en la propia finca. Cada ' +
+      'finca tiene su historia — don Eduardo cuenta la suya entre ' +
+      'tazas. Es la experiencia más auténtica para entender de dónde ' +
+      'viene el café que tomas en casa.',
+    facts: [
+      'Recorrido por cafetal en producción',
+      'Demostración de tostión y preparación',
+      'Cata de café de origen en la finca',
+      'Familias caficultoras locales'
+    ]
+  },
+  {
+    placeId: 100,
+    kicker: 'Calle principal',
+    title: 'Calle Real de Salento',
+    image: '/imagenes-salento/calle-400.webp',
+    story:
+      'La Calle Real es la arteria comercial y social de Salento. Aquí se ' +
+      'concentran los cafés con mejor vista, las tiendas de artesanías ' +
+      'quindianas y los restaurantes donde los locales desayunan arepas ' +
+      'y bandeja paisa. Al atardecer la calle se llena de música y gente ' +
+      'que baja de los miradores. Camina despacio: cada fachada cuenta ' +
+      'una década de historia del pueblo.',
+    facts: [
+      'Eje comercial y gastronómico del pueblo',
+      'Cafés con vista a la cordillera',
+      'Artesanías y productos típicos',
+      'Ambiente familiar al atardecer'
+    ]
+  },
+  {
+    placeId: 112,
+    kicker: 'Transporte tradicional',
+    title: 'Terminal de Transporte — salida de jeeps',
+    image: '/pautas/cootracocora_ltda/imagenes/artecootracoocora-400.webp',
+    story:
+      'La terminal de Salento es el punto de partida hacia todos los ' +
+      'rincones del Quindío: jeeps Willys a Boquía y el Cocora, buses a ' +
+      'Armenia, Pereira y Manizales, y transporte intermunicipal a toda ' +
+      'la región. Los jeeps Willys son el medio más pintoresco: carros ' +
+      'azul y blanco, abiertos, que suben las montañas como lo hacían ' +
+      'hace sesenta años. Compra tu pasaje temprano en la plaza.',
+    facts: [
+      'Jeeps Willys a Cocora y Boquía',
+      'Buses a Armenia, Pereira y Manizales',
+      'Pasajes en la plaza de Bolívar',
+      'Salidas cada mañana desde temprano'
+    ]
   }
 ]
 
