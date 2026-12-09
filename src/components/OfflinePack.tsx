@@ -11,7 +11,7 @@ interface PackProgress {
   total: number
 }
 
-const ESTIMATED_MB = 25
+const ESTIMATED_MB = 40
 
 /**
  * Botón "Guardar Salento offline": pide al Service Worker la descarga

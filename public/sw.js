@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v27'
+const CACHE_NAME = 'salento-a-la-mano-v28'
 // Pesos del modelo coco-ssd (visión artificial AR) — cache-first para que
 // la detección de objetos funcione sin internet tras la primera carga.
 const CV_MODEL_CACHE = 'salento-cv-model-v1'
@@ -63,6 +63,139 @@ const APP_SHELL = [
   '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/foto1.webp'
 ]
 
+const OFFLINE_PARTNER_ASSETS = [
+  '/imagenes-salento/1326163759.webp',
+  '/imagenes-salento/631026720.webp',
+  '/imagenes-salento/653410779.webp',
+  '/imagenes-salento/calle.webp',
+  '/imagenes-salento/colombia-palms.webp',
+  '/imagenes-salento/destinos-75.webp',
+  '/imagenes-salento/pueblo.webp',
+  '/imagenes-salento/salento-landscape.webp',
+  '/lightbox.js',
+  '/logo_salento2026.webp',
+  '/page-theme.css',
+  '/paginas-pautantes/cabalgatas-cocora-magica/',
+  '/paginas-pautantes/camping-cascadas-de-santa-rita/',
+  '/paginas-pautantes/cootracocora-ltda/',
+  '/paginas-pautantes/downhill-bike-salento/',
+  '/paginas-pautantes/finca-don-eduardo-coffee-tour/',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/fotos/foto-2.webp',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/fotos/foto-3.webp',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/fotos/foto-4.webp',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/fotos/foto-5.webp',
+  '/paginas-pautantes/hostal-ciudad-de-segovia/fotos/foto-6.webp',
+  '/paginas-pautantes/hostal-hill-salento/',
+  '/paginas-pautantes/hostal-hill-salento/fotos/hill-2.webp',
+  '/paginas-pautantes/hostal-hill-salento/fotos/hill-3.webp',
+  '/paginas-pautantes/hostal-hill-salento/fotos/hill-4.webp',
+  '/paginas-pautantes/hostal-hill-salento/fotos/hill-5.webp',
+  '/paginas-pautantes/hostal-hill-salento/fotos/hill-6.webp',
+  '/paginas-pautantes/hotel-gran-azul/',
+  '/paginas-pautantes/hotel-gran-azul/fotos/atardecer-visto-baranda-terraza.webp',
+  '/paginas-pautantes/hotel-gran-azul/fotos/caballos-paso-agua.webp',
+  '/paginas-pautantes/hotel-gran-azul/fotos/cabana-madera-iluminada-anochecer.webp',
+  '/paginas-pautantes/hotel-gran-azul/fotos/cama-cojines-verdes-textiles-colores.webp',
+  '/paginas-pautantes/hotel-gran-azul/fotos/cesped-hotel-cielo-atardecer.webp',
+  '/paginas-pautantes/hotel-mirador-del-cocora/',
+  '/paginas-pautantes/hotel-mirador-del-cocora/fotos/mirador-2.webp',
+  '/paginas-pautantes/hotel-mirador-del-cocora/fotos/mirador-3.webp',
+  '/paginas-pautantes/hotel-mirador-del-cocora/fotos/mirador-4.webp',
+  '/paginas-pautantes/hotel-mirador-del-cocora/fotos/mirador-5.webp',
+  '/paginas-pautantes/hotel-mirador-del-cocora/fotos/mirador-6.webp',
+  '/paginas-pautantes/mirador-alto-de-la-cruz/',
+  '/paginas-pautantes/mirador-del-condor-salento/',
+  '/paginas-pautantes/mirador-las-manos-de-dios/',
+  '/paginas-pautantes/mirador-manos-de-cocora/',
+  '/paginas-pautantes/parque-mirador-la-vida-es-bella/',
+  '/paginas-pautantes/punto-de-encuentro-jeeps-willys-plaza/',
+  '/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/',
+  '/paginas-pautantes/terminal-de-transporte-de-salento-acceso-peatonal/',
+  '/paginas-pautantes/via-al-valle-de-cocora-mirador/',
+  '/pautante-analytics.js',
+  '/pautante-common.js',
+  '/pautante-theme.css',
+  '/pautas/cabalgatas_cocora_magica/imagenes/animales-cocora.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/atardecer-cocora.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/cabalgata-amigos.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/cabalgata-familia.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/cabalgata-rio.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/cruzando-rio.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/logo-cocora-magica.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/mirador-cocoramagico.webp',
+  '/pautas/cabalgatas_cocora_magica/imagenes/recorrido-monte-natural.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_0224.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_0366.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_0372.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_0736.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_3229.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_8454.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_9079.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_9320.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_9326.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/IMG_9360_1.webp',
+  '/pautas/coffee-tour-finca-don-eduardo/imagenes/logo-finca-don-eduardo.webp',
+  '/pautas/cootracocora_ltda/cootracocora-arte-publicitario.webp',
+  '/pautas/cootracocora_ltda/imagenes/info-transcocora.webp',
+  '/pautas/cootracocora_ltda/imagenes/logo-cootracocora.webp',
+  '/pautas/cootracocora_ltda/imagenes/willys.webp',
+  '/pautas/downhill_bike_salento/imagenes/arte-downhill.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-1.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-14.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-g25.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-g36.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-g44.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-g45.webp',
+  '/pautas/downhill_bike_salento/imagenes/downhill-bike-salento-logo.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/12.-dia-mundial-fotografia-7.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/14. colores-manos-de-cocora-1.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/14.%20colores-manos-de-cocora-1.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/2.%20y-si-nos-escapamos-para-el-valle-de-cocora-6.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/4. ubicacion-manos-de-cocora-7.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/4.%20ubicacion-manos-de-cocora-7.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/5.%20paisaje-cultural-traje-4.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/5.%20paisaje-cultural-traje-5.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/7.-deslizadora-tricolor-nueva-manos-de-cocora-2.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/9.-san-pedro-manos-de-cocora-2.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/GIRASOL.webp',
+  '/pautas/mirador-manos-de-cocora/imagenes/logo-mirador-manos-de-cocora.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/atardecer-mirador.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/condor.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/dios1.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/dios2.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/dios5.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/familia.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/foto-atardecer.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/foto-willys-mirador.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/fotofamilia.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/logo-mirador-dios.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/paisaje.webp',
+  '/pautas/mirador_mano_de_dios/imagenes/puerta-mirador.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0769.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0777.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0791.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0880.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0888.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/Logolavidabella-512.webp',
+  '/pautas/parque-mirador-la-vida-bella/imagenes/Logolavidabella.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/cascada2.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/cueva1.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/logo_cascadas_de_santa_rita-512.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/logo_cascadas_de_santa_rita.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/puente-cpolgante1.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/rita1.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/rita2.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/rita3.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-1.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-2.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-3.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-4.webp',
+  '/pautas/reserva-natural-cascadas-de-santa-rita/imagenes/santa-rita-5.webp',
+  '/quick-nav.js',
+  '/wa-float.js'
+]
+
 // Área offline: Salento urbano + Boquía + Santa Rita + Valle del Cocora.
 const TILE_CACHE_NAME = 'salento-tiles-v23'
 const TILE_URL_TEMPLATE = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
@@ -124,7 +257,7 @@ function getTileUrls() {
 }
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing service worker v27 - Salento offline tiles')
+    console.log('[SW] Installing service worker v28 - Salento offline tiles')
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       console.log('[SW] Caching app shell')
@@ -138,7 +271,7 @@ self.addEventListener('install', (event) => {
         .then(() => {
           console.log('[SW] Data shell cached, now assets')
           // Fase 2: assets del app shell (imágenes, manifest, html)
-          return Promise.allSettled(APP_SHELL.map(cacheOne))
+          return Promise.allSettled(APP_SHELL.concat(OFFLINE_PARTNER_ASSETS).map(cacheOne))
         })
     }).then(() => {
       // Cachear tiles del mapa en segundo plano (toma tiempo)
@@ -216,7 +349,7 @@ async function cacheTilesInBatches(cache, urls, batchSize, onProgress) {
 }
 
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating service worker v27 - Salento offline')
+  console.log('[SW] Activating service worker v28 - Salento offline')
   event.waitUntil(
     caches.keys().then(async (keys) => {
       // Si esto es una actualización (existía caché de una versión anterior),
