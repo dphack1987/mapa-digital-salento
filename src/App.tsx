@@ -1242,8 +1242,10 @@ function App() {
       h1.replaceChildren(line1)
       if (line2) {
         h1.appendChild(document.createElement('br'))
+        const tpl = document.createElement('template')
+        tpl.innerHTML = line2.trim()
         const em = document.createElement('em')
-        em.textContent = line2
+        em.append(...tpl.content.childNodes)
         h1.appendChild(em)
       }
     }
