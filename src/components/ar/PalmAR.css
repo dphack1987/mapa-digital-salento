@@ -6,6 +6,32 @@
   --poster-color: transparent;
 }
 
+.palm-ar-wrapper {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.palm-ar-status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(46, 125, 79, 0.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .palm-ar-loading {
   background: radial-gradient(120% 120% at 50% 20%, #fdf6ec 0%, #f3e4cd 60%, #e8d3b0 100%);
   border-radius: 14px;
