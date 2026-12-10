@@ -18,7 +18,8 @@
     "seo:strategy": "python tools/seo_strategy_analyzer.py --output tools/seo_strategy_report.json",
     "seo:structured": "python tools/enrich_structured_data.py",
     "check:translations": "node check_translations.cjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "noticia:new": "node scripts/noticia-new.mjs"
   },
   "dependencies": {
     "@google/model-viewer": "^4.3.1",

@@ -203,9 +203,9 @@ for c in COCONUTS:
     COCONUTS_O.extend(orient_outward(c, TRUNK_TOP))
 
 PARTS = [
-    ('Trunk', TRUNK_O, (0.38, 0.27, 0.17), 0.85, False),
-    ('Fronds', FRONDS_O, (0.16, 0.36, 0.14), 0.75, True),
-    ('Coconuts', COCONUTS_O, (0.32, 0.20, 0.10), 0.8, False),
+    ('Trunk', TRUNK_O, (0.42, 0.29, 0.18), 0.70, False),
+    ('Fronds', FRONDS_O, (0.22, 0.48, 0.20), 0.65, True),
+    ('Coconuts', COCONUTS_O, (0.38, 0.24, 0.14), 0.75, False),
 ]
 
 
