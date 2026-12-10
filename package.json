@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/fetch-safety-data.mjs",
+    "prebuild": "node scripts/fetch-safety-data.mjs && node scripts/generate-noticias.mjs",
     "build": "vite build && node scripts/inject-prerender.js",
     "data:refresh": "node scripts/fetch-safety-data.mjs",
     "preview": "vite preview",

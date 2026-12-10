@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Noticias de Salento — Salento a la Mano</title>
+  <link>https://www.salentoalamano.com/noticias/</link>
+  <atom:link href="https://www.salentoalamano.com/noticias.xml" rel="self" type="application/rss+xml" />
+  <description>Noticias, eventos y guía turística actualizada de Salento, Quindío, Colombia</description>
+  <language>es-co</language>
+  <lastBuildDate>Thu, 10 Dec 2026 14:31:08 GMT</lastBuildDate>
+  <item>
+    <title>Mercado Navideño Artesanal 2026: la agenda completa de Navidad en Salento</title>
+    <link>https://www.salentoalamano.com/noticias/mercado-navideno-salento-2026/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/mercado-navideno-salento-2026/</guid>
+    <pubDate>Tue, 08 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Eventos</category>
+    <description>Villancicos en la plaza, 60 artesanos en el Parque Municipal y el café/chocolate más esperado del año. Todo lo que pasa en diciembre.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/pueblo.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Cosecha cafetera en Salento: vive el proceso del grano de principio a fin</title>
+    <link>https://www.salentoalamano.com/noticias/cosecha-cafetera-salento-2026/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/cosecha-cafetera-salento-2026/</guid>
+    <pubDate>Thu, 03 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Café</category>
+    <description>Noviembre y diciembre son los meses de la recolecta. Así se vive la cosecha en las fincas del Quindío — y dónde unirte a un tour real.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/1326163759.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Cascadas de Santa Rita en temporada seca: la mejor época para el sendero</title>
+    <link>https://www.salentoalamano.com/noticias/santa-rita-cascadas-temporada-seca/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/santa-rita-cascadas-temporada-seca/</guid>
+    <pubDate>Sat, 28 Nov 2026 17:00:00 GMT</pubDate>
+    <category>Naturaleza</category>
+    <description>Con las lluvias de octubre ya superadas, el sendero de 2.5 km hasta las cascadas está en condiciones ideales. Todo lo que debes saber.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/valle-cocora-palmas-2.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>La palma de cera del Cocora: qué está pasando con el árbol nacional de Colombia</title>
+    <link>https://www.salentoalamano.com/noticias/palma-de-cera-conservacion-cocora/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/palma-de-cera-conservacion-cocora/</guid>
+    <pubDate>Fri, 20 Nov 2026 17:00:00 GMT</pubDate>
+    <category>Comunidad</category>
+    <description>El Ceroxylon quindiense puede tardar hasta 80 años en dar su primera flor. Te contamos el estado real de su conservación y cómo visitarla sin dañarla.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/colombia-palms.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Fin de semana en Salento: la guía práctica para 48 horas perfectas</title>
+    <link>https://www.salentoalamano.com/noticias/weekend-salento-guia-practica-2026/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/weekend-salento-guia-practica-2026/</guid>
+    <pubDate>Sun, 15 Nov 2026 17:00:00 GMT</pubDate>
+    <category>Turismo</category>
+    <description>Dónde dormir, qué comer, cómo moverte y qué no te puedes perder. La ruta probada para un finde inolvidable en el pueblo más bonito del Quindío.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/salento-landscape.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Jeeps Willys al Cocora: frecuencias, precios y cómo funciona el transporte</title>
+    <link>https://www.salentoalamano.com/noticias/jeep-willys-cocora-frecuencias-2026/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/jeep-willys-cocora-frecuencias-2026/</guid>
+    <pubDate>Sun, 08 Nov 2026 17:00:00 GMT</pubDate>
+    <category>Turismo</category>
+    <description>La única forma práctica de llegar al Valle del Cocora desde Salento. Todo lo que necesitas saber antes de llegar a la plaza.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/calle.webp" type="image/webp" />
+  </item>
+</channel>
+</rss>

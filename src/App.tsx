@@ -537,7 +537,7 @@ function App() {
   useEffect(() => {
     const path = window.location.pathname
     if (path === '/' || path === '/index.html') return
-    const validPrefixes = ['/categorias/', '/paginas-pautantes/', '/imagenes-salento/', '/landing/', '/en/', '/de/', '/fr/', '/pt/', '/it/', '/pautas/']
+    const validPrefixes = ['/categorias/', '/paginas-pautantes/', '/imagenes-salento/', '/landing/', '/en/', '/de/', '/fr/', '/pt/', '/it/', '/pautas/', '/noticias/']
     const validPages = [
       '/mapa-interactivo-salento.html', '/seguridad-salento-emergencias.html',
       '/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html',
@@ -2442,6 +2442,8 @@ function App() {
           <span>{t('footer.brand', 'Salento a la mano · Guía comercial y gastronómica')}</span>
           <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="footer-link">Mapa Turístico del Quindío</a></span>
           <span>{t('footer.made', 'Hecho con cariño en el Quindío')}</span>
+          <span><a href="/noticias/" className="footer-link">📰 Noticias</a></span>
+          <span><a href="/agenda-eventos-salento.html" className="footer-link">{t('events.agenda', 'Agenda de eventos')}</a></span>
           <span><a href="/privacidad-datos.html" className="footer-link">{t('footer.privacy', 'Privacidad y datos')}</a></span>
           <span className="footer-offpack"><OfflinePack /></span>
         </div>

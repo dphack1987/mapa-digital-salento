@@ -1568,4 +1568,46 @@
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://www.salentoalamano.com/wsa-world-summit-awards-nominacion-salento.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/wsa-world-summit-awards-nominacion-salento.html" />
   </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/mercado-navideno-salento-2026/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/cosecha-cafetera-salento-2026/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/santa-rita-cascadas-temporada-seca/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/palma-de-cera-conservacion-cocora/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/weekend-salento-guia-practica-2026/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+    <url>
+    <loc>https://www.salentoalamano.com/noticias/jeep-willys-cocora-frecuencias-2026/</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
