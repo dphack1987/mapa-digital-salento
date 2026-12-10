@@ -30,6 +30,37 @@ interface ReviewStats {
 class ReviewsService {
   private reviews: Map<string, Review> = new Map()
   private reviewCounter = 0
+  private readonly storageKey = 'salento-alm-reviews-v1'
+
+  constructor() {
+    this.hydrate()
+  }
+
+  /** Carga reseñas persistidas (sobrevive recargas; antes vivían solo en memoria) */
+  private hydrate(): void {
+    try {
+      const raw = localStorage.getItem(this.storageKey)
+      if (!raw) return
+      const list = JSON.parse(raw) as Array<Record<string, unknown>>
+      for (const r of list) {
+        if (!r || typeof r.id !== 'string' || typeof r.placeId !== 'string') continue
+        this.reviews.set(r.id, {
+          ...r,
+          createdAt: new Date(r.createdAt as string),
+          updatedAt: r.updatedAt ? new Date(r.updatedAt as string) : undefined,
+        } as Review)
+      }
+    } catch {
+      // Datos corruptos o storage no disponible: empezar limpio
+      try { localStorage.removeItem(this.storageKey) } catch { /* noop */ }
+    }
+  }
+
+  private persist(): void {
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(Array.from(this.reviews.values())))
+    } catch { /* storage lleno o no disponible: la sesión sigue funcionando */ }
+  }
 
   /**
    * Crear nueva reseña
@@ -81,6 +112,7 @@ class ReviewsService {
     }
 
     this.reviews.set(reviewId, review)
+    this.persist()
     return review
   }
 
@@ -190,6 +222,7 @@ class ReviewsService {
     if (review) {
       review.helpful++
       this.reviews.set(reviewId, review)
+      this.persist()
       return true
     }
     return false
@@ -203,6 +236,7 @@ class ReviewsService {
     if (review) {
       Object.assign(review, updates, { updatedAt: new Date() })
       this.reviews.set(reviewId, review)
+      this.persist()
       return true
     }
     return false
@@ -212,7 +246,9 @@ class ReviewsService {
    * Eliminar reseña
    */
   deleteReview(reviewId: string): boolean {
-    return this.reviews.delete(reviewId)
+    const ok = this.reviews.delete(reviewId)
+    if (ok) this.persist()
+    return ok
   }
 
   /**
