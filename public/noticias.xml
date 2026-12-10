@@ -6,7 +6,34 @@
   <atom:link href="https://www.salentoalamano.com/noticias.xml" rel="self" type="application/rss+xml" />
   <description>Noticias, eventos y guía turística actualizada de Salento, Quindío, Colombia</description>
   <language>es-co</language>
-  <lastBuildDate>Thu, 10 Dec 2026 14:44:19 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 16:26:51 GMT</lastBuildDate>
+  <item>
+    <title>La Calle Real: del camino de arrieros a la avenida del café</title>
+    <link>https://www.salentoalamano.com/noticias/historia-calle-real-salento/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/historia-calle-real-salento/</guid>
+    <pubDate>Tue, 29 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Historia</category>
+    <description>Durante 150 años esta calle fue la columna vertebral del comercio quindiano. Hoy es donde Salento cuenta su historia en cada puerta.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/calle.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Bolívar: el pueblo blanco a 30 minutos de Salento para un día perfecto</title>
+    <link>https://www.salentoalamano.com/noticias/bolivar-pueblo-blanco-dia-desde-salento/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/bolivar-pueblo-blanco-dia-desde-salento/</guid>
+    <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Turismo</category>
+    <description>Puente colonial del siglo XIX, mirador del Cocora sin las multitudes y uno de los atardeceres más fotografiados del Quindío.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/pueblo.webp" type="image/webp" />
+  </item>
+  <item>
+    <title>Qué llevar al Cocora: el checklist definitivo del viajero 2026</title>
+    <link>https://www.salentoalamano.com/noticias/que-llevar-cocora-checklist-2026/</link>
+    <guid isPermaLink="true">https://www.salentoalamano.com/noticias/que-llevar-cocora-checklist-2026/</guid>
+    <pubDate>Tue, 15 Dec 2026 17:00:00 GMT</pubDate>
+    <category>Consejos</category>
+    <description>Calzado, capa impermeable, efectivo y todo lo que los operadores locales recomiendan antes de subir al Valle de la Palma de Cera.</description>
+    <enclosure url="https://www.salentoalamano.com/imagenes-salento/valle-cocora-palmas-2.webp" type="image/webp" />
+  </item>
   <item>
     <title>Mercado Navideño Artesanal 2026: la agenda completa de Navidad en Salento</title>
     <link>https://www.salentoalamano.com/noticias/mercado-navideno-salento-2026/</link>

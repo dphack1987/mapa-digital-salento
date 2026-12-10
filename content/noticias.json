@@ -8,24 +8,63 @@
     "image": "/imagenes-salento/pueblo-400.webp",
     "imageFull": "/imagenes-salento/pueblo.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["navidad", "artesanías", "eventos", "diciembre"],
+    "tags": [
+      "navidad",
+      "artesanías",
+      "eventos",
+      "diciembre"
+    ],
     "body": [
-      { "type": "p", "text": "Diciembre en Salento tiene un ritmo distinto: las calles de la Calle Real se llenan de luces, el olor a buñuelos y natilla sale de las cocinas, y la Plaza de Bolívar se convierte en el punto de encuentro de propios y visitantes. Si estás planeando tu viaje navideño al Eje Cafetero, esta es la agenda que no te puedes perder." },
-      { "type": "h2", "text": "Encendido de Luces Navideñas — 30 de noviembre" },
-      { "type": "p", "text": "La ceremonia oficial de encendido del árbol navideño en la Plaza de Bolívar marca el inicio de la temporada. Villancicos, música en vivo y actividades para toda la familia desde las 6:00 p.m. Es el plan perfecto para la primera noche de diciembre." },
-      { "type": "h2", "text": "Mercado Navideño Artesanal — 12 de diciembre" },
-      { "type": "p", "text": "El Parque Municipal recibe a unos 60 artesanos locales con decoraciones hechas a mano, dulces típicos, chocolate caliente y una selección de regalos que no encuentras en ningún centro comercial. Entrada libre, de 10:00 a.m. a 8:00 p.m." },
-      { "type": "ul", "items": [
-        "Artesanías en palma de cera: coronas, adornos yminiaturas del Cocora",
-        "Dulces quindianos: brevas con arequipe, bocadillos y panelitas",
-        "Chocolate de origen Quindío con cacao certificado",
-        "Música en vivo y comparsas durante toda la tarde"
-      ]},
-      { "type": "h2", "text": "Nochebuena y fin de año" },
-      { "type": "p", "text": "Los restaurantes de Salento ofrecen menús navideños especiales — reserva con anticipación porque se llenan rápido. La tradición local incluye la novena, los buñuelos de nochebuena y el chocolate de origen con arequipe. Para el 31 de diciembre, la plaza se llena de gente recibiendo el año con música y fuegos artificiales." },
-      { "type": "h2", "text": "Qué hacer además de los eventos" },
-      { "type": "p", "text": "Diciembre también es temporada ideal para el Valle del Cocora: con las lluvias de octubre ya pasadas, los senderos están en su mejor momento y las palmas de cera amanecen entre la neblina matutina — el escenario más fotogénico del año. Revisa la <a href=\"/agenda-eventos-salento.html\">agenda completa de eventos</a> y planifica tu ruta al Cocora con el <a href=\"/mapa-interactivo-salento.html\">mapa interactivo</a>." },
-      { "type": "cta", "label": "Ver la agenda completa de eventos", "href": "/agenda-eventos-salento.html" }
+      {
+        "type": "p",
+        "text": "Diciembre en Salento tiene un ritmo distinto: las calles de la Calle Real se llenan de luces, el olor a buñuelos y natilla sale de las cocinas, y la Plaza de Bolívar se convierte en el punto de encuentro de propios y visitantes. Si estás planeando tu viaje navideño al Eje Cafetero, esta es la agenda que no te puedes perder."
+      },
+      {
+        "type": "h2",
+        "text": "Encendido de Luces Navideñas — 30 de noviembre"
+      },
+      {
+        "type": "p",
+        "text": "La ceremonia oficial de encendido del árbol navideño en la Plaza de Bolívar marca el inicio de la temporada. Villancicos, música en vivo y actividades para toda la familia desde las 6:00 p.m. Es el plan perfecto para la primera noche de diciembre."
+      },
+      {
+        "type": "h2",
+        "text": "Mercado Navideño Artesanal — 12 de diciembre"
+      },
+      {
+        "type": "p",
+        "text": "El Parque Municipal recibe a unos 60 artesanos locales con decoraciones hechas a mano, dulces típicos, chocolate caliente y una selección de regalos que no encuentras en ningún centro comercial. Entrada libre, de 10:00 a.m. a 8:00 p.m."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Artesanías en palma de cera: coronas, adornos yminiaturas del Cocora",
+          "Dulces quindianos: brevas con arequipe, bocadillos y panelitas",
+          "Chocolate de origen Quindío con cacao certificado",
+          "Música en vivo y comparsas durante toda la tarde"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nochebuena y fin de año"
+      },
+      {
+        "type": "p",
+        "text": "Los restaurantes de Salento ofrecen menús navideños especiales — reserva con anticipación porque se llenan rápido. La tradición local incluye la novena, los buñuelos de nochebuena y el chocolate de origen con arequipe. Para el 31 de diciembre, la plaza se llena de gente recibiendo el año con música y fuegos artificiales."
+      },
+      {
+        "type": "h2",
+        "text": "Qué hacer además de los eventos"
+      },
+      {
+        "type": "p",
+        "text": "Diciembre también es temporada ideal para el Valle del Cocora: con las lluvias de octubre ya pasadas, los senderos están en su mejor momento y las palmas de cera amanecen entre la neblina matutina — el escenario más fotogénico del año. Revisa la <a href=\"/agenda-eventos-salento.html\">agenda completa de eventos</a> y planifica tu ruta al Cocora con el <a href=\"/mapa-interactivo-salento.html\">mapa interactivo</a>."
+      },
+      {
+        "type": "cta",
+        "label": "Ver la agenda completa de eventos",
+        "href": "/agenda-eventos-salento.html"
+      }
     ]
   },
   {
@@ -37,22 +76,55 @@
     "image": "/imagenes-salento/1326163759-400.webp",
     "imageFull": "/imagenes-salento/1326163759.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["café", "cosecha", "fincas", "agroturismo"],
+    "tags": [
+      "café",
+      "cosecha",
+      "fincas",
+      "agroturismo"
+    ],
     "body": [
-      { "type": "p", "text": "Hay un momento del año en que Salento cambia de ritmo: la cosecha cafetera. Entre noviembre y diciembre, las fincas del municipio se llenan de recolectores y el aire huele a café recién pasado. Es la época más auténtica para visitar el Eje Cafetero — y la menos conocida por los turistas." },
-      { "type": "h2", "text": "Cómo es la cosecha, paso a paso" },
-      { "type": "p", "text": "A diferencia del café de plantación que se recoge todo de una vez, el café de especialidad del Quindío se cosecha a mano, grano por grano, seleccionando solo los frutos en su punto óptimo de madurez — rojo intenso, casi morado. Una finca puede producir varias cosechas al año precisamente por este método selectivo." },
-      { "type": "ul", "items": [
-        "Selección: solo se recogen granos maduros; los verdes se dejan para la siguiente pasada",
-        "Despulpado: la pulpa se retira el mismo día para evitar fermentaciones indeseadas",
-        "Secado: el grano se seca al sol en camas africanas durante 15-25 días",
-        "Tueste: cada finca tuesta según el perfil que busca — desde chocolate y panela hasta notas frutales"
-      ]},
-      { "type": "h2", "text": "Dónde vivir la experiencia" },
-      { "type": "p", "text": "Varias fincas del valle ofrecen recorridos donde participas activamente: Finca Don Eduardo, Finca Don Elías y el Coffee Tour del Hotel El Ocaso incluyen recolecta guiada, beneficiado explicado y catación de la cosecha actual. Los tours de hotelería en Salento suelen incluir transporte desde la plaza." },
-      { "type": "h2", "text": "Por qué diciembre es el mejor mes" },
-      { "type": "p", "text": "La cosecha coincide con la temporada seca: menos lluvia, senderos del Cocora en perfectas condiciones y los cielos más claros del año para las fotos de las palmas de cera. Además, es cuando más café fresco de cosecha actual puedes probar — la taza tendrá notas que no existen el resto del año." },
-      { "type": "cta", "label": "Explorar fincas y coffee tours", "href": "/categorias/cafes.html" }
+      {
+        "type": "p",
+        "text": "Hay un momento del año en que Salento cambia de ritmo: la cosecha cafetera. Entre noviembre y diciembre, las fincas del municipio se llenan de recolectores y el aire huele a café recién pasado. Es la época más auténtica para visitar el Eje Cafetero — y la menos conocida por los turistas."
+      },
+      {
+        "type": "h2",
+        "text": "Cómo es la cosecha, paso a paso"
+      },
+      {
+        "type": "p",
+        "text": "A diferencia del café de plantación que se recoge todo de una vez, el café de especialidad del Quindío se cosecha a mano, grano por grano, seleccionando solo los frutos en su punto óptimo de madurez — rojo intenso, casi morado. Una finca puede producir varias cosechas al año precisamente por este método selectivo."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Selección: solo se recogen granos maduros; los verdes se dejan para la siguiente pasada",
+          "Despulpado: la pulpa se retira el mismo día para evitar fermentaciones indeseadas",
+          "Secado: el grano se seca al sol en camas africanas durante 15-25 días",
+          "Tueste: cada finca tuesta según el perfil que busca — desde chocolate y panela hasta notas frutales"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dónde vivir la experiencia"
+      },
+      {
+        "type": "p",
+        "text": "Varias fincas del valle ofrecen recorridos donde participas activamente: Finca Don Eduardo, Finca Don Elías y el Coffee Tour del Hotel El Ocaso incluyen recolecta guiada, beneficiado explicado y catación de la cosecha actual. Los tours de hotelería en Salento suelen incluir transporte desde la plaza."
+      },
+      {
+        "type": "h2",
+        "text": "Por qué diciembre es el mejor mes"
+      },
+      {
+        "type": "p",
+        "text": "La cosecha coincide con la temporada seca: menos lluvia, senderos del Cocora en perfectas condiciones y los cielos más claros del año para las fotos de las palmas de cera. Además, es cuando más café fresco de cosecha actual puedes probar — la taza tendrá notas que no existen el resto del año."
+      },
+      {
+        "type": "cta",
+        "label": "Explorar fincas y coffee tours",
+        "href": "/categorias/cafes.html"
+      }
     ]
   },
   {
@@ -64,23 +136,59 @@
     "image": "/imagenes-salento/valle-cocora-palmas-2-400.webp",
     "imageFull": "/imagenes-salento/valle-cocora-palmas-2.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["senderismo", "cascadas", "santa rita", "naturaleza"],
+    "tags": [
+      "senderismo",
+      "cascadas",
+      "santa rita",
+      "naturaleza"
+    ],
     "body": [
-      { "type": "p", "text": "La Reserva Natural Cascadas de Santa Rita es el plan de naturaleza más accesible desde Salento: un sendero de aproximadamente 2.5 km que atraviesa bosque andino hasta llegar a una cascada de más de 30 metros. Y ahora — con la temporada de lluvias ya pasada — es su mejor momento del año." },
-      { "type": "h2", "text": "Por qué ahora es la mejor época" },
-      { "type": "p", "text": "Entre octubre y noviembre el Quindío recibe las lluvias más intensas del año, y los senderos de montaña se vuelven resbaladizos. A partir de diciembre, los caudales bajan, el camino se seca y la vegetación muestra su verde más intenso. Las cascadas siguen llenas — solo que ahora puedes caminar sin resbalar." },
-      { "type": "h2", "text": "Qué esperar del recorrido" },
-      { "type": "ul", "items": [
-        "Duración: 1.5 a 2 horas de ida y vuelta a ritmo tranquilo",
-        "Desnivel: moderado — apto para familias con niños mayores de 8 años",
-        "El camino cruza un puente colgante con vista al cañón",
-        "La cascada principal tiene pozos naturales para bañarse (lleva traje de baño)"
-      ]},
-      { "type": "h2", "text": "Cómo llegar" },
-      { "type": "p", "text": "La reserva queda a unos 25 minutos de Salento en jeep por la vía al Cocora. El punto de encuentro de los jeeps Willys está en la Plaza de Bolívar — salen cada hora desde las 7:00 a.m. También hay tours que combinan Santa Rita con el Valle del Cocora en un mismo día." },
-      { "type": "h2", "text": "Recomendaciones prácticas" },
-      { "type": "p", "text": "Lleva agua, protector solar y zapatos con buen agarre. En temporada seca hay más visitantes los fines de semana — sal temprano (antes de las 9 a.m.) para disfrutar la cascada sin multitudes. Y si vas con niños pequeños, el tramo final tiene escaleras que vale la pena advertir." },
-      { "type": "cta", "label": "Ver la ficha de la reserva", "href": "/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/" }
+      {
+        "type": "p",
+        "text": "La Reserva Natural Cascadas de Santa Rita es el plan de naturaleza más accesible desde Salento: un sendero de aproximadamente 2.5 km que atraviesa bosque andino hasta llegar a una cascada de más de 30 metros. Y ahora — con la temporada de lluvias ya pasada — es su mejor momento del año."
+      },
+      {
+        "type": "h2",
+        "text": "Por qué ahora es la mejor época"
+      },
+      {
+        "type": "p",
+        "text": "Entre octubre y noviembre el Quindío recibe las lluvias más intensas del año, y los senderos de montaña se vuelven resbaladizos. A partir de diciembre, los caudales bajan, el camino se seca y la vegetación muestra su verde más intenso. Las cascadas siguen llenas — solo que ahora puedes caminar sin resbalar."
+      },
+      {
+        "type": "h2",
+        "text": "Qué esperar del recorrido"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Duración: 1.5 a 2 horas de ida y vuelta a ritmo tranquilo",
+          "Desnivel: moderado — apto para familias con niños mayores de 8 años",
+          "El camino cruza un puente colgante con vista al cañón",
+          "La cascada principal tiene pozos naturales para bañarse (lleva traje de baño)"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Cómo llegar"
+      },
+      {
+        "type": "p",
+        "text": "La reserva queda a unos 25 minutos de Salento en jeep por la vía al Cocora. El punto de encuentro de los jeeps Willys está en la Plaza de Bolívar — salen cada hora desde las 7:00 a.m. También hay tours que combinan Santa Rita con el Valle del Cocora en un mismo día."
+      },
+      {
+        "type": "h2",
+        "text": "Recomendaciones prácticas"
+      },
+      {
+        "type": "p",
+        "text": "Lleva agua, protector solar y zapatos con buen agarre. En temporada seca hay más visitantes los fines de semana — sal temprano (antes de las 9 a.m.) para disfrutar la cascada sin multitudes. Y si vas con niños pequeños, el tramo final tiene escaleras que vale la pena advertir."
+      },
+      {
+        "type": "cta",
+        "label": "Ver la ficha de la reserva",
+        "href": "/paginas-pautantes/reserva-natural-cascadas-de-santa-rita/"
+      }
     ]
   },
   {
@@ -92,23 +200,59 @@
     "image": "/imagenes-salento/colombia-palms-400.webp",
     "imageFull": "/imagenes-salento/colombia-palms.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["conservación", "palma de cera", "cocora", "medio ambiente"],
+    "tags": [
+      "conservación",
+      "palma de cera",
+      "cocora",
+      "medio ambiente"
+    ],
     "body": [
-      { "type": "p", "text": "La palma de cera (Ceroxylon quindiense) es el árbol emblemático de Colombia y el corazón del paisaje del Valle del Cocora. Pero detrás de esa postal hay una historia de conservación que todo visitante debería conocer — porque la diferencia entre un turismo que la protege y uno que la daña está en detalles muy concretos." },
-      { "type": "h2", "text": "Por qué es tan especial" },
-      { "type": "p", "text": "Puede crecer hasta 60 metros de altura, vive entre 100 y 150 años y su tronco está cubierto de una cera natural que le da su nombre. Su floración es un evento raro: ocurre una vez cada varias décadas y atrae aves e insectos de toda la región. Por eso está en el Libro Rojo de especies amenazadas." },
-      { "type": "h2", "text": "Las amenazas reales" },
-      { "type": "ul", "items": [
-        "Expansión agrícola: cada año se pierde hábitat para cultivos y ganadería",
-        "Cambio climático: las heladas fuera de temporada dañan los brotes jóvenes",
-        "Cosecha ilegal de palma: la cera se usa en artesanías y velas",
-        "Turismo no regulado: pisar los brotes o cortar ramas 'para la foto' mata árboles jóvenes"
-      ]},
-      { "type": "h2", "text": "Cómo visitar sin dañar" },
-      { "type": "p", "text": "Los senderos señalizados existen precisamente para proteger las palmas: mantenerse en el camino evita compactar el suelo donde germinan las semillas. Nunca cortes ramas ni flores, no te subas a los troncos y lleva tu basura de vuelta — los brotes de palma son tan frágiles que una pisada puede costarles años de crecimiento." },
-      { "type": "h2", "text": "El lado positivo" },
-      { "type": "p", "text": "El turismo responsable es hoy la principal fuente de ingresos para las comunidades del Cocora, y ese dinero financia la reforestación y la vigilancia de las palmas. Cada visita con guía certificado o a través de operadores locales como CocoraTrek y Cabalgatas Cocora Mágica contribuye directamente a que el valle siga existiendo como lo conocemos." },
-      { "type": "cta", "label": "Conoce las reservas naturales de Salento", "href": "/conservacion-salento.html" }
+      {
+        "type": "p",
+        "text": "La palma de cera (Ceroxylon quindiense) es el árbol emblemático de Colombia y el corazón del paisaje del Valle del Cocora. Pero detrás de esa postal hay una historia de conservación que todo visitante debería conocer — porque la diferencia entre un turismo que la protege y uno que la daña está en detalles muy concretos."
+      },
+      {
+        "type": "h2",
+        "text": "Por qué es tan especial"
+      },
+      {
+        "type": "p",
+        "text": "Puede crecer hasta 60 metros de altura, vive entre 100 y 150 años y su tronco está cubierto de una cera natural que le da su nombre. Su floración es un evento raro: ocurre una vez cada varias décadas y atrae aves e insectos de toda la región. Por eso está en el Libro Rojo de especies amenazadas."
+      },
+      {
+        "type": "h2",
+        "text": "Las amenazas reales"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Expansión agrícola: cada año se pierde hábitat para cultivos y ganadería",
+          "Cambio climático: las heladas fuera de temporada dañan los brotes jóvenes",
+          "Cosecha ilegal de palma: la cera se usa en artesanías y velas",
+          "Turismo no regulado: pisar los brotes o cortar ramas 'para la foto' mata árboles jóvenes"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Cómo visitar sin dañar"
+      },
+      {
+        "type": "p",
+        "text": "Los senderos señalizados existen precisamente para proteger las palmas: mantenerse en el camino evita compactar el suelo donde germinan las semillas. Nunca cortes ramas ni flores, no te subas a los troncos y lleva tu basura de vuelta — los brotes de palma son tan frágiles que una pisada puede costarles años de crecimiento."
+      },
+      {
+        "type": "h2",
+        "text": "El lado positivo"
+      },
+      {
+        "type": "p",
+        "text": "El turismo responsable es hoy la principal fuente de ingresos para las comunidades del Cocora, y ese dinero financia la reforestación y la vigilancia de las palmas. Cada visita con guía certificado o a través de operadores locales como CocoraTrek y Cabalgatas Cocora Mágica contribuye directamente a que el valle siga existiendo como lo conocemos."
+      },
+      {
+        "type": "cta",
+        "label": "Conoce las reservas naturales de Salento",
+        "href": "/conservacion-salento.html"
+      }
     ]
   },
   {
@@ -120,28 +264,64 @@
     "image": "/imagenes-salento/salento-landscape-400.webp",
     "imageFull": "/imagenes-salento/salento-landscape.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["guía", "fin de semana", "itinerario", "salento"],
+    "tags": [
+      "guía",
+      "fin de semana",
+      "itinerario",
+      "salento"
+    ],
     "body": [
-      { "type": "p", "text": "Salento es el destino perfecto para un fin de semana largo: compacto, caminable y con una oferta que mezcla naturaleza, gastronomía y cultura cafetera. Esta es la ruta que recomendamos para 48 horas — ajustable según tus intereses." },
-      { "type": "h2", "text": "Día 1 — Llegada y el pueblo" },
-      { "type": "ul", "items": [
-        "Mañana: llega temprano y camina la Calle Real de punta a punta — arquitectura bahareque, cafés de especialidad y tiendas de artesanías",
-        "Almuerzo: trucha o sancocho en uno de los restaurantes de la plaza — los viernes hay ambiente de mercado",
-        "Tarde: sube al mirador del Condor o a la Cruz para la vista panorámica del valle al atardecer",
-        "Noche: cena en un restaurante con terraza y aprovecha la vida nocturna de la plaza"
-      ]},
-      { "type": "h2", "text": "Día 2 — El Cocora" },
-      { "type": "p", "text": "El día grande es para el Valle del Cocora. Toma el jeep Willys desde la Plaza de Bolívar (salidas cada hora desde las 7:00 a.m.) y dedícale la jornada completa: caminata al mirador de las palmas, café en una finca del camino y regreso para cenar temprano en Salento." },
-      { "type": "h2", "text": "Dónde dormir" },
-      { "type": "p", "text": "Para un finde, el casco urbano es lo mejor: Hotel Gran Azul (terraza con vista al valle), Hostal Hill Salento (panorámico en la colina) o Hostal Ciudad de Segovia (en el centro histórico). Todos a menos de 10 minutos caminando de la plaza." },
-      { "type": "h2", "text": "Consejos que marcan la diferencia" },
-      { "type": "ul", "items": [
-        "Reserva el alojamiento con 1-2 semanas de anticipación en temporada alta",
-        "El Cocora se hace mejor entre semana; fin de semana hay más gente en los miradores",
-        "Descarga el mapa offline y guarda Salento antes de perder señal en la montaña",
-        "Pregunta por Don Chucho en la app — te arma el itinerario según tu tiempo disponible"
-      ]},
-      { "type": "cta", "label": "Abrir el mapa interactivo de Salento", "href": "/mapa-interactivo-salento.html" }
+      {
+        "type": "p",
+        "text": "Salento es el destino perfecto para un fin de semana largo: compacto, caminable y con una oferta que mezcla naturaleza, gastronomía y cultura cafetera. Esta es la ruta que recomendamos para 48 horas — ajustable según tus intereses."
+      },
+      {
+        "type": "h2",
+        "text": "Día 1 — Llegada y el pueblo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mañana: llega temprano y camina la Calle Real de punta a punta — arquitectura bahareque, cafés de especialidad y tiendas de artesanías",
+          "Almuerzo: trucha o sancocho en uno de los restaurantes de la plaza — los viernes hay ambiente de mercado",
+          "Tarde: sube al mirador del Condor o a la Cruz para la vista panorámica del valle al atardecer",
+          "Noche: cena en un restaurante con terraza y aprovecha la vida nocturna de la plaza"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Día 2 — El Cocora"
+      },
+      {
+        "type": "p",
+        "text": "El día grande es para el Valle del Cocora. Toma el jeep Willys desde la Plaza de Bolívar (salidas cada hora desde las 7:00 a.m.) y dedícale la jornada completa: caminata al mirador de las palmas, café en una finca del camino y regreso para cenar temprano en Salento."
+      },
+      {
+        "type": "h2",
+        "text": "Dónde dormir"
+      },
+      {
+        "type": "p",
+        "text": "Para un finde, el casco urbano es lo mejor: Hotel Gran Azul (terraza con vista al valle), Hostal Hill Salento (panorámico en la colina) o Hostal Ciudad de Segovia (en el centro histórico). Todos a menos de 10 minutos caminando de la plaza."
+      },
+      {
+        "type": "h2",
+        "text": "Consejos que marcan la diferencia"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reserva el alojamiento con 1-2 semanas de anticipación en temporada alta",
+          "El Cocora se hace mejor entre semana; fin de semana hay más gente en los miradores",
+          "Descarga el mapa offline y guarda Salento antes de perder señal en la montaña",
+          "Pregunta por Don Chucho en la app — te arma el itinerario según tu tiempo disponible"
+        ]
+      },
+      {
+        "type": "cta",
+        "label": "Abrir el mapa interactivo de Salento",
+        "href": "/mapa-interactivo-salento.html"
+      }
     ]
   },
   {
@@ -153,28 +333,243 @@
     "image": "/imagenes-salento/calle-400.webp",
     "imageFull": "/imagenes-salento/calle.webp",
     "author": "Equipo Salento a la Mano",
-    "tags": ["transporte", "jeeps", "cocora", "willys"],
+    "tags": [
+      "transporte",
+      "jeeps",
+      "cocora",
+      "willys"
+    ],
     "body": [
-      { "type": "p", "text": "Los jeeps Willys son parte del paisaje de Salento tanto como las palmas de cera: son el transporte que conecta el pueblo con el Valle del Cocora y la forma más auténtica de subir a la montaña. Si es tu primera vez, esto es lo que debes saber." },
-      { "type": "h2", "text": "Dónde y cuándo tomar el jeep" },
-      { "type": "p", "text": "El punto de encuentro es la Plaza de Bolívar, frente a la terminal de transporte. Los jeeps salen aproximadamente cada hora desde las 7:00 a.m. hasta las 4:00 p.m. El trayecto al Cocora toma unos 25-30 minutos por una vía destapada con pendientes fuertes — parte de la experiencia." },
-      { "type": "h2", "text": "Precios orientativos" },
-      { "type": "ul", "items": [
-        "Boleto sencillo Salento ↔ Cocora: ~$15.000-20.000 COP por persona",
-        "Los jeeps esperan en el Cocora hasta las 5:00-6:00 p.m. para el regreso",
-        "En temporada alta conviene comprar el boleto de regreso apenas llegas",
-        "Niños menores de 5 años suelen viajar gratis o con descuento"
-      ]},
-      { "type": "h2", "text": "Consejos de un veterano" },
-      { "type": "ul", "items": [
-        "Si viajas con equipaje, los jeeps tienen espacio limitado — viaja ligero",
-        "El último jeep de regreso es el que más gente pierde; confirma la hora al llegar",
-        "En días de lluvia la vía se pone lodosa: zapatos con agarre obligatorio",
-        "Los operadores locales como Cootracocora son la mejor fuente de información actualizada"
-      ]},
-      { "type": "h2", "text": "Alternativas" },
-      { "type": "p", "text": "Si prefieres no preocuparte por el transporte, varios tours y fincas del Cocora incluyen recogida en la plaza: coffee tours, cabalgatas y recorridos fotográficos. Cuestan más pero incluyen guía y transporte de ida y vuelta." },
-      { "type": "cta", "label": "Ver operadores de transporte en el mapa", "href": "/mapa-interactivo-salento.html" }
+      {
+        "type": "p",
+        "text": "Los jeeps Willys son parte del paisaje de Salento tanto como las palmas de cera: son el transporte que conecta el pueblo con el Valle del Cocora y la forma más auténtica de subir a la montaña. Si es tu primera vez, esto es lo que debes saber."
+      },
+      {
+        "type": "h2",
+        "text": "Dónde y cuándo tomar el jeep"
+      },
+      {
+        "type": "p",
+        "text": "El punto de encuentro es la Plaza de Bolívar, frente a la terminal de transporte. Los jeeps salen aproximadamente cada hora desde las 7:00 a.m. hasta las 4:00 p.m. El trayecto al Cocora toma unos 25-30 minutos por una vía destapada con pendientes fuertes — parte de la experiencia."
+      },
+      {
+        "type": "h2",
+        "text": "Precios orientativos"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Boleto sencillo Salento ↔ Cocora: ~$15.000-20.000 COP por persona",
+          "Los jeeps esperan en el Cocora hasta las 5:00-6:00 p.m. para el regreso",
+          "En temporada alta conviene comprar el boleto de regreso apenas llegas",
+          "Niños menores de 5 años suelen viajar gratis o con descuento"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Consejos de un veterano"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Si viajas con equipaje, los jeeps tienen espacio limitado — viaja ligero",
+          "El último jeep de regreso es el que más gente pierde; confirma la hora al llegar",
+          "En días de lluvia la vía se pone lodosa: zapatos con agarre obligatorio",
+          "Los operadores locales como Cootracocora son la mejor fuente de información actualizada"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Alternativas"
+      },
+      {
+        "type": "p",
+        "text": "Si prefieres no preocuparte por el transporte, varios tours y fincas del Cocora incluyen recogida en la plaza: coffee tours, cabalgatas y recorridos fotográficos. Cuestan más pero incluyen guía y transporte de ida y vuelta."
+      },
+      {
+        "type": "cta",
+        "label": "Ver operadores de transporte en el mapa",
+        "href": "/mapa-interactivo-salento.html"
+      }
+    ]
+  },
+  {
+    "slug": "que-llevar-cocora-checklist-2026",
+    "title": "Qué llevar al Cocora: el checklist definitivo del viajero 2026",
+    "dek": "Calzado, capa impermeable, efectivo y todo lo que los operadores locales recomiendan antes de subir al Valle de la Palma de Cera.",
+    "date": "2026-12-15",
+    "category": "Consejos",
+    "image": "/imagenes-salento/valle-cocora-palmas-2-400.webp",
+    "imageFull": "/imagenes-salento/valle-cocora-palmas-2.webp",
+    "author": "Equipo Salento a la Mano",
+    "tags": [
+      "cocora",
+      "checklist",
+      "senderismo",
+      "qué llevar",
+      "valle"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "La diferencia entre un día épico en el Valle del Cocora y una jornada incómoda casi siempre está en la maleta. El clima andino cambia en minutos, los senderos exigen calzado serio y el efectivo sigue siendo el rey en la montaña. Este es el checklist que usamos nosotros — y el que recomiendan los operadores locales verificados."
+      },
+      {
+        "type": "h2",
+        "text": "Calzado y ropa: lo que no se negocia"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Botas de senderismo o tenis con buen agarre: hay tramos de piedra mojada y raíz expuesta",
+          "Capa o poncho impermeable liviano: la niebla del bosque puede mojarte en 10 minutos aunque el cielo esté despejado",
+          "Pantalón largo: protección contra zarzas, hormigas y el sol de altura",
+          "Luz extra (linterna del celular + power bank): la bajada puede extenderse más de lo previsto"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lo que casi nadie recuerda"
+      },
+      {
+        "type": "p",
+        "text": "Protector solar aunque esté nublado — a 2.400 msnm la radiación UV pega más fuerte. Gorra o sombrero para los miradores abiertos. Y agua: al menos 1.5 litros por persona en la caminata completa; las ventas dentro del valle son escasas y caras."
+      },
+      {
+        "type": "h2",
+        "text": "Dinero, conectividad y documentos"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Efectivo en pesos: en la entrada del valle y en los miradores no siempre hay datáfono ni señal",
+          "Documento de identidad: el ingreso al parque puede pedirlo",
+          "Capturas de pantalla de tu reserva de transporte: la señal de datos es intermitente en la vía"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "¿Y si quieres que tu teléfono siga funcionando sin señal? Descarga el paquete offline de Salento a la Mano antes de subir: mapa del valle, fichas de operadores y esta guía quedan guardadas en tu dispositivo."
+      },
+      {
+        "type": "cta",
+        "href": "/valle-cocora-accesible-100.html",
+        "label": "Ver guía completa de acceso al Cocora"
+      }
+    ]
+  },
+  {
+    "slug": "bolivar-pueblo-blanco-dia-desde-salento",
+    "title": "Bolívar: el pueblo blanco a 30 minutos de Salento para un día perfecto",
+    "dek": "Puente colonial del siglo XIX, mirador del Cocora sin las multitudes y uno de los atardeceres más fotografiados del Quindío.",
+    "date": "2026-12-22",
+    "category": "Turismo",
+    "image": "/imagenes-salento/pueblo-400.webp",
+    "imageFull": "/imagenes-salento/pueblo.webp",
+    "author": "Equipo Salento a la Mano",
+    "tags": [
+      "bolívar",
+      "pueblo blanco",
+      "excursión",
+      "mirador",
+      "día de campo"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A solo 12 kilómetros de Salento, cruzando la cordillera por la vía que los arrieros usaron durante siglos, está Bolívar: el segundo pueblo más antiguo del Quindío y el complemento perfecto para un día sin el ajetreo del Cocora. Los salentinos van los domingos; los viajeros curiosos deberían ir entre semana."
+      },
+      {
+        "type": "h2",
+        "text": "Cómo llegar"
+      },
+      {
+        "type": "p",
+        "text": "En jeep Willys desde la terminal de Salento (~30-40 minutos, tarifas de corredor local) o en carro particular por la vía que sube hacia Filandia. También hay transporte desde Armenia. La carretera es pavimentada pero con curvas: calcula tiempo, no distancia."
+      },
+      {
+        "type": "h2",
+        "text": "Qué ver en medio día"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "El parque principal con su iglesia de estilo republicano y las calles de casas blancas de dos pisos",
+          "El mirador hacia el Valle del Cocora: la misma postal de palmas pero sin la caminata",
+          "El cementerio cenital (mirador) al atardecer, donde la vista abarca tres municipios",
+          "La feria artesanal dominical y los cafés de la plaza"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "El atardecer que vale el viaje"
+      },
+      {
+        "type": "p",
+        "text": "Si solo puedes elegir una hora, elige la última luz del día. Bolívar mira al occidente directo sobre el Valle del Cocora: cuando el sol cae detrás de las palmas de cera, el cielo se pinta en tonos que los fotógrafos llevan años intentando capturar. Lleva algo para abrigarte — la altura se siente al bajar el sol."
+      },
+      {
+        "type": "cta",
+        "href": "/categorias/atractivos-turisticos.html",
+        "label": "Explorar más atractivos cerca de Salento"
+      }
+    ]
+  },
+  {
+    "slug": "historia-calle-real-salento",
+    "title": "La Calle Real: del camino de arrieros a la avenida del café",
+    "dek": "Durante 150 años esta calle fue la columna vertebral del comercio quindiano. Hoy es donde Salento cuenta su historia en cada puerta.",
+    "date": "2026-12-29",
+    "category": "Historia",
+    "image": "/imagenes-salento/calle-400.webp",
+    "imageFull": "/imagenes-salento/calle.webp",
+    "author": "Equipo Salento a la Mano",
+    "tags": [
+      "calle real",
+      "historia",
+      "arquitectura",
+      "cultura",
+      "salento"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Hay calles que se caminan; la Calle Real de Salento se lee. Cada portal guarda un capítulo: la pulpería donde los arrieros cambiaban café por herramientas, el café donde nació la tertulia quindiana, la casa colonial que hoy es hotel boutique. Entender esta calle es entender cómo el Quindío pasó del arrierismo al turismo en una sola generación."
+      },
+      {
+        "type": "h2",
+        "text": "El camino que la originó"
+      },
+      {
+        "type": "p",
+        "text": "Salento nació en 1850 como estación intermedia del camino entre Armenia y el Valle del Cocora. La 'calle real' era literalmente el camino real: por ella pasaban las recuas de mulas cargadas de café de las fincas hacia los compradores de Armenia. Las casas se construían pegadas a la calle, con los cuartos comerciales en la planta baja y la familia arriba — el mismo esquema que ves hoy en los portales restaurados."
+      },
+      {
+        "type": "h2",
+        "text": "El café que la transformó"
+      },
+      {
+        "type": "p",
+        "text": "En los años 70 y 80, cuando el café quindiano conquistó los mercados de especialidad del mundo, la Calle Real se llenó de tostadoras y catadoras. Los 'cafeteros de garaje' de entonces son hoy las marcas que el mundo conoce. Caminarla hoy es leer esa historia en los nombres de las fachadas: Coffee Tours, tostadores de origen, hostales que fueron casas de familia."
+      },
+      {
+        "type": "h2",
+        "text": "Cómo leerla como un salentino"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mañana: los cafés de especialidad abren temprano — la mejor hora para ver a Salento despertar",
+          "Mediodía: los restaurantes de la mitad alta reciben al visitante con la cocina del día",
+          "Atardecer: los miradores de la parte alta convierten la bajada en el plan perfecto",
+          "Noche: los bares de la Calle Baja encienden la otra cara del pueblo"
+        ]
+      },
+      {
+        "type": "cta",
+        "href": "/categorias/cafes.html",
+        "label": "Descubrir los cafés de la Calle Real"
+      }
     ]
   }
 ]

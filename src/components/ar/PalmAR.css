@@ -1,0 +1,17 @@
+.palm-ar-mv {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  background: radial-gradient(120% 120% at 50% 20%, #fdf6ec 0%, #f3e4cd 60%, #e8d3b0 100%);
+  --poster-color: transparent;
+}
+
+.palm-ar-loading {
+  background: radial-gradient(120% 120% at 50% 20%, #fdf6ec 0%, #f3e4cd 60%, #e8d3b0 100%);
+  border-radius: 14px;
+}
+
+/* Botón AR de model-viewer: estilo acorde a la app */
+.palm-ar-mv::part(default-progress-bar) {
+  display: none;
+}

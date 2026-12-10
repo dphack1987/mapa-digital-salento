@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import reviewsService from '../services/reviewsService'
 import { pushReview } from '../services/reviewsSync'
+import { getDeviceId } from '../utils/platform'
+import './Reviews.css'
 
 interface ReviewsProps {
   placeId: string
@@ -31,6 +33,8 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
 
+  const deviceId = getDeviceId()
+  const alreadyReviewed = !reviewsService.canUserReview(deviceId, placeId)
   const stats = reviewsService.getPlaceStats(placeId)
   const reviews = reviewsService.getReviewsByPlace(placeId)
 
@@ -44,7 +48,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
         placeId,
         placeName,
         placeType,
-        userId: 'current-user', // En producción, esto vendría del sistema de auth
+        userId: deviceId,
         userName: reviewData.userName,
         rating: reviewData.rating,
         title: reviewData.title,
@@ -159,7 +163,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
                         )}
                       </div>
                       <div className="review-date">
-                        {review.createdAt.toLocaleDateString()}
+                        {review.createdAt.toLocaleDateString(language === 'es' ? 'es-CO' : 'en-US')}
                       </div>
                     </div>
                     
@@ -185,13 +189,21 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
               )}
             </div>
 
-            <button 
-              className="write-review-button"
-              onClick={() => setShowReviewForm(true)}
-            >
-              <MessageSquare size={16} />
-              {isSpanish ? 'Escribir una reseña' : 'Write a review'}
-            </button>
+            {alreadyReviewed ? (
+              <p className="already-reviewed-note">
+                {isSpanish
+                  ? 'Ya dejaste tu reseña en este lugar. ¡Gracias por compartir tu experiencia!'
+                  : 'You already reviewed this place. Thanks for sharing your experience!'}
+              </p>
+            ) : (
+              <button
+                className="write-review-button"
+                onClick={() => setShowReviewForm(true)}
+              >
+                <MessageSquare size={16} />
+                {isSpanish ? 'Escribir una reseña' : 'Write a review'}
+              </button>
+            )}
           </>
         ) : (
           <>
@@ -239,22 +251,24 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
 
                 <div className="form-group">
                   <label>{isSpanish ? 'Título' : 'Title'}</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={reviewData.title}
                     onChange={(e) => setReviewData({ ...reviewData, title: e.target.value })}
                     placeholder={isSpanish ? 'Ej: ¡Increíble experiencia!' : 'Ex: Amazing experience!'}
+                    maxLength={100}
                     required
                   />
                 </div>
 
                 <div className="form-group">
                   <label>{isSpanish ? 'Tu reseña' : 'Your review'}</label>
-                  <textarea 
+                  <textarea
                     value={reviewData.comment}
                     onChange={(e) => setReviewData({ ...reviewData, comment: e.target.value })}
                     placeholder={isSpanish ? 'Comparte tu experiencia con este lugar...' : 'Share your experience with this place...'}
                     rows={4}
+                    maxLength={1000}
                     required
                   />
                 </div>

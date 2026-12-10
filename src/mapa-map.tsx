@@ -5,7 +5,8 @@ import 'leaflet/dist/leaflet.css'
 import './mapa-map.css'
 import { dataService } from './services/dataService'
 import OfflinePack from './components/OfflinePack'
-import { AR_PALM_MODEL_URL, isIOSDevice } from './utils/platform'
+import PalmAR from './components/ar/PalmAR'
+import WalkRoute from './components/WalkRoute'
 import type { MapMarker, Place } from './types'
 
 const TYPE_META: Record<string, { emoji: string; color: string }> = {
@@ -132,8 +133,6 @@ const CARDINALS = [
 const cardinalOf = (deg: number) =>
   CARDINALS[Math.round((((deg % 360) + 360) % 360) / 45) % 8].label
 
-const formatDist = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`)
-
 // ── Componentes internos del mapa ────────────────────────────────────
 function LocationTracker({ onFound, onError }: {
   onFound: (lat: number, lng: number, acc: number | null) => void
@@ -229,7 +228,6 @@ export default function MapaInteractivo() {
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [fitNonce, setFitNonce] = useState(0)
-  const iosDevice = useMemo(() => isIOSDevice(), [])
   const [userLoc, setUserLoc] = useState<[number, number] | null>(null)
   const [userAcc, setUserAcc] = useState<number | null>(null)
   const [locMsg, setLocMsg] = useState<string | null>(null)
@@ -420,8 +418,7 @@ export default function MapaInteractivo() {
                 ? (() => {
                     const d = haversineM(userLoc[0], userLoc[1], marker.coord[0], marker.coord[1])
                     const b = bearingDeg(userLoc[0], userLoc[1], marker.coord[0], marker.coord[1])
-                    const walkMin = Math.max(1, Math.round(d / 83)) // ~5 km/h en sendero
-                    return { dist: formatDist(d), card: cardinalOf(b), walkMin }
+                    return { distM: d, card: cardinalOf(b) }
                   })()
                 : null
               return (
@@ -432,13 +429,13 @@ export default function MapaInteractivo() {
                       <strong className="salmap-popup-title">{marker.label}</strong>
                       {photo && <img className="salmap-popup-photo" src={photo} alt={marker.label} loading="lazy" />}
                       {marker.note && <p className="salmap-popup-note">{marker.note}</p>}
-                      {geo && <p className="salmap-popup-geo">📍 A {geo.dist} · rumbo {geo.card} · ~{geo.walkMin} min a pie</p>}
+                      {geo && userLoc && (
+                        <WalkRoute from={userLoc} to={marker.coord} distM={geo.distM} bearing={geo.card} />
+                      )}
+                      <PalmAR height={110} />
                       <div className="salmap-popup-actions">
                         {place && (
                           <a className="salmap-popup-btn primary" href={placePageHref(place)}>Ver ficha →</a>
-                        )}
-                        {iosDevice && (
-                          <a className="salmap-popup-btn ar" href={AR_PALM_MODEL_URL} rel="ar" aria-label="Ver palma de cera en realidad aumentada">🥥 AR</a>
                         )}
                         {wa && (
                           <a className="salmap-popup-btn wa" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>
