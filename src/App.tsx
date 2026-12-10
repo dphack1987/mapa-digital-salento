@@ -583,7 +583,7 @@ function App() {
           return localeCode as Language
         }
       }
-      return translationService.initialize() as Language
+      return translationService.initialize()
     } catch (e) { console.warn('[init] translation lazy fallback es:', e); return 'es' as Language }
   })
   const [currency, setCurrency] = useState<Currency>('COP')
