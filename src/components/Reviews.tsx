@@ -190,11 +190,14 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
             </div>
 
             {alreadyReviewed ? (
-              <p className="already-reviewed-note">
-                {isSpanish
-                  ? 'Ya dejaste tu reseña en este lugar. ¡Gracias por compartir tu experiencia!'
-                  : 'You already reviewed this place. Thanks for sharing your experience!'}
-              </p>
+              <div className="already-reviewed-note">
+                <CheckCircle size={20} />
+                <p>
+                  {isSpanish
+                    ? 'Ya dejaste tu reseña en este lugar. ¡Gracias por compartir tu experiencia!'
+                    : 'You already reviewed this place. Thanks for sharing your experience!'}
+                </p>
+              </div>
             ) : (
               <button
                 className="write-review-button"

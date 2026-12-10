@@ -164,6 +164,10 @@ img{max-width:100%}
 .share-row .lbl{font:700 11px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .share-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 12px 'DM Mono',monospace;text-decoration:none;color:var(--ink2);transition:all .2s}
 .share-btn:hover{border-color:var(--coral);color:var(--coral);transform:translateY(-1px)}
+.article-nav{display:flex;justify-content:space-between;gap:16px;margin:34px 0 24px}
+.article-nav a{flex:1;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;line-height:1.5;transition:all .25s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.article-nav a:hover{border-color:var(--coral);transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(0,0,0,.12)}
+.article-nav span{flex:1}
 
 /* ── relacionados ── */
 .related{margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
@@ -295,6 +299,16 @@ for (const a of articles) {
       </a>`
   }).join('\n')
 
+  const all = articles
+  const idx = all.findIndex((x) => x.slug === a.slug)
+  const prev = idx > 0 ? all[idx - 1] : null
+  const next = idx < all.length - 1 ? all[idx + 1] : null
+  const navLinks = `
+<div class="article-nav">
+  ${prev ? `<a class="nav-prev" href="/noticias/${prev.slug}/">← ${esc(prev.title)}</a>` : '<span></span>'}
+  ${next ? `<a class="nav-next" href="/noticias/${next.slug}/">${esc(next.title)} →</a>` : '<span></span>'}
+</div>`
+
   const html = `${head(`${a.title} | Noticias Salento a la Mano`, a.dek, url, a.imageFull, ldTags)}
 <body>
 ${sharedCss}
@@ -318,6 +332,7 @@ ${topbar}
 ${renderBody(a.body)}
   </div>
   ${shareLinks(url, a.title)}
+  ${navLinks}
   <div class="article-tags">${(a.tags || []).map((t) => `<span>#${esc(t)}</span>`).join('')}</div>
   <p><a class="article-cta" href="/noticias/">← Volver a todas las noticias</a></p>
 </article>
