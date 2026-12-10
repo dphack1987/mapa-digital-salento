@@ -327,6 +327,31 @@ class ReviewsService {
     return !existingReview
   }
 
+  /** Todas las reseñas (para sync con backend) */
+  getAllReviews(): Review[] {
+    return Array.from(this.reviews.values())
+  }
+
+  /**
+   * Importa reseñas remotas: unión por id; en conflicto gana la más
+   * reciente (updatedAt ?? createdAt). Persiste si hubo cambios.
+   */
+  importReviews(remote: Review[]): number {
+    let changed = 0
+    for (const r of remote) {
+      if (!r || typeof r.id !== 'string' || typeof r.placeId !== 'string') continue
+      const local = this.reviews.get(r.id)
+      const remoteTime = new Date(r.updatedAt ?? r.createdAt ?? 0).getTime()
+      const localTime = local ? new Date(local.updatedAt ?? local.createdAt).getTime() : -1
+      if (!local || remoteTime > localTime) {
+        this.reviews.set(r.id, { ...r, createdAt: new Date(r.createdAt), updatedAt: r.updatedAt ? new Date(r.updatedAt) : undefined })
+        changed++
+      }
+    }
+    if (changed) this.persist()
+    return changed
+  }
+
   /**
    * Generar ID de reseña
    */

@@ -9,6 +9,7 @@ import {
   AlertCircle
 } from 'lucide-react'
 import reviewsService from '../services/reviewsService'
+import { pushReview } from '../services/reviewsSync'
 
 interface ReviewsProps {
   placeId: string
@@ -39,7 +40,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
     setError('')
 
     try {
-      reviewsService.createReview({
+      const created = reviewsService.createReview({
         placeId,
         placeName,
         placeType,
@@ -51,6 +52,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
         verified: false, // En producción, esto se verificaría
         language
       })
+      pushReview(created)
 
       setSuccess(true)
       setShowReviewForm(false)
@@ -70,6 +72,8 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
 
   const handleMarkHelpful = (reviewId: string) => {
     reviewsService.markAsHelpful(reviewId)
+    const updated = reviewsService.getReview(reviewId)
+    if (updated) pushReview(updated)
   }
 
   const renderStars = (rating: number, interactive = false, onRatingChange?: (rating: number) => void) => {

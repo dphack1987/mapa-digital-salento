@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import { setupChunkErrorRecovery } from './utils/chunkRecovery'
+import { initReviewsSync } from './services/reviewsSync'
 import './styles.css'
 
 // Antes de montar nada: si un chunk dinámico falla (deploy nuevo + HTML
@@ -32,6 +33,9 @@ root.render(
 
 // Marca para el watchdog inline de index.html: la app montó correctamente.
 ;(window as unknown as { __SALENTO_APP_READY__?: boolean }).__SALENTO_APP_READY__ = true
+
+// Sync de reseñas con el backend (Supabase) — no-op si no hay env vars
+initReviewsSync()
 
 // Service Worker registration
 if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
