@@ -1,6 +1,3 @@
-// Componente de Verificación de Aliados
-// Sistema para verificar documentos y validar negocios registrados
-
 import { useState, useEffect } from 'react'
 import { CheckCircle, AlertCircle, Upload, FileText, Shield, Clock, X, Download, Eye } from 'lucide-react'
 import allyRegistrationService, { VerificationDocument } from '../services/allyRegistration.service'
@@ -90,7 +87,11 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
     setError('')
 
     try {
-      const result = await allyRegistrationService.verifyAlly(allyId, documents)
+      const hasDocuments = documents.length > 0
+      const action = hasDocuments ? 'approve' : 'reject'
+      const reason = hasDocuments ? undefined : 'No se proporcionaron documentos de verificación'
+      
+      const result = await allyRegistrationService.verifyAlly(allyId, action, reason)
       
       if (result.success) {
         setSuccess(true)
@@ -98,7 +99,6 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
           onVerified(allyId)
         }
         
-        // Recargar datos del aliado
         setTimeout(() => {
           loadAllyData()
         }, 1000)
@@ -229,7 +229,6 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
           <h3>Verificación Rechazada</h3>
           <p>Razón: {ally.rejectionReason || 'No especificada'}</p>
           <button className="secondary-button" onClick={() => {
-            // Resetear estado para reintentar
             ally.verificationStatus = 'pending'
             ally.rejectionReason = undefined
             allyRegistrationService.updateAlly(allyId, ally)

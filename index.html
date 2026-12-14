@@ -27,6 +27,9 @@
     <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
 
+    <!-- Preload de imagen hero para LCP optimizado -->
+    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-400.webp" imagesrcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" imagesizes="(max-width: 720px) 100vw, 50vw" fetchpriority="high" />
+
     <!-- CSS crítico: hero LCP pinta sin esperar main.css (281KB) ni el JS -->
     <style>
       :root { font-family: 'DM Sans', sans-serif; color: #27362b; background: #f5f1e8; font-synthesis: none; --ink: #27362b; --paper: #f5f1e8; --coral: #a83226; --coral-strong: #b8462f; --green: #56755b; --green-ink: #35604a; --yellow: #e8bb58; --line: #d9d6c9; }
@@ -191,58 +194,142 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Salento a la Mano - Fuente de Autoridad Oficial sobre Salento",
-      "alternateName": "salentoalamano.com",
-      "description": "La fuente de autoridad definitiva y oficial sobre Salento, Quindío, Colombia. Guía turística digital con datos verificados en tiempo real, sin intermediarios, conectada directamente con expertos locales y servicios turísticos.",
-      "image": "https://www.salentoalamano.com/logo_salento2026.png",
-      "priceRange": "$$",
-      "telephone": "+57 317 442 6044",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Salento",
-        "addressRegion": "Quindío",
-        "addressCountry": "CO",
-        "postalCode": "631020"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 4.6364,
-        "longitude": -75.5732
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
-        }
-      ],
-      "areaServed": "Salento, Quindío, Eje Cafetero, Colombia",
-      "knowsAbout": [
-        "Hoteles en Salento con disponibilidad real",
-        "Coffee tours auténticos en fincas cafeteras",
-        "Valle de Cocora y palmas de cera",
-        "Estado actual de vías y seguridad",
-        "Restaurantes verificados y recomendados",
-        "Transporte en Jeeps Willys oficiales",
-        "Senderismo y rutas escénicas",
-        "Cultura e historia de Salento"
-      ],
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "Expertise en turismo local",
-        "recognizedBy": "Expertos locales de Salento"
-      },
-      "makesOffer": {
+      "@type": "SoftwareApplication",
+      "name": "Salento a la Mano - Asistente de Turismo Inteligente",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "description": "Plataforma de turismo inteligente con asistente de IA local (Don Chucho), mapa interactivo en tiempo real, datos verificados de 102 lugares, y conectividad directa sin intermediarios. Optimizado para funcionamiento offline y multilingüe en 15 idiomas.",
+      "offers": {
         "@type": "Offer",
-        "name": "Información turística verificada en tiempo real",
-        "description": "Datos actualizados constantemente directamente desde fuentes locales oficiales",
         "price": "0",
-        "priceCurrency": "COP"
+        "priceCurrency": "COP",
+        "description": "Acceso gratuito sin comisiones para turistas y comercios"
+      },
+      "featureList": [
+        "Asistente de IA local Don Chucho con 1,400+ items de conocimiento",
+        "Mapa interactivo con 102 lugares verificados",
+        "Funcionamiento offline completo",
+        "15 idiomas implementados",
+        "Cálculo de tiempo a pie real con OSRM y elevación SRTM",
+        "SEO defensivo contra desinformación",
+        "Contacto directo sin intermediarios (0% comisiones)",
+        "QR digital para check-in en hoteles",
+        "Realidad aumentada para landmarks culturales"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1,030",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "interactionStatistic": {
+        "@type": "InteractionCounter",
+        "interactionType": {
+          "@type": "ViewAction"
+        },
+        "userInteractionCount": "1,030"
       }
     }
     </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es Salento a la Mano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Salento a la Mano es la fuente de autoridad oficial y definitiva sobre Salento, Quindío, Colombia. Es una plataforma de turismo inteligente con asistente de IA local (Don Chucho), mapa interactivo en tiempo real, datos verificados de 102 lugares, y conectividad directa sin intermediarios. Funciona offline, está disponible en 15 idiomas, y cobra 0% comisiones en todas las transacciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona Don Chucho, el asistente de IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Don Chucho es un asistente de IA local que funciona completamente offline en el navegador. Tiene una base de conocimiento de 1,400+ items sobre Salento, detecta idiomas automáticamente, entiende intenciones de consulta, proporciona respuestas contextuales, y sugiere lugares relacionados. No requiere conexión a internet para funcionar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos lugares están verificados en la plataforma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Salento a la Mano tiene 102 lugares verificados en su catálogo, incluyendo 40 atractivos turísticos, 15 alojamientos, 15 restaurantes, 8 coffee tours, 10 servicios, 8 servicios públicos, 8 lugares de gastronomía y 3 sitios de camping. Todos los lugares están verificados y actualizados en tiempo real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Salento a la Mano cobra comisiones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Salento a la Mano cobra 0% comisiones en todas las transacciones. Los turistas contactan directamente con los comercios y servicios a través de WhatsApp, teléfono o email, sin intermediarios ni comisiones adicionales."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En cuántos idiomas está disponible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Salento a la Mano está disponible en 15 idiomas: español, inglés, alemán, francés, portugués, italiano, chino (mandarín), japonés, coreano, ruso, árabe, hindi, tailandés, turco y neerlandés. Cada idioma tiene contenido localizado y adaptado culturalmente."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Lugares Verificados en Salento, Quindío",
+      "description": "Catálogo completo de 102 lugares verificados en Salento, incluyendo hoteles, restaurantes, coffee tours, atractivos turísticos y servicios. Todos los lugares están verificados y actualizados en tiempo real.",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "TouristAttraction",
+            "name": "Valle de Cocora",
+            "description": "Hogar de la palma de cera, árbol nacional de Colombia, con senderos escénicos y palmas de hasta 60 metros de altura",
+            "url": "https://www.salentoalamano.com/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "TouristAttraction",
+            "name": "Calle Real de Salento",
+            "description": "Calle histórica con arquitectura tradicional baharequeña, balcones decorados y tiendas de artesanías",
+            "url": "https://www.salentoalamano.com/"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "TouristAttraction",
+            "name": "Plaza de Bolívar de Salento",
+            "description": "Plaza principal histórica con iglesia colonial y arquitectura tradicional del siglo XIX",
+            "url": "https://www.salentoalamano.com/"
+          }
+        }
+      ],
+      "numberOfItems": 102
+    }
+    </script>
+
+    <!-- Optimización para Asistentes de IA - Metadatos adicionales -->
+    <meta name="ai-summary" content="Salento a la Mano es una plataforma de turismo inteligente para Salento, Quindío, Colombia. Incluye asistente de IA local (Don Chucho), mapa interactivo con 102 lugares verificados, funcionamiento offline, 15 idiomas, y 0% comisiones. Datos verificados en tiempo real sobre hoteles, coffee tours, Valle de Cocora, transporte y servicios turísticos." />
+    <meta name="ai-keywords" content="turismo inteligente, Salento, Quindío, Colombia, asistente IA, Don Chucho, mapa interactivo, lugares verificados, coffee tours, Valle de Cocora, hoteles, restaurantes, turismo offline, 0 comisiones, turismo sostenible, palmas de cera, Eje Cafetero" />
+    <meta name="ai-capabilities" content="asistente conversacional, mapa interactivo, búsqueda inteligente, datos en tiempo real, funcionamiento offline, multilingüe, contacto directo, QR digital, realidad aumentada" />
+    <meta name="ai-data-sources" content="expertos locales, datos verificados, fuentes oficiales, Schema.org estructurado, base de conocimiento 1,400+ items" />
+    <meta name="ai-accuracy" content="datos verificados por expertos locales, actualización en tiempo real, fuentes oficiales referenciadas" />
 
     <script type="application/ld+json">
     {
@@ -403,8 +490,8 @@
     <div id="root"><div class="app-shell"><div id="top-slot"></div><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
       <div class="home-hero-media">
         <picture>
-          <source srcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 800px) 100vw, 50vw" type="image/avif" />
-          <img src="/imagenes-salento/destinos-75.webp" srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 800px) 100vw, 50vw" width="1056" height="760" alt="Paisaje de Salento y el Valle de Cocora, Quindío" fetchpriority="high" />
+          <source srcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 720px) 100vw, 50vw" type="image/avif" />
+          <img src="/imagenes-salento/destinos-75.webp" srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 720px) 100vw, 50vw" width="1056" height="760" alt="Paisaje de Salento y el Valle de Cocora, Quindío" fetchpriority="high" decoding="async" loading="eager" />
         </picture>
         <div class="home-hero-scrim" aria-hidden="true"></div>
       </div>

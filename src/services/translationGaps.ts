@@ -1,5 +1,3 @@
-// Traducciones para claves usadas en la UI que no existian en los diccionarios.
-// Se fusionan en el constructor de TranslationService igual que TRANSLATION_EXTRAS.
 import { Language } from '../types'
 
 interface TranslationDict {
@@ -424,6 +422,15 @@ const es: TranslationDict = {
   'svcStrip.directory': 'Directorio',
   'svcStrip.map': 'Mapa + AR',
   'svcStrip.assistant': 'Asistente',
+  'detail.inactive': 'Este lugar está temporalmente inactivo',
+  'detail.active': 'Verificado y activo',
+  'detail.confirmTitle': 'Confirmación de disponibilidad',
+  'detail.confirmNote': 'La disponibilidad y el precio final se confirman directamente con el negocio. Contacta por WhatsApp o teléfono para verificar antes de tu visita.',
+  'detail.contactDirect': 'Contacto directo con el negocio',
+  'detail.contactSubtitle': 'Llama o escribe al número de WhatsApp del negocio para confirmar disponibilidad, hacer reservas o pedir más información.',
+  'detail.askWhatsApp': 'Contactar por WhatsApp',
+  'detail.call': 'Llamar por teléfono',
+  'detail.email': 'Enviar correo electrónico',
 }
 
 const en: TranslationDict = {

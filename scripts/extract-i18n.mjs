@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
- * Extrae traducciones combinando translationService + TRANSLATION_EXTRAS + TRANSLATION_GAPS
+ * Extrae traducciones combinando TRANSLATION_EXTRAS + TRANSLATION_GAPS
  * Genera JSON files completos para cada idioma en public/i18n/.
+ *
+ * Nota: translationService.ts ya no contiene diccionarios - es un servicio
+ * que carga JSON dinámicamente. Los diccionarios están en translationExtras.ts
+ * y translationGaps.ts.
  */
 
 import fs from 'fs'
@@ -12,6 +16,7 @@ const DEST = path.join(process.cwd(), 'public', 'i18n')
 
 function parseDict(content) {
   const dict = {}
+  // Patrón para key-value en TypeScript string literals
   const kvRegex = /'([^']+)':\s*'((?:[^'\\]|\\.)*)'/g
   let kv
   while ((kv = kvRegex.exec(content)) !== null) {
@@ -20,54 +25,61 @@ function parseDict(content) {
   return dict
 }
 
-function parseLangDict(content) {
-  const languages = {}
-  // Patrones: 'es': {  o  const es: {  o  const es: {
-  const langMatches = content.matchAll(/(?:const\s+)?(?:'(\w{2})'|(\w{2})):\s*\{([\s\S]*?)(?=\n\s*(?:const\s+)?(?:'\w{2}'|\w{2}):\s*\{|$)/g)
-  for (const m of langMatches) {
-    const lang = m[1] || m[2]
-    const langContent = m[3]
-    if (lang) {
-      languages[lang] = parseDict(langContent)
-    }
+function parseLangDict(content, langCode) {
+  // Buscar específicamente el diccionario para el idioma dado
+  // Patrones: const es: TranslationDict = { ... } o const ar: TranslationDict = { ... }
+  const pattern = new RegExp(`const\\s+${langCode}:\\s*TranslationDict\\s*=\\s*\\{([\\s\\S]*?)\\n\\}`, 'g')
+  const match = pattern.exec(content)
+  if (match) {
+    return parseDict(match[1])
   }
-  return languages
+  return {}
 }
 
-// Leer translationService.ts
-const tsSrc = fs.readFileSync(path.join(SRC_DIR, 'translationService.ts'), 'utf-8')
-const tsLines = tsSrc.split('\n')
-const tsContent = tsLines.slice(11, 2585).join('\n')
-const tsLanguages = parseLangDict(tsContent)
+function extractExportedLanguages(content) {
+  // Extraer idiomas de la exportación: export const TRANSLATION_GAPS: Partial<Record<Language, TranslationDict>> = { es, en, fr, ... }
+  const exportMatch = content.match(/export const TRANSLATION_\w+:\s*Partial<Record<Language, TranslationDict>>\s*=\s*\{([\s\S]*?)\}/)
+  if (exportMatch) {
+    const exportContent = exportMatch[1]
+    // Lista de códigos de idioma válidos (ISO 639-1)
+    const validLangs = ['es', 'en', 'fr', 'de', 'pt', 'it', 'zh', 'ja', 'ko', 'ar', 'th', 'vi', 'id', 'ms', 'el', 'ru', 'hi', 'tr', 'nl', 'pl', 'sv', 'fi', 'da', 'no', 'cs', 'ro', 'bg', 'hu', 'uk', 'he']
+    const languages = []
+    for (const lang of validLangs) {
+      // Usar regex para buscar el código como palabra separada (no parte de otra palabra)
+      const regex = new RegExp(`\\b${lang}\\b`)
+      if (regex.test(exportContent)) {
+        languages.push(lang)
+      }
+    }
+    return languages
+  }
+  return []
+}
 
 // Leer translationExtras.ts
 const extrasSrc = fs.readFileSync(path.join(SRC_DIR, 'translationExtras.ts'), 'utf-8')
-const extrasLines = extrasSrc.split('\n')
-// Extraer desde "const ar:" hasta el final
-const extrasContent = extrasLines.slice(5).join('\n')
-const extrasLanguages = parseLangDict(extrasContent)
+const extrasLanguages = extractExportedLanguages(extrasSrc)
 
 // Leer translationGaps.ts
 const gapsSrc = fs.readFileSync(path.join(SRC_DIR, 'translationGaps.ts'), 'utf-8')
-const gapsLines = gapsSrc.split('\n')
-const gapsContent = gapsLines.slice(10).join('\n')
-const gapsLanguages = parseLangDict(gapsContent)
+const gapsLanguages = extractExportedLanguages(gapsSrc)
+
+// Combinar idiomas únicos
+const allLangCodes = [...new Set([...extrasLanguages, ...gapsLanguages])]
 
 // Fusionar todo
 const allLanguages = {}
 
-for (const [lang, dict] of Object.entries(tsLanguages)) {
-  allLanguages[lang] = { ...dict }
+// Primero agregar idiomas de gaps
+for (const lang of gapsLanguages) {
+  allLanguages[lang] = parseLangDict(gapsSrc, lang)
 }
 
-for (const [lang, dict] of Object.entries(extrasLanguages)) {
+// Luego fusionar con extras (sobrescribe gaps si existen)
+for (const lang of extrasLanguages) {
   if (!allLanguages[lang]) allLanguages[lang] = {}
-  Object.assign(allLanguages[lang], dict)
-}
-
-for (const [lang, dict] of Object.entries(gapsLanguages)) {
-  if (!allLanguages[lang]) allLanguages[lang] = {}
-  Object.assign(allLanguages[lang], dict)
+  const extrasDict = parseLangDict(extrasSrc, lang)
+  Object.assign(allLanguages[lang], extrasDict)
 }
 
 // Escribir JSON
@@ -80,6 +92,6 @@ for (const [lang, dict] of Object.entries(allLanguages)) {
 }
 
 const indexPath = path.join(DEST, 'index.json')
-fs.writeFileSync(indexPath, JSON.stringify(Object.keys(allLanguages), null, 2), 'utf-8')
+fs.writeFileSync(indexPath, JSON.stringify(Object.keys(allLanguages).sort(), null, 2), 'utf-8')
 console.log(`✓ index.json — ${Object.keys(allLanguages).length} idiomas`)
 console.log(`\n${Object.keys(allLanguages).length} archivos JSON generados en ${DEST}`)

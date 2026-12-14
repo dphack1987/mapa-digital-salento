@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type
 import { createPortal } from 'react-dom'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
+import { whatsappLink } from './mapa-map'
 import './components/map/ARMapControllerApp.css'
 import {
   ArrowDown,
@@ -210,6 +211,7 @@ const DefensiveSEODashboard = lazy(() => import('./components/DefensiveSEODashbo
 const AllyBacklinksDashboard = lazy(() => import('./components/AllyBacklinksDashboard'))
 const BusinessDashboard = lazy(() => import('./components/BusinessDashboard'))
 const AllyRegistrationForm = lazy(() => import('./components/AllyRegistrationForm'))
+const AllyAdminPanel = lazy(() => import('./components/AllyAdminPanel'))
 const AllyVerification = lazy(() => import('./components/AllyVerification'))
 const ProviderSelectionModal = lazy(() => import('./components/ProviderSelectionModal'))
 const FeatureCards = lazy(() => import('./components/FeatureCards'))
@@ -661,6 +663,7 @@ function App() {
   const [showAllyBacklinksDashboard, setShowAllyBacklinksDashboard] = useState(false)
   const [showBusinessDashboard, setShowBusinessDashboard] = useState(false)
   const [showAllyRegistrationForm, setShowAllyRegistrationForm] = useState(false)
+  const [showAllyAdminPanel, setShowAllyAdminPanel] = useState(false)
   const [showInternationalMarkets, setShowInternationalMarkets] = useState(false)
 
   const [locationError, setLocationError] = useState<string | null>(null)
@@ -1646,7 +1649,7 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{filteredPlaces.length} {t('directory.places', 'lugares para descubrir')}</small></div>
+          <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{places.length} {t('directory.places', 'lugares para descubrir')}</small></div>
           <div className="place-grid">
             {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} currency={currency} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
             {filteredPlaces.length === 0 && (
@@ -2480,6 +2483,7 @@ function App() {
         {showAllyBacklinksDashboard && <AllyBacklinksDashboard onClose={() => setShowAllyBacklinksDashboard(false)} />}
         {showBusinessDashboard && <Suspense fallback={null}><BusinessDashboard places={places} onClose={() => setShowBusinessDashboard(false)} /></Suspense>}
         {showAllyRegistrationForm && <AllyRegistrationForm onClose={() => setShowAllyRegistrationForm(false)} />}
+        {showAllyAdminPanel && <Suspense fallback={null}><AllyAdminPanel onClose={() => setShowAllyAdminPanel(false)} /></Suspense>}
         {showInternationalMarkets && <InternationalMarketsDisplay onClose={() => setShowInternationalMarkets(false)} />}
         {showLandingPageEstadoActual && <LandingPageEstadoActual onClose={() => setShowLandingPageEstadoActual(false)} />}
         {showLandingPageValleCocora && <LandingPageValleCocora onClose={() => setShowLandingPageValleCocora(false)} />}
@@ -2670,6 +2674,8 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
         </div>
         <aside className="price-panel">
           <p className="eyebrow">{t('detail.prices', 'Precios y servicios')}</p><h2>{t('detail.options', 'Opciones disponibles')}</h2>
+          {!place.active && <div className="status-warning"><span>⚠️ {t('detail.inactive', 'Este lugar está temporalmente inactivo')}</span></div>}
+          {place.active && <div className="status-ok"><span>✓ {t('detail.active', 'Verificado y activo')}</span></div>}
           {place.experienceDetails?.tariff && <div className="price-line"><span>{t('detail.tariffs', 'Tarifas verificadas')}</span><strong>{formatPriceRange(place.experienceDetails.tariff, currency)}</strong></div>}
           {place.foodServiceDetails?.averagePrice && <div className="price-line"><span>{t('detail.avgPrice', 'Precio promedio')}</span><strong>{formatPriceRange(place.foodServiceDetails.averagePrice, currency)}</strong></div>}
           {place.accommodationDetails?.bookingNotes && <div className="price-line"><span>{t('detail.rates', 'Tarifas')}</span><strong>{formatPriceRange(place.accommodationDetails.bookingNotes, currency)}</strong></div>}
@@ -2677,9 +2683,16 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
           {place.experienceDetails?.duration && <div className="price-line"><span>{t('detail.duration', 'Duración')}</span><strong>{place.experienceDetails.duration}</strong></div>}
           <div className="price-line"><span>{t('detail.priceRange', 'Rango de precios')}</span><strong>{formatPriceRange(place.priceRange, currency)}</strong></div>
           <div className="price-line"><span>{t('detail.currency', 'Moneda seleccionada')}</span><strong>{currency}</strong></div>
-          <small>{t('detail.confirmNote', 'El pautante confirma disponibilidad y precio final directamente contigo.')}</small>
+          <div className="availability-note">
+            <p><strong>{t('detail.confirmTitle', 'Confirmación de disponibilidad')}</strong></p>
+            <small>{t('detail.confirmNote', 'La disponibilidad y el precio final se confirman directamente con el negocio. Contacta por WhatsApp o teléfono para verificar antes de tu visita.')}</small>
+          </div>
+          <div className="contact-highlight">
+            <p className="eyebrow">{t('detail.contactDirect', 'Contacto directo con el negocio')}</p>
+            <p className="contact-subtitle">{t('detail.contactSubtitle', 'Llama o escribe al número de WhatsApp/WhatsApp del negocio para confirmar disponibilidad, hacer reservas o pedir más información.')}</p>
+          </div>
           <div className="detail-actions">
-            {place.contact?.whatsapp && <a className="dark-button" href={`https://wa.me/${place.contact.whatsapp}?text=Hola%20${encodeURIComponent(place.name)}`} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> {t('detail.askWhatsApp', 'Consultar por WhatsApp')}</a>}
+            {whatsappLink(place) && <a className="dark-button primary" href={whatsappLink(place)!} target="_blank" rel="noopener noreferrer" aria-label={`Contactar ${place.name} por WhatsApp`}><MessageSquare size={16} /> {t('detail.askWhatsApp', 'Consultar por WhatsApp')}</a>}
             {place.contact?.phone && <a className="outline-button" href={`tel:${place.contact.phone}`}><Phone size={16} /> {t('detail.call', 'Llamar')}</a>}
             {place.contact?.email && <a className="outline-button" href={`mailto:${place.contact.email}`}><Mail size={16} /> {t('detail.email', 'Enviar correo')}</a>}
           </div>

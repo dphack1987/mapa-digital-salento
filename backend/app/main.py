@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any, Tuple
@@ -7,6 +7,10 @@ from math import cos, radians, sqrt
 import json
 import os
 import re
+
+# Importar módulos de registro de aliados
+from app.models.ally import AllyRegistrationCreate, AllyRegistrationResponse, VerificationAction, VerificationStatus
+from app.services.database import db
 
 app = FastAPI(title="Salento AI Backend")
 
@@ -515,6 +519,143 @@ async def analytics_summary(business_slug: Optional[str] = Query(None)):
     except Exception:
         pass
     return {"counts": counts, "businesses": businesses, "business_slug_filter": business_slug}
+
+
+# ===== Sistema de Registro de Aliados =====
+# Backend real con SQLite para persistencia local
+
+@app.post("/api/v1/allies/register")
+async def register_ally(registration: AllyRegistrationCreate):
+    """Registrar un nuevo aliado en el sistema"""
+    try:
+        result = db.create_registration(registration)
+        return {
+            "success": True,
+            "message": "Registro exitoso. Tu negocio está en proceso de verificación.",
+            "ally": result
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/v1/allies")
+async def get_allies(status: Optional[str] = Query(None)):
+    """Obtener todos los registros de aliados, opcionalmente filtrados por estado"""
+    try:
+        verification_status = VerificationStatus(status) if status else None
+        allies = db.get_all_registrations(verification_status)
+        return {
+            "success": True,
+            "count": len(allies),
+            "allies": allies
+        }
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Estado de verificación inválido")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/v1/allies/{ally_id}")
+async def get_ally(ally_id: str):
+    """Obtener un registro de aliado por ID"""
+    ally = db.get_registration_by_id(ally_id)
+    if not ally:
+        raise HTTPException(status_code=404, detail="Aliado no encontrado")
+    return {
+        "success": True,
+        "ally": ally
+    }
+
+
+@app.post("/api/v1/allies/{ally_id}/verify")
+async def verify_ally(ally_id: str, action: VerificationAction):
+    """Aprobar o rechazar un aliado (requiere autenticación en producción)"""
+    ally = db.get_registration_by_id(ally_id)
+    if not ally:
+        raise HTTPException(status_code=404, detail="Aliado no encontrado")
+    
+    if action.action == "approve":
+        status = VerificationStatus.VERIFIED
+        reason = None
+    elif action.action == "reject":
+        status = VerificationStatus.REJECTED
+        reason = action.reason or "Rechazado por administrador"
+    else:
+        raise HTTPException(status_code=400, detail="Acción inválida")
+    
+    updated = db.update_verification_status(ally_id, status, reason)
+    if not updated:
+        raise HTTPException(status_code=500, detail="Error al actualizar el estado")
+    
+    return {
+        "success": True,
+        "message": f"Aliado {action.action}d exitosamente",
+        "status": status.value
+    }
+
+
+@app.get("/api/v1/allies/verification-queue")
+async def get_verification_queue(status: Optional[str] = Query(None)):
+    """Obtener la cola de verificación"""
+    try:
+        verification_status = VerificationStatus(status) if status else None
+        queue = db.get_verification_queue(verification_status)
+        return {
+            "success": True,
+            "count": len(queue),
+            "queue": queue
+        }
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Estado de verificación inválido")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/v1/allies/{ally_id}/metrics/{metric}")
+async def increment_ally_metric(ally_id: str, metric: str):
+    """Incrementar una métrica de un aliado (profileViews, backlinkClicks)"""
+    valid_metrics = ["profileViews", "backlinkClicks"]
+    if metric not in valid_metrics:
+        raise HTTPException(status_code=400, detail=f"Métrica inválida. Debe ser una de: {valid_metrics}")
+    
+    updated = db.increment_metric(ally_id, metric)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Aliado no encontrado")
+    
+    return {
+        "success": True,
+        "message": f"Métrica {metric} incrementada"
+    }
+
+
+@app.get("/api/v1/allies/stats")
+async def get_ally_stats():
+    """Obtener estadísticas de registro de aliados"""
+    try:
+        all_allies = db.get_all_registrations()
+        pending = db.get_all_registrations(VerificationStatus.PENDING)
+        verified = db.get_all_registrations(VerificationStatus.VERIFIED)
+        rejected = db.get_all_registrations(VerificationStatus.REJECTED)
+        
+        # Contar por tipo de negocio
+        by_type: Dict[str, int] = {}
+        for ally in all_allies:
+            type_key = ally.businessType.value
+            by_type[type_key] = by_type.get(type_key, 0) + 1
+        
+        return {
+            "success": True,
+            "stats": {
+                "total": len(all_allies),
+                "pending": len(pending),
+                "verified": len(verified),
+                "rejected": len(rejected),
+                "byType": by_type,
+                "verificationRate": (len(verified) / len(all_allies) * 100) if all_allies else 0
+            }
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 if __name__ == "__main__":

@@ -93,7 +93,7 @@ function normalizeText(value: string): string {
   return value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
 
-function whatsappLink(place?: Place): string | null {
+export function whatsappLink(place?: Place): string | null {
   const wa = place?.contact?.whatsapp || place?.contact?.phone
   if (!wa) return null
   const digits = wa.replace(/\D/g, '')
@@ -102,7 +102,6 @@ function whatsappLink(place?: Place): string | null {
   return `https://wa.me/${intl}?text=${encodeURIComponent(`Hola, vi ${place!.name} en el mapa de Salento a la Mano y quiero más información`)}`
 }
 
-// ── Geo helpers (misma matemática que ARCameraView) ──────────────────
 const toRad = (d: number) => (d * Math.PI) / 180
 const toDeg = (r: number) => (r * 180) / Math.PI
 
@@ -133,7 +132,6 @@ const CARDINALS = [
 const cardinalOf = (deg: number) =>
   CARDINALS[Math.round((((deg % 360) + 360) % 360) / 45) % 8].label
 
-// ── Componentes internos del mapa ────────────────────────────────────
 function LocationTracker({ onFound, onError }: {
   onFound: (lat: number, lng: number, acc: number | null) => void
   onError: (msg: string) => void
@@ -165,7 +163,6 @@ function LocateButton({ onRequest }: { onRequest: () => void }) {
   )
 }
 
-// Sin conexión los tiles solo están garantizados hasta z17 (núcleo) / z16 (resto)
 function ZoomCap({ online }: { online: boolean }) {
   const map = useMap()
   useEffect(() => {
@@ -212,7 +209,6 @@ async function loadTrailPoints(): Promise<[number, number][]> {
   return pts
 }
 
-// Miniatura para popup: los assets de /imagenes-salento/ tienen variante -400.webp
 function popupPhoto(place?: Place): string | null {
   const src = place?.photos?.[0]
   if (!src) return null

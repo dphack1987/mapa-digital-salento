@@ -1,7 +1,6 @@
-// Servicio de Registro de Aliados
-// Sistema completo para registro, verificación y gestión de negocios locales
-
 import notificationsService from './notifications.service'
+
+const BACKEND_URL = import.meta.env.VITE_PYTHON_API_URL || 'http://localhost:8000'
 
 interface AllyRegistration {
   id: string
@@ -64,6 +63,7 @@ class AllyRegistrationService {
   private registrations: AllyRegistration[] = []
   private pendingVerifications: Map<string, VerificationDocument[]> = new Map()
   private initialized = false
+  private useBackend: boolean = true
 
   /**
    * Inicializar el servicio de registro
@@ -71,7 +71,14 @@ class AllyRegistrationService {
   initialize() {
     if (this.initialized) return
 
-    // Cargar registros desde localStorage si existen
+    this.checkBackendAvailability().then(available => {
+      this.useBackend = available
+      console.log(`📝 Servicio de Registro de Aliados inicializado (backend: ${available ? 'conectado' : 'localStorage fallback'})`)
+    }).catch(() => {
+      this.useBackend = false
+      console.log('📝 Servicio de Registro de Aliados inicializado (localStorage fallback)')
+    })
+
     try {
       const savedRegistrations = localStorage.getItem('ally_registrations')
       if (savedRegistrations) {
@@ -83,13 +90,72 @@ class AllyRegistrationService {
     }
 
     this.initialized = true
-    console.log('📝 Servicio de Registro de Aliados inicializado')
   }
 
   /**
-   * Registrar un nuevo aliado
+   * Verificar si el backend está disponible
+   */
+  private async checkBackendAvailability(): Promise<boolean> {
+    try {
+      const response = await fetch(`${BACKEND_URL}/health`)
+      return response.ok
+    } catch {
+      return false
+    }
+  }
+
+  /**
+   * Registrar un nuevo aliado (usando backend real)
    */
   async registerAlly(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
+    if (this.useBackend) {
+      return await this.registerAllyBackend(registration)
+    } else {
+      return await this.registerAllyLocal(registration)
+    }
+  }
+
+  /**
+   * Registrar usando el backend Python
+   */
+  private async registerAllyBackend(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/v1/allies/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(registration)
+      })
+
+      if (!response.ok) {
+        throw new Error(`Error del backend: ${response.statusText}`)
+      }
+
+      const data = await response.json()
+      if (!data.success) {
+        throw new Error(data.message || 'Error al registrar')
+      }
+
+      const ally = data.ally
+      this.registrations.push(ally)
+      this.saveToLocalStorage()
+
+      notificationsService.notifyNewRegistration(
+        ally.id,
+        ally.businessName,
+        ally.businessType
+      )
+
+      return ally
+    } catch (error) {
+      console.error('Error registrando aliado en backend, usando fallback:', error)
+      return await this.registerAllyLocal(registration)
+    }
+  }
+
+  /**
+   * Registrar usando localStorage (fallback)
+   */
+  private async registerAllyLocal(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
     const newRegistration: AllyRegistration = {
       ...registration,
       id: this.generateId(),
@@ -106,7 +172,6 @@ class AllyRegistrationService {
     this.registrations.push(newRegistration)
     this.saveToLocalStorage()
 
-    // Notificar sobre nuevo registro
     notificationsService.notifyNewRegistration(
       newRegistration.id,
       newRegistration.businessName,
@@ -117,126 +182,165 @@ class AllyRegistrationService {
   }
 
   /**
-   * Verificar un aliado
+   * Obtener todos los registros (del backend si está disponible)
    */
-  async verifyAlly(allyId: string, documents: VerificationDocument[]): Promise<{ success: boolean; message: string }> {
-    const ally = this.registrations.find(r => r.id === allyId)
-    if (!ally) {
-      return { success: false, message: 'Aliado no encontrado' }
+  async getAllRegistrations(): Promise<AllyRegistration[]> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            this.registrations = data.allies
+            this.saveToLocalStorage()
+            return data.allies
+          }
+        }
+      } catch (error) {
+        console.error('Error obteniendo registros del backend, usando fallback:', error)
+      }
     }
-
-    // Guardar documentos para verificación
-    this.pendingVerifications.set(allyId, documents)
-
-    // Notificar solicitud de verificación
-    notificationsService.notifyVerificationRequest(allyId, ally.businessName)
-
-    // Simulación de verificación automática
-    const verificationResult = await this.performAutomaticVerification(ally, documents)
-
-    if (verificationResult.success) {
-      ally.verificationStatus = 'verified'
-      ally.verificationDate = new Date().toISOString()
-      ally.lastUpdated = new Date().toISOString()
-      
-      this.pendingVerifications.delete(allyId)
-      this.saveToLocalStorage()
-      
-      // Notificar verificación exitosa
-      notificationsService.notifyVerificationSuccess(allyId, ally.businessName)
-      
-      return { success: true, message: 'Aliado verificado exitosamente' }
-    } else {
-      ally.verificationStatus = 'rejected'
-      ally.rejectionReason = verificationResult.message
-      ally.lastUpdated = new Date().toISOString()
-      
-      this.saveToLocalStorage()
-      
-      // Notificar rechazo
-      notificationsService.notifyVerificationRejected(
-        allyId, 
-        ally.businessName, 
-        verificationResult.message
-      )
-      
-      return { success: false, message: verificationResult.message }
-    }
-  }
-
-  /**
-   * Realizar verificación automática (simplificada para MVP)
-   */
-  private async performAutomaticVerification(ally: AllyRegistration, documents: VerificationDocument[]): Promise<{ success: boolean; message: string }> {
-    // Verificación básica de documentos (relajada para MVP)
-    const hasAnyDocument = documents.length > 0 // Acepta cualquier documento para MVP
-    const hasRequiredDocuments = documents.some(doc => 
-      doc.type === 'business_license' || doc.type === 'chamber_of_commerce'
-    )
-
-    if (!hasAnyDocument) {
-      return { success: false, message: 'Por favor adjunta al menos un documento de identificación (cámara de comercio, licencia, o documento de identidad)' }
-    }
-
-    // Verificación de formato de email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(ally.email)) {
-      return { success: false, message: 'Formato de email inválido' }
-    }
-
-    // Verificación de número de teléfono colombiano (flexible para MVP)
-    const phoneRegex = /^57?\d{10}$/ // Acepta sin código de país también
-    const cleanPhone = ally.phone.replace(/\D/g, '')
-    if (!phoneRegex.test(cleanPhone)) {
-      return { success: false, message: 'Formato de teléfono inválido (debe ser 10 dígitos, opcionalmente con código 57)' }
-    }
-
-    // Verificación de ubicación dentro de Salento (relajada para MVP)
-    const salentoBounds = {
-      lat: { min: 4.4, max: 4.8 }, // Ligeramente más permisivo
-      lng: { min: -75.6, max: -75.2 }
-    }
-
-    if (ally.location.lat < salentoBounds.lat.min || ally.location.lat > salentoBounds.lat.max ||
-        ally.location.lng < salentoBounds.lng.min || ally.location.lng > salentoBounds.lng.max) {
-      return { success: false, message: 'La ubicación debe estar dentro del área de Salento (coordenadas aproximadas: 4.63, -75.4)' }
-    }
-
-    // Verificación de nombre de negocio (relajada para MVP)
-    if (ally.businessName.length < 2) {
-      return { success: false, message: 'El nombre del negocio debe tener al menos 2 caracteres' }
-    }
-
-    // Si pasa todas las verificaciones
-    return { success: true, message: 'Verificación completada exitosamente' }
-  }
-
-  /**
-   * Obtener todos los registros
-   */
-  getAllRegistrations(): AllyRegistration[] {
     return [...this.registrations]
   }
 
   /**
    * Obtener registros por estado de verificación
    */
-  getRegistrationsByStatus(status: AllyRegistration['verificationStatus']): AllyRegistration[] {
+  async getRegistrationsByStatus(status: AllyRegistration['verificationStatus']): Promise<AllyRegistration[]> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies?status=${status}`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            return data.allies
+          }
+        }
+      } catch (error) {
+        console.error('Error obteniendo registros por estado del backend, usando fallback:', error)
+      }
+    }
     return this.registrations.filter(r => r.verificationStatus === status)
   }
 
   /**
    * Obtener registro por ID
    */
-  getRegistrationById(id: string): AllyRegistration | undefined {
+  async getRegistrationById(id: string): Promise<AllyRegistration | undefined> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies/${id}`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            return data.ally
+          }
+        }
+      } catch (error) {
+        console.error('Error obteniendo registro por ID del backend, usando fallback:', error)
+      }
+    }
     return this.registrations.find(r => r.id === id)
   }
 
   /**
-   * Obtener registros por tipo de negocio
+   * Verificar un aliado (del backend si está disponible)
    */
-  getRegistrationsByType(type: AllyRegistration['businessType']): AllyRegistration[] {
-    return this.registrations.filter(r => r.businessType === type)
+  async verifyAlly(allyId: string, action: 'approve' | 'reject', reason?: string): Promise<{ success: boolean; message: string }> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies/${allyId}/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, reason })
+        })
+
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            const ally = this.registrations.find(r => r.id === allyId)
+            if (ally) {
+              ally.verificationStatus = data.status as AllyRegistration['verificationStatus']
+              ally.verificationDate = action === 'approve' ? new Date().toISOString() : undefined
+              ally.rejectionReason = action === 'reject' ? reason : undefined
+              ally.lastUpdated = new Date().toISOString()
+              this.saveToLocalStorage()
+            }
+            return { success: true, message: data.message }
+          }
+        }
+      } catch (error) {
+        console.error('Error verificando aliado en backend, usando fallback:', error)
+      }
+    }
+
+    return await this.verifyAllyLocal(allyId, action, reason)
+  }
+
+  /**
+   * Verificar un aliado localmente (fallback)
+   */
+  private async verifyAllyLocal(allyId: string, action: 'approve' | 'reject', reason?: string): Promise<{ success: boolean; message: string }> {
+    const ally = this.registrations.find(r => r.id === allyId)
+    if (!ally) {
+      return { success: false, message: 'Aliado no encontrado' }
+    }
+
+    if (action === 'approve') {
+      ally.verificationStatus = 'verified'
+      ally.verificationDate = new Date().toISOString()
+      ally.rejectionReason = undefined
+      notificationsService.notifyVerificationSuccess(allyId, ally.businessName)
+    } else {
+      ally.verificationStatus = 'rejected'
+      ally.rejectionReason = reason || 'Rechazado por administrador'
+      notificationsService.notifyVerificationRejected(allyId, ally.businessName, reason || 'Rechazado por administrador')
+    }
+
+    ally.lastUpdated = new Date().toISOString()
+    this.saveToLocalStorage()
+
+    return { success: true, message: `Aliado ${action === 'approve' ? 'verificado' : 'rechazado'} exitosamente` }
+  }
+
+  /**
+   * Obtener cola de verificación
+   */
+  async getVerificationQueue(): Promise<any[]> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies/verification-queue`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            return data.queue
+          }
+        }
+      } catch (error) {
+        console.error('Error obteniendo cola de verificación del backend:', error)
+      }
+    }
+    return this.registrations.filter(r => r.verificationStatus === 'pending')
+  }
+
+  /**
+   * Obtener estadísticas
+   */
+  async getStats(): Promise<any> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies/stats`)
+        if (response.ok) {
+          const data = await response.json()
+          if (data.success) {
+            return data.stats
+          }
+        }
+      } catch (error) {
+        console.error('Error obteniendo estadísticas del backend:', error)
+      }
+    }
+    return this.generateRegistrationReport()
   }
 
   /**
@@ -337,7 +441,29 @@ class AllyRegistrationService {
   /**
    * Incrementar métricas de un aliado
    */
-  incrementMetrics(allyId: string, metric: keyof AllyRegistration['metrics']): void {
+  async incrementMetrics(allyId: string, metric: keyof AllyRegistration['metrics']): Promise<void> {
+    if (this.useBackend) {
+      try {
+        const response = await fetch(`${BACKEND_URL}/api/v1/allies/${allyId}/metrics/${metric}`, {
+          method: 'POST'
+        })
+        if (response.ok) {
+          const ally = this.registrations.find(r => r.id === allyId)
+          if (ally) {
+            ally.metrics[metric]++
+            ally.metrics.conversionRate = ally.metrics.backlinkClicks > 0 
+              ? (ally.metrics.profileViews / ally.metrics.backlinkClicks) * 100 
+              : 0
+            ally.lastUpdated = new Date().toISOString()
+            this.saveToLocalStorage()
+          }
+          return
+        }
+      } catch (error) {
+        console.error('Error incrementando métrica en backend, usando fallback:', error)
+      }
+    }
+
     const ally = this.registrations.find(r => r.id === allyId)
     if (ally) {
       ally.metrics[metric]++
@@ -389,21 +515,6 @@ class AllyRegistrationService {
   }
 
   /**
-   * Buscar aliados
-   */
-  searchAllies(query: string): AllyRegistration[] {
-    const lowerQuery = query.toLowerCase()
-    return this.registrations.filter(ally => 
-      ally.businessName.toLowerCase().includes(lowerQuery) ||
-      ally.description.toLowerCase().includes(lowerQuery) ||
-      ally.address.toLowerCase().includes(lowerQuery) ||
-      ally.services.some(service => service.toLowerCase().includes(lowerQuery))
-    )
-  }
-
-
-
-  /**
    * Guardar en localStorage
    */
   private saveToLocalStorage(): void {
@@ -438,20 +549,17 @@ class AllyRegistrationService {
       const errors: string[] = []
 
       importedData.forEach(ally => {
-        // Validar estructura básica
         if (!ally.businessName || !ally.email || !ally.phone) {
           errors.push(`Datos inválidos para: ${ally.businessName || 'Sin nombre'}`)
           return
         }
 
-        // Verificar si ya existe
         const existing = this.registrations.find(r => r.email === ally.email)
         if (existing) {
           errors.push(`Email duplicado: ${ally.email}`)
           return
         }
 
-        // Asignar nuevo ID si no tiene
         if (!ally.id) {
           ally.id = this.generateId()
         }
@@ -477,6 +585,5 @@ class AllyRegistrationService {
   }
 }
 
-// Exportar instancia singleton
 export const allyRegistrationService = new AllyRegistrationService()
 export default allyRegistrationService

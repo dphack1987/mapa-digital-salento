@@ -50,6 +50,21 @@ export default defineConfig({
     chunkSizeWarningLimit: 400,
     minify: 'terser',
     sourcemap: false,
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info'],
+      },
+      mangle: {
+        safari10: true,
+      },
+    },
+    // Optimización: reducir TBT chunking el JavaScript principal
+    target: 'esnext',
+    cssCodeSplit: true,
+    reportCompressedSize: true,
+    assetsInlineLimit: 4096,
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
@@ -105,7 +120,7 @@ export default defineConfig({
               name: 'tf-vendor',
               test: (id: string) =>
                 id.includes('@tensorflow') || id.includes('coco-ssd'),
-              priority: 6,
+              priority: 3, // Reducir prioridad para cargar después
             },
             {
               name: 'vendor',
@@ -152,17 +167,21 @@ export default defineConfig({
               test: (id: string) => id.includes('/services/'),
               priority: 4,
             },
+            // Componentes pesados que no son críticos para LCP
+            {
+              name: 'heavy-components',
+              test: (id: string) =>
+                id.includes('/components/') &&
+                (/DonChucho|ARCameraView|PalmAR|EnhancedDonChucho|GenerativeUI/.test(id)),
+              priority: 2,
+            },
           ],
         },
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
         assetFileNames: 'assets/[name]-[hash].[ext]'
       }
-    },
-    target: 'esnext',
-    cssCodeSplit: true,
-    reportCompressedSize: true,
-    assetsInlineLimit: 4096
+    }
   },
   publicDir: 'public',
   server: {
