@@ -1,70 +1,75 @@
-# Robots.txt - Salento a la Mano
-# Dominio: www.salentoalamano.com
+# robots.txt - Salento a la Mano
+# Optimizado para crawlers de IA y buscadores internacionales
 
 User-agent: *
 Allow: /
-Crawl-delay: 1
-
-# Paginas prioritarias
-Allow: /valle-cocora-accesible-100
-Allow: /hoteles-abiertos-salento
-Allow: /vias-salento-libres-acceso
-
-# Datos y categorias
-Allow: /data/
+Allow: /mapa-interactivo-salento
+Allow: /don-chucho-asistente
+Allow: /conservacion-salento
+Allow: /faq-salento-preguntas-frecuentes-turistas-informacion-oficial
+Allow: /estado-actual-salento-hoteles-abiertos-vias-libres-valle-cocora-operando-100
 Allow: /categorias/
+Allow: /guias/
+Allow: /en/
+Allow: /de/
+Allow: /fr/
+Allow: /pt/
+Allow: /it/
+Allow: /zh/
+Allow: /landing/
 
-# Bloquear archivos tecnicos
-Disallow: /admin/
-Disallow: /api/
-Disallow: /private/
-Disallow: /temp/
-
-# /salento/ ahora tiene noindex + canonical a /es/ (no bloquear, dejar que Google lea el canonical)
-# Disallow: /salento/
-
-# Bloquear URLs parametrizadas (evita canibalización / crawl waste)
-Disallow: /*?lang=
-Disallow: /*?q=
-Disallow: /*?utm_
-Disallow: /*?ref=
-Disallow: /*?fbclid=
-
-# Google
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-# Bing
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# Yandex
-User-agent: Yandexbot
-Allow: /
-Crawl-delay: 1
-
-# Baidu
-User-agent: Baiduspider
-Allow: /
-Crawl-delay: 1
-
-# Naver
-User-agent: Yeti
-Allow: /
-Crawl-delay: 1
-
-# Redes sociales
-User-agent: facebookexternalhit
-Allow: /
-User-agent: Twitterbot
-Allow: /
-User-agent: LinkedInBot
-Allow: /
+# Disallow: pages with query parameters (to prevent duplicate content)
+Disallow: /*?*
+Disallow: /*.json$
+Disallow: /*.geojson$
 
 # Sitemap
 Sitemap: https://www.salentoalamano.com/sitemap.xml
 
-# Host para Yandex
-Host: www.salentoalamano.com
+# Crawl-delay para bots agresivos
+Crawl-delay: 1
+
+# Optimización específica para crawlers de IA
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Google-Extended
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: ClaudeBot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 2
+
+User-agent: Yandexbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: NaverBot
+Allow: /
+Crawl-delay: 2

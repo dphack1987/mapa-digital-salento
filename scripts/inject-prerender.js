@@ -111,12 +111,9 @@ if (html.includes('<div id="root">')) {
   );
 }
 
-// main.css deja de bloquear el render: el CSS crítico del hero ya está inline.
-// Con media=print + onload el navegador pinta el shell sin esperar los 281KB.
-html = html.replace(
-  /<link rel="stylesheet" crossorigin href="(\/assets\/main-[^"]+\.css)"\s*\/?>/g,
-  '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'" />\n    <noscript><link rel="stylesheet" href="$1" /></noscript>'
-);
+// main.css ya tiene media="print" aplicado por optimizeCssLoading plugin
+// No necesitamos modificarlo aquí, el plugin se encarga de la optimización
+// CSS crítico del hero ya está inline en el HTML
 
 // Canonical sin params (?lang= / ?q= -> versión limpia)
 if (!/<link rel="canonical"[^>]*>/.test(html)) {

@@ -41,13 +41,52 @@ function injectChristmasStatic() {
   }
 }
 
+// Optimizar CSS no crítico: cargar con media="print" para no bloquear render
+function optimizeCssLoading() {
+  return {
+    name: 'optimize-css-loading',
+    apply: 'build',
+    closeBundle() {
+      const distDir = resolve(rootDir, 'dist')
+      const indexPath = resolve(distDir, 'index.html')
+      if (!fs.existsSync(indexPath)) return
+
+      let html = fs.readFileSync(indexPath, 'utf8')
+
+      // CSS crítico del hero ya está inline en el HTML
+      // Todos los CSS externos (main.css, mapa, heavy-components, leaflet) se cargan diferido
+      // Esto mejora el LCP porque el navegador no espera CSS antes de pintar
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/(mapa-map-[^"]+\.css)">/g,
+        '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
+      )
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/(heavy-components-[^"]+\.css)">/g,
+        '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
+      )
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/(leaflet-vendor-[^"]+\.css)">/g,
+        '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
+      )
+      // main.css también se carga diferido (el CSS crítico ya está inline)
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/(main-[^"]+\.css)">/g,
+        '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
+      )
+
+      fs.writeFileSync(indexPath, html, 'utf8')
+      console.log('CSS loading optimized: all external CSS loads with media="print" (critical CSS is inline)')
+    }
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), injectChristmasStatic()],
+  plugins: [react(), injectChristmasStatic(), optimizeCssLoading()],
   base: '/',
   build: {
     outDir: 'dist',
     copyPublicDir: true,
-    chunkSizeWarningLimit: 400,
+    chunkSizeWarningLimit: 500,
     minify: 'terser',
     sourcemap: false,
     terserOptions: {

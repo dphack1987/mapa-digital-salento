@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v29'
+const CACHE_NAME = 'salento-a-la-mano-v30'
 // Pesos del modelo coco-ssd (visión artificial AR) — cache-first para que
 // la detección de objetos funcione sin internet tras la primera carga.
 const CV_MODEL_CACHE = 'salento-cv-model-v1'
@@ -15,6 +15,8 @@ const DATA_SHELL = [
   '/data/mapMarkers.json',
   '/data/products.json',
   '/data/safety-data.json',
+  '/i18n/es.json',
+  '/i18n/en.json',
 ]
 
 const APP_SHELL = [
