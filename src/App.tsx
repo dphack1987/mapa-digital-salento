@@ -1330,7 +1330,7 @@ function App() {
       <header className="mobile-header site-header">
         <div className="identity-header">
           <div className="brand-mobile">
-            <img src="/logo_salento2026.webp" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
+            <img src="/logo_salento2026-400.webp" srcSet="/logo_salento2026-192.png 192w, /logo_salento2026-400.webp 400w" sizes="140px" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
             <div className="brand-text">
               <h1>{t('header.title', 'Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026')}</h1>
               <p className="subtitle">{t('header.subtitle', 'Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.')}</p>

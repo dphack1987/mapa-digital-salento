@@ -2477,9 +2477,9 @@
 .service-action { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 9px; font-weight: 600; color: var(--ink); }
 .service-action.featured-action { color: var(--coral); }
 .trust-footer { background: var(--ink); color: white; padding: 24px 16px; text-align: center; }
-.trust-footer a { color: #f2c06a; text-decoration: underline; text-underline-offset: 3px; }
+.trust-footer a { color: #f2c06a; text-decoration: underline; text-underline-offset: 3px; padding: 8px 12px; display: inline-block; }
 .trust-footer a:hover { color: #ffd98a; }
-.footer-link { color: #f2c06a; text-decoration: underline; text-underline-offset: 3px; }
+.footer-link { color: #f2c06a; text-decoration: underline; text-underline-offset: 3px; padding: 8px 12px; display: inline-block; }
 .footer-link:hover { color: #ffd98a; }
 .footer-message { margin-bottom: 16px; }
 .footer-title { font: 600 18px Fraunces; color: var(--yellow); margin: 0 0 8px; }
