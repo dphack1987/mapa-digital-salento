@@ -1,4 +1,4 @@
-﻿/// <reference types="vitest" />
+/// <reference types="vitest" />
 import { defineConfig } from 'vitest/config'
 import { resolve } from 'path'
 import fs from 'fs'
@@ -66,11 +66,6 @@ function optimizeCssLoading() {
       )
       html = html.replace(
         /<link rel="stylesheet" crossorigin href="\/assets\/(leaflet-vendor-[^"]+\.css)">/g,
-        '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
-      )
-      // main.css también se carga diferido (el CSS crítico ya está inline)
-      html = html.replace(
-        /<link rel="stylesheet" crossorigin href="\/assets\/(main-[^"]+\.css)">/g,
         '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
       )
 
