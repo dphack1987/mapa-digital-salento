@@ -1463,7 +1463,7 @@ function App() {
         </section>
         </>, topSlot)}
         {!notFound && heroSlot && createPortal(<>
-            <Suspense fallback={null}>
+            <Suspense fallback={<div style={{ minHeight: '40px' }} aria-hidden="true" />}>
               <SocialProofTicker />
             </Suspense>
 
