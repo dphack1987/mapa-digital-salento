@@ -11,6 +11,7 @@ import re
 # Importar módulos de registro de aliados
 from app.models.ally import AllyRegistrationCreate, AllyRegistrationResponse, VerificationAction, VerificationStatus
 from app.services.database import db
+from app.api.reviews import router as reviews_router
 
 app = FastAPI(title="Salento AI Backend")
 
@@ -21,6 +22,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Incluir router de reseñas
+app.include_router(reviews_router)
 
 class ChatMessage(BaseModel):
     message: str

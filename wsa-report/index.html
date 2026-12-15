@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salento a la Mano — WSA 2026 Design & Product Report</title>
+<meta name="author" content="Salento a la Mano">
+<meta name="description" content="Complete design and product report for Salento a la Mano, a local, offline-first tourism map for Salento, Quindío, Colombia. WSA Global 2026, Business & Commerce.">
+<meta name="keywords" content="Salento, Quindío, Colombia, tourism, local commerce, offline-first, WSA 2026, design system, digital map">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 600;font-display:block;src:url('assets/fonts/fraunces-normal-var.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500 600;font-display:block;src:url('assets/fonts/fraunces-italic-var.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:block;src:url('assets/fonts/dm-sans-var.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/dm-mono-400.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:block;src:url('assets/fonts/dm-mono-500.woff2') format('woff2')}
+
+:root{
+  --ink:#27362b;
+  --ink-2:#3d4b40;
+  --paper:#f5f1e8;
+  --paper-2:#ece5d6;
+  --paper-3:#e5ddcc;
+  --coral:#a83226;
+  --coral-2:#c0513f;
+  --green:#56755b;
+  --yellow:#e8bb58;
+  --line:#d5d1c3;
+  --muted:#6d786e;
+  --white:#fffdf8;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#c9c4b6;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:9.4pt;line-height:1.55;font-weight:400}
+@page{size:A4;margin:0}
+.page{position:relative;width:210mm;height:297mm;background:var(--paper);padding:16mm 17mm 18mm;margin:0 auto;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+@media screen{body{padding:10mm 0}.page{box-shadow:0 10px 34px rgba(20,30,22,.18)}}
+p{margin:0 0 3.1mm}
+h1,h2,h3,h4{margin:0}
+h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:23pt;line-height:1.03;letter-spacing:-.025em;margin:0 0 4mm;color:var(--ink)}
+h3{font-family:'DM Mono',monospace;font-weight:500;font-size:6.8pt;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0 0 3.5mm}
+h4{font-family:'DM Sans',sans-serif;font-weight:700;font-size:8.6pt;line-height:1.3;letter-spacing:.01em;color:var(--ink);margin:0 0 1.6mm}
+.lead{font-family:'Fraunces',Georgia,serif;font-size:14.6pt;line-height:1.24;letter-spacing:-.012em;color:var(--ink-2);margin:0 0 5mm}
+.small{font-size:8.2pt;line-height:1.5;color:var(--ink-2)}
+.muted{color:var(--muted)}
+.coral{color:var(--coral)}
+.mono{font-family:'DM Mono',monospace}
+.runhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:2.6mm;margin-bottom:8mm;font-family:'DM Mono',monospace;font-size:6.4pt;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.runhead b{color:var(--ink);font-weight:500}
+.foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:2.2mm;font-family:'DM Mono',monospace;font-size:6.2pt;line-height:1.3;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.foot .pno{font-weight:500;color:var(--ink)}
+.src{position:absolute;left:17mm;right:17mm;bottom:14.5mm;font-family:'DM Mono',monospace;font-size:5.8pt;line-height:1.35;letter-spacing:.01em;color:var(--muted);border-left:2px solid var(--line);padding-left:3mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.cols.tight{gap:6mm}
+.cols.wide{grid-template-columns:1.35fr .65fr;gap:9mm}
+.cols.narrow{grid-template-columns:.7fr 1.3fr;gap:9mm}
+.rule{border-top:1px solid var(--line);margin:4mm 0}
+.rule-ink{border-top:1px solid var(--ink);margin:4mm 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.2px solid var(--ink);border-bottom:1.2px solid var(--ink);margin:5mm 0}
+.kpi{padding:4.5mm 4mm 4mm;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:27pt;line-height:.88;letter-spacing:-.03em;color:var(--coral);margin-bottom:1.6mm}
+.kpi span{display:block;font-family:'DM Mono',monospace;font-size:6.3pt;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi small{display:block;font-size:7.4pt;line-height:1.35;color:var(--ink-2);margin-top:1.3mm}
+.callout{background:var(--ink);color:var(--paper);padding:5.5mm 6mm;margin:5mm 0}
+.callout p{color:#d9dfd9;margin:0}
+.callout strong{color:var(--yellow);font-weight:700}
+.callout-light{background:var(--paper-2);border-left:3px solid var(--coral);padding:4.6mm 5.4mm;margin:4mm 0}
+.callout-light p:last-child{margin-bottom:0}
+.pull{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:16.5pt;line-height:1.16;letter-spacing:-.015em;color:var(--coral);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4.5mm 0;margin:4.5mm 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1.1mm 2.8mm;font-family:'DM Mono',monospace;font-size:6.2pt;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 1.4mm 1.4mm 0;background:rgba(255,255,255,.2)}
+.chip.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.coral{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chip.green{background:var(--green);color:#fff;border-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:7.9pt;line-height:1.42}
+th{font-family:'DM Mono',monospace;font-weight:500;font-size:6.1pt;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--muted);border-bottom:1.2px solid var(--ink);padding:2mm 1.8mm;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:2mm 1.8mm;vertical-align:top;color:var(--ink-2)}
+td strong{color:var(--ink)}
+tr:last-child td{border-bottom:1px solid var(--line)}
+.num{font-family:'DM Mono',monospace;font-size:7.2pt;color:var(--coral);white-space:nowrap}
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding-left:4.6mm;margin-bottom:2.4mm;color:var(--ink-2)}
+.list li::before{content:'';position:absolute;left:0;top:1.55mm;width:1.8mm;height:1.8mm;background:var(--coral);border-radius:50%}
+.list.tick li::before{content:'✓';background:none;color:var(--green);font-size:7pt;top:0;left:0;width:auto;height:auto;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.6mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.6mm}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm}
+.card{border:1px solid var(--line);background:rgba(255,253,248,.48);padding:4mm 4.2mm}
+.card h4{font-size:8.4pt}
+.card p{font-size:8pt;line-height:1.45;margin:0;color:var(--ink-2)}
+.card .n{font-family:'DM Mono',monospace;font-size:6.2pt;color:var(--coral);letter-spacing:.08em;display:block;margin-bottom:2mm}
+.label{font-family:'DM Mono',monospace;font-size:6pt;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.figcap{font-family:'DM Mono',monospace;font-size:5.9pt;line-height:1.4;letter-spacing:.03em;color:var(--muted);margin-top:2mm}
+.two-col-text{column-count:2;column-gap:7mm}
+.two-col-text p:first-child{margin-top:0}
+.cover{background:var(--ink);color:var(--paper);padding:20mm 20mm 17mm;overflow:hidden}
+.cover .topo{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+.cover .topo path{fill:none;stroke:var(--paper);stroke-width:.35}
+.cover-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
+.brand{display:flex;align-items:center;gap:5mm}
+.brand img{width:31mm;height:31mm;object-fit:contain}
+.brand .wordmark{font-family:'Fraunces',serif;font-size:15pt;line-height:1.05;letter-spacing:-.01em}
+.brand .wordmark span{display:block;font-family:'DM Mono',monospace;font-size:6.2pt;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:#bfc9c0;margin-top:1.8mm}
+.award{text-align:right;font-family:'DM Mono',monospace;font-size:6.2pt;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;color:#bfc9c0}
+.award strong{display:block;font-family:'DM Sans',sans-serif;font-size:7.6pt;letter-spacing:.02em;color:var(--yellow);margin:.8mm 0}
+.co-flag{display:block;width:19mm;height:auto;margin:2.4mm 0 0 auto;border:1px solid rgba(245,241,232,.4);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.cover-main{position:relative;margin-top:30mm;max-width:160mm}
+.cover .kicker{font-family:'DM Mono',monospace;font-size:6.8pt;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin:0 0 6mm}
+.cover h1{font-family:'Fraunces',serif;font-weight:500;font-size:62pt;line-height:.89;letter-spacing:-.045em;color:var(--paper);margin:0}
+.cover h1 em{font-style:italic;color:var(--coral-2)}
+.cover-lead{font-family:'Fraunces',serif;font-size:15.5pt;line-height:1.23;letter-spacing:-.01em;color:#d9dfd9;max-width:118mm;margin:8mm 0 0}
+.cover-bottom{position:absolute;left:20mm;right:20mm;bottom:19mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+.cover-kpis{display:flex;gap:9mm}
+.cover-kpis b{display:block;font-family:'Fraunces',serif;font-size:22pt;line-height:.9;letter-spacing:-.02em;color:var(--yellow)}
+.cover-kpis span{display:block;font-family:'DM Mono',monospace;font-size:5.9pt;line-height:1.35;letter-spacing:.07em;text-transform:uppercase;color:#bfc9c0;margin-top:1.2mm}
+.wsa-box{background:var(--paper);padding:3.2mm 4mm;width:47mm}
+.wsa-box img{display:block;width:100%;height:auto}
+.coords{position:absolute;right:20mm;bottom:56mm;text-align:right;font-family:'DM Mono',monospace;font-size:5.8pt;line-height:1.55;letter-spacing:.11em;text-transform:uppercase;color:#9fb0a3;writing-mode:vertical-rl}
+.cover .fine{position:absolute;left:20mm;bottom:8mm;font-family:'DM Mono',monospace;font-size:5.8pt;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:#8fa294}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
+.toc-group{margin-bottom:5mm}
+.toc-group .label{margin-bottom:2mm}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding:1.9mm 0;font-size:8.5pt;line-height:1.3}
+.toc a span:first-child{max-width:64mm}
+.toc a .pg{font-family:'DM Mono',monospace;font-size:6.8pt;color:var(--coral);white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm;margin-top:4mm}
+.legend .card{padding:3mm 3.2mm}
+.legend .card p{font-size:7.4pt}
+.status{display:inline-block;font-family:'DM Mono',monospace;font-size:5.6pt;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:1.2mm 2mm;border-radius:2mm;vertical-align:middle}
+.status.live{background:var(--green);color:#fff}
+.status.built{background:var(--yellow);color:var(--ink)}
+.status.plan{background:var(--paper-3);color:var(--ink-2);border:1px solid var(--line)}
+.timeline{border-left:1px solid var(--line);margin-left:2mm;padding-left:5mm}
+.timeline .item{position:relative;margin-bottom:5mm}
+.timeline .item::before{content:'';position:absolute;left:-6.2mm;top:1.2mm;width:2.2mm;height:2.2mm;border-radius:50%;background:var(--coral)}
+.timeline .item .date{font-family:'DM Mono',monospace;font-size:6.2pt;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:1mm}
+.timeline .item p{font-size:8.1pt;line-height:1.45;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin:5mm 0}
+.pillar{padding:5mm 4.4mm;border-right:1px solid var(--line)}
+.pillar:last-child{border-right:0}
+.pillar .n{font-family:'DM Mono',monospace;font-size:6.2pt;color:var(--coral);letter-spacing:.1em;display:block;margin-bottom:3mm}
+.pillar h4{font-family:'Fraunces',serif;font-weight:500;font-size:15pt;letter-spacing:-.01em;margin-bottom:2.2mm}
+.pillar p{font-size:8pt;line-height:1.45;margin:0;color:var(--ink-2)}
+.flow{display:flex;align-items:center;gap:2mm;margin:4mm 0}
+.flow .node{flex:1;border:1px solid var(--line);background:rgba(255,253,248,.55);padding:3.4mm 3.2mm;text-align:center}
+.flow .node b{display:block;font-family:'DM Sans',sans-serif;font-size:7.8pt;margin-bottom:.8mm}
+.flow .node span{display:block;font-family:'DM Mono',monospace;font-size:5.7pt;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.flow .arrow{font-family:'DM Mono',monospace;color:var(--coral);font-size:12pt;line-height:1}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:3.2mm}
+.principle{border-top:1.2px solid var(--ink);padding:3.2mm 0 0}
+.principle .n{font-family:'DM Mono',monospace;font-size:6pt;letter-spacing:.1em;color:var(--coral);display:block;margin-bottom:1.6mm}
+.principle h4{font-family:'Fraunces',serif;font-weight:500;font-size:12.2pt;line-height:1.08;margin-bottom:1.6mm}
+.principle p{font-size:7.7pt;line-height:1.42;color:var(--ink-2);margin-bottom:1.6mm}
+.principle .cons{font-family:'DM Mono',monospace;font-size:5.8pt;line-height:1.4;letter-spacing:.02em;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin:3mm 0 4mm}
+.swatch{height:22mm;border:1px solid rgba(39,54,43,.08);padding:2mm;display:flex;flex-direction:column;justify-content:flex-end;font-family:'DM Mono',monospace;font-size:5.6pt;line-height:1.3;letter-spacing:.02em}
+.swatch b{font-weight:500;font-size:6.2pt;letter-spacing:.04em}
+.type-spec{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4mm 0;margin:3mm 0}
+.type-spec .aa{font-family:'Fraunces',serif;font-weight:500;font-size:52pt;line-height:.8;letter-spacing:-.04em;color:var(--ink);float:left;margin-right:6mm}
+.type-spec .meta{font-family:'DM Mono',monospace;font-size:6pt;line-height:1.55;letter-spacing:.03em;color:var(--muted);overflow:hidden}
+.type-spec .meta b{color:var(--ink);font-weight:500}
+.component-row{display:grid;grid-template-columns:1.1fr .9fr;gap:4mm}
+.mini-card{border:1px solid var(--line);background:var(--white);padding:3.2mm}
+.mini-card .tag{font-family:'DM Mono',monospace;font-size:5.5pt;letter-spacing:.09em;text-transform:uppercase;color:var(--coral);margin-bottom:1.4mm}
+.mini-card h5{font-family:'Fraunces',serif;font-weight:500;font-size:13pt;line-height:1.05;margin:0 0 1.4mm}
+.mini-card p{font-size:7.2pt;line-height:1.4;color:var(--ink-2);margin:0 0 2.4mm}
+.btn-row{display:flex;gap:1.6mm}
+.btn{font-family:'DM Sans',sans-serif;font-size:6.4pt;font-weight:700;padding:2mm 2.6mm;border:1px solid var(--ink);text-align:center;line-height:1.2}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.factbox{background:var(--paper-2);border:1px solid var(--line);padding:3.2mm;font-size:7.2pt;line-height:1.48;color:var(--ink-2)}
+.factbox b{display:block;font-family:'DM Mono',monospace;font-size:5.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:1.4mm}
+.tree{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:3.5mm 0;margin:3mm 0}
+.tree-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.tree-col .label{margin-bottom:2mm}
+.tree-col ul{list-style:none;margin:0;padding:0}
+.tree-col li{font-size:7.4pt;line-height:1.4;padding:1.1mm 0;border-bottom:1px solid rgba(213,209,195,.65);color:var(--ink-2)}
+.tree-col li b{color:var(--ink);font-weight:600}
+.tree-col li span{font-family:'DM Mono',monospace;font-size:5.7pt;color:var(--coral);float:right;margin-left:2mm}
+.quote{font-family:'Fraunces',serif;font-style:italic;font-size:18pt;line-height:1.16;letter-spacing:-.02em;color:var(--coral);margin:4mm 0}
+.quote small{display:block;font-family:'DM Mono',monospace;font-style:normal;font-size:5.9pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2.2mm}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page cover" id="p1">
+  <svg class="topo" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,238 C30,206 48,254 86,238 S145,196 230,224"/>
+    <path d="M-20,250 C30,218 50,266 88,250 S148,208 230,236"/>
+    <path d="M-20,262 C34,230 52,278 92,262 S152,220 230,248"/>
+    <path d="M-20,274 C38,242 56,290 96,274 S156,232 230,260"/>
+    <path d="M-20,70 C24,46 48,88 86,70 S150,34 230,62"/>
+    <path d="M-20,82 C28,58 52,100 90,82 S154,46 230,74"/>
+  </svg>
+  <div class="cover-top">
+    <div class="brand">
+      <img src="assets/logo.png" alt="Original Salento a la Mano crest">
+      <div class="wordmark">Salento a la Mano<span>Salento · Quindío · Colombia</span></div>
+    </div>
+    <div class="award">WSA Global 2026<strong>National Nominee</strong>Business &amp; Commerce · Colombia<svg class="co-flag" viewBox="0 0 60 40" role="img" aria-label="Flag of Colombia"><rect width="60" height="20" fill="#FCD116"/><rect y="20" width="60" height="10" fill="#003893"/><rect y="30" width="60" height="10" fill="#CE1126"/></svg></div>
+  </div>
+  <div class="cover-main">
+    <p class="kicker">Design &amp; product report · December 2026</p>
+    <h1>Salento,<br><em>a la mano.</em></h1>
+    <p class="cover-lead">A local, offline-first tourism map that connects visitors directly with the people and businesses of Salento, Quindío.</p>
+  </div>
+  <div class="coords">4.6379° N · 75.5704° W<br>1,895 m above sea level</div>
+  <div class="cover-bottom">
+    <div class="cover-kpis">
+      <div><b>102</b><span>verified places</span></div>
+      <div><b>39</b><span>business pages</span></div>
+      <div><b>8</b><span>complete languages</span></div>
+      <div><b>0%</b><span>visitor commission</span></div>
+    </div>
+    <div class="wsa-box"><img src="assets/wsa-nominee.png" alt="WSA National Nominee 2026"></div>
+  </div>
+  <div class="fine">Complete report for the WSA 2026 jury · Built and operated in Salento, Colombia</div>
+</section>
+
+<!-- 02 EXECUTIVE SUMMARY -->
+<section class="page" id="p2">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Executive summary</span></header>
+  <h3>01 · Executive summary</h3>
+  <h2>A local layer for a global destination.</h2>
+  <p class="lead">Salento receives visitors from everywhere. Its tourism information does not. This project turns a fragmented set of maps, posts, PDFs and WhatsApp numbers into one verified, offline-first directory that belongs to the destination.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>102</b><span>verified places</span><small>11 categories, from hotels and coffee tours to crafts, camping and restaurants.</small></div>
+    <div class="kpi"><b>39</b><span>business pages</span><small>Dedicated pages with direct contact and reservation actions; 22 hotels, 10 listed partners.</small></div>
+    <div class="kpi"><b>206</b><span>active users / 28 days</span><small>GA4, 15 Nov–12 Dec 2026. 56.3% from outside Colombia. Early signal, not scale.</small></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h4>What the project is</h4>
+      <p>A public map, a verified directory and a set of 102 place pages for Salento, Boquía, Santa Rita and the Valle del Cocora. Visitors can search, filter, understand a place and contact the business directly by WhatsApp or phone. No login, no visitor fee, no checkout in the middle.</p>
+      <p>The product is designed for the conditions of a rural destination: a phone, one bar of signal, a visitor who may not speak Spanish, and a small business that does not need another dashboard to manage.</p>
+      <h4>Why it matters now</h4>
+      <p>After the August 2026 earthquake, reported occupancy in Salento fell from around 90% to around 10%, with more than 85% of reservations cancelled. Recovery depends on direct demand and on visitors being able to find open businesses with confidence.</p>
+    </div>
+    <div>
+      <h4>What is live</h4>
+      <ul class="list tick">
+        <li>Public site at <b>salentoalamano.com</b>, with 102 verified records and 39 business pages.</li>
+        <li>Interactive map, 13 category templates, 42 localized guides (6 guides × 7 languages), 10 news pages and 7 thematic landings.</li>
+        <li>Offline map and directory: app shell, data and around 1,117 OpenStreetMap tiles cached on first visit.</li>
+        <li>Don Chucho, a rule-based local assistant with 86 curated answers; no generative model and no remote LLM.</li>
+        <li>8 complete interface languages, 6 partial packs, and a public pledge of free basic listing with no visitor commission.</li>
+      </ul>
+      <h4>What is not live</h4>
+      <p>There is no payment gateway, no real-time booking inventory and no audited revenue. The ally dashboard is a working demo; its analytics API is not configured. Partnerships with public institutions are conversations, not signed agreements. This report is explicit about that boundary.</p>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>The core design decision:</strong> remove the transaction from the centre and put the relationship there instead. The platform does not need to own the booking to create value. It needs to make a trustworthy introduction and get out of the way.</p></div>
+  <p class="src">Sources: repository audit, 12 Dec 2026; GA4 property G-IZ70BRW66, 15 Nov–12 Dec 2026; Caracol Radio, 9 Sep 2026; Cotelco Quindío statements; Lighthouse mobile report, 6 Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">02</span></footer>
+</section>
+
+<!-- 03 CONTENTS -->
+<section class="page" id="p3">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Contents</span></header>
+  <h3>Contents</h3>
+  <h2>What this report covers.</h2>
+  <p class="lead">A complete record of what was designed, what was built and what remains. The order follows the logic of the project: place, problem, idea, system, product, operations, evidence and next steps.</p>
+
+  <div class="toc">
+    <div>
+      <div class="toc-group">
+        <div class="label">Orientation</div>
+        <a href="#p2"><span>01 · Executive summary</span><span class="pg">02</span></a>
+        <a href="#p4"><span>02 · Context: a fragile destination</span><span class="pg">04</span></a>
+        <a href="#p5"><span>03 · The idea: own the relationship</span><span class="pg">05</span></a>
+      </div>
+      <div class="toc-group">
+        <div class="label">Design</div>
+        <a href="#p6"><span>04 · Design principles</span><span class="pg">06</span></a>
+        <a href="#p7"><span>05 · Brand and voice</span><span class="pg">07</span></a>
+        <a href="#p8"><span>06 · Design system</span><span class="pg">08</span></a>
+        <a href="#p9"><span>07 · Information architecture</span><span class="pg">09</span></a>
+        <a href="#p10"><span>08 · Tourist journey</span><span class="pg">10</span></a>
+        <a href="#p11"><span>09 · Map experience</span><span class="pg">11</span></a>
+        <a href="#p12"><span>10 · Place pages and templates</span><span class="pg">12</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="toc-group">
+        <div class="label">Product and operations</div>
+        <a href="#p13"><span>11 · Don Chucho, the local assistant</span><span class="pg">13</span></a>
+        <a href="#p14"><span>12 · Offline-first design</span><span class="pg">14</span></a>
+        <a href="#p15"><span>13 · Language and access</span><span class="pg">15</span></a>
+        <a href="#p16"><span>14 · Ally onboarding and dashboard</span><span class="pg">16</span></a>
+        <a href="#p17"><span>15 · Business model and sustainability</span><span class="pg">17</span></a>
+        <a href="#p18"><span>16 · Technology architecture</span><span class="pg">18</span></a>
+        <a href="#p19"><span>17 · Data and content operations</span><span class="pg">19</span></a>
+        <a href="#p20"><span>18 · Discovery, SEO and crisis</span><span class="pg">20</span></a>
+      </div>
+      <div class="toc-group">
+        <div class="label">Evidence and next steps</div>
+        <a href="#p21"><span>19 · Traction and early signals</span><span class="pg">21</span></a>
+        <a href="#p22"><span>20 · Impact and the SDGs</span><span class="pg">22</span></a>
+        <a href="#p23"><span>21 · Scale and roadmap</span><span class="pg">23</span></a>
+        <a href="#p24"><span>22 · Implementation status</span><span class="pg">24</span></a>
+        <a href="#p25"><span>23 · Risks, governance and next 12 months</span><span class="pg">25</span></a>
+        <a href="#p26"><span>24 · Sources and methodology</span><span class="pg">26</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="legend">
+    <div class="card"><span class="status live">Live</span><p>In production and publicly accessible at salentoalamano.com.</p></div>
+    <div class="card"><span class="status built">Built</span><p>Implemented in the codebase or available as a working component, with limited exposure.</p></div>
+    <div class="card"><span class="status plan">Planned</span><p>Specified in the product and business plan; not yet built or not yet operated.</p></div>
+  </div>
+  <div class="callout-light"><p><b>Reading note.</b> Figures in this report are from the live product, the repository and the GA4 export cited on each page. Where a number is a projection or an internal target, it is labelled as such. Nothing in this report is a claim of audited revenue or measured economic impact.</p></div>
+  <p class="src">The report is written in English for the WSA 2026 jury. Product names, interface copy and place names remain in their original language.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">03</span></footer>
+</section>
+
+<!-- 04 CONTEXT -->
+<section class="page" id="p4">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Context</span></header>
+  <h3>02 · Context</h3>
+  <h2>A destination with global demand and fragile local infrastructure.</h2>
+  <p class="lead">Salento is one of Colombia’s most recognisable rural destinations: colour, coffee, wax palms and a walkable centre. It is also a small municipality where a single shock can empty the street in a week.</p>
+
+  <div class="cols wide">
+    <div>
+      <h4>The place</h4>
+      <p>Salento sits at about 1,895 metres in the Quindío department, with roughly 10,400 residents. Its economy is tightly coupled to tourism, coffee and crafts. The urban centre is compact; the experiences that define the visit — Cocora, Boquía, Santa Rita, the coffee farms — are spread across rural roads with uneven connectivity.</p>
+      <p>Visitors plan across Instagram, Google Maps, blogs, PDFs and WhatsApp. Information is duplicated, outdated or written only for Spanish speakers. The business owner becomes the integration layer: answering the same questions, sending the same location pin, explaining the same price range.</p>
+
+      <h4>The shock</h4>
+      <p>The August 2026 earthquake hit an economy already dependent on a short season. Press reports in September described occupancy falling from around 90% to around 10%, with more than 85% of reservations cancelled. Cotelco Quindío reported a drop of roughly 50% in the department. Recovery is not only a marketing problem; it is a trust and information problem.</p>
+
+      <h4>The structural gap</h4>
+      <p>Global booking platforms are effective at transactions, but they own the customer relationship and typically charge 15–30% for the privilege. For a small hotel or a family coffee tour, that margin is the difference between hiring and closing. A local directory that routes visitors directly does not replace the platforms; it gives the destination an owned channel.</p>
+    </div>
+    <div>
+      <div class="factbox"><b>Salento at a glance</b>10,372 residents (DANE 2026 projection)<br>1,895 m elevation<br>4.6379° N, 75.5704° W<br>Economy: tourism, coffee, crafts, agriculture<br>Rural coverage: Salento, Boquía, Santa Rita, Cocora</div>
+      <div class="timeline" style="margin-top:5mm">
+        <div class="item"><div class="date">Before August 2026</div><p>High season, strong occupancy and a visitor economy concentrated in weekends and holidays.</p></div>
+        <div class="item"><div class="date">10 August 2026</div><p>Earthquake. Access, confidence and bookings are affected across the department.</p></div>
+        <div class="item"><div class="date">9 September 2026</div><p>Press reports: occupancy around 10%; more than 85% of reservations cancelled.</p></div>
+        <div class="item"><div class="date">November–December 2026</div><p>The site is live, with 102 verified places and a dedicated “Estado actual” page for recovery information.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>Design implication:</strong> the product has to work on a mid-range phone, in Spanish, with one bar of signal, and without asking a small business to learn a new system. Every architectural decision follows from that sentence.</p></div>
+
+  <p class="small" style="margin-top:1mm"><b>Three failures compound:</b> fragmented discovery, intermediated margin and uneven connectivity. A visitor may need five apps and three languages to answer one question; the operator loses 15–30% to an intermediary; and the rural road is exactly where the signal drops.</p>
+  <p class="src">Sources: DANE 2026 population projection; Caracol Radio, 9 Sep 2026; Cotelco Quindío statements, Sep 2026; repository place data, 12 Dec 2026. OTA range is an industry reference, not a measured local average.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">04</span></footer>
+</section>
+
+<!-- 05 IDEA -->
+<section class="page" id="p5">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>The idea</span></header>
+  <h3>03 · The idea</h3>
+  <h2>Own the relationship, not the transaction.</h2>
+  <p class="lead">The most valuable infrastructure for a small destination is not another booking engine. It is a trusted local layer that helps a visitor find the right place and then lets them talk to a human.</p>
+
+  <div class="pillars">
+    <div class="pillar"><span class="n">01 · FIND</span><h4>Make the destination legible.</h4><p>A map, a directory and 102 place pages organised by what a visitor is trying to do, not by a generic taxonomy.</p></div>
+    <div class="pillar"><span class="n">02 · TRUST</span><h4>Verify before publishing.</h4><p>Contact, location, hours and photos are checked. The page says what is known, what is a range and what must be confirmed.</p></div>
+    <div class="pillar"><span class="n">03 · ACT</span><h4>Get out of the way.</h4><p>Every card ends in WhatsApp or a phone call. No login, no visitor fee, no platform-owned checkout.</p></div>
+  </div>
+
+  <div class="flow">
+    <div class="node"><b>Visitor</b><span>discovers a place</span></div><div class="arrow">→</div>
+    <div class="node"><b>Salento a la Mano</b><span>map · data · assistant · offline</span></div><div class="arrow">→</div>
+    <div class="node"><b>Local business</b><span>answers directly</span></div><div class="arrow">→</div>
+    <div class="node"><b>Value stays local</b><span>no OTA margin</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h4>What it is</h4>
+      <ul class="list">
+        <li>A public-interest tourism directory with a commercial upgrade path.</li>
+        <li>A mobile-first map that remains useful when the network disappears.</li>
+        <li>A multilingual front door for a destination that receives international visitors.</li>
+        <li>A lightweight operating system for local content: places, photos, hours, prices, routes and status.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>What it is not</h4>
+      <ul class="list">
+        <li>Not an OTA: no inventory, no payment, no cancellation policy of its own.</li>
+        <li>Not a review platform: reviews exist, but the core promise is verified contact, not ranking.</li>
+        <li>Not a generic city guide: the content is specific to Salento and its rural districts.</li>
+        <li>Not a charity: free access is a design choice, not a funding model.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote">“The shortest path to value is not a checkout. It is a conversation.”<small>Product principle used in the design of every place page</small></div>
+
+  <div class="callout-light"><p><strong>Why direct contact is a feature, not a limitation.</strong> A WhatsApp message preserves the relationship, the language and the negotiation. It also works for a hotel, a coffee tour and a craftsman who will never integrate a booking API. The platform’s job is to make that first message easy and well informed.</p></div>
+  <p class="src">Sources: project product definition; place data audit; public registration page copy, Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">05</span></footer>
+</section>
+
+<!-- 06 PRINCIPLES -->
+<section class="page" id="p6">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Design principles</span></header>
+  <h3>04 · Design principles</h3>
+  <h2>Six rules that shaped every screen.</h2>
+  <p class="lead">The design system is small on purpose. These principles resolve most of the day-to-day decisions without a meeting: what to show, what to remove, what to verify and what to leave to the business.</p>
+
+  <div class="principles">
+    <div class="principle"><span class="n">01</span><h4>Local first, not localist.</h4><p>Use the names, routes, prices and rhythms of Salento. Spanish is the first language, not a translation layer. But the product must welcome a visitor who arrives from Berlin, São Paulo or Seoul.</p><p class="cons">Consequence: Spanish-first copy; 8 complete interface languages; local names are never anglicised.</p></div>
+    <div class="principle"><span class="n">02</span><h4>One tap to a human.</h4><p>A place page is not a brochure. It exists to answer the practical question and open a conversation. The primary action is WhatsApp or phone, not a form.</p><p class="cons">Consequence: sticky contact bar on mobile; WhatsApp copy pre-filled; no login wall.</p></div>
+    <div class="principle"><span class="n">03</span><h4>Offline is a feature.</h4><p>The most important moment is standing in Cocora with no signal. The map, the directory and the place details must still work. Connectivity is an enhancement, not a prerequisite.</p><p class="cons">Consequence: service worker, cached tiles, IndexedDB data, visible offline state.</p></div>
+    <div class="principle"><span class="n">04</span><h4>Editorial, not promotional.</h4><p>Write like a good local guide: specific, calm, useful. No “best in the world”, no fake urgency, no banner shouting over the content. The place is the hero.</p><p class="cons">Consequence: Fraunces headlines, generous whitespace, no pop-ups, no countdown timers.</p></div>
+    <div class="principle"><span class="n">05</span><h4>Evidence over hype.</h4><p>Every number in the product should be traceable. If a business is verified, say when and how. If a price is a range, label it. If a feature is experimental, do not present it as finished.</p><p class="cons">Consequence: source notes, “confirm before you go”, status labels, honest performance page.</p></div>
+    <div class="principle"><span class="n">06</span><h4>Low cost to operate.</h4><p>A destination cannot depend on an expensive server or a large team. Prefer static files, open map data, local fonts and low-maintenance integrations. Spend the scarce resource on verification and editorial work.</p><p class="cons">Consequence: static hosting, OSM tiles, Supabase free tier, no proprietary map API.</p></div>
+  </div>
+
+  <div class="callout-light"><p><strong>How the principles are enforced:</strong> the design system defines the type scale, colour roles, spacing and components; the editorial checklist defines what is publishable; the implementation matrix on page 24 records what is live, built or still planned. Principles without an enforcement mechanism are decoration.</p></div>
+  <p class="src">Sources: repository design tokens and interface audit, Dec 2026; public site review; implementation status review.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">06</span></footer>
+</section>
+
+<!-- 07 BRAND -->
+<section class="page" id="p7">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Brand and voice</span></header>
+  <h3>05 · Brand and voice</h3>
+  <h2>A hand-drawn invitation, not a corporate portal.</h2>
+  <p class="lead">“A la mano” means within reach, close, available. The brand is a promise of proximity: the destination in your hand, the business on the other end of a message, the map that still works when the signal does not.</p>
+
+  <div class="cols narrow">
+    <div>
+      <div style="background:var(--paper-2);border:1px solid var(--line);padding:7mm 6mm;text-align:center">
+        <img src="assets/logo.png" alt="Original Salento crest" style="width:54mm;height:54mm;object-fit:contain;margin:0 auto 4mm;display:block">
+        <div style="font-family:'Fraunces',serif;font-size:19pt;line-height:1;letter-spacing:-.02em">Salento<br><em style="color:var(--coral)">a la Mano</em></div>
+        <div class="label" style="margin-top:3mm">Original project mark · Salento, Quindío</div>
+      </div>
+      <p class="figcap">The crest is the destination’s visual anchor: church, wax palms, Willys, coffee and crafts. It is used as the original mark, not redrawn as a generic travel icon.</p>
+    </div>
+    <div>
+      <h4>Brand architecture</h4>
+      <p><b>Salento a la Mano</b> is the master brand and the public directory. <b>Don Chucho</b> is the assistant: a named local character, not a faceless chatbot. <b>Estado actual</b> is the crisis and recovery page. <b>Aliados</b> is the business network. Each name does a job; none is a slogan.</p>
+      <h4>Voice</h4>
+      <p>Direct, specific and warm. We write the way a good host speaks: here is the place, here is what it costs, here is how to get there, here is what to confirm. We avoid superlatives, urgency tricks and claims we cannot verify.</p>
+      <table style="margin-top:2mm">
+        <tr><th>We say</th><th>We do not say</th></tr>
+        <tr><td>“Coffee tour, 9:00 and 14:00. Confirm by WhatsApp.”</td><td>“The best coffee experience in Colombia.”</td></tr>
+        <tr><td>“Price range COP 120,000–180,000; confirm the day of your visit.”</td><td>“From COP 99,999” without context.</td></tr>
+        <tr><td>“Verified by the local team in December 2026.”</td><td>“Official” without an institution behind it.</td></tr>
+        <tr><td>“The map works offline; WhatsApp needs a connection.”</td><td>“Works everywhere, always.”</td></tr>
+      </table>
+      <h4 style="margin-top:4mm">Naming and URL logic</h4>
+      <p>Every place gets a readable Spanish slug; every guide and category has a stable URL; every language has a clean prefix. The URL is part of the brand: it should be sayable on a phone call and readable on a business card.</p>
+    </div>
+  </div>
+
+  <div class="quote">“A map is only useful if it leads to a person.”<small>Brand idea used in the product narrative</small></div>
+  <p class="src">Sources: brand and interface review; public site; original crest asset; place URL audit, Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">07</span></footer>
+</section>
+
+<!-- 08 DESIGN SYSTEM -->
+<section class="page" id="p8">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Design system</span></header>
+  <h3>06 · Design system</h3>
+  <h2>A small system that keeps the whole destination coherent.</h2>
+  <p class="lead">The interface uses one paper tone, one ink green, one coral action colour and one yellow highlight. The restraint is deliberate: it lets 102 places, 42 guides and 13 categories feel like one publication rather than 150 unrelated pages.</p>
+
+  <div class="swatches">
+    <div class="swatch" style="background:#27362b;color:#f5f1e8"><b>Ink</b>#27362B<br>Text · cover</div>
+    <div class="swatch" style="background:#f5f1e8;color:#27362b"><b>Paper</b>#F5F1E8<br>Background</div>
+    <div class="swatch" style="background:#a83226;color:#fff"><b>Coral</b>#A83226<br>Action · accent</div>
+    <div class="swatch" style="background:#56755b;color:#fff"><b>Green</b>#56755B<br>Nature · verified</div>
+    <div class="swatch" style="background:#e8bb58;color:#27362b"><b>Yellow</b>#E8BB58<br>Highlight</div>
+    <div class="swatch" style="background:#d5d1c3;color:#27362b"><b>Line</b>#D5D1C3<br>Rules · dividers</div>
+  </div>
+
+  <div class="type-spec">
+    <div class="aa">Aa</div>
+    <div class="meta"><b>Fraunces</b> — display and editorial headlines. Variable, locally hosted. Used at 500 weight with tight tracking for place names and chapter titles.<br><b>DM Sans</b> — body, interface and tables. 400–700. Designed for small screens and long labels.<br><b>DM Mono</b> — metadata, eyebrows, figures and source notes. Uppercase tracking makes dense data feel calm and legible.</div>
+  </div>
+
+  <div class="component-row">
+    <div class="mini-card">
+      <div class="tag">Alojamientos · Salento centro</div>
+      <h5>Hotel Camino Nacional</h5>
+      <p>Hotel céntrico, habitaciones cómodas y desayuno. A pie de la plaza y la Calle Real. Rango $$ · reservas directas.</p>
+      <div class="btn-row"><div class="btn solid">Reservar por WhatsApp</div><div class="btn ghost">Llamar</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3mm">
+      <div class="factbox"><b>Component logic</b>Card → proof chips → primary contact → secondary actions. The same hierarchy repeats on map sheets, category cards and place pages, so a visitor learns the interface once.</div>
+      <div class="factbox"><b>Accessibility</b>Semantic headings, visible focus, 44 px touch targets, colour contrast, reduced-motion support. Lighthouse accessibility: 100/100 on mobile (6 Dec 2026).</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:4mm">
+    <div class="card"><span class="n">GRID</span><h4>12 columns, 8 mm gutters</h4><p>Content max-width is capped for reading comfort; the map and full-bleed photography break the grid intentionally.</p></div>
+    <div class="card"><span class="n">SPACING</span><h4>4 / 8 / 12 / 24 / 48</h4><p>An 8-point base keeps dense screens legible without making the page feel like a dashboard.</p></div>
+    <div class="card"><span class="n">MOTION</span><h4>Only to explain change</h4><p>Map sheet transitions, hover states and focus. No autoplay video, no parallax on mobile, no animation that blocks reading.</p></div>
+  </div>
+  <p class="src">Sources: CSS design tokens in the repository; interface audit; Lighthouse mobile report, 6 Dec 2026 (accessibility 100, best practices 100, SEO 100; performance 56).</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">08</span></footer>
+</section>
+
+<!-- 09 IA -->
+<section class="page" id="p9">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Information architecture</span></header>
+  <h3>07 · Information architecture</h3>
+  <h2>One catalog, many doors.</h2>
+  <p class="lead">The catalogue is the single source of truth. The map, the directory, the guides, the assistant and the business dashboard are different views of the same verified records. Every place is a URL; every URL can be the first page a visitor sees.</p>
+
+  <div class="tree">
+    <div class="tree-row">
+      <div class="tree-col">
+        <div class="label">Discover</div>
+        <ul>
+          <li><b>Home</b> <span>1</span></li>
+          <li><b>Interactive map</b> <span>1</span></li>
+          <li><b>Directory</b> <span>13</span></li>
+          <li><b>Category pages</b> <span>13</span></li>
+          <li><b>Search and filters</b> <span>global</span></li>
+        </ul>
+      </div>
+      <div class="tree-col">
+        <div class="label">Decide</div>
+        <ul>
+          <li><b>Place pages</b> <span>102</span></li>
+          <li><b>Hotel pages</b> <span>22</span></li>
+          <li><b>Localized guides</b> <span>42</span></li>
+          <li><b>Thematic landings</b> <span>7</span></li>
+          <li><b>News and agenda</b> <span>10</span></li>
+        </ul>
+      </div>
+      <div class="tree-col">
+        <div class="label">Act</div>
+        <ul>
+          <li><b>WhatsApp / phone</b> <span>direct</span></li>
+          <li><b>Reservation request</b> <span>direct</span></li>
+          <li><b>Share / QR</b> <span>built-in</span></li>
+          <li><b>Offline pack</b> <span>1,117 tiles</span></li>
+          <li><b>Don Chucho</b> <span>86 answers</span></li>
+        </ul>
+      </div>
+      <div class="tree-col">
+        <div class="label">Operate</div>
+        <ul>
+          <li><b>Ally registration</b> <span>1</span></li>
+          <li><b>Business dashboard</b> <span>demo</span></li>
+          <li><b>Status / crisis page</b> <span>1</span></li>
+          <li><b>Service pages</b> <span>4</span></li>
+          <li><b>Legal and privacy</b> <span>3</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>Why this structure</h4>
+      <p>A visitor does not arrive with a category in mind. They arrive with a question: “Where do I sleep?”, “How do I get to Cocora?”, “What is open today?”. The IA is organised around those questions, then mapped back to a stable catalogue so the same place appears in the map, the category, the guide and the assistant without being duplicated by hand.</p>
+      <p>Categories are intentionally broad enough to be useful and specific enough to be honest: Alojamientos, Restaurantes, Restaurante Bar, Cafés, Coffee Tours, Atractivos Turísticos, Experiencias, Artesanías, Tiendas, Servicios, Camping, Postres y Dulces Típicos, Eventos.</p>
+    </div>
+    <div>
+      <h4>Page inventory</h4>
+      <table>
+        <tr><th>Template</th><th>Count</th><th>Role</th></tr>
+        <tr><td>Place pages</td><td class="num">102</td><td>Canonical local record</td></tr>
+        <tr><td>Enriched business pages</td><td class="num">39</td><td>Direct contact and reservation</td></tr>
+        <tr><td>Hotels / listed partners</td><td class="num">22 / 10</td><td>Accommodation layer</td></tr>
+        <tr><td>Category pages</td><td class="num">13</td><td>Browse by type</td></tr>
+        <tr><td>Localized guides</td><td class="num">42</td><td>6 guides × 7 languages</td></tr>
+        <tr><td>News / agenda</td><td class="num">10</td><td>Timely information</td></tr>
+        <tr><td>Thematic landings</td><td class="num">7</td><td>High-intent entry points</td></tr>
+        <tr><td>Service pages</td><td class="num">4</td><td>Delivery, hotels, transport, reservations</td></tr>
+        <tr><td>Canonical sitemap URLs</td><td class="num">196</td><td>Indexable surface</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout-light"><p><b>Technical note.</b> The build contains 334 static HTML files. The sitemap currently lists 196 canonical URLs; the difference includes legacy and non-indexable pages that are being consolidated. The public product is intentionally smaller than the file count suggests.</p></div>
+  <p class="src">Sources: repository page inventory; sitemap audit; place data, 12 Dec 2026. Category count includes the category index.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">09</span></footer>
+</section>
+
+<style>
+.journey{width:100%;border-collapse:collapse;font-size:7.7pt}
+.journey th{font-family:'DM Mono',monospace;font-size:5.9pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1.2px solid var(--ink);padding:2mm 1.8mm;text-align:left}
+.journey td{border-bottom:1px solid var(--line);padding:2.3mm 1.8mm;vertical-align:top;color:var(--ink-2)}
+.journey td:first-child{width:22mm;font-family:'DM Mono',monospace;font-size:6pt;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.journey td:nth-child(2){width:38mm;font-weight:600;color:var(--ink)}
+.anatomy{display:grid;grid-template-columns:1.25fr .75fr;gap:6mm;margin:3mm 0}
+.map-schematic{position:relative;height:92mm;background:#e9e3d4;border:1px solid var(--line);overflow:hidden}
+.map-schematic svg{position:absolute;inset:0;width:100%;height:100%}
+.map-schematic .pin{position:absolute;width:4.2mm;height:4.2mm;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.map-schematic .pin.c{background:var(--coral)}.map-schematic .pin.g{background:var(--green)}.map-schematic .pin.y{background:var(--yellow)}
+.map-schematic .ui-search{position:absolute;left:4mm;top:4mm;right:4mm;height:7mm;background:var(--white);border:1px solid var(--line);font-family:'DM Mono',monospace;font-size:5.8pt;color:var(--muted);padding:2mm 3mm;letter-spacing:.03em}
+.map-schematic .ui-chips{position:absolute;left:4mm;top:13mm;display:flex;gap:1.4mm}
+.map-schematic .ui-chips span{font-family:'DM Mono',monospace;font-size:5pt;padding:1.1mm 2mm;background:rgba(255,253,248,.85);border:1px solid var(--line);text-transform:uppercase;letter-spacing:.03em}
+.map-schematic .ui-sheet{position:absolute;left:4mm;right:4mm;bottom:3mm;height:24mm;background:rgba(255,253,248,.96);border:1px solid var(--line);padding:3mm}
+.map-schematic .ui-sheet b{display:block;font-family:'Fraunces',serif;font-size:10pt;margin-bottom:.8mm}
+.map-schematic .ui-sheet span{display:block;font-family:'DM Mono',monospace;font-size:5.2pt;color:var(--muted);line-height:1.4}
+.map-schematic .ui-sheet .btns{display:flex;gap:1.2mm;margin-top:1.8mm}
+.map-schematic .ui-sheet .btns i{display:block;height:4mm;flex:1;background:var(--coral);border:1px solid var(--coral)}
+.map-schematic .ui-sheet .btns i:last-child{background:var(--green);border-color:var(--green)}
+.anlist{counter-reset:an}
+.anlist .an{position:relative;padding-left:6mm;margin-bottom:3.2mm;font-size:7.8pt;line-height:1.42;color:var(--ink-2);counter-increment:an}
+.anlist .an::before{content:counter(an);position:absolute;left:0;top:0;font-family:'DM Mono',monospace;font-size:5.8pt;color:var(--coral);border:1px solid var(--line);border-radius:50%;width:4mm;height:4mm;display:flex;align-items:center;justify-content:center}
+.anlist .an b{color:var(--ink)}
+.wire{display:grid;grid-template-columns:1.1fr .9fr;gap:6mm;margin:3mm 0}
+.wire-page{border:1px solid var(--line);background:var(--white);padding:3mm}
+.wire-block{border:1px dashed #bcb7a8;background:var(--paper);margin-bottom:1.6mm;padding:2.2mm 2.6mm;font-family:'DM Mono',monospace;font-size:5.4pt;line-height:1.35;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.wire-block.hero{height:22mm;background:linear-gradient(135deg,#cfd8c9,#e9e3d4);display:flex;align-items:flex-end}
+.wire-block.title{height:16mm;display:flex;align-items:flex-end;color:var(--ink);font-family:'Fraunces',serif;font-size:10pt;letter-spacing:-.01em;text-transform:none}
+.wire-block.contact{height:8mm;background:var(--coral);color:#fff;border-style:solid;border-color:var(--coral);display:flex;align-items:center}
+.wire-block.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm;background:none;border:0;padding:0;margin:0}
+.wire-block.grid div{height:11mm;border:1px dashed #bcb7a8;background:var(--paper);padding:2mm;font-family:'DM Mono',monospace;font-size:5pt;color:var(--muted)}
+.chat{background:var(--paper-2);border:1px solid var(--line);padding:4mm;margin:3mm 0}
+.bubble{max-width:82%;padding:3mm 3.6mm;margin-bottom:2.4mm;font-size:7.7pt;line-height:1.45}
+.bubble.user{background:var(--ink);color:var(--paper);margin-left:auto;border-radius:4mm 4mm 0 4mm}
+.bubble.bot{background:var(--white);border:1px solid var(--line);border-radius:4mm 4mm 4mm 0}
+.bubble .who{display:block;font-family:'DM Mono',monospace;font-size:5.3pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1mm}
+.bubble.user .who{color:#b9c6bb}
+.stack{margin:3mm 0}
+.layer{display:grid;grid-template-columns:36mm 1fr 24mm;gap:3mm;align-items:center;border-top:1px solid var(--line);padding:2.6mm 0}
+.layer:last-child{border-bottom:1px solid var(--line)}
+.layer .name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:7.8pt}
+.layer .desc{font-size:7.3pt;line-height:1.4;color:var(--ink-2)}
+.layer .size{font-family:'DM Mono',monospace;font-size:5.8pt;letter-spacing:.04em;color:var(--coral);text-align:right}
+.bar-row{display:grid;grid-template-columns:44mm 1fr 16mm;gap:3mm;align-items:center;margin-bottom:2mm}
+.bar-row .lbl{font-family:'DM Mono',monospace;font-size:6.1pt;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.bar-row .bar{height:3.2mm;background:var(--paper-3);position:relative}
+.bar-row .bar i{display:block;height:100%;background:var(--green)}
+.bar-row .bar i.coral{background:var(--coral)}
+.bar-row .bar i.yellow{background:var(--yellow)}
+.bar-row .val{font-family:'DM Mono',monospace;font-size:5.8pt;color:var(--muted);text-align:right}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:4mm 0}
+.step{padding:3.6mm 2.8mm;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:'DM Mono',monospace;font-size:6pt;color:var(--coral);letter-spacing:.1em;display:block;margin-bottom:2mm}
+.step b{display:block;font-size:7.6pt;line-height:1.25;margin-bottom:1.2mm}
+.step span{display:block;font-size:6.8pt;line-height:1.35;color:var(--muted)}
+.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:3mm 0}
+.arch .box{border:1px solid var(--line);background:rgba(255,253,248,.55);padding:3mm 3mm}
+.arch .box h5{font-family:'DM Mono',monospace;font-size:5.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0 0 1.6mm}
+.arch .box b{display:block;font-size:7.4pt;line-height:1.25;margin-bottom:1mm}
+.arch .box span{display:block;font-size:6.6pt;line-height:1.35;color:var(--muted)}
+.perf{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:3mm 0}
+.perf .p{border-top:2px solid var(--coral);padding-top:2mm}
+.perf .p b{display:block;font-family:'Fraunces',serif;font-size:16pt;line-height:1;color:var(--ink)}
+.perf .p span{display:block;font-family:'DM Mono',monospace;font-size:5.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:1mm}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm;margin:3mm 0}
+.metric{border-top:2px solid var(--ink);padding-top:2mm}
+.metric b{display:block;font-family:'Fraunces',serif;font-size:19pt;line-height:1;color:var(--coral)}
+.metric span{display:block;font-family:'DM Mono',monospace;font-size:5.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:1.2mm}
+.chart{margin:3mm 0}
+.chart .row{display:grid;grid-template-columns:34mm 1fr 14mm;gap:2.6mm;align-items:center;margin-bottom:1.7mm}
+.chart .row .l{font-family:'DM Mono',monospace;font-size:5.9pt;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
+.chart .row .b{height:3mm;background:var(--paper-3)}
+.chart .row .b i{display:block;height:100%;background:var(--green)}
+.chart .row .b i.coral{background:var(--coral)}
+.chart .row .b i.yellow{background:var(--yellow)}
+.chart .row .v{font-family:'DM Mono',monospace;font-size:5.7pt;color:var(--muted);text-align:right}
+.risk{width:100%;border-collapse:collapse;font-size:7.4pt}
+.risk th{font-family:'DM Mono',monospace;font-size:5.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1.2px solid var(--ink);padding:1.8mm 1.6mm;text-align:left}
+.risk td{border-bottom:1px solid var(--line);padding:1.9mm 1.6mm;vertical-align:top;color:var(--ink-2)}
+.risk td:first-child{font-weight:600;color:var(--ink)}
+.risk .l{font-family:'DM Mono',monospace;font-size:5.8pt;color:var(--coral);white-space:nowrap}
+.back{background:var(--ink);color:var(--paper);padding:22mm 20mm 18mm;overflow:hidden}
+.back .topo{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.back .topo path{fill:none;stroke:var(--paper);stroke-width:.35}
+.back .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.back .logo{width:43mm;height:43mm;object-fit:contain}
+.back h2{color:var(--paper);font-size:30pt;margin:8mm 0 4mm;max-width:130mm}
+.back h2 em{color:var(--coral-2)}
+.back p{color:#c4cec6;max-width:120mm}
+.back .meta{display:grid;grid-template-columns:1fr 1fr;gap:8mm;border-top:1px solid rgba(245,241,232,.22);padding-top:5mm;margin-top:8mm}
+.back .meta .label{color:#9fb0a3}
+.back .meta b{display:block;color:var(--paper);font-family:'Fraunces',serif;font-size:12pt;font-weight:500;margin-bottom:1.4mm}
+.back .wsa{width:44mm;background:var(--paper);padding:3mm}
+.back .wsa img{display:block;width:100%}
+.back .fine{font-family:'DM Mono',monospace;font-size:5.8pt;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#8fa294}
+#p2 h2{margin-bottom:3mm}
+#p2 .lead{font-size:13.8pt;line-height:1.2;margin-bottom:3.6mm}
+#p2 .callout{margin:3.2mm 0 0;padding:4.6mm 5.2mm}
+#p16 .lead{font-size:13.8pt;line-height:1.2;margin-bottom:3.6mm}
+#p16 table{font-size:7.3pt}
+#p16 td{padding:1.5mm 1.6mm}
+#p17 .lead{font-size:13.8pt;line-height:1.2;margin-bottom:3.6mm}
+#p17 .cols.tight table td{padding:1.5mm 1.6mm}
+#p22 .lead{font-size:13.8pt;line-height:1.2;margin-bottom:3.6mm}
+#p22 .callout{margin:3mm 0 0;padding:4.4mm 5mm}
+#p25 .lead{font-size:13.8pt;line-height:1.2;margin-bottom:3.6mm}
+#p25 .callout{margin:3mm 0 0;padding:4.4mm 5mm}
+</style>
+
+<!-- 10 JOURNEY -->
+<section class="page" id="p10">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Tourist journey</span></header>
+  <h3>08 · Tourist journey</h3>
+  <h2>From inspiration to a WhatsApp message in four minutes.</h2>
+  <p class="lead">The journey is designed backwards from the moment a visitor is standing on a street with a phone in one hand. Every earlier screen exists to make that moment faster, clearer and more trustworthy.</p>
+
+  <table class="journey">
+    <tr><th>Stage</th><th>Visitor question</th><th>Design response</th><th>Evidence in the product</th></tr>
+    <tr><td>Dream</td><td>“Why Salento?”</td><td>A home page that sells the place, not the platform: colour, coffee, palms, walking, food and the people who host.</td><td>Hero, seasonal layer, 13 categories, 102 places.</td></tr>
+    <tr><td>Plan</td><td>“Where do I sleep? How do I get to Cocora?”</td><td>Guides for the six questions visitors ask most, each linked to the map and to specific places.</td><td>42 localized guide pages; 7 thematic landings.</td></tr>
+    <tr><td>Arrive</td><td>“I have no signal.”</td><td>Offline pack with the map, the directory and the place details cached before arrival.</td><td>Service worker; ~1,117 tiles; IndexedDB.</td></tr>
+    <tr><td>Explore</td><td>“What is near me? What does it cost?”</td><td>Map-first browsing, category filters, price ranges and a bottom sheet with one clear action.</td><td>Map; 13 category templates; direct contact.</td></tr>
+    <tr><td>Decide</td><td>“Can I trust this?”</td><td>Verification chips, real photos, explicit “confirm before you go” language and source notes.</td><td>102 verified records; 39 enriched pages.</td></tr>
+    <tr><td>Leave</td><td>“How do I share this?”</td><td>QR sharing, WhatsApp deep links and a short review flow that does not require an account.</td><td>QR component; Supabase reviews; direct links.</td></tr>
+  </table>
+
+  <div class="grid3" style="margin-top:5mm">
+    <div class="card"><span class="n">NO LOGIN</span><h4>The visitor never creates an account.</h4><p>The first useful action is a message or a call. Identity is the business’s problem, not the tourist’s.</p></div>
+    <div class="card"><span class="n">NO CHECKOUT</span><h4>The platform does not sit in the payment.</h4><p>No card data, no cancellation policy, no commission at the moment of booking. The conversation stays between visitor and host.</p></div>
+    <div class="card"><span class="n">NO DEAD END</span><h4>Every screen has a next step.</h4><p>If a place has no WhatsApp, the phone is visible. If there is no phone, the map and address remain.</p></div>
+  </div>
+
+  <div class="callout-light"><p><strong>The four-minute rule.</strong> A visitor should be able to go from the home page to a pre-filled WhatsApp message in under four minutes on a mid-range phone. This is the primary usability test used in design reviews, not a vanity metric.</p></div>
+  <p class="src">Sources: interface flow review; place data; service worker configuration; public site, Dec 2026. “Four minutes” is a design target, not a measured average.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">10</span></footer>
+</section>
+
+<!-- 11 MAP -->
+<section class="page" id="p11">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Map experience</span></header>
+  <h3>09 · Map experience</h3>
+  <h2>The map is the home screen.</h2>
+  <p class="lead">For a rural destination, the map is not a feature inside the product. It is the product. The design keeps the map visible, the filters close and the place sheet short enough to use with one thumb.</p>
+
+  <div class="anatomy">
+    <div class="map-schematic">
+      <svg viewBox="0 0 120 92" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5,62 C18,52 32,72 52,58 S82,38 125,52" fill="none" stroke="#b9c4b3" stroke-width=".6"/>
+        <path d="M-5,68 C20,58 34,78 54,64 S84,44 125,58" fill="none" stroke="#c9d2c4" stroke-width=".5"/>
+        <path d="M8,92 C18,74 26,70 38,60 S60,45 72,30 S90,18 112,10" fill="none" stroke="#d7b98b" stroke-width="1.1"/>
+        <path d="M0,30 C20,35 34,30 50,38 S78,50 96,46 S112,50 120,42" fill="none" stroke="#c9d2c4" stroke-width=".7"/>
+        <path d="M18,0 C22,20 30,28 44,34 S68,46 72,66 S80,82 86,92" fill="none" stroke="#c9d2c4" stroke-width=".5"/>
+      </svg>
+      <div class="ui-search">Search a place, a coffee tour, a restaurant…</div>
+      <div class="ui-chips"><span>All 102</span><span>Sleep</span><span>Eat</span><span>Explore</span><span>Services</span></div>
+      <div class="pin c" style="left:47%;top:44%"></div>
+      <div class="pin g" style="left:53%;top:47%"></div>
+      <div class="pin y" style="left:59%;top:40%"></div>
+      <div class="pin g" style="left:40%;top:53%"></div>
+      <div class="pin c" style="left:64%;top:55%"></div>
+      <div class="pin g" style="left:70%;top:35%"></div>
+      <div class="pin y" style="left:33%;top:38%"></div>
+      <div class="ui-sheet"><b>Hotel Camino Nacional</b><span>Alojamientos · Salento centro · $$ · verified Dec 2026</span><div class="btns"><i></i><i></i></div></div>
+    </div>
+    <div class="anlist">
+      <div class="an"><b>Search first.</b> A single field answers the most common intent; it searches names, types and tags.</div>
+      <div class="an"><b>Filters as chips.</b> Category, WhatsApp, verified and “near me” are visible without opening a panel.</div>
+      <div class="an"><b>Colour with meaning.</b> Coral for food and services, green for nature and stays, yellow for experiences. The legend is never hidden.</div>
+      <div class="an"><b>A short sheet.</b> Name, category, price range, proof and two actions. The full page is one tap away.</div>
+      <div class="an"><b>Offline state.</b> When the network drops, the cached map stays visible and the interface says so, instead of failing silently.</div>
+    </div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>Interaction decisions</h4>
+      <p>No onboarding carousel, no login, no modal stack. The map opens with the catalogue already loaded; clusters appear at low zoom; a tap opens a sheet rather than navigating away. The visitor can switch between map and list without losing the filter state.</p>
+      <p>Direct actions are duplicated on the sheet and on the place page. This is intentional: the visitor may decide at either level, and the cost of a second WhatsApp button is lower than the cost of a dead end.</p>
+    </div>
+    <div>
+      <h4>What the map does not do</h4>
+      <p>It does not claim real-time availability. It does not show live traffic or turn-by-turn navigation. It does not replace a safety briefing for a rural trail. The map’s promise is narrower and more honest: here is the place, here is how to reach the people who run it, and here is what to confirm.</p>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>No map API key. No login. No dead end.</strong> The map uses OpenStreetMap tiles and Leaflet, with a pre-cached offline pack. That choice lowers cost and dependency, and makes the core experience auditable.</p></div>
+  <p class="src">Sources: map implementation review; service worker tile cache; place data; public map page, Dec 2026. The catalogue has 102 records; the public map header currently displays 101, a known count discrepancy tracked on page 24.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">11</span></footer>
+</section>
+
+<!-- 12 PLACE PAGES -->
+<section class="page" id="p12">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Place pages</span></header>
+  <h3>10 · Place pages and templates</h3>
+  <h2>Each business gets a page that sells the visit, not the platform.</h2>
+  <p class="lead">A place page has one job: give the visitor enough confidence to start a conversation. The template is editorial, not a dashboard. It uses real photographs, explicit ranges and a contact action that never disappears on mobile.</p>
+
+  <div class="wire">
+    <div class="wire-page">
+      <div class="wire-block hero">HERO · REAL PHOTO · PLACE NAME</div>
+      <div class="wire-block title">Hotel Camino Nacional Salento</div>
+      <div class="wire-block">PROOF · category · price range · verification · location</div>
+      <div class="wire-block">DESCRIPTION · what it is · who it is for · what to expect</div>
+      <div class="wire-block">PRACTICAL · hours · address · how to get there · what to confirm</div>
+      <div class="wire-block contact">WHATSAPP · CALL · RESERVE</div>
+      <div class="wire-block grid"><div>GALLERY 01</div><div>GALLERY 02</div><div>MAP</div><div>RELATED</div></div>
+    </div>
+    <div>
+      <div class="anlist">
+        <div class="an"><b>Proof before prose.</b> Category, price range, verification and location appear before the description, so the visitor can decide whether to keep reading.</div>
+        <div class="an"><b>One primary action.</b> WhatsApp is coral; phone is ink; everything else is secondary. The action is repeated in a sticky bar on mobile.</div>
+        <div class="an"><b>Real constraints.</b> “Confirm before you go” and “price range” are part of the design, not a disclaimer hidden at the bottom.</div>
+        <div class="an"><b>Related, not random.</b> Related places are chosen by category and geography, not by a paid ranking.</div>
+      </div>
+      <div class="factbox" style="margin-top:4mm"><b>Template coverage</b>102 place pages · 39 enriched business pages · 22 hotel records · 10 listed hotel partners · 13 category templates.</div>
+    </div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>Case 01 · Hotel Camino Nacional</h4>
+      <p>A two-star hotel in the centre, with a direct reservation promise. The page leads with the façade, the location and the price range, then explains rooms and breakfast. The visitor can reserve by WhatsApp or call without creating an account. It is a useful example of the “small hotel, clear page” template.</p>
+    </div>
+    <div>
+      <h4>Case 02 · Coffee Tour Finca Don Eduardo</h4>
+      <p>An experience rather than a room. The page has to explain duration, schedule, what is included and what is not. The design uses the same hierarchy but different proof: time, group size, meeting point and the coffee process. The action remains direct contact.</p>
+    </div>
+  </div>
+
+  <div class="callout-light"><p><strong>No stock photography.</strong> The visual language depends on real places. Where a business has no usable photo, the template falls back to a typographic card rather than a generic image. This is slower to produce and more trustworthy to use.</p></div>
+  <p class="src">Sources: hotel and coffee tour page review; place data; public site, Dec 2026. “Two-star” and price ranges are drawn from the published records and should be confirmed with the business.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">12</span></footer>
+</section>
+
+<!-- 13 DON CHUCHO -->
+<section class="page" id="p13">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Don Chucho</span></header>
+  <h3>11 · Don Chucho, the local assistant</h3>
+  <h2>A local guide with a name, not a chatbot with a prompt.</h2>
+  <p class="lead">Don Chucho is an arriero quindiano: a character who answers practical questions in the voice of a local host. Under the hood it is a deterministic, curated assistant, not a generative model. That is a feature: it is cheap, predictable and easy to audit.</p>
+
+  <div class="cols tight">
+    <div>
+      <div class="chat">
+        <div class="bubble user"><span class="who">Visitor</span>How do I get to Cocora without a tour?</div>
+        <div class="bubble bot"><span class="who">Don Chucho</span>From the main square, take a Willys jeep to Cocora. The trip is about 20–25 minutes and the fare is per person; confirm the return time with the driver. Go early: the valley fills up after 9 a.m. and the weather turns in the afternoon.</div>
+        <div class="bubble user"><span class="who">Visitor</span>And if it rains?</div>
+        <div class="bubble bot"><span class="who">Don Chucho</span>Take a light rain jacket and shoes with grip. The trail can be muddy. If the park closes a path, the driver and the entrance staff will tell you; always confirm on the day.</div>
+      </div>
+      <p class="figcap">Illustrative conversation built from the live assistant’s answer patterns. Prices and schedules are ranges; the visitor is told to confirm.</p>
+    </div>
+    <div>
+      <h4>What is inside</h4>
+      <p>86 curated knowledge entries across 15 categories: tourism, experiences, food, tips, transport, municipalities, history, festivals, safety, lodging, coffee, crafts and emergencies. The answer includes a short practical response, optional follow-up questions and, when relevant, related places.</p>
+      <div class="bar-row"><div class="lbl">Tourism</div><div class="bar"><i style="width:100%"></i></div><div class="val">13</div></div>
+      <div class="bar-row"><div class="lbl">Experiences</div><div class="bar"><i style="width:85%"></i></div><div class="val">11</div></div>
+      <div class="bar-row"><div class="lbl">Food</div><div class="bar"><i style="width:77%"></i></div><div class="val">10</div></div>
+      <div class="bar-row"><div class="lbl">Tips</div><div class="bar"><i style="width:62%"></i></div><div class="val">8</div></div>
+      <div class="bar-row"><div class="lbl">Transport</div><div class="bar"><i style="width:54%"></i></div><div class="val">7</div></div>
+      <div class="bar-row"><div class="lbl">Municipalities</div><div class="bar"><i style="width:46%"></i></div><div class="val">6</div></div>
+      <div class="bar-row"><div class="lbl">General</div><div class="bar"><i style="width:46%"></i></div><div class="val">6</div></div>
+      <div class="bar-row"><div class="lbl">History / festivals / safety</div><div class="bar"><i class="coral" style="width:38%"></i></div><div class="val">5 each</div></div>
+      <div class="bar-row"><div class="lbl">Other</div><div class="bar"><i class="yellow" style="width:24%"></i></div><div class="val">10</div></div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:2mm">
+    <div class="card"><span class="n">HOW IT WORKS</span><h4>Normalize → intent → match → answer.</h4><p>Text is cleaned, intent is detected, synonyms are expanded and the best curated entry is returned. If nothing matches, the assistant falls back to a useful local suggestion instead of inventing an answer.</p></div>
+    <div class="card"><span class="n">LANGUAGES</span><h4>15 locale fields, 8 complete interfaces.</h4><p>Answers fall back to Spanish or English when a translation is missing. The assistant does not pretend to be fluent where the content is not reviewed.</p></div>
+    <div class="card"><span class="n">GUARDRAILS</span><h4>No invented facts, no payments.</h4><p>Don Chucho can explain, orient and suggest. It cannot book, charge or guarantee availability. Safety questions point to official channels and local confirmation.</p></div>
+  </div>
+  <p class="src">Sources: donChuchoKnowledge.ts and NLU service; knowledge category audit (86 entries); public assistant page, Dec 2026. The assistant is not an LLM and does not call a remote model.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">13</span></footer>
+</section>
+
+<!-- 14 OFFLINE -->
+<section class="page" id="p14">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Offline-first</span></header>
+  <h3>12 · Offline-first design</h3>
+  <h2>Designed for the last mile, where the signal ends.</h2>
+  <p class="lead">The most valuable moment for the product is also the least connected: a visitor at the entrance to Cocora, a rural road to a coffee farm, a hostel with weak Wi-Fi. Offline is not an error state. It is the primary use case.</p>
+
+  <div class="stack">
+    <div class="layer"><div class="name">App shell</div><div class="desc">HTML, CSS, JavaScript, fonts and the core interface. Cached on first load so the product opens without a network.</div><div class="size">cache v30</div></div>
+    <div class="layer"><div class="name">Catalogue data</div><div class="desc">Places, hotels, categories and map markers stored in IndexedDB and refreshed when a connection is available.</div><div class="size">102 places</div></div>
+    <div class="layer"><div class="name">Map tiles</div><div class="desc">OpenStreetMap tiles for Salento, Boquía, Santa Rita and the Valle del Cocora, precached in batches.</div><div class="size">~1,117 tiles</div></div>
+    <div class="layer"><div class="name">Vision model</div><div class="desc">The COCO-SSD model used by the experimental AR feature is cached after first use; it is not required for the core map.</div><div class="size">optional</div></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>What works offline</h4>
+      <ul class="list tick">
+        <li>Open the app shell and navigate the directory.</li>
+        <li>View the cached map, pins and place details.</li>
+        <li>Read hours, price ranges, addresses and practical notes.</li>
+        <li>Keep saved places and preferences in local storage.</li>
+      </ul>
+      <h4>What needs a connection</h4>
+      <ul class="list">
+        <li>WhatsApp and phone calls, by definition.</li>
+        <li>Fresh reviews, news and status updates.</li>
+        <li>First-time download of the offline pack.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Offline UX states</h4>
+      <table>
+        <tr><th>State</th><th>What the visitor sees</th></tr>
+        <tr><td><b>Online</b></td><td>Full catalogue, fresh data, live links.</td></tr>
+        <tr><td><b>Weak signal</b></td><td>Cached content appears first; a subtle banner explains that updates may be delayed.</td></tr>
+        <tr><td><b>Offline</b></td><td>Map and place details remain; contact actions are visibly marked as needing a connection.</td></tr>
+        <tr><td><b>First load</b></td><td>A clear download state; the offline pack is prepared for later.</td></tr>
+      </table>
+      <div class="callout-light" style="margin-top:4mm"><p><b>Honest limitation:</b> offline does not mean “send a WhatsApp message from the trail”. It means “know exactly who to contact and what to ask when you reach a signal”.</p></div>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>~1,117 tiles is a deliberate budget.</strong> Enough to cover the places a visitor actually walks and rides, small enough to download on a phone. Zoom 17 is cached for the urban core; deeper zoom stays online.</p></div>
+  <p class="src">Sources: public/sw.js cache configuration; offlineStorage service; place coordinates; offline UX review, Dec 2026. Tile count is approximate and depends on the generated cache manifest.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">14</span></footer>
+</section>
+
+<!-- 15 LANGUAGE -->
+<section class="page" id="p15">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Language and access</span></header>
+  <h3>13 · Language and access</h3>
+  <h2>A local product that can welcome the world.</h2>
+  <p class="lead">Salento’s visitors do not all speak Spanish. The product starts in Spanish because that is the language of the place, then adds complete interface packs for the markets that actually arrive: English, French, German, Portuguese, Italian, Chinese and Greek.</p>
+
+  <div class="cols tight">
+    <div>
+      <h4>Interface coverage</h4>
+      <div class="bar-row"><div class="lbl">Spanish · ES</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">English · EN</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">French · FR</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">German · DE</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">Portuguese · PT</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">Italian · IT</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">Chinese · ZH</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">Greek · EL</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
+      <div class="bar-row"><div class="lbl">Japanese, Korean, Thai, Vietnamese, Indonesian, Malay</div><div class="bar"><i class="yellow" style="width:30%"></i></div><div class="val">partial</div></div>
+      <div class="bar-row"><div class="lbl">Arabic · AR</div><div class="bar"><i class="coral" style="width:4%"></i></div><div class="val">empty</div></div>
+      <p class="figcap">Coverage is measured by the size and completeness of the i18n JSON packs, not by the number of flags in a selector.</p>
+    </div>
+    <div>
+      <h4>What is translated</h4>
+      <p>The interface, navigation, category labels, practical place fields and six core guides. The six guides are published in seven languages: Spanish, English, German, French, Portuguese, Italian and Chinese. That is 42 localized guide pages.</p>
+      <h4>Currency and formats</h4>
+      <p>Prices can be displayed in COP, USD and EUR. Dates and numbers follow the selected locale where the interface supports it. The underlying price is always the local COP range; conversion is a convenience, not a quote.</p>
+      <h4>Accessibility</h4>
+      <p>The product targets WCAG 2.2 AA: semantic headings, keyboard focus, skip links, contrast, 44 px targets and reduced-motion support. Lighthouse gives accessibility 100/100 on the mobile audit. That is a baseline, not a certification of every page.</p>
+      <div class="factbox" style="margin-top:3mm"><b>Known gaps</b>Arabic pack is empty. Six Asian language packs are partial. The English home page has a call-to-action overlap at some widths. Translation quality is reviewed by native speakers only where the team has access; everything else is explicitly marked as fallback.</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:3mm">
+    <div class="card"><span class="n">8</span><h4>Complete interface packs</h4><p>ES, EN, FR, DE, PT, IT, ZH, EL. The locale model supports 15 codes in total.</p></div>
+    <div class="card"><span class="n">7 × 6</span><h4>Localized guides</h4><p>Six practical guides, translated into seven languages, with hreflang links.</p></div>
+    <div class="card"><span class="n">3</span><h4>Display currencies</h4><p>COP, USD and EUR, with the local COP range as the source of truth.</p></div>
+  </div>
+  <p class="src">Sources: public/i18n packs; Language type definition; guide inventory; Lighthouse mobile report, 6 Dec 2026. “Complete” means a full UI pack, not a certified translation of every place description.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">15</span></footer>
+</section>
+
+<!-- 16 ALLY -->
+<section class="page" id="p16">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Ally onboarding</span></header>
+  <h3>14 · Ally onboarding and dashboard</h3>
+  <h2>Make it easy to be listed. Make it honest to be verified.</h2>
+  <p class="lead">A local business should not need a consultant to join. The public route is WhatsApp; behind it, a five-step form and a verification workflow define what “listed” means. The dashboard shows what the platform can see, not revenue it does not have.</p>
+
+  <div class="steps">
+    <div class="step"><span class="n">01</span><b>Identity</b><span>Name, type, contact person, phone and WhatsApp.</span></div>
+    <div class="step"><span class="n">02</span><b>Location</b><span>Address, reference, coordinates and rural district.</span></div>
+    <div class="step"><span class="n">03</span><b>Offer</b><span>Services, amenities, price range and languages.</span></div>
+    <div class="step"><span class="n">04</span><b>Hours</b><span>Opening days, check-in/out, seasonal notes.</span></div>
+    <div class="step"><span class="n">05</span><b>Proof</b><span>Photos, documents and a final review before publishing.</span></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>What is implemented</h4>
+      <p>The codebase contains a five-step React form, a registration service, a verification component, an ally dashboard, a backlinks dashboard and a business/impact dashboard. The public page routes businesses to WhatsApp, the route used in production.</p>
+      <p>Registrations are stored in localStorage and verification is simulated: a working prototype, not a CRM. The dashboard reads the catalogue and optionally a Python analytics API, which is not configured, so Analytics points to GA4.</p>
+      <h4>What the dashboard shows</h4>
+      <table>
+        <tr><th>Tab</th><th>Content</th><th>Status</th></tr>
+        <tr><td>Business</td><td>102 places, 39 direct-reservation businesses, 39 photo sets, category distribution.</td><td><span class="status built">Built</span></td></tr>
+        <tr><td>Impact</td><td>Local coverage, reduced intermediation, 6 languages, SDG alignment.</td><td><span class="status built">Built</span></td></tr>
+        <tr><td>Scalability</td><td>Salento, Filandia, 10 Quindío municipalities, LATAM template.</td><td><span class="status plan">Roadmap</span></td></tr>
+        <tr><td>Technology</td><td>Offline-first, 6 automatic languages, structured SEO, Don Chucho.</td><td><span class="status built">Built</span></td></tr>
+        <tr><td>Analytics</td><td>Funnel events and business-level summary; API not configured.</td><td><span class="status plan">Partial</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="factbox"><b>Public promise on the registration page</b>Free basic listing. Direct contact. No commission per reservation. Verification confirms contact and location before publishing. Enrichment options are “according to agreement”, not an automatic charge.</div>
+      <div class="factbox" style="margin-top:3mm"><b>Current numbers</b>39 businesses with a dedicated page<br>29 with a public phone or WhatsApp<br>10 listed hotel partners<br>22 hotel records<br>0 paying allies confirmed</div>
+      <div class="callout-light" style="margin-top:3mm"><p><b>Why the public route is WhatsApp.</b> A form that stores data only in the visitor’s browser is not a registration system. Until a backend and a verification queue exist, the honest product is a conversation with the local team.</p></div>
+    </div>
+  </div>
+
+  <div class="callout-light" style="margin-top:2mm;padding:3.2mm 4mm"><p style="font-size:7.4pt"><b>Designed, built, not yet operated.</b> A real backend and verification queue are the next milestone.</p></div>
+  <p class="src">Sources: AllyRegistrationForm, AllyVerification, AllyPersonalDashboard, AllyBacklinksDashboard, BusinessDashboard, allyRegistration.service; public registro-aliados page; repository audit, Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">16</span></footer>
+</section>
+
+<!-- 17 BUSINESS MODEL -->
+<section class="page" id="p17">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Business model</span></header>
+  <h3>15 · Business model and sustainability</h3>
+  <h2>Free for the visitor. Valuable for the business. Cheap to run.</h2>
+  <p class="lead">The project is pre-revenue. The model is designed around a simple constraint: a small destination cannot support another 25% intermediary. The public layer stays free; the paid layer, when it exists, sells visibility and tools to businesses that can afford them, without selling the visitor.</p>
+
+  <div class="grid3">
+    <div class="card"><span class="status plan">Pre-revenue</span><h4 style="margin-top:2mm">No confirmed recurring income.</h4><p>There are no paying allies, no signed sponsorship and no booking commission in production. This is a deliberate starting point, not an accounting detail.</p></div>
+    <div class="card"><span class="status live">Public</span><h4 style="margin-top:2mm">Free basic listing.</h4><p>The registration page promises a free basic listing, direct contact and no commission per reservation. The directory remains free for visitors.</p></div>
+    <div class="card"><span class="status built">Lean</span><h4 style="margin-top:2mm">Low fixed cost.</h4><p>Static hosting, open map tiles, local fonts, Supabase free tier and a small editorial team. The scarce resource is verification time.</p></div>
+  </div>
+
+  <table style="margin-top:4mm">
+    <tr><th>Revenue option</th><th>Price</th><th>What it includes</th><th>Status</th></tr>
+    <tr><td><strong>Basic listing</strong></td><td>Free</td><td>Verified page, map pin, category placement, direct contact.</td><td><span class="status live">Live</span></td></tr>
+    <tr><td><strong>Premium profile</strong></td><td>COP 50,000 / month</td><td>Richer page, gallery, priority support, analytics and backlink tools.</td><td><span class="status plan">Planned</span></td></tr>
+    <tr><td><strong>Enterprise / API</strong></td><td>COP 150,000 / month</td><td>API access, custom integration, priority support for groups.</td><td><span class="status plan">Planned</span></td></tr>
+    <tr><td><strong>Sponsorship</strong></td><td>Case by case</td><td>Contextual placement for a verified local service, clearly labelled.</td><td><span class="status plan">Planned</span></td></tr>
+    <tr><td><strong>Data insights</strong></td><td>Case by case</td><td>Aggregated, anonymised tourism insights for public or private partners.</td><td><span class="status plan">Planned</span></td></tr>
+    <tr><td><strong>Booking commission</strong></td><td>5% (optional)</td><td>Only if a payment layer is added. Not active; would require a gateway and a clear policy.</td><td><span class="status plan">Not active</span></td></tr>
+  </table>
+
+  <div class="cols tight" style="margin-top:4mm">
+    <div>
+      <h4>Illustrative monthly revenue</h4>
+      <table>
+        <tr><th>Premium allies</th><th>At COP 50k</th><th>Annual</th></tr>
+        <tr><td>0</td><td>COP 0</td><td>COP 0</td></tr>
+        <tr><td>25</td><td>COP 1.25M</td><td>COP 15M</td></tr>
+        <tr><td>50</td><td>COP 2.5M</td><td>COP 30M</td></tr>
+        <tr><td>100</td><td>COP 5M</td><td>COP 60M</td></tr>
+      </table>
+      <p class="figcap">Arithmetic, not a forecast. It assumes every premium ally pays every month and excludes churn, taxes and support cost. At COP 4,000/USD, 100 allies ≈ USD 1,250/month.</p>
+    </div>
+    <div>
+      <h4>Cost structure</h4>
+      <table>
+        <tr><th>Item</th><th>Current approach</th></tr>
+        <tr><td>Hosting</td><td>Static hosting + CDN; near-zero marginal cost.</td></tr>
+        <tr><td>Domain</td><td>One .com; annual renewal.</td></tr>
+        <tr><td>Map</td><td>OpenStreetMap tiles; usage policy respected.</td></tr>
+        <tr><td>Reviews</td><td>Supabase free tier, local-first fallback.</td></tr>
+        <tr><td>Analytics</td><td>GA4; no paid warehouse.</td></tr>
+        <tr><td>People</td><td>Local editorial and verification time; the main real cost.</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="src">Sources: public registration page; internal business model analysis; repository cost structure; no revenue data exists. Prices are proposed, not charged. The 5% commission is an option, not a current practice.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">17</span></footer>
+</section>
+
+<!-- 18 TECHNOLOGY -->
+<section class="page" id="p18">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Technology</span></header>
+  <h3>16 · Technology architecture</h3>
+  <h2>Static by default, interactive where it matters.</h2>
+  <p class="lead">The product is a React application for the map and the assistant, surrounded by generated static pages for discovery. It deliberately avoids a large backend: the core experience is a set of files that can be served from anywhere, cached on a phone and audited by anyone.</p>
+
+  <div class="arch">
+    <div class="box"><h5>Client</h5><b>React 18 + Vite + TypeScript</b><span>Leaflet map, place sheets, assistant, dashboard, QR, offline states.</span></div>
+    <div class="box"><h5>Delivery</h5><b>Static HTML + SPA</b><span>334 generated HTML files; GitHub Pages with Cloudflare DNS; 196 canonical sitemap URLs.</span></div>
+    <div class="box"><h5>Data</h5><b>JSON + IndexedDB + Cache API</b><span>102 places, 22 hotels, i18n packs, service worker v30, ~1,117 map tiles.</span></div>
+    <div class="box"><h5>Services</h5><b>Supabase + GA4 + WhatsApp</b><span>Reviews, analytics events, direct contact. Optional Python analytics API; not configured.</span></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>Why this stack</h4>
+      <p>A rural tourism directory does not need a server per request. Static delivery is cheap, fast and resilient; it also makes the product easy to fork by another municipality. React is used only where interaction earns its cost: the map, the assistant, the dashboard and the review flow.</p>
+      <p>OpenStreetMap and Leaflet avoid a proprietary map key and a per-load bill. Local fonts avoid a third-party request and layout shift. Supabase is limited to reviews, with a local-first fallback. WhatsApp is the transaction layer because it is already installed on every phone.</p>
+      <h4>Trade-offs</h4>
+      <ul class="list">
+        <li>Data updates require a build; there is no real-time inventory.</li>
+        <li>No payment or booking engine, by design.</li>
+        <li>The analytics API is optional and currently absent; GA4 is the source of truth.</li>
+        <li>Performance is not yet where it should be: mobile Lighthouse 57, LCP 4.0 s, TBT 4.21 s.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Performance and quality</h4>
+      <div class="perf">
+        <div class="p"><b>57</b><span>Performance</span></div>
+        <div class="p"><b>100</b><span>Accessibility</span></div>
+        <div class="p"><b>100</b><span>Best practices</span></div>
+        <div class="p"><b>100</b><span>SEO</span></div>
+      </div>
+      <p class="figcap">Lighthouse mobile, 6 Dec 2026. LCP 4.0 s; CLS 0.017; TBT 4,210 ms; TTI 8.8 s. The accessibility and SEO scores are strong; performance is the next engineering priority.</p>
+      <h4>Security and privacy</h4>
+      <p>No card data is collected. Reviews are moderated and stored with minimal personal data. Contact happens in WhatsApp or phone, outside the platform. The privacy notice is published. The main residual risk is content accuracy, not data breach.</p>
+      <div class="factbox" style="margin-top:3mm"><b>Repository evidence</b>package.json: React 18.3.1, Vite ^8.3.8, TypeScript 5.5.3, Leaflet 1.9.4, three 0.183.2, model-viewer 4.3.1, TensorFlow 4.22.0. Service worker cache: salento-a-la-mano-v30.</div>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>Architecture as an equity choice.</strong> A static, open-data product can be handed to a local team, audited by a partner and replicated without a platform licence. That is slower to build than a hosted SaaS, but it is much harder to lock the destination out of its own infrastructure.</p></div>
+  <p class="src">Sources: package.json; public/sw.js; sitemap; Lighthouse mobile report, 6 Dec 2026; public site headers (Cloudflare); repository audit, Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">18</span></footer>
+</section>
+
+<!-- 19 DATA -->
+<section class="page" id="p19">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Data and content</span></header>
+  <h3>17 · Data and content operations</h3>
+  <h2>The catalogue is the product.</h2>
+  <p class="lead">Every page, pin, filter and assistant answer is a view of one place record. That is what makes the system maintainable: the team edits the catalogue, not 334 pages. The hard part is not the schema; it is verification and keeping the record true.</p>
+
+  <div class="flow">
+    <div class="node"><b>Place record</b><span>one JSON source</span></div><div class="arrow">→</div>
+    <div class="node"><b>Map / directory</b><span>pins, filters, cards</span></div><div class="arrow">→</div>
+    <div class="node"><b>Place pages</b><span>102 canonical URLs</span></div><div class="arrow">→</div>
+    <div class="node"><b>Assistant / dashboard</b><span>answers and metrics</span></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>Core record</h4>
+      <table>
+        <tr><th>Field group</th><th>What it contains</th></tr>
+        <tr><td>Identity</td><td>id, name, type, description, badge, tags.</td></tr>
+        <tr><td>Contact</td><td>phone, WhatsApp, email, website, social links.</td></tr>
+        <tr><td>Location</td><td>lat/lng, address, landmark, rural district.</td></tr>
+        <tr><td>Visit</td><td>hours, price range, time information, policies.</td></tr>
+        <tr><td>Media</td><td>photos, alt text, credits where available.</td></tr>
+        <tr><td>Trust</td><td>verified, active, isPautante, last review date.</td></tr>
+        <tr><td>Details</td><td>accommodation, food service, experience, commerce, transport.</td></tr>
+      </table>
+      <p class="figcap">The schema is intentionally close to what a visitor needs, not to a generic CMS. Optional detail blocks avoid forcing a campsite into a hotel template.</p>
+    </div>
+    <div>
+      <h4>Verification workflow</h4>
+      <div class="timeline">
+        <div class="item"><div class="date">01 · Source</div><p>Business contact, field visit, public listing or referral from a local partner.</p></div>
+        <div class="item"><div class="date">02 · Confirm</div><p>Phone or WhatsApp check of name, location, hours, price range and permission to publish photos.</p></div>
+        <div class="item"><div class="date">03 · Publish</div><p>Record marked verified; page generated; map pin and category placement updated.</p></div>
+        <div class="item"><div class="date">04 · Review</div><p>Monthly spot checks; crisis updates when access or openings change; correction path for businesses.</p></div>
+      </div>
+      <div class="factbox" style="margin-top:2mm"><b>Current quality</b>102 verified records · 39 business pages · 29 with public phone/WhatsApp · 22 hotel records · 10 listed hotel partners · 86 assistant answers.</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:3mm">
+    <div class="card"><span class="n">STRENGTH</span><h4>One source, many outputs.</h4><p>A change to a place propagates to the map, the page and the assistant without copy-paste. The static build keeps the output cheap.</p></div>
+    <div class="card"><span class="n">GAP</span><h4>No CMS or audit log.</h4><p>Edits happen through the repository. That is acceptable for a small team, but not for a network of municipal editors. A lightweight editorial backend is a 2027 priority.</p></div>
+    <div class="card"><span class="n">GAP</span><h4>No systematic photo credits.</h4><p>Photos are used with permission from the businesses, but the record does not yet store a rights field for every image. This must be fixed before scaling.</p></div>
+  </div>
+  <p class="src">Sources: public/data/places.json; public/data/hotels.json; page generation scripts; repository audit, 12 Dec 2026. Counts exclude records that are not published.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">19</span></footer>
+</section>
+
+<!-- 20 SEO & CRISIS -->
+<section class="page" id="p20">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Discovery and crisis</span></header>
+  <h3>18 · Discovery, SEO and crisis communication</h3>
+  <h2>Be the most useful local answer, not the loudest.</h2>
+  <p class="lead">The discovery strategy is simple: answer the questions a visitor asks before and during the trip, on pages that load fast and can be read by search engines and AI assistants. The same architecture supports the crisis page, where accuracy matters more than ranking.</p>
+
+  <table>
+    <tr><th>Intent</th><th>Page that answers it</th><th>Why it works</th></tr>
+    <tr><td>“Salento, Quindío tourism”</td><td>Home + destination guide</td><td>Orientation, map, categories and practical next steps.</td></tr>
+    <tr><td>“Hotels in Salento”</td><td>Alojamientos category + 22 hotel records</td><td>Price range, location, direct contact and verification.</td></tr>
+    <tr><td>“How to get to Valle de Cocora”</td><td>Guide + map + transport places</td><td>Jeep, timing, cost range and what to confirm.</td></tr>
+    <tr><td>“Coffee tour price in Salento”</td><td>Coffee tours category + landing + 6 tours</td><td>Schedule, duration, inclusions and direct WhatsApp.</td></tr>
+    <tr><td>“What to do in Salento in 3 days”</td><td>Localized guide</td><td>A practical itinerary, not a list of ads.</td></tr>
+    <tr><td>“Is Salento open after the earthquake?”</td><td><b>Estado actual</b></td><td>Verified status, sources and a clear “confirm on the day” note.</td></tr>
+  </table>
+
+  <div class="cols tight" style="margin-top:4mm">
+    <div>
+      <h4>Technical surface</h4>
+      <ul class="list tick">
+        <li>196 canonical URLs in the sitemap.</li>
+        <li>102 place pages with stable Spanish slugs.</li>
+        <li>42 localized guide pages with hreflang.</li>
+        <li>Schema.org: LocalBusiness, Hotel, Restaurant, TouristAttraction, BreadcrumbList, FAQPage, ReserveAction and ContactPoint.</li>
+        <li>Static HTML for crawlers; React only where interaction is needed.</li>
+        <li>Open Graph and Twitter cards for sharing.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Crisis communication</h4>
+      <p>The <b>Estado actual</b> page was designed as a living page, not a press release: verified hotels, routes, services and a visible date. It separates what is known from what must be confirmed, and it points to official sources for safety. During a recovery period, the most valuable SEO is not a keyword; it is a trustworthy answer.</p>
+      <p>The page uses the same design system as the rest of the product, so it does not look like a panic microsite. It is calm, specific and easy to update.</p>
+      <div class="callout-light" style="margin-top:3mm"><p><b>No “#1 in the world” claim.</b> The goal is to be the most useful local answer for a defined set of questions. Rankings are a by-product, not the promise.</p></div>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric"><b>196</b><span>canonical URLs</span></div>
+    <div class="metric"><b>102</b><span>place pages</span></div>
+    <div class="metric"><b>42</b><span>localized guides</span></div>
+    <div class="metric"><b>7</b><span>hreflang locales</span></div>
+  </div>
+  <p class="src">Sources: public/sitemap.xml; page inventory; schema audit; GA4 acquisition data, 15 Nov–12 Dec 2026. Search rankings are not claimed or measured in this report.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">20</span></footer>
+</section>
+
+<!-- 21 TRACTION -->
+<section class="page" id="p21">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Traction</span></header>
+  <h3>19 · Traction and early signals</h3>
+  <h2>Small numbers, clear direction.</h2>
+  <p class="lead">The product is early. In the 28 days between 15 November and 12 December 2026, 206 people used it, 56.3% from outside Colombia, and one in five arrived through an AI assistant. These are signals, not proof of product-market fit.</p>
+
+  <div class="metric-grid">
+    <div class="metric"><b>206</b><span>active users</span></div>
+    <div class="metric"><b>204</b><span>new users</span></div>
+    <div class="metric"><b>1,588</b><span>events</span></div>
+    <div class="metric"><b>64.9 s</b><span>avg. engagement</span></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>First user source</h4>
+      <div class="chart">
+        <div class="row"><div class="l">Direct</div><div class="b"><i style="width:100%"></i></div><div class="v">138</div></div>
+        <div class="row"><div class="l">ChatGPT</div><div class="b"><i class="coral" style="width:31%"></i></div><div class="v">43</div></div>
+        <div class="row"><div class="l">Google organic</div><div class="b"><i style="width:8%"></i></div><div class="v">11</div></div>
+        <div class="row"><div class="l">Bing organic</div><div class="b"><i style="width:3.6%"></i></div><div class="v">5</div></div>
+        <div class="row"><div class="l">Ecosia</div><div class="b"><i style="width:2.2%"></i></div><div class="v">3</div></div>
+        <div class="row"><div class="l">Facebook</div><div class="b"><i style="width:2.2%"></i></div><div class="v">3</div></div>
+      </div>
+      <p class="figcap">First user source / medium, GA4. Direct includes links shared in WhatsApp, QR codes and saved bookmarks; it is not all “brand” traffic.</p>
+      <h4 style="margin-top:4mm">Devices</h4>
+      <div class="chart">
+        <div class="row"><div class="l">Mobile</div><div class="b"><i style="width:100%"></i></div><div class="v">135</div></div>
+        <div class="row"><div class="l">Desktop</div><div class="b"><i class="yellow" style="width:54%"></i></div><div class="v">73</div></div>
+      </div>
+    </div>
+    <div>
+      <h4>Where users came from</h4>
+      <div class="chart">
+        <div class="row"><div class="l">Colombia</div><div class="b"><i style="width:100%"></i></div><div class="v">90</div></div>
+        <div class="row"><div class="l">United States</div><div class="b"><i style="width:51%"></i></div><div class="v">46</div></div>
+        <div class="row"><div class="l">China</div><div class="b"><i style="width:14%"></i></div><div class="v">13</div></div>
+        <div class="row"><div class="l">Germany</div><div class="b"><i style="width:7.8%"></i></div><div class="v">7</div></div>
+        <div class="row"><div class="l">Mexico</div><div class="b"><i style="width:6.7%"></i></div><div class="v">6</div></div>
+        <div class="row"><div class="l">Spain</div><div class="b"><i style="width:6.7%"></i></div><div class="v">6</div></div>
+        <div class="row"><div class="l">Brazil</div><div class="b"><i style="width:5.6%"></i></div><div class="v">5</div></div>
+        <div class="row"><div class="l">France</div><div class="b"><i style="width:4.4%"></i></div><div class="v">4</div></div>
+      </div>
+      <p class="figcap">Active users by country, GA4. 116 of 206 users (56.3%) were outside Colombia. Small samples: treat country-level differences as directional.</p>
+      <div class="callout-light" style="margin-top:3mm"><p><b>What this tells us:</b> there is international demand, AI assistants already recommend the site, and mobile is the primary device. <b>What it does not tell us:</b> whether visitors book, how much allies earn, or whether they return.</p></div>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>The missing funnel.</strong> We can see sessions and events, but not a verified booking. WhatsApp clicks are the closest proxy. The next measurement milestone is a business-level “contact → confirmed booking” report, with consent and a clear definition.</p></div>
+  <p class="src">Sources: GA4 property G-IZ70BRW66, 15 Nov–12 Dec 2026 (28 days); active users, new users, event count, engagement time, first user source, country and device. Percentages are rounded.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">21</span></footer>
+</section>
+
+<!-- 22 IMPACT -->
+<section class="page" id="p22">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Impact</span></header>
+  <h3>20 · Impact and the SDGs</h3>
+  <h2>Keep the relationship — and more of the value — local.</h2>
+  <p class="lead">The impact thesis is not “more tourists at any cost”. It is a more resilient local economy: visitors find the right business, small operators keep the customer relationship, and the destination owns the information layer that describes it.</p>
+
+  <div class="grid3">
+    <div class="card"><span class="n">ECONOMIC</span><h4>Direct demand, not platform demand.</h4><p>39 business pages route visitors straight to the operator. No visitor fee and no active booking commission. The margin stays with the business.</p></div>
+    <div class="card"><span class="n">RESILIENCE</span><h4>A channel that survives a shock.</h4><p>After the earthquake, the status page and directory gave visitors a way to find open hotels and services without depending on a seasonal feed.</p></div>
+    <div class="card"><span class="n">CULTURE</span><h4>Heritage explained by locals.</h4><p>Coffee, wax palms, crafts and rural routes are presented as living businesses, not as decoration. The content names the people and the places.</p></div>
+  </div>
+
+  <div class="cols tight" style="margin-top:4mm">
+    <div>
+      <h4>SDG alignment</h4>
+      <table>
+        <tr><th>SDG</th><th>How the project contributes</th></tr>
+        <tr><td><b>8</b> Decent work</td><td>Visibility and direct contact for small tourism businesses; no platform-owned customer.</td></tr>
+        <tr><td><b>9</b> Industry and innovation</td><td>Low-cost digital infrastructure for a rural destination; offline-first design.</td></tr>
+        <tr><td><b>10</b> Reduced inequalities</td><td>Free basic listing; rural and small operators can be found without a marketing budget.</td></tr>
+        <tr><td><b>11</b> Sustainable communities</td><td>Heritage and local commerce presented together; crisis information in one place.</td></tr>
+        <tr><td><b>12</b> Responsible consumption</td><td>Local guides, local products and practical “confirm before you go” information.</td></tr>
+        <tr><td><b>15</b> Life on land</td><td>Content on wax palms, Cocora and leave-no-trace behaviour; links to local guides.</td></tr>
+      </table>
+      <p class="figcap">SDG 17 (partnerships) is intentionally omitted until formal partnerships exist.</p>
+    </div>
+    <div>
+      <h4>What we measure now</h4>
+      <ul class="list tick">
+        <li>Sessions, active users and engagement time (GA4).</li>
+        <li>Place page views and WhatsApp/phone clicks (event layer).</li>
+        <li>Number of verified places and business pages.</li>
+        <li>Language and device mix.</li>
+      </ul>
+      <h4>What we do not measure yet</h4>
+      <ul class="list">
+        <li>Confirmed bookings and revenue per ally.</li>
+        <li>Off-season income change or retention.</li>
+        <li>Direct conservation outcomes.</li>
+        <li>Cost per verified place.</li>
+      </ul>
+      <div class="callout-light" style="margin-top:2mm"><p><b>No inflated economic projections.</b> The project does not claim a GDP contribution or a number of jobs created. Those claims require data the project does not yet have.</p></div>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>Impact is a measurement roadmap, not a slogan.</strong> The next step is a simple ally survey and a consent-based booking confirmation. That will let the project report contacts, confirmed visits and self-reported revenue without inventing a multiplier.</p></div>
+  <p class="src">Sources: project impact framework; GA4; place data; public status page; SDG framework. No audited social or economic impact assessment has been performed.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">22</span></footer>
+</section>
+
+<!-- 23 SCALE -->
+<section class="page" id="p23">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Scale and roadmap</span></header>
+  <h3>21 · Scale and roadmap</h3>
+  <h2>A replicable local layer, not a global app.</h2>
+  <p class="lead">The unit of scale is a municipality with a tourism economy, a local editor and a verification protocol. The software is the easy part. The moat is the local catalogue and the trust that comes from maintaining it.</p>
+
+  <div class="timeline">
+    <div class="item"><div class="date">Now · Salento</div><p>Live directory, map, offline mode, 102 places, 39 business pages, 8 languages. Consolidate quality before adding territory.</p></div>
+    <div class="item"><div class="date">2027 · Salento consolidation</div><p>Target: 150 verified places, 60 enriched pages, 20 allies using a real dashboard, 3 formal public or sector partnerships, a working registration backend and an impact baseline.</p></div>
+    <div class="item"><div class="date">2027–2028 · Quindío</div><p>Filandia, Circasia, Montenegro and Armenia. Shared data model; local editors per municipality; a common identity with local control of content.</p></div>
+    <div class="item"><div class="date">2028+ · Colombia and LATAM</div><p>Template for tourism-oriented municipalities. Licensing or public-private partnership; no central ownership of local data.</p></div>
+  </div>
+
+  <div class="cols tight">
+    <div>
+      <h4>What must be true to replicate</h4>
+      <ul class="list">
+        <li>A local editor with context and trusted access to businesses.</li>
+        <li>A verification protocol that can be audited, not a scraped directory.</li>
+        <li>A public or sector partner who legitimises the project.</li>
+        <li>A clear policy on sponsorship and ranking.</li>
+        <li>A lightweight impact measurement routine.</li>
+      </ul>
+      <h4>What does not scale</h4>
+      <p>Heroic manual data entry without a CMS, one person doing every verification, and free premium features for everyone. The model needs a small local operation with a sustainable source of income.</p>
+    </div>
+    <div>
+      <h4>First-year pilot estimate</h4>
+      <div class="factbox"><b>Planning estimate, not a quote</b>COP 20 million (approximately USD 5,000) for a one-municipality pilot, excluding the core team’s time. Covers domain, hosting, field verification, photography, translation review and basic legal/accounting support. Actual costs depend on scope and local rates.</div>
+      <h4 style="margin-top:4mm">Scale risks</h4>
+      <table>
+        <tr><th>Risk</th><th>Mitigation</th></tr>
+        <tr><td>Quality dilution</td><td>No launch without a local editor and a verification sample.</td></tr>
+        <tr><td>Brand confusion</td><td>One master brand; local names remain visible.</td></tr>
+        <tr><td>Data staleness</td><td>Monthly review; visible “last verified” date.</td></tr>
+        <tr><td>Dependency on one person</td><td>Documented process, two editors, shared repository.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout"><p><strong>The 1,100-municipality temptation.</strong> Colombia has more than 1,100 municipalities. The opportunity is real, but the product should not become a generic national directory with thin local data. Scale one trusted destination at a time.</p></div>
+  <p class="src">Sources: project roadmap; DANE municipality count; internal planning estimate; no pilot budget has been approved or spent. Targets are internal, not achievements.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">23</span></footer>
+</section>
+
+<!-- 24 STATUS -->
+<section class="page" id="p24">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Implementation status</span></header>
+  <h3>22 · Implementation status</h3>
+  <h2>What is designed, what is built, what is still missing.</h2>
+  <p class="lead">This page is the honesty check of the report. A WSA submission should show the product as it is, not as a future version. The matrix below separates the design, the code and the live operation.</p>
+
+  <table class="risk" style="font-size:7.1pt">
+    <tr><th>Area</th><th>Designed</th><th>Built</th><th>Live</th><th>Note</th></tr>
+    <tr><td>Public site and 102 place pages</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>102 verified records; 39 enriched pages at salentoalamano.com.</td></tr>
+    <tr><td>Interactive map</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Header shows 101 while the catalogue has 102; count bug to fix.</td></tr>
+    <tr><td>Offline map and directory</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Service worker v30; ~1,117 tiles; first load needs a connection.</td></tr>
+    <tr><td>8 complete interface languages</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>6 additional packs partial; Arabic empty.</td></tr>
+    <tr><td>Don Chucho assistant</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>86 curated answers; rule-based, not an LLM.</td></tr>
+    <tr><td>Reviews</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Supabase free tier, local-first fallback; moderation is manual.</td></tr>
+    <tr><td>Ally registration</td><td>Yes</td><td>Partial</td><td><span class="status built">Partial</span></td><td>Public route is WhatsApp; React form stores locally, no backend.</td></tr>
+    <tr><td>Business dashboard</td><td>Yes</td><td>Yes</td><td><span class="status built">Demo</span></td><td>Five tabs; analytics API not configured.</td></tr>
+    <tr><td>Impact / GMV dashboard</td><td>Partial</td><td>No</td><td><span class="status plan">Planned</span></td><td>No booking or revenue data exists.</td></tr>
+    <tr><td>Payments and booking inventory</td><td>No</td><td>No</td><td><span class="status plan">Not built</span></td><td>Deliberate: direct contact first.</td></tr>
+    <tr><td>AR / WebXR</td><td>Yes</td><td>Yes</td><td><span class="status built">Experimental</span></td><td>Not part of the core visitor journey.</td></tr>
+    <tr><td>Category hero images</td><td>Yes</td><td>Partial</td><td><span class="status built">Bug</span></td><td>Alojamientos and restaurantes render a blank hero on some builds.</td></tr>
+    <tr><td>English home page</td><td>Yes</td><td>Yes</td><td><span class="status built">Bug</span></td><td>CTA overlap at some widths; translation QA pending.</td></tr>
+    <tr><td>Mobile performance</td><td>Yes</td><td>Yes</td><td><span class="status built">Needs work</span></td><td>Lighthouse 57; LCP 4.0 s; TBT 4.21 s.</td></tr>
+    <tr><td>Public-sector partnerships</td><td>Yes</td><td>No</td><td><span class="status plan">Conversations</span></td><td>No signed agreement or formal letter is claimed.</td></tr>
+    <tr><td>Arabic interface</td><td>Yes</td><td>No</td><td><span class="status plan">Empty</span></td><td>Locale model exists; pack is 2 bytes.</td></tr>
+  </table>
+
+  <div class="callout-light" style="margin-top:4mm"><p><b>What a jury should conclude:</b> the core product is real and usable; the commercial and impact layers are early. The project is not claiming a finished booking platform, a paying network or an audited impact. It is claiming a working local information layer with a credible path to both.</p></div>
+  <p class="src">Sources: repository audit; public site; Lighthouse mobile report, 6 Dec 2026; GA4; service worker; i18n packs. Status as of 12 Dec 2026.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">24</span></footer>
+</section>
+
+<!-- 25 RISKS -->
+<section class="page" id="p25">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Risks and governance</span></header>
+  <h3>23 · Risks, governance and next 12 months</h3>
+  <h2>Small team, real constraints, explicit choices.</h2>
+  <p class="lead">The project is an independent local initiative. It does not present a fictional team page or advisory board. What it can show is a working product, a documented process and a clear list of the roles and decisions needed to become durable.</p>
+
+  <div class="cols tight">
+    <div>
+      <h4>Roles today and next</h4>
+      <table>
+        <tr><th>Role</th><th>Status</th></tr>
+        <tr><td>Product and design</td><td>Active, core team.</td></tr>
+        <tr><td>Engineering and data</td><td>Active, core team.</td></tr>
+        <tr><td>Local editorial and verification</td><td>Active, part-time.</td></tr>
+        <tr><td>Partnerships and public sector</td><td>Needs formal ownership.</td></tr>
+        <tr><td>Legal, accounting and privacy</td><td>External, as needed.</td></tr>
+        <tr><td>Local advisory group</td><td>Planned; not yet constituted.</td></tr>
+      </table>
+      <h4 style="margin-top:4mm">Governance principles</h4>
+      <ul class="list">
+        <li>Editorial independence from paid placement.</li>
+        <li>Verification before publication; correction path for businesses.</li>
+        <li>No sale of personal data; minimal collection.</li>
+        <li>Accessibility and Spanish-first content as quality gates.</li>
+        <li>Local ownership of the catalogue and the domain.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Risk register</h4>
+      <table class="risk">
+        <tr><th>Risk</th><th>L / I</th><th>Mitigation</th></tr>
+        <tr><td>Single-person dependency</td><td class="l">H / H</td><td>Document process; train a second editor; shared repository.</td></tr>
+        <tr><td>Stale place data</td><td class="l">M / H</td><td>Monthly review; visible “last verified”; business correction form.</td></tr>
+        <tr><td>OSM tile limits</td><td class="l">M / M</td><td>Respect usage policy; cache; evaluate a self-hosted tile budget.</td></tr>
+        <tr><td>No revenue</td><td class="l">H / H</td><td>Pilot premium offer only after demand; grants/public contracts; keep costs low.</td></tr>
+        <tr><td>Translation quality</td><td class="l">M / M</td><td>Native review for top languages; fallback labels; no fake fluency.</td></tr>
+        <tr><td>Performance</td><td class="l">M / M</td><td>Code splitting, image budgets, lazy map, audit TBT; target LCP under 2.5 s.</td></tr>
+        <tr><td>Overexpansion</td><td class="l">M / H</td><td>One municipality at a time; no launch without a local editor.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <h4>Next 12 months</h4>
+  <div class="grid3">
+    <div class="card"><span class="n">01 · PRODUCT</span><h4>Close the trust loop.</h4><p>Backend for registration and verification; fix the 101/102 count, category heroes and English CTA; publish a public changelog.</p></div>
+    <div class="card"><span class="n">02 · BUSINESS</span><h4>Test one paid offer.</h4><p>Approach 10 allies with a premium profile pilot; measure willingness to pay before building more dashboard features.</p></div>
+    <div class="card"><span class="n">03 · IMPACT</span><h4>Measure what matters.</h4><p>Consent-based booking confirmation, ally survey, off-season baseline; publish a first impact note.</p></div>
+  </div>
+  <div class="callout"><p><strong>What we are looking for from WSA:</strong> jury feedback on the model, introductions to public-interest tourism or digital heritage partners, and mentorship on turning a trusted local directory into a durable institution. Not a prize for a finished platform — a challenge to build one properly.</p></div>
+  <p class="src">Sources: project governance review; repository; Lighthouse; public site; internal planning documents. Risk ratings are the team’s qualitative assessment, not an audit.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">25</span></footer>
+</section>
+
+<!-- 26 SOURCES -->
+<section class="page" id="p26">
+  <header class="runhead"><span><b>Salento a la Mano</b> · WSA 2026</span><span>Sources and method</span></header>
+  <h3>24 · Sources and methodology</h3>
+  <h2>How the numbers in this report were produced.</h2>
+  <p class="lead">The report combines a repository audit, a public-product review, a GA4 export, a Lighthouse audit and published local sources. Where the data is incomplete, the report says so. No number has been extrapolated to look larger.</p>
+
+  <div class="cols tight">
+    <div>
+      <h4>Primary sources</h4>
+      <ul class="list">
+        <li><b>GA4 export</b>, property G-IZ70BRW66, 15 Nov–12 Dec 2026: active users, new users, events, engagement time, source, country and device.</li>
+        <li><b>Repository audit</b>, 12 Dec 2026: places.json (102 records), hotels.json (22 records, 10 partners), i18n packs, service worker, page inventory, sitemap (196 URLs).</li>
+        <li><b>Lighthouse mobile report</b>, 6 Dec 2026: performance 57, accessibility 100, best practices 100, SEO 100; LCP 4.0 s, CLS 0.017, TBT 4,210 ms.</li>
+        <li><b>Public site review</b>, December 2026: home, map, category, place, hotel, coffee tour, assistant, registration, status and dashboard pages.</li>
+        <li><b>WSA 2026 criteria</b>: content, functionality, design, technology, innovation, impact and value.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Secondary sources</h4>
+      <ul class="list">
+        <li><b>DANE</b>, 2026 population projection for Salento: 10,372 residents.</li>
+        <li><b>Caracol Radio</b>, 9 Sep 2026: occupancy around 10%, more than 85% cancellations after the August earthquake.</li>
+        <li><b>Cotelco Quindío</b> statements, September 2026: roughly 50% drop in the department.</li>
+        <li><b>OpenStreetMap</b> tile coverage and usage policy.</li>
+        <li><b>Supabase</b> free-tier documentation; <b>Vite</b>, <b>React</b>, <b>Leaflet</b> project documentation.</li>
+      </ul>
+      <div class="factbox" style="margin-top:3mm"><b>Method notes</b>Counts are as of 12 Dec 2026. “Verified” means confirmed by the local team, not audited by a third party. “Active users” is GA4’s estimate. Percentages are rounded. Revenue, bookings and economic impact are not measured; no estimate is presented as fact.</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><span class="n">DATA WINDOW</span><h4>28 days</h4><p>15 November–12 December 2026. A short window at the beginning of the product’s public life; not a seasonally adjusted sample.</p></div>
+    <div class="card"><span class="n">AUDIT SCOPE</span><h4>Public product + repository</h4><p>No access to private analytics beyond GA4, no financial statements, no partner contracts. The report reflects what exists.</p></div>
+    <div class="card"><span class="n">CONTACT</span><h4>salentoalamano.com</h4><p>Project site, directory and status page. For WSA correspondence, use the contact details in the official nomination.</p></div>
+  </div>
+
+  <div class="callout-light" style="margin-top:4mm"><p><b>A note on precision.</b> The project uses ranges and dates because tourism data changes. A price without a date, a “verified” badge without a review date and an impact number without a method are all forms of misinformation. This report tries to avoid all three.</p></div>
+  <p class="src">Report prepared in Salento, Quindío, Colombia, December 2026. English translation for the WSA 2026 jury. The Spanish-language product remains the source of truth for local names and copy.</p>
+  <footer class="foot"><span>Salento a la Mano · Design &amp; product report</span><span>Business &amp; Commerce · Colombia</span><span class="pno">26</span></footer>
+</section>
+
+<!-- 27 BACK COVER -->
+<section class="page back" id="p27">
+  <svg class="topo" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,228 C30,196 48,244 86,228 S145,186 230,214"/>
+    <path d="M-20,240 C30,208 50,256 88,240 S148,198 230,226"/>
+    <path d="M-20,252 C34,220 52,268 92,252 S152,210 230,238"/>
+    <path d="M-20,72 C24,48 48,90 86,72 S150,36 230,64"/>
+  </svg>
+  <div class="inner">
+    <div>
+      <img class="logo" src="assets/logo.png" alt="Original Salento a la Mano crest">
+      <h2>Salento is not a backdrop. It is a network of people who host.</h2>
+      <p>This report documents the design, build and early operation of a local tourism layer for Salento, Quindío. It is a working product with explicit gaps, built by a small independent team and offered to the WSA 2026 jury as a real, unfinished local project.</p>
+    </div>
+    <div>
+      <div class="meta">
+        <div><div class="label">Project</div><b>Salento a la Mano</b><p class="fine">www.salentoalamano.com<br>Salento, Quindío, Colombia</p></div>
+        <div><div class="label">Recognition</div><b>WSA Global 2026</b><p class="fine">National Nominee · Colombia<br>Business &amp; Commerce</p></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8mm">
+        <div class="fine">4.6379° N · 75.5704° W<br>1,895 m above sea level</div>
+        <div class="wsa"><img src="assets/wsa-nominee.png" alt="WSA National Nominee 2026"></div>
+      </div>
+      <div class="fine" style="margin-top:7mm">Thank you. · Gracias.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,14 @@
 // Sistema de reseñas y calificaciones
 // Permite que los turistas califiquen lugares y servicios
+// Sync con backend Python para persistencia centralizada
+
+const configuredUrl = import.meta.env.VITE_PYTHON_API_URL as string | undefined
+const isDev = import.meta.env.DEV === true || import.meta.env.MODE === 'development'
+const isLocalhost = !configuredUrl || /localhost|127\.0\.0\.1/i.test(configuredUrl)
+const PYTHON_API_URL = configuredUrl && !(isLocalhost && !isDev)
+  ? configuredUrl
+  : ''
+const BACKEND_ENABLED = Boolean(PYTHON_API_URL)
 
 interface Review {
   id: string
@@ -350,6 +359,164 @@ class ReviewsService {
     }
     if (changed) this.persist()
     return changed
+  }
+
+  /**
+   * Sincroniza reseñas con el backend Python
+   * 1. Envía reseñas locales al backend
+   * 2. Recibe reseñas actualizadas del backend
+   * 3. Merge de cambios (backend tiene prioridad en conflictos)
+   */
+  async syncWithBackend(): Promise<{ success: boolean; imported: number; exported: number }> {
+    if (!BACKEND_ENABLED) {
+      return { success: false, imported: 0, exported: 0 }
+    }
+
+    try {
+      const localReviews = this.getAllReviews()
+
+      // Enviar reseñas locales al backend
+      const syncResponse = await fetch(`${PYTHON_API_URL}/api/v1/reviews/sync`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reviews: localReviews.map(r => ({
+            id: r.id,
+            place_id: r.placeId,
+            place_name: r.placeName,
+            place_type: r.placeType,
+            user_id: r.userId,
+            user_name: r.userName,
+            rating: r.rating,
+            title: r.title,
+            comment: r.comment,
+            photos: r.photos,
+            verified: r.verified,
+            helpful: r.helpful,
+            language: r.language,
+            created_at: r.createdAt.toISOString(),
+            updated_at: r.updatedAt?.toISOString()
+          }))
+        })
+      })
+
+      if (!syncResponse.ok) {
+        console.error('Error syncing with backend:', await syncResponse.text())
+        return { success: false, imported: 0, exported: 0 }
+      }
+
+      const syncData = await syncResponse.json()
+
+      // Importar reseñas del backend
+      if (syncData.reviews && Array.isArray(syncData.reviews)) {
+        const backendReviews: Review[] = syncData.reviews.map((r: any) => ({
+          id: r.id,
+          placeId: r.place_id,
+          placeName: r.place_name,
+          placeType: r.place_type,
+          userId: r.user_id,
+          userName: r.user_name,
+          rating: r.rating,
+          title: r.title,
+          comment: r.comment,
+          photos: r.photos || [],
+          verified: r.verified,
+          helpful: r.helpful,
+          language: r.language,
+          createdAt: new Date(r.created_at),
+          updatedAt: r.updated_at ? new Date(r.updated_at) : undefined
+        }))
+
+        const imported = this.importReviews(backendReviews)
+        return { success: true, imported, exported: localReviews.length }
+      }
+
+      return { success: true, imported: 0, exported: localReviews.length }
+    } catch (error) {
+      console.error('Error syncing with backend:', error)
+      return { success: false, imported: 0, exported: 0 }
+    }
+  }
+
+  /**
+   * Crea una reseña y sincroniza con el backend
+   */
+  async createReviewWithSync(reviewData: {
+    placeId: string
+    placeName: string
+    placeType: string
+    userId: string
+    userName: string
+    rating: number
+    title: string
+    comment: string
+    photos?: string[]
+    verified?: boolean
+    language?: 'es' | 'en'
+  }): Promise<Review> {
+    const review = this.createReview(reviewData)
+
+    // Sync con backend si está habilitado
+    if (BACKEND_ENABLED) {
+      await this.syncWithBackend()
+    }
+
+    return review
+  }
+
+  /**
+   * Obtiene estadísticas de un lugar desde el backend si está disponible
+   */
+  async getPlaceStatsFromBackend(placeId: string): Promise<ReviewStats | null> {
+    if (!BACKEND_ENABLED) return null
+
+    try {
+      const response = await fetch(`${PYTHON_API_URL}/api/v1/reviews/stats/${placeId}`)
+      if (!response.ok) return null
+
+      const data = await response.json()
+      return {
+        averageRating: data.average_rating,
+        totalReviews: data.total_reviews,
+        ratingDistribution: data.rating_distribution,
+        recentReviews: data.recent_reviews.map((r: any) => ({
+          id: r.id,
+          placeId: r.place_id,
+          placeName: r.place_name,
+          placeType: r.place_type,
+          userId: r.user_id,
+          userName: r.user_name,
+          rating: r.rating,
+          title: r.title,
+          comment: r.comment,
+          photos: r.photos || [],
+          verified: r.verified,
+          helpful: r.helpful,
+          language: r.language,
+          createdAt: new Date(r.created_at),
+          updatedAt: r.updated_at ? new Date(r.updated_at) : undefined
+        })),
+        topRatedReviews: data.top_rated_reviews.map((r: any) => ({
+          id: r.id,
+          placeId: r.place_id,
+          placeName: r.place_name,
+          placeType: r.place_type,
+          userId: r.user_id,
+          userName: r.user_name,
+          rating: r.rating,
+          title: r.title,
+          comment: r.comment,
+          photos: r.photos || [],
+          verified: r.verified,
+          helpful: r.helpful,
+          language: r.language,
+          createdAt: new Date(r.created_at),
+          updatedAt: r.updated_at ? new Date(r.updated_at) : undefined
+        }))
+      }
+    } catch {
+      return null
+    }
   }
 
   /**

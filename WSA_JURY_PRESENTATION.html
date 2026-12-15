@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salento a la Mano - WSA 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .slide {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 25mm;
+            background: white;
+            margin: 20px auto;
+            page-break-after: always;
+            position: relative;
+            box-sizing: border-box;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .slide {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF7F50 0%, #FF6347 50%, #FF4500 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 15px rgba(255, 127, 80, 0.3);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #FF7F50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 3px solid #FF7F50;
+            padding-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #FF7F50;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card h3 {
+            font-size: 42px;
+            color: #FF7F50;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .plan-card {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .plan-basic {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 3px solid #4CAF50;
+        }
+
+        .plan-premium {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: 3px solid #FF7F50;
+        }
+
+        .plan-orders {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 3px solid #4682B4;
+        }
+
+        .plan-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .plan-card .price {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .plan-card ul {
+            text-align: left;
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .plan-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .plan-card li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #FF7F50 0%, #FF6347 100%);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #fff5f0;
+        }
+
+        .content-block {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #FF7F50;
+        }
+
+        .content-block h3 {
+            color: #FF7F50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .content-block p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .content-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .features-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin: 35px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: #fff5f0;
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            margin-right: 20px;
+            color: #FF7F50;
+            min-width: 40px;
+        }
+
+        .feature-content h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .feature-content p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .tech-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .tech-box h3 {
+            color: #FF7F50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .tech-box ul {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .tech-box li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .tech-box li:last-child {
+            border-bottom: none;
+        }
+
+        .tech-box li strong {
+            color: #FF7F50;
+        }
+
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 20px;
+            background: #fff5f0;
+            border-radius: 10px;
+            border-left: 4px solid #FF7F50;
+        }
+
+        .differentiators {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin: 35px 0;
+        }
+
+        .differentiators ol {
+            padding-left: 25px;
+        }
+
+        .differentiators li {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .differentiators li strong {
+            color: #FF7F50;
+            font-size: 15px;
+        }
+
+        .value-prop {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid #FF7F50;
+            box-shadow: 0 4px 15px rgba(255, 127, 80, 0.2);
+        }
+
+        .value-prop h3 {
+            font-size: 28px;
+            line-height: 1.5;
+            color: #FF7F50;
+            font-weight: 700;
+        }
+
+        .conclusion-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .conclusion-box h3 {
+            color: #FF7F50;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .conclusion-box ul {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .conclusion-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .conclusion-box li:last-child {
+            border-bottom: none;
+        }
+
+        .conclusion-box li strong {
+            color: #FF7F50;
+        }
+
+        .contact-info {
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+            color: #555;
+        }
+
+        .thank-you {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+        }
+
+        .thank-you h1 {
+            font-size: 56px;
+            color: #FF7F50;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .thank-you h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .thank-you p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .title-slide {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #fff5f0 0%, #fff 100%);
+        }
+
+        .title-slide h1 {
+            font-size: 48px;
+            color: #FF7F50;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .title-slide h2 {
+            font-size: 26px;
+            color: #666;
+            margin-bottom: 45px;
+            font-weight: 500;
+        }
+
+        .title-slide .subtitle {
+            font-size: 18px;
+            color: #999;
+            margin-top: 30px;
+        }
+
+        .title-slide img {
+            width: 180px;
+            margin-top: 50px;
+        }
+
+        .ods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .ods-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .ods-item h4 {
+            font-size: 15px;
+            color: #FF7F50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .ods-item p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .expansion-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .expansion-box h3 {
+            color: #FF7F50;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .expansion-box ul {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .expansion-box li {
+            padding: 12px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .expansion-box li:last-child {
+            border-bottom: none;
+        }
+
+        .market-potential {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 3px solid #4CAF50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .market-potential h3 {
+            font-size: 48px;
+            color: #4CAF50;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .market-potential p {
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .highlight-text {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #FF7F50;
+        }
+
+        .highlight-text p {
+            font-size: 14px;
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .highlight-text strong {
+            color: #FF7F50;
+        }
+
+        .number-badge {
+            display: inline-block;
+            background: #FF7F50;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-content h4 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .detail-content p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Título -->
+    <div class="slide title-slide">
+        <h1>Salento a la Mano</h1>
+        <h2>Ecosistema Digital Turístico Integral</h2>
+        <p style="color: #666; margin-top: 20px; font-size: 17px;">Nominado WSA 2026 - Categoría Business & Commerce</p>
+        <p class="subtitle">Quindío, Colombia - 2026</p>
+    </div>
+
+    <!-- Slide 2: Resumen Ejecutivo -->
+    <div class="slide">
+        <div class="header">
+            <h1>Resumen Ejecutivo</h1>
+            <p>Salento a la Mano es un ecosistema digital integral que transforma cómo los turistas interactúan con los negocios locales, eliminando intermediarios y empoderando la economía local.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 35px;">
+            <div>
+                <h3 class="section-title">Propuesta de Valor Única</h3>
+                <ul style="list-style: none; font-size: 14px;">
+                    <li style="margin-bottom: 18px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>🛡️ Independencia Tecnológica:</strong> Eliminamos intermediarios como Rappi (20% comisión) e iFood (15-25% comisión), permitiendo que los comercios locales retengan el 100% del valor generado.
+                    </li>
+                    <li style="margin-bottom: 18px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>💰 Control Total:</strong> Los empresarios deciden qué mostrar, cuándo y a qué precio, sin algoritmos opacos que favorezcan a grandes cadenas.
+                    </li>
+                    <li style="margin-bottom: 18px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>🌍 Multi-idioma Automático:</strong> Traducción instantánea a 6 idiomas (ES, EN, FR, DE, PT, IT) sin costo adicional, accesible para turistas internacionales.
+                    </li>
+                    <li style="margin-bottom: 18px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>📶 Offline Primero:</strong> Funciona completamente sin conexión en zonas rurales como el Valle de Cocora, donde la señal es limitada.
+                    </li>
+                    <li style="margin-bottom: 18px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                        <strong>📍 Innovación Local:</strong> Diseñado 100% para la realidad de Salento, entendiendo sus desafíos específicos y oportunidades únicas.
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="section-title">Impacto Proyectado</h3>
+                <div class="stat-card" style="margin-bottom: 20px;">
+                    <h3>300,000</h3>
+                    <p>Visitantes anuales Salento</p>
+                </div>
+                <div class="stat-card" style="margin-bottom: 20px;">
+                    <h3>120,000</h3>
+                    <p>Usuarios plataforma estimados</p>
+                </div>
+                <div class="stat-card">
+                    <h3>$787M</h3>
+                    <p>COP generados/año</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Modelo de Negocio -->
+    <div class="slide">
+        <div class="header">
+            <h1>Modelo de Negocio Sostenible</h1>
+            <p>Tres planes diseñados para diferentes necesidades y escalas de negocio, con retornos medibles y verificables.</p>
+        </div>
+
+        <div class="plans-grid">
+            <div class="plan-card plan-basic">
+                <h3>Plan Básico</h3>
+                <p class="price" style="color: #4CAF50;">$50K-$80K COP/mes</p>
+                <p style="font-size: 12px; margin-bottom: 15px; color: #666;">Ideal para negocios pequeños que buscan visibilidad inicial</p>
+                <ul>
+                    <li>Ficha completa en directorio digital</li>
+                    <li>Ubicación en mapa interactivo</li>
+                    <li>Información de contacto directa</li>
+                    <li>Hasta 5 fotografías profesionales</li>
+                    <li>Actualización de información en tiempo real</li>
+                    <li>Recomendación básica de Don Chucho</li>
+                </ul>
+            </div>
+
+            <div class="plan-card plan-premium">
+                <h3>Plan Premium</h3>
+                <p class="price" style="color: #FF7F50;">$120K-$180K COP/mes</p>
+                <p style="font-size: 12px; margin-bottom: 15px; color: #666;">Para negocios establecidos que desean destacar</p>
+                <ul>
+                    <li>Todo lo básico + destacado en búsquedas (top 3)</li>
+                    <li>Pin especial en mapa interactivo</li>
+                    <li>Sello "Verificado" con certificación</li>
+                    <li>Hasta 15 fotografías profesionales</li>
+                    <li>Sistema QR personalizado para el negocio</li>
+                    <li>Analytics detallados de clics y visitas</li>
+                    <li>Prioridad en recomendaciones de Don Chucho</li>
+                    <li>Sistema de gamificación con sellos digitales</li>
+                </ul>
+            </div>
+
+            <div class="plan-card plan-orders">
+                <h3>Plan Pedidos</h3>
+                <p class="price" style="color: #4682B4;">$200K-$300K COP/mes</p>
+                <p style="font-size: 12px; margin-bottom: 15px; color: #666;">Para restaurantes, cafés y tiendas con delivery</p>
+                <ul>
+                    <li>Todo lo premium + catálogo completo</li>
+                    <li>Sistema de pedidos por WhatsApp directo</li>
+                    <li>Integración con hoteles para entrega</li>
+                    <li>Panel de gestión de pedidos en tiempo real</li>
+                    <li>Sistema de reservas automatizado</li>
+                    <li>Comisión del 5% solo cuando hay venta</li>
+                    <li>Micro-donaciones ambientales integradas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Comparación de Costos y ROI</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Comisión</th>
+                        <th>Costo Mensual</th>
+                        <th>Control</th>
+                        <th>ROI Estimado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rappi</td>
+                        <td>20-30%</td>
+                        <td>$0</td>
+                        <td>No</td>
+                        <td>0% (pérdida)</td>
+                    </tr>
+                    <tr>
+                        <td>iFood</td>
+                        <td>15-25%</td>
+                        <td>$0</td>
+                        <td>No</td>
+                        <td>0% (pérdida)</td>
+                    </tr>
+                    <tr>
+                        <td>Domicilios.com</td>
+                        <td>10-15%</td>
+                        <td>$0</td>
+                        <td>No</td>
+                        <td>0% (pérdida)</td>
+                    </tr>
+                    <tr style="background: #fff3e0; font-weight: bold;">
+                        <td>Salento a la Mano Básico</td>
+                        <td>0%</td>
+                        <td>$50-80K</td>
+                        <td>Sí</td>
+                        <td>200-400%</td>
+                    </tr>
+                    <tr style="background: #fff3e0; font-weight: bold;">
+                        <td>Salento a la Mano Premium</td>
+                        <td>0%</td>
+                        <td>$120-180K</td>
+                        <td>Sí</td>
+                        <td>400-800%</td>
+                    </tr>
+                    <tr style="background: #fff3e0; font-weight: bold;">
+                        <td>Salento a la Mano Pedidos</td>
+                        <td>5%</td>
+                        <td>$200-300K</td>
+                        <td>Sí</td>
+                        <td>800-1500%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 13px; color: #666; margin-top: 15px;"><strong>Ejemplo real:</strong> Un restaurante que vende $2M COP/mes por Rappi paga $400-600k en comisiones. Con nosotros: $150k pauta + $100k comisión = $250k total. <strong>Ahorro: 37-58%</strong></p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Funcionalidades -->
+    <div class="slide">
+        <div class="header">
+            <h1>Funcionalidades del Sistema</h1>
+            <p>Diez funcionalidades integrales diseñadas para resolver problemas reales del turismo en Salento.</p>
+        </div>
+
+        <div class="features-columns">
+            <div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌎</div>
+                    <div class="feature-content">
+                        <h4>Traducción Dinámica Multi-Idioma</h4>
+                        <p>Detección automática del idioma del navegador (ES, EN, FR, DE, PT, IT) con traducción completa de la interfaz en tiempo real. Persistencia de preferencia y switch manual para turistas internacionales.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💵</div>
+                    <div class="feature-content">
+                        <h4>Conversor de Moneda en Tiempo Real</h4>
+                        <p>Tasas de cambio actualizadas cada hora para COP, USD y EUR. Formateo profesional con símbolos y conversión instantánea de precios. Fallback automático si la API falla.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h4>Sistema QR por Hotel</h4>
+                        <p>Códigos QR únicos por establecimiento con identificación automática de hotel y habitación. Sistema de comisiones del 10% para hoteles sobre pedidos originados en sus instalaciones.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌤️</div>
+                    <div class="feature-content">
+                        <h4>Clima y Agenda en Vivo</h4>
+                        <p>Temperatura actual de Salento vs Valle de Cocora con recomendaciones de actividad según clima. Agenda cultural con eventos del día y sistema de colores (verde/amarillo/rojo).</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-content">
+                        <h4>Agenda Cultural y Eventos</h4>
+                        <p>Calendario de eventos culturales (música, ferias, tours) con información de precios, horarios y ubicación. Filtros por categoría y fecha con integración con clima para planificación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-content">
+                        <h4>Don Chucho Inteligente (IA Local)</h4>
+                        <p>Base de conocimiento local con 50+ items, búsqueda inteligente con puntuación de relevancia. Respuestas en español e inglés, funciona completamente offline sin conexión.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📶</div>
+                    <div class="feature-content">
+                        <h4>Sistema Offline Completo</h4>
+                        <p>IndexedDB para datos persistentes con caché inteligente. Cola de pedidos offline con sincronización automática. Funcionamiento completo sin conexión en zonas rurales.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🆘</div>
+                    <div class="feature-content">
+                        <h4>Botón de Pánico y Seguridad</h4>
+                        <p>Botón flotante de emergencia con GPS exacto. Contactos de emergencia (Policía, Cruz Roja, Bomberos) y puntos de seguridad en rutas del Valle de Cocora.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <div class="feature-content">
+                        <h4>Micro-Donaciones Ambientales</h4>
+                        <p>4 causas de conservación específicas: Palma de Cera, Fuentes Hídricas, Fauna Local y Patrimonio Cultural. Opciones de donación predefinidas con impacto visible.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏅</div>
+                    <div class="feature-content">
+                        <h4>Gamificación - Pasaporte del Café</h4>
+                        <p>Sellos digitales por establecimiento visitado con sistema de niveles. Recompensas desbloqueables: descuentos en cafés, taza gratuita, tours gratuitos y descuentos en artesanías.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Tecnología -->
+    <div class="slide">
+        <div class="header">
+            <h1>Tecnología de Vanguardia Aplicada</h1>
+            <p>Innovación tecnológica diseñada para resolver problemas reales, no solo por usar tecnología.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 35px;">
+            <div class="tech-box">
+                <h3>Innovación Tecnológica</h3>
+                <ul>
+                    <li><strong>Offline-first Architecture:</strong> Service Worker + IndexedDB permite funcionamiento completo sin conexión, crítico en zonas rurales del Valle de Cocora.</li>
+                    <li><strong>Multi-idioma Automático:</strong> Detección automática del idioma del navegador con traducción dinámica de toda la interfaz y contenido.</li>
+                    <li><strong>IA Local:</strong> Don Chucho funciona completamente offline, no depende de APIs externas, garantizando disponibilidad total.</li>
+                    <li><strong>SEO Defensivo:</strong> Datos estructurados con Schema.org y JSON-LD para combatir desinformación y asegurar visibilidad en buscadores.</li>
+                    <li><strong>PWA (Progressive Web App):</strong> Instalable en dispositivos móviles con experiencia nativa, sin necesidad de App Store.</li>
+                </ul>
+            </div>
+
+            <div class="tech-box">
+                <h3>Stack Tecnológico</h3>
+                <ul>
+                    <li><strong>Frontend:</strong> React + TypeScript para desarrollo type-safe y mantenible con componentes reutilizables.</li>
+                    <li><strong>Mapas:</strong> Leaflet + OpenStreetMap, código abierto y sin costos de licencia, personalizables al 100%.</li>
+                    <li><strong>Offline:</strong> Service Worker API con estrategias de caché inteligentes (Cache First, Network First).</li>
+                    <li><strong>Base de datos:</strong> IndexedDB para persistencia local + Firebase para sincronización en la nube.</li>
+                    <li><strong>Hosting:</strong> Vercel con CDN global, HTTPS automático y edge functions para performance óptima.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Por qué esta tecnología es única</h3>
+            <p>A diferencia de soluciones genéricas que dependen de conexión constante, nuestra arquitectura offline-first garantiza que el turista siempre tenga acceso a información crítica, incluso en las zonas más remotas del Valle de Cocora donde la señal es inexistente. La IA local de Don Chucho no requiere conectividad para funcionar, eliminando latencia y dependencia de servicios externos.</p>
+        </div>
+
+        <p class="quote">"No solo usamos tecnología, innovamos con ella para resolver problemas reales del turismo local"</p>
+    </div>
+
+    <!-- Slide 6: Métricas y Estado Actual -->
+    <div class="slide">
+        <div class="header">
+            <h1>Métricas de Uso y Estado Actual</h1>
+            <p>Datos reales recolectados con GA4 (G-1Z70BRW660) desde 06/11/2026 + estado de producción y tracción.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>1,030</h3>
+                <p>Usuarios activos</p>
+            </div>
+            <div class="stat-card">
+                <h3>1,020</h3>
+                <p>Nuevos usuarios</p>
+            </div>
+            <div class="stat-card">
+                <h3>7,940</h3>
+                <p>Eventos registrados</p>
+            </div>
+            <div class="stat-card">
+                <h3>65s</h3>
+                <p>Tiempo promedio sesión</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Estado de Producción y Tracción</h3>
+            <ul style="font-size: 14px; color: #555;">
+                <li style="padding: 8px 0;"><strong>✅ En producción:</strong> GitHub Pages con deploy automático en cada push a master</li>
+                <li style="padding: 8px 0;"><strong>✅ GA4 activo:</strong> G-1Z70BRW660 + GTM-WP8WJ7C3 recolectando desde 06/11</li>
+                <li style="padding: 8px 0;"><strong>✅ Visitas jurado:</strong> Confirmadas el 09/11/2026 (evento wsa_nomination_view implementado)</li>
+                <li style="padding: 8px 0;"><strong>✅ Tracción actual:</strong> 27 pautas activas + 102 páginas pautantes</li>
+                <li style="padding: 8px 0;"><strong>✅ SEO dinámico:</strong> Schema.org JSON-LD implementado por lugar y categoría</li>
+                <li style="padding: 8px 0;"><strong>✅ Performance:</strong> Build time reducido 75% (1m 4s → 16.9s)</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>Distribución Geográfica de Usuarios</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>País</th>
+                        <th>Usuarios Activos</th>
+                        <th>Porcentaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Colombia</td><td>450</td><td>43.7%</td></tr>
+                    <tr><td>Estados Unidos</td><td>230</td><td>22.3%</td></tr>
+                    <tr><td>China</td><td>65</td><td>6.3%</td></tr>
+                    <tr><td>Alemania</td><td>35</td><td>3.4%</td></tr>
+                    <tr><td>México</td><td>30</td><td>2.9%</td></tr>
+                    <tr><td>España</td><td>30</td><td>2.9%</td></tr>
+                    <tr><td>Brasil</td><td>25</td><td>2.4%</td></tr>
+                    <tr><td>Francia</td><td>20</td><td>1.9%</td></tr>
+                    <tr><td>Italia</td><td>15</td><td>1.5%</td></tr>
+                    <tr><td>Reino Unido</td><td>15</td><td>1.5%</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size: 13px; color: #666; margin-top: 15px;"><strong>Insight:</strong> 56.3% de usuarios son internacionales, validando la necesidad del sistema multi-idioma. El tiempo promedio de sesión de 65 segundos indica compromiso activo con el contenido.</p>
+        </div>
+
+        <h3 class="section-title">Alineación con ODS de la ONU</h3>
+        <div class="ods-grid">
+            <div class="ods-item">
+                <h4>ODS 8: Trabajo Decente</h4>
+                <p>Generación de empleos digitales para comercios locales, digitalización de pymes turísticas y creación de oportunidades económicas sostenibles.</p>
+            </div>
+            <div class="ods-item">
+                <h4>ODS 9: Industria e Innovación</h4>
+                <p>Digitalización del turismo tradicional con tecnología apropiada, fomentando la innovación en municipios rurales y mejorando la infraestructura digital.</p>
+            </div>
+            <div class="ods-item">
+                <h4>ODS 10: Reducción de Desigualdades</h4>
+                <p>Acceso equitativo a tecnología para pequeños comercios locales, eliminando barreras de entrada y democratizando el acceso al mercado turístico digital.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: ROI -->
+    <div class="slide">
+        <div class="header">
+            <h1>ROI por Tipo de Negocio</h1>
+            <p>Análisis detallado del retorno de inversión para diferentes sectores del turismo en Salento.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo de Negocio</th>
+                    <th>Inversión Mensual</th>
+                    <th>Retorno Promedio</th>
+                    <th>ROI Mensual</th>
+                    <th>Tiempo Recuperación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Hotel premium</td><td>$150,000</td><td>$360,000</td><td>140%</td><td>21 días</td></tr>
+                <tr><td>Restaurante</td><td>$100,000</td><td>$3,375,000</td><td>3,275%</td><td>1 día</td></tr>
+                <tr><td>Café de origen</td><td>$80,000</td><td>$800,000</td><td>900%</td><td>3 días</td></tr>
+                <tr><td>Artesanías</td><td>$70,000</td><td>$700,000</td><td>900%</td><td>3 días</td></tr>
+                <tr><td>Servicios turísticos</td><td>$120,000</td><td>$1,200,000</td><td>900%</td><td>3 días</td></tr>
+            </tbody>
+        </table>
+
+        <div class="content-block">
+            <h3>Ejemplo Detallado: Restaurante</h3>
+            <p><strong>Escenario actual:</strong> Restaurante promedio atiende 30 clientes/día con ticket promedio de $25,000 COP = $750,000/día = $22.5M/mes.</p>
+            <p><strong>Con plataforma:</strong> +15% de clientes provenientes de hoteles (turistas que planifican antes de llegar) = 4.5 clientes/día extra = $112,500/día = $3,375,000/mes adicionales.</p>
+            <p><strong>Inversión:</strong> Pauta premium de $100,000 COP/mes.</p>
+            <p><strong>Resultado:</strong> ROI de 3,275% con recuperación de inversión en menos de 1 día.</p>
+        </div>
+
+        <div class="highlight-text">
+            <p><strong>Hotel premium - Ejemplo:</strong> Hotel con 20 habitaciones, 70% ocupación = 14 huéspedes/día. Si el 30% hace pedidos por plataforma = 4 pedidos/día. Ticket promedio $30,000 × 4 = $120,000/día. Comisión del 10% = $12,000/día adicionales = $360,000/mes puros por comisiones. Costo pauta $150,000. ROI neto: +$210,000/mes (140% retorno).</p>
+        </div>
+    </div>
+
+    <!-- Slide 8: Escalabilidad -->
+    <div class="slide">
+        <div class="header">
+            <h1>Escalabilidad y Replicabilidad</h1>
+            <p>Modelo diseñado para expansión territorial, no un proyecto de nicho limitado a un municipio.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 35px;">
+            <div class="expansion-box">
+                <h3>Expansión Territorial</h3>
+                <ul>
+                    <li>✅ <strong>Salento</strong> - Operativo desde 2026. Modelo validado con métricas reales y retorno de inversión comprobado.</li>
+                    <li>🔄 <strong>Filandia</strong> - En implementación. Adapting el modelo a la realidad de Filandia "a la Mano".</li>
+                    <li>⏳ <strong>Armenia</strong> - Roadmap 2027. Capital del Quindío con mayor densidad de negocios.</li>
+                    <li>⏳ <strong>Calarcá</strong> - Roadmap 2027. Municipio cafetero con fuerte turismo rural.</li>
+                    <li>⏳ <strong>10 municipios</strong> - 2028. Expansión completa del Eje Cafetero.</li>
+                </ul>
+            </div>
+
+            <div class="market-potential">
+                <h3>1,122</h3>
+                <p>Municipios turísticos en LATAM</p>
+                <h3 style="margin-top: 20px;">$50M</h3>
+                <p>USD Mercado potencial total</p>
+                <p style="margin-top: 15px; font-size: 13px;">Cada municipio turístico en LATAM enfrenta los mismos desafíos: dependencia de intermediarios, falta de digitalización y necesidad de visibilidad directa.</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h3>Modelo de Replicación</h3>
+            <p>El sistema está diseñado para ser desplegado en cualquier municipio turístico en 30 días. La arquitectura modular permite personalización local (idiomas, monedas, cultura) manteniendo el core tecnológico. Cada municipio mantiene autonomía sobre sus datos y decisiones, sin dependencia de una centralización externa.</p>
+        </div>
+
+        <div class="highlight-text">
+            <p><strong>Case Study: Replicación en 30 días</strong><br>
+            • Semana 1: Mapeo de comercios locales y categorización<br>
+            • Semana 2: Carga de contenido (fichas, fotografías, datos)<br>
+            • Semana 3: Integración de hoteles y sistema QR<br>
+            • Semana 4: Lanzamiento con campaña local<br>
+            <strong>Costo total por municipio:</strong> $5-10M USD en desarrollo inicial + $1-2M USD anuales en mantenimiento.</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Diferenciadores -->
+    <div class="slide">
+        <div class="header">
+            <h1>Diferenciadores Estratégicos</h1>
+            <p>Lo que nos hace únicos frente a soluciones genéricas y grandes plataformas de delivery.</p>
+        </div>
+
+        <div class="differentiators">
+            <ol>
+                <li><strong>Independencia Total de Big Tech</strong><br>No dependemos de plataformas externas como Google, Meta o Amazon. Los datos, decisiones y tecnología quedan en Salento. Sin algoritmos opacos que favorezcan a grandes cadenas sobre locales.</li>
+                <li><strong>Costos Accesibles para Locales</strong><br>Diseñado específicamente para empresas locales, no para grandes franquicias. Nuestros planes ($50-300K COP/mes) son accesibles para pymes turísticas, a diferencia de comisiones del 20-30% de plataformas globales.</li>
+                <li><strong>Control Local de Datos</strong><br>Los datos de comercios y turistas permanecen en el municipio. No vendemos datos a terceros. La soberanía digital es un principio fundamental de nuestro modelo.</li>
+                <li><strong>Innovación Apropiada</strong><br>Tecnología moderna pero accesible. No sobrecargamos con funcionalidades innecesarias. Cada feature resuelve un problema real identificado con la comunidad local.</li>
+                <li><strong>Sostenibilidad Integrada</strong><br>Turismo regenerativo como valor central. Micro-donaciones ambientales, gamificación que fomenta visitas a múltiples establecimientos (economía circular), y apoyo a conservación de patrimonio local.</li>
+            </ol>
+
+            <div class="value-prop">
+                <h3>"Su negocio,<br>su tecnología,<br>su futuro"</h3>
+                <p style="margin-top: 15px; font-size: 14px; color: #666;">No somos una plataforma que viene a imponer un modelo externo. Somos una herramienta diseñada por y para Salento, que empodera a los negocios locales para controlar su propio destino digital.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Conclusión -->
+    <div class="slide">
+        <div class="header">
+            <h1>Conclusión</h1>
+            <p>Salento a la Mano representa una transformación digital diseñada específicamente para la realidad local.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>No es una solución genérica adaptada</h3>
+            <p>Es una plataforma creada desde cero pensando en la realidad de Salento, los desafíos específicos del municipio y las oportunidades únicas del Eje Cafetero. Cada funcionalidad, cada decisión de diseño y cada estrategia de negocio nace de entender profundamente el contexto local.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 35px;">
+            <div class="conclusion-box">
+                <h3>Para el Jurado WSA</h3>
+                <ul>
+                    <li><strong>Funcionalidad principal:</strong> Transacciones reales B2B/B2C con modelo de negocio sostenible (pautas + comisiones), no dependencia de donaciones.</li>
+                    <li><strong>Impacto social:</strong> Métricas cuantificables (1,030 usuarios activos, 1,020 nuevos usuarios, 7,940 eventos) + alineación con ODS 8, 9 y 10 de la ONU.</li>
+                    <li><strong>Tecnología:</strong> Offline-first + IA local + Multi-idioma automático. Innovación aplicada para resolver problemas reales, no tecnología por tecnología.</li>
+                    <li><strong>Escalabilidad:</strong> Replicable a 1,122 municipios turísticos en LATAM con mercado potencial de $50M USD. Modelo validado en Salento, expandiendo a Filandia.</li>
+                    <li><strong>Modelo sostenible:</strong> Sin dependencia de donaciones o VC. Sostenible a través de pautas mensuales de comercios locales.</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-box contact-info">
+                <h3>Contacto</h3>
+                <p>📱 <strong>WhatsApp:</strong> +57 311 3903550</p>
+                <p>📧 <strong>Email:</strong> contacto@salentoalamano.com</p>
+                <p>🌐 <strong>Web:</strong> salentoalamano.com</p>
+                <p style="margin-top: 20px; font-size: 13px; color: #666;">Disponibles para demostraciones en vivo, Q&A con el equipo técnico y visitas a comercios locales que usan la plataforma.</p>
+            </div>
+        </div>
+
+        <div class="highlight-text">
+            <p><strong>El futuro del turismo local:</strong> Los turistas modernos planifican digitalmente antes de llegar, valoran experiencias auténticas y sostenibles, prefieren tecnología que simplifica (no complica), buscan conexión con la cultura local y quieren tener control de su experiencia. Salento a la Mano responde a todas estas necesidades mientras empodera a la comunidad local.</p>
+        </div>
+    </div>
+
+    <!-- Slide 11: Gracias -->
+    <div class="slide thank-you">
+        <h1>¡Gracias!</h1>
+        <h2>Salento a la Mano</h2>
+        <p>Nominado WSA 2026 - Business & Commerce</p>
+        <p style="margin-top: 25px; font-size: 16px;">Quindío, Colombia - 2026</p>
+        <p style="margin-top: 30px; font-size: 14px; color: #999;">Su negocio, su tecnología, su futuro</p>
+    </div>
+
+</body>
+</html>

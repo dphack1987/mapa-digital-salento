@@ -1,0 +1,444 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% Paquetes necesarios
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{helvet}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+% Configuración de colores
+\definecolor{wsacoral}{RGB}{255, 127, 80}
+\definecolor{wsagreen}{RGB}{60, 179, 113}
+\definecolor{wsablue}{RGB}{70, 130, 180}
+\definecolor{wsaink}{RGB}{47, 79, 79}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+
+% Tema personalizado
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=wsacoral}
+\setbeamercolor{frametitle}{bg=wsacoral, fg=white}
+\setbeamercolor{title}{bg=wsacoral, fg=white}
+\setbeamercolor{author}{fg=wsaink}
+\setbeamercolor{date}{fg=wsaink}
+
+% Configuración de fuentes
+\usefonttheme{professionalfonts}
+
+% Metadatos
+\title[Salento a la Mano - WSA 2026]{Salento a la Mano\\Ecosistema Digital Turístico}
+\subtitle{Nominado WSA 2026 - Categoría Business \& Commerce}
+\author{Ecosistema Digital de Salento}
+\date{2026}
+\institute{Quindío, Colombia}
+
+\begin{document}
+
+% Diapositiva 1: Título
+\begin{frame}
+    \titlepage
+    \begin{center}
+        \includegraphics[width=3cm]{public/logo_salento2026.png}
+    \end{center}
+\end{frame}
+
+% Diapositiva 2: Resumen Ejecutivo
+\begin{frame}{Resumen Ejecutivo}
+    \begin{columns}
+        \column{0.6\textwidth}
+        \textbf{Salento a la Mano} es un ecosistema digital integral que transforma cómo los turistas interactúan con los negocios locales.
+
+        \vspace{0.5cm}
+        \begin{itemize}
+            \item \faIcon{shield-alt} \textbf{Independencia tecnológica:} Sin intermediarios como Rappi (20\% comisión)
+            \item \faIcon{hand-holding-usd} \textbf{Control total:} Empresarios deciden qué mostrar y a qué precio
+            \item \faIcon{globe} \textbf{Multi-idioma automático:} 6 idiomas sin costo extra
+            \item \faIcon{wifi} \textbf{Offline primero:} Funciona sin señal en Valle de Cocora
+            \item \faIcon{map-marked-alt} \textbf{Innovación local:} Diseñado 100\% para Salento
+        \end{itemize}
+
+        \column{0.4\textwidth}
+        \begin{tcolorbox}[colback=lightgray, colframe=wsacoral, title=Impacto]
+            \centering
+            \Large \textbf{300,000}\\
+            \small Visitantes anuales\\
+            \vspace{0.3cm}
+            \Large \textbf{120,000}\\
+            \small Usuarios estimados\\
+            \vspace{0.3cm}
+            \Large \textbf{\$787M}\\
+            \small COP generados/año
+        \end{tcolorbox}
+    \end{columns}
+\end{frame}
+
+% Diapositiva 3: Modelo de Negocio
+\begin{frame}{Modelo de Negocio Sostenible}
+    \begin{columns}
+        \column{0.33\textwidth}
+        \begin{tcolorbox}[colback=wsagreen!10, colframe=wsagreen, title=Plan Básico]
+            \centering
+            \textbf{\$50K-\$80K COP/mes}\\
+            \vspace{0.2cm}
+            \small
+            \begin{itemize}
+                \item Ficha en directorio
+                \item Ubicación en mapa
+                \item 5 fotografías
+                \item Contacto directo
+            \end{itemize}
+        \end{tcolorbox}
+
+        \column{0.33\textwidth}
+        \begin{tcolorbox}[colback=wsacoral!10, colframe=wsacoral, title=Plan Premium]
+            \centering
+            \textbf{\$120K-\$180K COP/mes}\\
+            \vspace{0.2cm}
+            \small
+            \begin{itemize}
+                \item Destacado en búsquedas
+                \item Sello "Verificado"
+                \item 15 fotografías
+                \item Analytics de clics
+                \item QR personalizado
+            \end{itemize}
+        \end{tcolorbox}
+
+        \column{0.33\textwidth}
+        \begin{tcolorbox}[colback=wsablue!10, colframe=wsablue, title=Plan Pedidos]
+            \centering
+            \textbf{\$200K-\$300K COP/mes}\\
+            \vspace{0.2cm}
+            \small
+            \begin{itemize}
+                \item Catálogo completo
+                \item Pedidos por WhatsApp
+                \item Integración hoteles
+                \item 5\% comisión
+                \item Panel de gestión
+            \end{itemize}
+        \end{tcolorbox}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \begin{alertblock}{Comparación con Competidores}
+        \centering
+        \begin{tabular}{lcccc}
+            \toprule
+            Plataforma & Comisión & Costo Mensual & Control & ROI \\
+            \midrule
+            Rappi & 20-30\% & \$0 & No & 0\% \\
+            iFood & 15-25\% & \$0 & No & 0\% \\
+            \textbf{Salento a la Mano} & \textbf{0-5\%} & \textbf{\$50-300K} & \textbf{Sí} & \textbf{200-1500\%} \\
+            \bottomrule
+        \end{tabular}
+    \end{alertblock}
+\end{frame}
+
+% Diapositiva 4: Funcionalidades Principales
+\begin{frame}{Funcionalidades del Sistema}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{itemize}
+            \item[\faIcon{globe-americas}] \textbf{Traducción Dinámica}\\
+            \small 6 idiomas: ES, EN, FR, DE, PT, IT
+            \vspace{0.2cm}
+
+            \item[\faIcon{dollar-sign}] \textbf{Conversor de Moneda}\\
+            \small COP, USD, EUR en tiempo real
+            \vspace{0.2cm}
+
+            \item[\faIcon{qrcode}] \textbf{Sistema QR por Hotel}\\
+            \small 10\% comisión para hoteles
+            \vspace{0.2cm}
+
+            \item[\faIcon{cloud-sun}] \textbf{Clima y Agenda en Vivo}\\
+            \small Recomendaciones según clima
+            \vspace{0.2cm}
+
+            \item[\faIcon{calendar-alt}] \textbf{Agenda Cultural}\\
+            \small Eventos del día en tiempo real
+        \end{itemize}
+
+        \column{0.5\textwidth}
+        \begin{itemize}
+            \item[\faIcon{robot}] \textbf{Don Chucho Inteligente}\\
+            \small IA con 50+ items de conocimiento local
+            \vspace{0.2cm}
+
+            \item[\faIcon{wifi-slash}] \textbf{Sistema Offline Completo}\\
+            \small IndexedDB + Service Worker
+            \vspace{0.2cm}
+
+            \item[\faIcon{first-aid}] \textbf{Botón de Pánico}\\
+            \small GPS exacto + contactos emergencia
+            \vspace{0.2cm}
+
+            \item[\faIcon{leaf}] \textbf{Micro-Donaciones}\\
+            \small 4 causas de conservación
+            \vspace{0.2cm}
+
+            \item[\faIcon{medal}] \textbf{Gamificación}\\
+            \small Pasaporte del Café con recompensas
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% Diapositiva 5: Tecnología de Vanguardia
+\begin{frame}{Tecnología de Vanguardia Aplicada}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{tcolorbox}[colback=lightgray, colframe=wsacoral, title=Innovación]
+            \begin{itemize}
+                \item \textbf{Offline-first:} Service Worker + IndexedDB
+                \item \textbf{Multi-idioma:} Detección automática del navegador
+                \item \textbf{IA Local:} Don Chucho funciona sin conexión
+                \item \textbf{SEO Defensivo:} Combatir desinformación
+                \item \textbf{PWA:} Instalable en dispositivos móviles
+            \end{itemize}
+        \end{tcolorbox}
+
+        \column{0.5\textwidth}
+        \begin{tcolorbox}[colback=lightgray, colframe=wsagreen, title=Stack Tecnológico]
+            \begin{itemize}
+                \item \textbf{Frontend:} React + TypeScript
+                \item \textbf{Mapas:} Leaflet + OpenStreetMap
+                \item \textbf{Offline:} Service Worker API
+                \item \textbf{Base de datos:} IndexedDB + Firebase
+                \item \textbf{Hosting:} Vercel
+            \end{itemize}
+        \end{tcolorbox}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \centering
+    \textit{"No solo usamos tecnología, innovamos con ella"}
+\end{frame}
+
+% Diapositiva 6: Métricas de Uso Actual
+\begin{frame}{Métricas de Uso Actual}
+    \begin{columns}
+        \column{0.25\textwidth}
+        \begin{tcolorbox}[colback=wsacoral!20, colframe=wsacoral]
+            \centering
+            \Huge \textbf{1,030}\\
+            \normalsize
+            Usuarios\\activos
+        \end{tcolorbox}
+
+        \column{0.25\textwidth}
+        \begin{tcolorbox}[colback=wsagreen!20, colframe=wsagreen]
+            \centering
+            \Huge \textbf{1,020}\\
+            \normalsize
+            Nuevos\\usuarios
+        \end{tcolorbox}
+
+        \column{0.25\textwidth}
+        \begin{tcolorbox}[colback=wsablue!20, colframe=wsablue]
+            \centering
+            \Huge \textbf{7,940}\\
+            \normalsize
+            Eventos\\registrados
+        \end{tcolorbox}
+
+        \column{0.25\textwidth}
+        \begin{tcolorbox}[colback=wsaink!20, colframe=wsaink]
+            \centering
+            \Huge \textbf{65s}\\
+            \normalsize
+            Tiempo promedio\\sesión
+        \end{tcolorbox}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \begin{block}{Usuarios por País (Top 10)}
+        \centering
+        \small
+        \begin{tabular}{lr}
+            \toprule
+            País & Usuarios Activos \\
+            \midrule
+            Colombia & 450 \\
+            Estados Unidos & 230 \\
+            China & 65 \\
+            Alemania & 35 \\
+            México & 30 \\
+            España & 30 \\
+            Brasil & 25 \\
+            Francia & 20 \\
+            Italia & 15 \\
+            Reino Unido & 15 \\
+            \bottomrule
+        \end{tabular}
+    \end{block}
+
+    \vspace{0.3cm}
+    \begin{block}{Alineación con ODS de la ONU}
+        \begin{columns}
+            \column{0.33\textwidth}
+            \centering
+            \textbf{ODS 8: Trabajo Decente}\\
+            \small Empleos digitales para comercios locales
+            \vspace{0.2cm}
+
+            \column{0.33\textwidth}
+            \centering
+            \textbf{ODS 9: Industria e Innovación}\\
+            \small Digitalización de turismo tradicional
+            \vspace{0.2cm}
+
+            \column{0.33\textwidth}
+            \centering
+            \textbf{ODS 10: Reducción de Desigualdades}\\
+            \small Acceso equitativo a tecnología
+        \end{columns}
+    \end{block}
+\end{frame}
+
+% Diapositiva 7: ROI por Sector
+\begin{frame}{ROI por Tipo de Negocio}
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{lcccc}
+            \toprule
+            \textbf{Tipo de Negocio} & \textbf{Inversión} & \textbf{Retorno} & \textbf{ROI} & \textbf{Recuperación} \\
+            \midrule
+            Hotel premium & \$150K & \$360K & 140\% & 21 días \\
+            Restaurante & \$100K & \$3.4M & 3,275\% & 1 día \\
+            Café & \$80K & \$800K & 900\% & 3 días \\
+            Artesanías & \$70K & \$700K & 900\% & 3 días \\
+            Servicios turísticos & \$120K & \$1.2M & 900\% & 3 días \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.5cm}
+    \begin{exampleblock}{Ejemplo: Restaurante}
+        \begin{itemize}
+            \item Ingreso mensual actual: \$22.5M COP
+            \item Con plataforma: +15\% clientes = \$3.4M extra/mes
+            \item Costo pauta: \$100K COP
+            \item \textbf{ROI: 3,275\% de retorno}
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+% Diapositiva 8: Escalabilidad
+\begin{frame}{Escalabilidad y Replicabilidad}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{tcolorbox}[colback=lightgray, colframe=wsacoral, title=Expansión Territorial]
+            \begin{itemize}
+                \item[\faIcon{check-circle} \textcolor{wsagreen}{Salento}] Operativo ✓
+                \item[\faIcon{sync} \textcolor{wsacoral}{Filandia}] En implementación 🔄
+                \item[\faIcon{clock} \textcolor{wsaink}{Armenia}] Roadmap 2027 ⏳
+                \item[\faIcon{clock} \textcolor{wsaink}{Calarcá}] Roadmap 2027 ⏳
+                \item[\faIcon{clock} \textcolor{wsaink}{10 municipios}] 2028 ⏳
+            \end{itemize}
+        \end{tcolorbox}
+
+        \column{0.5\textwidth}
+        \begin{tcolorbox}[colback=lightgray, colframe=wsagreen, title=Mercado Potencial]
+            \centering
+            \Large \textbf{1,122}\\
+            \small Municipios turísticos en LATAM\\
+            \vspace{0.3cm}
+            \Large \textbf{\$50M}\\
+            \small USD Mercado potencial
+        \end{tcolorbox}
+    \end{columns}
+
+\end{frame}
+
+% Diapositiva 9: Diferenciadores Estratégicos
+\begin{frame}{Diferenciadores Estratégicos}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{enumerate}
+            \item \textbf{Independencia Total}\\
+            \small Sin dependencia de big tech ni intermediarios
+            \vspace{0.3cm}
+
+            \item \textbf{Costos Accesibles}\\
+            \small Diseñado para empresas locales, no grandes cadenas
+            \vspace{0.3cm}
+
+            \item \textbf{Control Local}\\
+            \small Los datos y decisiones quedan en Salento
+            \vspace{0.3cm}
+
+            \item \textbf{Innovación Apropiada}\\
+            \small Tecnología moderna pero accesible
+            \vspace{0.3cm}
+
+            \item \textbf{Sostenibilidad Integrada}\\
+            \small Turismo regenerativo como valor central
+        \end{enumerate}
+
+        \column{0.5\textwidth}
+        \begin{tcolorbox}[colback=wsacoral!10, colframe=wsacoral, title=Propuesta de Valor Única]
+            \centering
+            \Large
+            \textbf{"Su negocio,}\\
+            \textbf{su tecnología,}\\
+            \textbf{su futuro"}
+        \end{tcolorbox}
+    \end{columns}
+\end{frame}
+
+% Diapositiva 10: Conclusión
+\begin{frame}{Conclusión}
+    \begin{center}
+        \Large \textbf{Salento a la Mano}\\
+        \large No es una solución genérica adaptada, es una plataforma creada desde cero pensando en la realidad local
+    \end{center}
+
+    \vspace{0.8cm}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{Para el Jurado WSA}
+            \begin{itemize}
+                \item \textbf{Funcionalidad principal:} Transacciones reales B2B/B2C
+                \item \textbf{Impacto social:} Métricas cuantificables + ODS
+                \item \textbf{Tecnología:} Offline-first + IA local + Multi-idioma
+                \item \textbf{Escalabilidad:} Replicable a 1,122 municipios
+                \item \textbf{Modelo sostenible:} Sin dependencia de donaciones
+            \end{itemize}
+        \end{block}
+
+        \column{0.5\textwidth}
+        \begin{block}{Contacto}
+            \centering
+            \faIcon{whatsapp} +57 311 3903550\\
+            \vspace{0.2cm}
+            \faIcon{envelope} contacto@salentoalamano.com\\
+            \vspace{0.2cm}
+            \faIcon{globe} salentoalamano.com
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% Diapositiva 11: Gracias
+\begin{frame}
+    \centering
+    \Huge \textcolor{wsacoral}{¡Gracias!}\\
+    \vspace{1cm}
+    \Large \textbf{Salento a la Mano}\\
+    \large Nominado WSA 2026 - Business \& Commerce\\
+    \vspace{1cm}
+    \small Quindío, Colombia - 2026
+\end{frame}
+
+\end{document}

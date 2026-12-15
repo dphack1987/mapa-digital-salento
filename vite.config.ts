@@ -86,17 +86,21 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     copyPublicDir: true,
-    chunkSizeWarningLimit: 500,
+    chunkSizeWarningLimit: 400,
     minify: 'terser',
     sourcemap: false,
     terserOptions: {
       compress: {
         drop_console: true,
         drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info'],
+        pure_funcs: ['console.log', 'console.info', 'console.warn'],
+        passes: 2,
       },
       mangle: {
         safari10: true,
+      },
+      format: {
+        comments: false,
       },
     },
     // Optimización: reducir TBT chunking el JavaScript principal
@@ -104,6 +108,7 @@ export default defineConfig({
     cssCodeSplit: true,
     reportCompressedSize: true,
     assetsInlineLimit: 4096,
+    // Reducir el tamaño del chunk principal
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
@@ -111,16 +116,10 @@ export default defineConfig({
       },
       output: {
         // Rolldown 1.x: codeSplitting.groups es el API recomendado.
-        // Si codeSplitting está presente, manualChunks queda ignorado.
+        // Prioridad más alta para chunks críticos
         codeSplitting: {
           groups: [
-            // lucide-react ANTES de react (contiene 'react/' como subcadena)
-            {
-              name: 'icons-vendor',
-              test: /node_modules[\\/]lucide-react[\\/]/,
-              priority: 10,
-            },
-            // React de verdad (no react-leaflet, no lucide-react)
+            // React core - cargar primero
             {
               name: 'react-core',
               test: (id: string) => {
@@ -131,13 +130,9 @@ export default defineConfig({
                   p.includes('/node_modules/scheduler/')
                 )
               },
-              priority: 9,
+              priority: 20,
             },
-            {
-              name: 'seo-vendor',
-              test: /node_modules[\\/]react-helmet/,
-              priority: 8,
-            },
+            // Leaflet - cargar con baja prioridad (no crítico para LCP)
             {
               name: 'leaflet-vendor',
               test: (id: string) => {
@@ -148,31 +143,42 @@ export default defineConfig({
                   p.includes('/node_modules/@react-leaflet/')
                 )
               },
-              priority: 7,
+              priority: 5,
             },
-            {
-              name: 'qr-vendor',
-              test: /qrcode/,
-              priority: 6,
-            },
+            // TensorFlow - cargar con muy baja prioridad (no crítico)
             {
               name: 'tf-vendor',
               test: (id: string) =>
                 id.includes('@tensorflow') || id.includes('coco-ssd'),
-              priority: 3, // Reducir prioridad para cargar después
-            },
-            {
-              name: 'vendor',
-              test: /node_modules[\\/]/,
               priority: 1,
             },
-            // Servicios: separados por dominio para cachear entre despliegues
+            // Three.js - cargar con baja prioridad (no crítico)
             {
-              name: 'i18n',
+              name: 'three-vendor',
               test: (id: string) =>
-                id.includes('/services/') && id.includes('translation'),
-              priority: 5,
+                id.includes('three') || id.includes('@google/model-viewer'),
+              priority: 3,
             },
+            // Lucide icons - cargar después de React
+            {
+              name: 'icons-vendor',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+              priority: 15,
+            },
+            // QR code - baja prioridad
+            {
+              name: 'qr-vendor',
+              test: /qrcode/,
+              priority: 4,
+            },
+            // SEO - carga temprana para metadatos
+            {
+              name: 'seo-vendor',
+              test: /node_modules[\\/]react-helmet/,
+              priority: 18,
+            },
+            // Excluir vendor general - mejor usar grupos específicos
+            // Servicios Don Chucho - cargar bajo demanda
             {
               name: 'don-chucho-data',
               test: (id: string) =>
@@ -185,28 +191,24 @@ export default defineConfig({
                 id.includes('/services/') &&
                 id.includes('donChucho') &&
                 !id.includes('donChuchoKnowledge'),
-              priority: 5,
+              priority: 7,
             },
+            // Servicios de traducción - cargar bajo demanda
             {
-              name: 'partner-seo',
+              name: 'i18n',
               test: (id: string) =>
-                id.includes('/services/') &&
-                /defensiveSEOG|localBacklinks|allyRegistration|seoLandingService|backlinkStrategy/.test(id),
-              priority: 5,
+                id.includes('/services/') && id.includes('translation'),
+              priority: 8,
             },
+            // Servicios SEO - cargar bajo demanda
             {
               name: 'seo-services',
               test: (id: string) =>
                 id.includes('/services/') &&
                 /seo|backlink|ally|schema/i.test(id),
-              priority: 4,
+              priority: 9,
             },
-            {
-              name: 'app-services',
-              test: (id: string) => id.includes('/services/'),
-              priority: 4,
-            },
-            // Componentes pesados que no son críticos para LCP
+            // Componentes pesados - cargar bajo demanda
             {
               name: 'heavy-components',
               test: (id: string) =>

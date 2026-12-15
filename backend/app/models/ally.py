@@ -31,7 +31,7 @@ class AllyRegistrationCreate(BaseModel):
     address: str = Field(..., min_length=5, max_length=500)
     location: Dict[str, Any] = Field(..., description="Coordenadas {lat, lng, address}")
     description: str = Field(..., min_length=50, max_length=2000)
-    services: List[str] = Field(..., min_items=1)
+    services: List[str] = Field(..., min_length=1)
     operatingHours: Dict[str, str]
     website: Optional[str] = None
     socialMedia: Optional[Dict[str, str]] = None
