@@ -176,14 +176,11 @@ const loadDonChuchoKnowledge = () => {
 import { landmarkForPlace } from './services/arLandmarks'
 import internationalSEOService from './services/internationalSEO.service'
 import currencyService from './services/currencyService'
-import hotelQRService from './services/qrHotelService'
 
 import offlineStorage from './services/offlineStorage'
 import OfflinePack from './components/OfflinePack'
-import horsebackRidingService from './services/horsebackRidingService'
 import reviewsService from './services/reviewsService'
 import analyticsService from './services/analyticsService'
-import supportService from './services/supportService'
 import notificationsService from './services/notifications.service'
 import ga4Service from './services/ga4Service'
 import { getVisitorAttribution } from './services/visitorAttribution'
@@ -414,19 +411,17 @@ function initializeAllServicesSafely() {
 
   // Servicios no críticos para el primer pintado: se ejecutan en tiempo ocioso
   defer(() => {
-    try { horsebackRidingService.initialize() } catch (e: any) { console.warn('[init] horsebackRidingService:', e?.message || e) }
+    void import('./services/horsebackRidingService').then(m => m.default.initialize()).catch((e: any) => console.warn('[init] horsebackRidingService:', e?.message || e))
     try { reviewsService.generateSampleReviews() } catch (e: any) { console.warn('[init] reviewsService:', e?.message || e) }
     try { analyticsService.initialize() } catch (e: any) { console.warn('[init] analyticsService:', e?.message || e) }
-    try { supportService.initialize() } catch (e: any) { console.warn('[init] supportService:', e?.message || e) }
+    void import('./services/supportService').then(m => m.default.initialize()).catch((e: any) => console.warn('[init] supportService:', e?.message || e))
     try { internationalSEOService.initialize() } catch (e: any) { console.warn('[init] internationalSEOService:', e?.message || e) }
     try { notificationsService.initialize() } catch (e: any) { console.warn('[init] notificationsService:', e?.message || e) }
     try { ga4Service.initialize() } catch (e: any) { console.warn('[init] ga4Service:', e?.message || e) }
-    try {
-      hotelQRService.initializeWithHotels([
-        { id: '5', name: 'Hotel Camino Nacional' },
-        { id: '9', name: 'Finca Hotel El Ocaso' }
-      ])
-    } catch (e: any) { console.warn('[init] hotelQRService:', e?.message || e) }
+    void import('./services/qrHotelService').then(m => m.default.initializeWithHotels([
+      { id: '5', name: 'Hotel Camino Nacional' },
+      { id: '9', name: 'Finca Hotel El Ocaso' }
+    ])).catch((e: any) => console.warn('[init] hotelQRService:', e?.message || e))
   })
 
   const initPartnerSeo = () => {
