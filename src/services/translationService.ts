@@ -1,7 +1,5 @@
 // Servicio de traducción con carga dinámica por idioma
 import { Language } from '../types'
-import { TRANSLATION_EXTRAS } from './translationExtras'
-import { TRANSLATION_GAPS } from './translationGaps'
 
 interface TranslationDict {
   [key: string]: string
@@ -80,23 +78,7 @@ class TranslationService {
     this.currentLanguage = savedLang || detectedLang
 
     // Cargar traducciones del idioma actual de forma asíncrona (fire and forget)
-    this.loadLanguage(this.currentLanguage).then(() => {
-      // Fusionar con extras y gaps después de cargar
-      for (const [code, dict] of Object.entries(TRANSLATION_EXTRAS)) {
-        const language = code as Language
-        this.translations[language] = {
-          ...(this.translations[language] || {}),
-          ...(dict || {})
-        }
-      }
-      for (const [code, dict] of Object.entries(TRANSLATION_GAPS)) {
-        const language = code as Language
-        this.translations[language] = {
-          ...(this.translations[language] || {}),
-          ...(dict || {})
-        }
-      }
-    })
+    this.loadLanguage(this.currentLanguage)
 
     // Guardar preferencia inicial
     if (!savedLang) {
@@ -113,23 +95,7 @@ class TranslationService {
    */
   setLanguage(language: Language): void {
     this.currentLanguage = language
-    this.loadLanguage(language).then(() => {
-      // Fusionar con extras y gaps
-      for (const [code, dict] of Object.entries(TRANSLATION_EXTRAS)) {
-        const lang = code as Language
-        this.translations[lang] = {
-          ...(this.translations[lang] || {}),
-          ...(dict || {})
-        }
-      }
-      for (const [code, dict] of Object.entries(TRANSLATION_GAPS)) {
-        const lang = code as Language
-        this.translations[lang] = {
-          ...(this.translations[lang] || {}),
-          ...(dict || {})
-        }
-      }
-    })
+    this.loadLanguage(language)
 
     try {
       localStorage.setItem('salento_language', language)
