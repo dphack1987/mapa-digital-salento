@@ -1391,31 +1391,31 @@ function App() {
 
         {mobileNav && (
           <nav className="mobile-nav-panel" aria-label={t('aria.mobileNav', 'Navegación móvil')}>
-            <button onClick={() => scrollToSection('inicio')}>{t('nav.home')}</button>
-            <button onClick={() => scrollToSection('servicios')}>{t('nav.services')}</button>
-            <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
-            <button onClick={() => scrollToSection('pedidos')}>{t('nav.directory')}</button>
+            <button onClick={() => scrollToSection('inicio')}>{t('nav.home', 'Inicio')}</button>
+            <button onClick={() => scrollToSection('servicios')}>{t('nav.services', 'Servicios')}</button>
+            <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging', 'Alojamientos')}</button>
+            <button onClick={() => scrollToSection('pedidos')}>{t('nav.directory', 'Directorio')}</button>
             <button onClick={() => scrollToSection('cafe-premium')}>{t('nav.coffeePremium', 'Café premium')}</button>
-            <button onClick={() => scrollToSection('mapa')}>{t('nav.map')}</button>
-            <button onClick={() => scrollToSection('pautas')}>{t('nav.ads')}</button>
-            <button onClick={() => scrollToSection('guia-offline')}>{t('nav.guideOffline')}</button>
-            <button onClick={() => searchService('cabalgata')}>{t('nav.horseback')}</button>
-            <button onClick={() => searchService('willys')}>{t('nav.willys')}</button>
-            <button onClick={() => searchService('jeep')}>{t('nav.ruralTransport')}</button>
-            <button onClick={() => searchService('moto')}>{t('nav.motoRental')}</button>
-            <button onClick={() => searchService('cocora')}>{t('nav.cocora')}</button>
+            <button onClick={() => scrollToSection('mapa')}>{t('nav.map', 'Mapa')}</button>
+            <button onClick={() => scrollToSection('pautas')}>{t('nav.ads', 'Publicidad')}</button>
+            <button onClick={() => scrollToSection('guia-offline')}>{t('nav.guideOffline', 'Guía offline')}</button>
+            <button onClick={() => searchService('cabalgata')}>{t('nav.horseback', 'Cabalgatas')}</button>
+            <button onClick={() => searchService('willys')}>{t('nav.willys', 'Willys')}</button>
+            <button onClick={() => searchService('jeep')}>{t('nav.ruralTransport', 'Transporte rural')}</button>
+            <button onClick={() => searchService('moto')}>{t('nav.motoRental', 'Alquiler de motos')}</button>
+            <button onClick={() => searchService('cocora')}>{t('nav.cocora', 'Valle del Cocora')}</button>
           </nav>
         )}
       </header>
 
       <nav className="tourist-nav sticky-nav" aria-label={t('aria.touristNav', 'Navegación para turistas')}>
-        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging')}</button>
-        <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat')}</button>
-        <button onClick={() => goToCategory('Atractivos Turísticos')}>{t('nav.see')}</button>
-        <a href="#mapa">{t('nav.map')}</a>
+        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging', 'Alojamientos')}</button>
+        <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat', 'Comer')}</button>
+        <button onClick={() => goToCategory('Atractivos Turísticos')}>{t('nav.see', 'Ver')}</button>
+        <a href="#mapa">{t('nav.map', 'Mapa')}</a>
         <a href="#guia-salento">{t('nav.guide', 'Guía de viaje')}</a>
         <a href="#cafe-premium">{t('nav.coffeePremium', 'Café premium')}</a>
-        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.book')}</button>
+        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.book', 'Reservar')}</button>
       </nav>
 
       {isChristmas && <ChristmasSnow />}
