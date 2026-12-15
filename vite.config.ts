@@ -69,6 +69,11 @@ function optimizeCssLoading() {
         '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
       )
 
+      // main.css: carga asíncrona con preload (no bloquea render, se aplica al llegar)
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/(main-[^"]+\.css)">/g,
+        '<link rel="preload" crossorigin href="/assets/$1" as="style" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
+      )
       fs.writeFileSync(indexPath, html, 'utf8')
       console.log('CSS loading optimized: all external CSS loads with media="print" (critical CSS is inline)')
     }
