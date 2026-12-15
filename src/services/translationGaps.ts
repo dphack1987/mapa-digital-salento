@@ -431,8 +431,6 @@ const es: TranslationDict = {
   'detail.askWhatsApp': 'Contactar por WhatsApp',
   'detail.call': 'Llamar por teléfono',
   'detail.email': 'Enviar correo electrónico',
-  'meta.homeTitle': 'Salento a la Mano | Guía turística oficial de Salento, Quindío 2026',
-  'meta.homeDesc': 'Mapa turístico interactivo de Salento, Quindío. Alojamientos, gastronomía, experiencias y comercio local verificados. Contacto directo, sin intermediarios.',
 }
 
 const en: TranslationDict = {
@@ -1088,8 +1086,6 @@ const en: TranslationDict = {
   'svcStrip.directory': 'Directory',
   'svcStrip.map': 'Map + AR',
   'svcStrip.assistant': 'Assistant',
-  'meta.homeTitle': 'Salento a la Mano | Official Travel Guide to Salento, Quindío 2026',
-  'meta.homeDesc': 'Interactive tourist map of Salento, Quindío. Verified accommodations, food, experiences and local businesses. Direct contact, no middlemen.',
 }
 
 const fr: TranslationDict = {
@@ -1742,8 +1738,6 @@ const fr: TranslationDict = {
   'svcStrip.directory': 'Annuaire',
   'svcStrip.map': 'Carte + RA',
   'svcStrip.assistant': 'Assistant',
-  'meta.homeTitle': 'Salento a la Mano | Guide touristique officiel de Salento, Quindío 2026',
-  'meta.homeDesc': 'Carte touristique interactive de Salento, Quindío. Hébergements, gastronomie, expériences et commerces locaux vérifiés. Contact direct, sans intermédiaires.',
 }
 
 const de: TranslationDict = {
@@ -2396,8 +2390,6 @@ const de: TranslationDict = {
   'svcStrip.directory': 'Verzeichnis',
   'svcStrip.map': 'Karte + AR',
   'svcStrip.assistant': 'Assistent',
-  'meta.homeTitle': 'Salento a la Mano | Offizieller Reiseführer für Salento, Quindío 2026',
-  'meta.homeDesc': 'Interaktive Touristenkarte von Salento, Quindío. Verifizierte Unterkünfte, Gastronomie, Erlebnisse und lokale Geschäfte. Direkter Kontakt, ohne Vermittler.',
 }
 
 const pt: TranslationDict = {
@@ -3050,8 +3042,6 @@ const pt: TranslationDict = {
   'svcStrip.directory': 'Diretório',
   'svcStrip.map': 'Mapa + RA',
   'svcStrip.assistant': 'Assistente',
-  'meta.homeTitle': 'Salento a la Mano | Guia turístico oficial de Salento, Quindío 2026',
-  'meta.homeDesc': 'Mapa turístico interativo de Salento, Quindío. Alojamentos, gastronomia, experiências e comércio local verificados. Contato direto, sem intermediários.',
 }
 
 const it: TranslationDict = {
@@ -3704,8 +3694,6 @@ const it: TranslationDict = {
   'svcStrip.directory': 'Elenco',
   'svcStrip.map': 'Mappa + RA',
   'svcStrip.assistant': 'Assistente',
-  'meta.homeTitle': 'Salento a la Mano | Guida turistica ufficiale di Salento, Quindío 2026',
-  'meta.homeDesc': 'Mappa turistica interattiva di Salento, Quindío. Alloggi, gastronomia, esperienze e attività locali verificate. Contatto diretto, senza intermediari.',
 }
 
 const zh: TranslationDict = {
@@ -4358,8 +4346,6 @@ const zh: TranslationDict = {
   'svcStrip.directory': '名录',
   'svcStrip.map': '地图+AR',
   'svcStrip.assistant': '助手',
-  'meta.homeTitle': 'Salento a la Mano | 萨兰托官方旅游指南 2026',
-  'meta.homeDesc': '萨兰托互动旅游地图。住宿、美食、体验和本地商户均已核实。直接联系，无中间商。',
 }
 
 export const TRANSLATION_GAPS: Partial<Record<Language, TranslationDict>> = {

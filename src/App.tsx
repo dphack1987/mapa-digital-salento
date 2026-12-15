@@ -751,9 +751,9 @@ function App() {
       if (effectiveCategory && effectiveCategory !== 'Todo') {
         return t('meta.categoryTitle', `${effectiveCategory} en Salento, Quindío 2026 | Salento a la Mano`).replace('{cat}', effectiveCategory)
       }
-      return t('meta.homeTitle', 'Salento a la Mano | Guía turística oficial de Salento, Quindío 2026')
+      return 'salentoalamano.com'
     } catch (e) {
-      return t('meta.homeTitle', 'Salento a la Mano | Guía turística oficial de Salento, Quindío 2026')
+      return 'salentoalamano.com'
     }
   }, [selectedPlace, selectedCategoryPage, language])
 
