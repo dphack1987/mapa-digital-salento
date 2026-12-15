@@ -479,7 +479,9 @@ const ja: TranslationDict = {
   'meta.fallbackDesc': 'サレント、キンディオのインタラクティブ観光マップ。認証済みの宿泊、グルメ、体験、地元事業。',
   'aria.cart': 'カートを開く', 'aria.home': 'ホームに戻る', 'aria.menu': 'メニューを開く',
   'aria.notifications': '通知', 'aria.support': 'サポート', 'aria.shareQR': 'QRコードを共有',
-  'aria.quickNav': 'クイックナビ', 'aria.scrollTop': '上へ', 'aria.scrollBottom': '下へ'
+  'aria.quickNav': 'クイックナビ', 'aria.scrollTop': '上へ', 'aria.scrollBottom': '下へ',
+  'meta.homeTitle': 'Salento a la Mano | サレント公式旅行ガイド 2026',
+  'meta.homeDesc': 'サレントのインタラクティブ観光マップ。宿泊、グルメ、体験、地元店舗を厳選。直接連絡、仲介業者なし。',
 }
 
 const ko: TranslationDict = {
@@ -594,7 +596,9 @@ const ko: TranslationDict = {
   'meta.fallbackDesc': '살렌토, 킨디오의 인터랙티브 관광 지도. 인증된 숙소, 맛집, 체험, 지역 업체.',
   'aria.cart': '장바구니 열기', 'aria.home': '홈으로 돌아가기', 'aria.menu': '메뉴 열기',
   'aria.notifications': '알림', 'aria.support': '지원', 'aria.shareQR': 'QR 코드 공유',
-  'aria.quickNav': '빠른 탐색', 'aria.scrollTop': '위로', 'aria.scrollBottom': '아래로'
+  'aria.quickNav': '빠른 탐색', 'aria.scrollTop': '위로', 'aria.scrollBottom': '아래로',
+  'meta.homeTitle': 'Salento a la Mano | 살렌토 공식 여행 가이드 2026',
+  'meta.homeDesc': '살렌토 인터랙티브 관광 지도. 숙소, 음식, 체험, 현지 상점 검증 완료. 직접 연락, 중개인 없음.',
 }
 
 const zhExtras: TranslationDict = {
@@ -676,7 +680,9 @@ const th: TranslationDict = {
   'events.title': 'เกิดอะไรขึ้นในซาเลนโต', 'events.subtitle': 'กิจกรรม ดนตรี และวัฒนธรรมท้องถิ่น', 'events.agenda': 'กำหนดการ', 'events.free': 'ฟรี',
   'footer.title': 'ซาเลนโตในมือคุณ', 'footer.subtitle': 'คู่มือท้องถิ่นตรง ไม่มีคนกลาง',
   'meta.fallbackTitle': 'ซาเลนโตในมือคุณ | แผนที่ท่องเที่ยวซาเลนโต กินดิโอ',
-  'meta.fallbackDesc': 'แผนที่ท่องเที่ยวแบบโต้ตอบของซาเลนโต กินดิโอ ที่พัก อาหาร ประสบการณ์ และธุรกิจท้องถิ่นที่ตรวจสอบแล้ว'
+  'meta.fallbackDesc': 'แผนที่ท่องเที่ยวแบบโต้ตอบของซาเลนโต กินดิโอ ที่พัก อาหาร ประสบการณ์ และธุรกิจท้องถิ่นที่ตรวจสอบแล้ว',
+  'meta.homeTitle': 'Salento a la Mano | คู่มือท่องเที่ยวซาเลนโตอย่างเป็นทางการ 2026',
+  'meta.homeDesc': 'แผนที่ท่องเที่ยวแบบอินเทอร์แอกทีฟของซาเลนโต ที่พัก ร้านอาหาร ประสบการณ์ และร้านค้าท้องถิ่นที่ตรวจสอบแล้ว ติดต่อโดยตรงไม่มีคนกลาง',
 }
 
 const vi: TranslationDict = {
@@ -730,7 +736,9 @@ const vi: TranslationDict = {
   'events.title': 'Điều gì đang diễn ra ở Salento', 'events.subtitle': 'Sự kiện, âm nhạc và văn hóa địa phương', 'events.agenda': 'Lịch', 'events.free': 'Miễn phí',
   'footer.title': 'Salento trong tầm tay', 'footer.subtitle': 'Hướng dẫn địa phương trực tiếp, không trung gian.',
   'meta.fallbackTitle': 'Salento trong tầm tay | Bản đồ du lịch Salento, Quindío',
-  'meta.fallbackDesc': 'Bản đồ du lịch tương tác Salento, Quindío. Lưu trú, ẩm thực, trải nghiệm và doanh nghiệp địa phương đã xác minh.'
+  'meta.fallbackDesc': 'Bản đồ du lịch tương tác Salento, Quindío. Lưu trú, ẩm thực, trải nghiệm và doanh nghiệp địa phương đã xác minh.',
+  'meta.homeTitle': 'Salento a la Mano | Hướng dẫn du lịch chính thức Salento, Quindío 2026',
+  'meta.homeDesc': 'Bản đồ du lịch tương tác Salento, Quindío. Chỗ ở, ẩm thực, trải nghiệm và cửa hàng địa phương đã xác minh. Liên hệ trực tiếp, không qua trung gian.',
 }
 
 const id: TranslationDict = {
@@ -784,7 +792,9 @@ const id: TranslationDict = {
   'events.title': 'Yang terjadi di Salento', 'events.subtitle': 'Acara, musik, dan budaya lokal', 'events.agenda': 'Agenda', 'events.free': 'Gratis',
   'footer.title': 'Salento di tangan Anda', 'footer.subtitle': 'Panduan lokal langsung, tanpa perantara.',
   'meta.fallbackTitle': 'Salento di Tangan Anda | Peta wisata Salento, Quindío',
-  'meta.fallbackDesc': 'Peta wisata interaktif Salento, Quindío. Penginapan, kuliner, pengalaman, dan bisnis lokal terverifikasi.'
+  'meta.fallbackDesc': 'Peta wisata interaktif Salento, Quindío. Penginapan, kuliner, pengalaman, dan bisnis lokal terverifikasi.',
+  'meta.homeTitle': 'Salento a la Mano | Panduan Wisata Resmi Salento, Quindío 2026',
+  'meta.homeDesc': 'Peta wisata interaktif Salento, Quindío. Akomodasi, kuliner, pengalaman, dan bisnis lokal terverifikasi. Kontak langsung, tanpa perantara.',
 }
 
 const ms: TranslationDict = {
@@ -838,7 +848,9 @@ const ms: TranslationDict = {
   'events.title': 'Apa yang berlaku di Salento', 'events.subtitle': 'Acara, muzik dan budaya tempatan', 'events.agenda': 'Agenda', 'events.free': 'Percuma',
   'footer.title': 'Salento di tangan anda', 'footer.subtitle': 'Panduan tempatan terus, tanpa orang tengah.',
   'meta.fallbackTitle': 'Salento di Tangan Anda | Peta pelancongan Salento, Quindío',
-  'meta.fallbackDesc': 'Peta pelancongan interaktif Salento, Quindío. Penginapan, makanan, pengalaman dan perniagaan tempatan disahkan.'
+  'meta.fallbackDesc': 'Peta pelancongan interaktif Salento, Quindío. Penginapan, makanan, pengalaman dan perniagaan tempatan disahkan.',
+  'meta.homeTitle': 'Salento a la Mano | Panduan Pelancongan Rasmi Salento, Quindío 2026',
+  'meta.homeDesc': 'Peta pelancongan interaktif Salento, Quindío. Penginapan, makanan, pengalaman dan perniagaan tempatan disahkan. Hubungan terus, tanpa orang tengah.',
 }
 
 export const TRANSLATION_EXTRAS: Partial<Record<Language, TranslationDict>> = {
