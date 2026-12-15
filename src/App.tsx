@@ -401,11 +401,34 @@ function placeMatchesSearch(place: Place, normalizedQuery: string): boolean {
 }
 
 function initializeAllServicesSafely() {
+  // Crítico para el primer render: moneda (formateo de precios)
   try { currencyService.initialize() } catch (e: any) { console.warn('[init] currencyService:', e?.message || e) }
-  try { horsebackRidingService.initialize() } catch (e: any) { console.warn('[init] horsebackRidingService:', e?.message || e) }
-  try { reviewsService.generateSampleReviews() } catch (e: any) { console.warn('[init] reviewsService:', e?.message || e) }
-  try { analyticsService.initialize() } catch (e: any) { console.warn('[init] analyticsService:', e?.message || e) }
-  try { supportService.initialize() } catch (e: any) { console.warn('[init] supportService:', e?.message || e) }
+
+  const defer = (fn: () => void) => {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(fn, { timeout: 3000 })
+    } else {
+      setTimeout(fn, 200)
+    }
+  }
+
+  // Servicios no críticos para el primer pintado: se ejecutan en tiempo ocioso
+  defer(() => {
+    try { horsebackRidingService.initialize() } catch (e: any) { console.warn('[init] horsebackRidingService:', e?.message || e) }
+    try { reviewsService.generateSampleReviews() } catch (e: any) { console.warn('[init] reviewsService:', e?.message || e) }
+    try { analyticsService.initialize() } catch (e: any) { console.warn('[init] analyticsService:', e?.message || e) }
+    try { supportService.initialize() } catch (e: any) { console.warn('[init] supportService:', e?.message || e) }
+    try { internationalSEOService.initialize() } catch (e: any) { console.warn('[init] internationalSEOService:', e?.message || e) }
+    try { notificationsService.initialize() } catch (e: any) { console.warn('[init] notificationsService:', e?.message || e) }
+    try { ga4Service.initialize() } catch (e: any) { console.warn('[init] ga4Service:', e?.message || e) }
+    try {
+      hotelQRService.initializeWithHotels([
+        { id: '5', name: 'Hotel Camino Nacional' },
+        { id: '9', name: 'Finca Hotel El Ocaso' }
+      ])
+    } catch (e: any) { console.warn('[init] hotelQRService:', e?.message || e) }
+  })
+
   const initPartnerSeo = () => {
     void Promise.all([
       import('./services/seoLandingService').then(m => m.default.initialize()),
@@ -428,15 +451,6 @@ function initializeAllServicesSafely() {
   }
   if (document.readyState === 'complete') schedulePartnerSeo()
   else window.addEventListener('load', schedulePartnerSeo, { once: true })
-  try { internationalSEOService.initialize() } catch (e: any) { console.warn('[init] internationalSEOService:', e?.message || e) }
-  try { notificationsService.initialize() } catch (e: any) { console.warn('[init] notificationsService:', e?.message || e) }
-  try { ga4Service.initialize() } catch (e: any) { console.warn('[init] ga4Service:', e?.message || e) }
-  try {
-    hotelQRService.initializeWithHotels([
-      { id: '5', name: 'Hotel Camino Nacional' },
-      { id: '9', name: 'Finca Hotel El Ocaso' }
-    ])
-  } catch (e: any) { console.warn('[init] hotelQRService:', e?.message || e) }
 }
 
 function cleanupAllServicesSafely() {
