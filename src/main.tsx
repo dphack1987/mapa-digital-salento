@@ -49,7 +49,9 @@ if (typeof requestIdleCallback === 'function') {
 if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   window.addEventListener('load', () => {
     const registerSW = () => {
-    navigator.serviceWorker.register('/sw.js')
+    // El query evita el /sw.js viejo cacheado 31 dias en Cloudflare.
+    // Subir la version si cambia sw.js (mismo query que DATA_SHELL en sw.js).
+    navigator.serviceWorker.register('/sw.js?v=2')
       .then((registration) => {
         console.log('SW registered: ', registration)
       })
