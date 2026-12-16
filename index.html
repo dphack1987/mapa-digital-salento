@@ -19,14 +19,55 @@
       })();
     </script>
 
-    <!-- Fuentes auto-alojadas: sin terceros, sin CLS por font swap.
-         No bloquean el render (media=print → onload all). -->
+    <!-- Fuentes auto-alojadas: sin terceros. @font-face inline (igual que
+         public/fonts/fonts.css, que siguen usando las paginas estaticas) para
+         ahorrar una peticion y aplicar las fuentes en cuanto llega el woff2. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-var.woff2" crossorigin />
     <!-- Fraunces italic sin preload: solo se usa en la palabra énfasis del H1,
          el swap no mueve el LCP (imagen) y libera ancho de banda inicial. -->
-    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+    <style>
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-mono-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-mono-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-italic-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/fraunces-normal-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+    </style>
 
     <!-- Hero: UN solo preload (AVIF, línea ~abajo). El preload WebP paralelo
          duplicaba la descarga y competía con JS/fuentes bajo throttling. -->
