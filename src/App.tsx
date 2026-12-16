@@ -2350,6 +2350,20 @@ function App() {
         <section className="principles-strip"><div><MapPin size={20} /><strong>{t('principles.mapTitle', 'Mapa ligero')}</strong><span>{t('principles.mapDesc', 'Encuentra sin perderte')}</span></div><div><Bike size={20} /><strong>{t('principles.deliveryTitle', 'Entrega local')}</strong><span>{t('principles.deliveryDesc', 'Directo a tu hospedaje')}</span></div><div><MessageCircle size={20} /><strong>{t('principles.barrierTitle', 'Sin barreras')}</strong><span>{t('principles.barrierDesc', 'Idioma y moneda a tu medida')}</span></div><div><Sparkles size={20} /><strong>{t('principles.economyTitle', 'Economía local')}</strong><span>{t('principles.economyDesc', 'Compra directo en Salento')}</span></div></section>
         </LazyMount>
 
+        <LazyMount minHeight={220}>
+        <section className="chucho-home" aria-label={t('donChucho.homeAria', 'Don Chucho, tu asistente')}>
+          <div className="chucho-home-media">
+            <img src="/avatar-don-chucho.webp" alt="Don Chucho" width={120} height={120} className="chucho-home-img" loading="lazy" />
+          </div>
+          <div className="chucho-home-copy">
+            <p className="eyebrow">{t('donChucho.homeEyebrow', 'Asistente local')}</p>
+            <h2>{t('donChucho.homeTitle', 'Don Chucho')}</h2>
+            <p>{t('donChucho.homeDesc', 'Don Chucho sirve para todo: comida, cafetería, hospedaje, tours, transporte y consejos de Salento.')}</p>
+            <button type="button" className="text-button" onClick={() => setShowDonChuchoAI(true)}>{t('donChucho.homeCta', 'Abrir Don Chucho')}</button>
+          </div>
+        </section>
+        </LazyMount>
+
         <LazyMount minHeight={500} watchId="guia-offline">
         <section className="offline-guide" id="guia-offline">
           <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2>{t('offline.title', 'Salento también\n<i>se lleva guardado.</i>')}</h2><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
