@@ -643,11 +643,11 @@ const knowledgeBase: KnowledgeItem[] = [
     relatedPlaces: [21]
   },
   {
-    keywords: ['cocora', 'valle', 'palmas', 'caballo', 'senderismo', 'hike', 'entrada', 'precio de entrada', 'cuánto cuesta entrar', 'cuanto cuesta entrar', 'tarifa de entrada', 'entrada al valle'],
+    keywords: ['cocora', 'valle', 'palmas', 'caballo', 'senderismo', 'hike', 'entrada', 'precio de entrada', 'cuánto cuesta entrar', 'cuanto cuesta entrar', 'tarifa de entrada', 'entrada al valle', 'cómo llego a cocora', 'como llego a cocora', 'cómo llegar al valle', 'como llegar a valle', 'cómo llegar a cocora', 'como llegar a cocora', 'distancia a cocora', 'como llego al valle'],
     category: 'turismo',
     answer: {
-      es: '¡El Valle del Cocora es pura magia! Ve con Guías del Cocora - conocen cada sendero. Pueden conseguir Willys o caballos. Sal temprano (8am), lleva agua. La caminata es de 3-4 horas de pura belleza con palmas de cera de hasta 60 metros.',
-      en: 'Cocora Valley is pure magic! Go with Guías del Cocora - they know every path. They can get Willys or horses. Leave early (8am), bring water. The hike is 3-4 hours of pure beauty with wax palms up to 60 meters.',
+      es: 'El sendero de entrada al Valle del Cocora es de entrada libre (gratis). ¡El Valle del Cocora es pura magia! El valle queda a unos 15-30 min en coche desde el pueblo; los Willys salen del parque cada 30 min. Ve con Guías del Cocora - conocen cada sendero. Pueden conseguir Willys o caballos. Sal temprano (8am), lleva agua. La caminata es de 3-4 horas de pura belleza con palmas de cera de hasta 60 metros.',
+      en: 'The entry trail to the Cocora Valley is free (no entrance fee). Cocora Valley is pure magic! Go with Guías del Cocora - they know every path. They can get Willys or horses. Leave early (8am), bring water. The hike is 3-4 hours of pure beauty with wax palms up to 60 meters.',
       de: 'Das Cocora-Tal ist reiner Zauber! Gehen Sie mit Guías del Cocora - sie kennen jeden Weg. Sie können Willys oder Pferde organisieren. Früh los (8 Uhr), Wasser mitnehmen. Die Wanderung dauert 3-4 Stunden reine Schönheit mit Palmenwachsbäumen bis 60 Meter.',
       fr: 'La vallée de Cocora est de la pure magie ! Allez avec Guías del Cocora - ils connaissent chaque sentier. Ils peuvent vous procurer un Willys ou des chevaux. Partez tôt (8h), emportez de l\'eau. La randonnée dure 3-4 heures de pure beauté avec des palmiers à cire jusqu\'à 60 mètres.',
       pt: 'O Vale de Cocora é pura magia! Vá com Guías del Cocora - eles conhecem cada trilha. Eles conseguem Willys ou cavalos. Saia cedo (8h), leve água. A caminhada é de 3-4 horas de pura beleza com palmeiras de cera de até 60 metros.',
@@ -699,7 +699,7 @@ const knowledgeBase: KnowledgeItem[] = [
     keywords: ['dinero', 'cambio', 'atm', 'banco', 'efectivo', 'cajero', 'cajeros', 'sacar dinero', 'retiro', 'plata', 'dólar', 'dolar', 'euro', 'euros', 'trm', 'divisa', 'divisas', 'pesos colombianos', 'tarjeta internacional'],
     category: 'general',
     answer: {
-      es: 'Hay cajeros en el centro pero a veces se quedan sin efectivo. Trae suficiente dinero. Algunos hoteles como Camino Nacional pueden hacer cambio de divisas. ¿Necesitas cambio específico?',
+      es: 'El dólar ronda los 4.000 COP (tasa aproximada). Hay cajeros en el centro pero a veces se quedan sin efectivo. Trae suficiente dinero. Algunos hoteles como Camino Nacional pueden hacer cambio de divisas. ¿Necesitas cambio específico?',
       en: 'There are ATMs downtown but sometimes they run out of cash. Bring enough money. Some hotels like Camino Nacional can exchange currency. Do you need specific change?',
       de: 'Es gibt Automaten im Zentrum, aber manchmal haben sie kein Bargeld. Bringen Sie genug Geld mit. Einige Hotels wie Camino Nacional können Geld wechseln. Benötigen Sie eine bestimmte Währung?',
       fr: 'Il y a des distributeurs au centre mais parfois ils sont à court d\'argent. Apportez suffisamment d\'argent. Certains hôtels comme Camino Nacional peuvent faire du change. Avez-vous besoin d\'une monnaie spécifique ?',
@@ -1083,7 +1083,8 @@ const knowledgeBase: KnowledgeItem[] = [
       pt: 'O artesanato de Salento é memória viva: bolsas, tecidos de lã, cestaria em guadua, entalhes em madeira, café e chocolate local. A Calle Real e a Plaza de Bolívar concentram oficinas e lojas; também há feiras artesanais em alguns fins de semana. Leve dinheiro e compre direto do artesão. Procura algo específico?',
       it: 'L\'artigianato di Salento è memoria viva: borse, tessuti in lana, cesteria in guadua, intagli in legno, caffè e cioccolato locali. La Calle Real e la Plaza de Bolívar concentrano laboratori e negozi; ci sono anche fiere artigianali in alcuni fine settimana. Porta contanti e compra direttamente dall\'artigiano. Cerchi qualcosa in particolare?'
     },
-    followUp: ['¿Dónde comprar?', '¿Qué es típico?', '¿Aceptan tarjeta?']
+    followUp: ['¿Dónde comprar?', '¿Qué es típico?', '¿Aceptan tarjeta?'],
+    relatedPlaces: [100, 101]
   },
   {
     keywords: ['aceptan tarjeta', 'pagar con tarjeta', 'tarjeta de credito', 'tarjeta debito', 'efectivo', 'cajero', 'atm', 'dinero', 'pago', 'pagar'],
@@ -1214,7 +1215,8 @@ const knowledgeBase: KnowledgeItem[] = [
       pt: 'Depende dos seus dias. Com 2 dias: dia 1 chegue cedo, percorra a Calle Real e a Plaza de Bolívar, suba ao Alto de la Cruz no pôr do sol e jante truta em Boquía; dia 2, Vale de Cocora com guia (sai 8h) e à tarde coffee tour. Com 3 dias some as cachoeiras de Santa Rita ou Filandia. Com mais dias, Montenegro e o Parque Nacional do Café. Quantos dias você tem?',
       it: 'Dipende dai tuoi giorni. Con 2 giorni: giorno 1 arriva presto, percorri la Calle Real e la Plaza de Bolívar, sali all\'Alto de la Cruz al tramonto e cena trota a Boquía; giorno 2, Valle del Cocora con guida (parte alle 8) e nel pomeriggio coffee tour. Con 3 giorni aggiungi le cascate di Santa Rita o Filandia. Con più giorni, Montenegro e il Parco Nazionale del Caffè. Quanti giorni hai?'
     },
-    followUp: ['¿Qué hacer el día 1?', '¿Cocora o Santa Rita?', '¿Hotel para 3 noches?']
+    followUp: ['¿Qué hacer el día 1?', '¿Cocora o Santa Rita?', '¿Hotel para 3 noches?'],
+    relatedPlaces: [100, 101, 102, 104, 20, 17, 23, 34]
   },
   {
     keywords: ['hoy', 'mañana', 'esta noche', 'fin de semana', 'qué hacer hoy', 'que hacer hoy', 'evento hoy', 'agenda', 'programación', 'cartelera', 'plan para hoy', 'algo que hacer hoy'],

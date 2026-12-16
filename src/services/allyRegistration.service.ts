@@ -1,6 +1,13 @@
 import notificationsService from './notifications.service'
 
-const BACKEND_URL = import.meta.env.VITE_PYTHON_API_URL || 'http://localhost:8000'
+const configuredUrl = import.meta.env.VITE_PYTHON_API_URL as string | undefined
+const isDev = import.meta.env.DEV === true || import.meta.env.MODE === 'development'
+const isLocalhost = !configuredUrl || /localhost|127\.0\.0\.1/i.test(configuredUrl)
+// Solo intenta el backend FastAPI si hay URL real de prod, o en dev local
+const PYTHON_API_URL = configuredUrl && !(isLocalhost && !isDev)
+  ? configuredUrl
+  : ''
+const BACKEND_URL = PYTHON_API_URL
 
 interface AllyRegistration {
   id: string
