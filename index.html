@@ -23,12 +23,13 @@
          No bloquean el render (media=print → onload all). -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-var.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-italic-var.woff2" crossorigin />
+    <!-- Fraunces italic sin preload: solo se usa en la palabra énfasis del H1,
+         el swap no mueve el LCP (imagen) y libera ancho de banda inicial. -->
     <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
 
-    <!-- Preload de imagen hero para LCP optimizado -->
-    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-400.webp" imagesrcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" imagesizes="(max-width: 720px) 100vw, 50vw" fetchpriority="high" />
+    <!-- Hero: UN solo preload (AVIF, línea ~abajo). El preload WebP paralelo
+         duplicaba la descarga y competía con JS/fuentes bajo throttling. -->
 
     <!-- CSS crítico: hero LCP pinta sin esperar main.css (281KB) ni el JS -->
     <style>

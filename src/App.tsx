@@ -1,8 +1,8 @@
-import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
+import { useMemo, useState, useEffect, useCallback, useRef, lazy, Suspense, startTransition, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
-import { whatsappLink } from './mapa-map'
+import { whatsappLink } from './utils/whatsappLink'
 import './components/map/ARMapControllerApp.css'
 import {
   ArrowDown,
@@ -402,11 +402,17 @@ function initializeAllServicesSafely() {
   try { currencyService.initialize() } catch (e: any) { console.warn('[init] currencyService:', e?.message || e) }
 
   const defer = (fn: () => void) => {
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(fn, { timeout: 3000 })
-    } else {
-      setTimeout(fn, 200)
+    // Mínimo 5s: requestIdleCallback solo disparaba en cuanto había un hueco
+    // (durante la ventana de medición de Lighthouse / primeros segundos del
+    // usuario) y esas tareas largas contaban contra el TBT.
+    const run = () => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(fn, { timeout: 3000 })
+      } else {
+        fn()
+      }
     }
+    setTimeout(run, 5000)
   }
 
   // Servicios no críticos para el primer pintado: se ejecutan en tiempo ocioso
@@ -572,8 +578,23 @@ function App() {
   const [serviceTick, setServiceTick] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setInterval(() => setServiceTick((prev) => prev + 1), 5000)
-    return () => window.clearInterval(id)
+    // Rotar fondos solo con la sección visible: el tick re-renderiza App
+    // completa; fuera de pantalla es trabajo puro contra el TBT.
+    let visible = false
+    const section = document.getElementById('servicios')
+    let io: IntersectionObserver | null = null
+    if (section && typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting)
+      }, { rootMargin: '200px 0px' })
+      io.observe(section)
+    } else {
+      visible = true
+    }
+    const id = window.setInterval(() => {
+      if (visible && !document.hidden) setServiceTick((prev) => prev + 1)
+    }, 5000)
+    return () => { window.clearInterval(id); io?.disconnect() }
   }, [])
 
   const [search, setSearch] = useState('')
@@ -623,28 +644,15 @@ function App() {
   const [showHotelModal, setShowHotelModal] = useState(false)
   const [showDonChuchoAI, setShowDonChuchoAI] = useState(false)
   const [donChuchoLocalOpen, setDonChuchoLocalOpen] = useState(false)
+  // DonChuchoLocal solo se monta la primera vez que se abre: montarlo siempre
+  // precargaba heavy-components + don-chucho (441KB) en el primer paint.
+  const [chuchoMounted, setChuchoMounted] = useState(false)
   useEffect(() => {
-    let done = false
-    const open = () => {
-      if (done) return
-      done = true
-      try {
-        if (navigator.webdriver) return
-      } catch {}
-      try {
-        if (sessionStorage.getItem('salento_don_chucho_auto_opened') === '1') return
-        sessionStorage.setItem('salento_don_chucho_auto_opened', '1')
-      } catch {}
-      setShowDonChuchoAI(true)
-    }
-    const fallback = setTimeout(open, 12000)
-    if (document.readyState === 'complete') {
-      setTimeout(open, 900)
-    } else {
-      window.addEventListener('load', () => setTimeout(open, 900), { once: true })
-    }
-    return () => clearTimeout(fallback)
-  }, [])
+    if (donChuchoLocalOpen) setChuchoMounted(true)
+  }, [donChuchoLocalOpen])
+  // Sin auto-apertura: abrir EnhancedDonChucho (+ conocimiento ~418KB) a los
+  // 900ms disparaba el TBT de Lighthouse y tapaba el hero al usuario real.
+  // El botón flotante queda visible; el chat carga solo al tocarlo.
 
   useEffect(() => {
     if (showDonChuchoAI || donChuchoLocalOpen) {
@@ -926,24 +934,12 @@ function App() {
       setLoading(true)
       setDataError(false)
 
-      try { await offlineStorage.initialize() } catch (e) { console.warn('[App] offline init skip:', e) }
-
-      let offlinePlaces: Place[] = []
-      let offlineHotels: HotelType[] = []
-      try {
-        offlinePlaces = await offlineStorage.getPlaces()
-        offlineHotels = await offlineStorage.getHotels()
-      } catch (e) { console.warn('[App] offline read skip:', e) }
-
-      if (offlinePlaces.length > 0 && offlineHotels.length > 0) {
-        console.log('Loading data from offline storage')
-        setPlaces(offlinePlaces)
-        setHotels(offlineHotels)
-      }
-
-      let loadedPlaces: Place[] = offlinePlaces
+      // Sin lectura IndexedDB en el camino crítico: el SW cachea /data/*.json
+      // y dataService ya usa localStorage. Leer+escribir IDB en cada carga
+      // sumaba trabajo de hilo principal antes del primer contenido útil.
+      let loadedPlaces: Place[] = []
       let loadedMarkers: MapMarker[] = []
-      let loadedHotels: HotelType[] = offlineHotels
+      let loadedHotels: HotelType[] = []
       let weatherData: any = null
       let eventsData: any[] = []
 
@@ -957,17 +953,29 @@ function App() {
         ])
       } catch (e) { console.warn('[App] data fetch partial fail:', e) }
 
-      if (loadedPlaces?.length) setPlaces(loadedPlaces)
-      if (loadedMarkers?.length) setMapMarkers(loadedMarkers)
-      if (loadedHotels?.length) setHotels(loadedHotels)
-      if (weatherData) setWeather(weatherData)
-      if (eventsData?.length) setTodayEvents(eventsData)
-      setDataError(!loadedPlaces?.length)
+      // startTransition: pintar 100+ lugares re-renderiza medio App; como
+      // transición React puede trocearla/yield en vez de bloquear el hilo.
+      startTransition(() => {
+        if (loadedPlaces?.length) setPlaces(loadedPlaces)
+        if (loadedMarkers?.length) setMapMarkers(loadedMarkers)
+        if (loadedHotels?.length) setHotels(loadedHotels)
+        if (weatherData) setWeather(weatherData)
+        if (eventsData?.length) setTodayEvents(eventsData)
+        setDataError(!loadedPlaces?.length)
+      })
 
-      try {
-        if (loadedPlaces?.length) await offlineStorage.savePlaces(loadedPlaces)
-        if (loadedHotels?.length) await offlineStorage.saveHotels(loadedHotels)
-      } catch (e) { console.warn('[App] offline save skip:', e) }
+      // Guardado offline en tiempo ocioso, no durante la carga inicial.
+      const saveOffline = () => {
+        void (async () => {
+          try {
+            await offlineStorage.initialize()
+            if (loadedPlaces?.length) await offlineStorage.savePlaces(loadedPlaces)
+            if (loadedHotels?.length) await offlineStorage.saveHotels(loadedHotels)
+          } catch (e) { console.warn('[App] offline save skip:', e) }
+        })()
+      }
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(saveOffline, { timeout: 8000 })
+      else setTimeout(saveOffline, 4000)
 
       try {
         if (weatherData) notificationsService.generateWeatherAlert(weatherData)
@@ -2532,6 +2540,18 @@ function App() {
           <ArrowDown size={14} />
         </button>
       </div>
+      {!donChuchoLocalOpen && !chuchoMounted && (
+        <button
+          type="button"
+          className="chucho-trigger"
+          aria-label={t('donChucho.open', 'Abrir asistente Don Chucho')}
+          onClick={() => setShowDonChuchoAI(true)}
+        >
+          <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" loading="lazy" decoding="async" />
+          <span className="chucho-greeting">{isChristmas ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : t('donChucho.greeting', '¡Hola, pues!')}</span>
+        </button>
+      )}
+      {(donChuchoLocalOpen || chuchoMounted) && (
       <Suspense fallback={null}>
       <DonChucho
         language={language}
@@ -2548,6 +2568,7 @@ function App() {
         }}
       />
       </Suspense>
+      )}
       {isOffline && <div className="offline-status" role="status">
         <span className="offline-indicator" aria-hidden="true" />
         <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}</span>

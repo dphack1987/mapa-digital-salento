@@ -5,6 +5,8 @@ import App from './App'
 import ErrorBoundary from './components/ErrorBoundary'
 import { setupChunkErrorRecovery } from './utils/chunkRecovery'
 import { initReviewsSync } from './services/reviewsSync'
+// reviewsSync se importa estático porque App lo usa vía reviewsService;
+// su init (fetch a Supabase) se difiere abajo a tiempo ocioso.
 import './styles.css'
 
 // Antes de montar nada: si un chunk dinámico falla (deploy nuevo + HTML
@@ -34,12 +36,19 @@ root.render(
 // Marca para el watchdog inline de index.html: la app montó correctamente.
 ;(window as unknown as { __SALENTO_APP_READY__?: boolean }).__SALENTO_APP_READY__ = true
 
-// Sync de reseñas con el backend (Supabase) — no-op si no hay env vars
-initReviewsSync()
+// Sync de reseñas con el backend (Supabase) — no-op si no hay env vars.
+// Diferido a idle: no compite con el primer render ni con el LCP.
+if (typeof requestIdleCallback === 'function') {
+  requestIdleCallback(() => initReviewsSync(), { timeout: 10000 })
+} else {
+  setTimeout(initReviewsSync, 4000)
+}
 
-// Service Worker registration
+// Service Worker registration — diferido: el precache (262 URLs) no debe
+// competir por red/hilo durante la primera carga.
 if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
   window.addEventListener('load', () => {
+    const registerSW = () => {
     navigator.serviceWorker.register('/sw.js')
       .then((registration) => {
         console.log('SW registered: ', registration)
@@ -55,5 +64,11 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
         if (persisted) console.log('[storage] persist granted')
       }).catch(() => {})
     }
-  })
+    }
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(registerSW, { timeout: 12000 })
+    } else {
+      setTimeout(registerSW, 5000)
+    }
+  }, { once: true })
 }

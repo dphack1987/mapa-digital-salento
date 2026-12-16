@@ -145,31 +145,11 @@ export default defineConfig({
               },
               priority: 5,
             },
-            // TensorFlow - cargar con muy baja prioridad (no crítico)
-            {
-              name: 'tf-vendor',
-              test: (id: string) =>
-                id.includes('@tensorflow') || id.includes('coco-ssd'),
-              priority: 1,
-            },
-            // Three.js - cargar con baja prioridad (no crítico)
-            {
-              name: 'three-vendor',
-              test: (id: string) =>
-                id.includes('three') || id.includes('@google/model-viewer'),
-              priority: 3,
-            },
             // Lucide icons - cargar después de React
             {
               name: 'icons-vendor',
               test: /node_modules[\\/]lucide-react[\\/]/,
               priority: 15,
-            },
-            // QR code - baja prioridad
-            {
-              name: 'qr-vendor',
-              test: /qrcode/,
-              priority: 4,
             },
             // SEO - carga temprana para metadatos
             {
@@ -177,45 +157,11 @@ export default defineConfig({
               test: /node_modules[\\/]react-helmet/,
               priority: 18,
             },
-            // Excluir vendor general - mejor usar grupos específicos
-            // Servicios Don Chucho - cargar bajo demanda
-            {
-              name: 'don-chucho-data',
-              test: (id: string) =>
-                id.includes('/services/donChuchoKnowledge'),
-              priority: 6,
-            },
-            {
-              name: 'don-chucho',
-              test: (id: string) =>
-                id.includes('/services/') &&
-                id.includes('donChucho') &&
-                !id.includes('donChuchoKnowledge'),
-              priority: 7,
-            },
-            // Servicios de traducción - cargar bajo demanda
-            {
-              name: 'i18n',
-              test: (id: string) =>
-                id.includes('/services/') && id.includes('translation'),
-              priority: 8,
-            },
-            // Servicios SEO - cargar bajo demanda
-            {
-              name: 'seo-services',
-              test: (id: string) =>
-                id.includes('/services/') &&
-                /seo|backlink|ally|schema/i.test(id),
-              priority: 9,
-            },
-            // Componentes pesados - cargar bajo demanda
-            {
-              name: 'heavy-components',
-              test: (id: string) =>
-                id.includes('/components/') &&
-                (/DonChucho|ARCameraView|PalmAR|EnhancedDonChucho|GenerativeUI/.test(id)),
-              priority: 2,
-            },
+            // SIN grupos para don-chucho/heavy/i18n/seo/tf/three/qr: esos grupos
+            // compartidos se volvían dependencias estáticas del chunk main y
+            // Vite los emitía como modulepreload en index.html (452KB de
+            // Don Chucho descargados+parseados en cada visita). Con splitting
+            // natural solo cargan cuando el import() lazy realmente ocurre.
           ],
         },
         chunkFileNames: 'assets/[name]-[hash].js',
