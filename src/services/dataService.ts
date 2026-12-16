@@ -33,6 +33,7 @@ const CACHE_DURATION = 60 * 60 * 1000
 class DataService {
   private dataCache: SystemData | null = null
   private cacheTimestamp: number = 0
+  private loadingPromise: Promise<SystemData> | null = null
 
   /**
    * Cargar datos desde archivos JSON locales
@@ -94,20 +95,31 @@ class DataService {
    * Cargar todos los datos del sistema
    */
   async loadSystemData(): Promise<SystemData> {
+    if (this.dataCache && Date.now() - this.cacheTimestamp < CACHE_DURATION) {
+      return this.dataCache
+    }
+    // Deduplicar cargas concurrentes (getPlaces + getMapMarkers + getHotels
+    // en Promise.all disparaban 3 veces los mismos 4 JSON)
+    if (!this.loadingPromise) {
+      this.loadingPromise = this.loadSystemDataInternal().finally(() => {
+        this.loadingPromise = null
+      })
+    }
+    return this.loadingPromise
+  }
+
+  private async loadSystemDataInternal(): Promise<SystemData> {
     // Verificar si tenemos caché vigente
     if (this.dataCache && Date.now() - this.cacheTimestamp < CACHE_DURATION) {
       return this.dataCache
     }
 
     try {
-      // Inicializar IndexedDB si está habilitado
-      if (DATA_CONFIG.useIndexedDB) {
-        await offlineStorage.initialize()
-      }
-
-      // Intentar cargar desde IndexedDB primero (modo offline con prioridad a datos locales)
+      // Solo abrir IndexedDB para lectura en modo offline. Al cargar online
+      // la escritura se difiere a tiempo ocioso (ver más abajo).
       if (DATA_CONFIG.useIndexedDB && !navigator.onLine) {
         try {
+          await offlineStorage.initialize()
           const offlinePlaces = await offlineStorage.getPlaces()
           const offlineHotels = await offlineStorage.getHotels()
           
@@ -187,26 +199,37 @@ class DataService {
       }
       this.cacheTimestamp = Date.now()
 
-      // Guardar en caché localStorage
-      this.saveToCache(CACHE_KEYS.PLACES, placesData)
-      this.saveToCache(CACHE_KEYS.HOTELS, hotelsData)
-      this.saveToCache(CACHE_KEYS.MAP_MARKERS, { mapMarkers: markersData.markers ?? markersData.mapMarkers ?? [] })
-      this.saveToCache(CACHE_KEYS.PRODUCTS, productsData)
-
-      // Guardar en IndexedDB para offline
-      if (DATA_CONFIG.useIndexedDB) {
-        try {
-          await offlineStorage.savePlaces(placesData.places)
-          await offlineStorage.saveHotels(hotelsData.hotels)
-          // Guardar mapMarkers en IndexedDB para offline
-          const rawMarkers = markersData.markers ?? markersData.mapMarkers ?? []
-          if (rawMarkers.length) {
-            await offlineStorage.saveMapData('mapMarkers', rawMarkers)
-          }
-          console.log('Data saved to IndexedDB for offline use')
-        } catch (error) {
-          console.error('Error saving to IndexedDB:', error)
+      // Persistencia diferida a tiempo ocioso: serializar ~200 KB en
+      // localStorage y abrir IndexedDB en el camino crítico sumaba trabajo
+      // de hilo principal antes del primer render.
+      const persistData = () => {
+        this.saveToCache(CACHE_KEYS.PLACES, placesData)
+        this.saveToCache(CACHE_KEYS.HOTELS, hotelsData)
+        this.saveToCache(CACHE_KEYS.MAP_MARKERS, { mapMarkers: markersData.markers ?? markersData.mapMarkers ?? [] })
+        this.saveToCache(CACHE_KEYS.PRODUCTS, productsData)
+        if (DATA_CONFIG.useIndexedDB) {
+          void (async () => {
+            try {
+              await offlineStorage.initialize()
+              await offlineStorage.savePlaces(placesData.places)
+              await offlineStorage.saveHotels(hotelsData.hotels)
+              const rawMarkers = markersData.markers ?? markersData.mapMarkers ?? []
+              if (rawMarkers.length) {
+                await offlineStorage.saveMapData('mapMarkers', rawMarkers)
+              }
+            } catch (error) {
+              console.error('Error saving to IndexedDB:', error)
+            }
+          })()
         }
+      }
+      const idleWindow = typeof window !== 'undefined'
+        ? (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+        : null
+      if (idleWindow && typeof idleWindow.requestIdleCallback === 'function') {
+        idleWindow.requestIdleCallback(persistData, { timeout: 3000 })
+      } else {
+        setTimeout(persistData, 1200)
       }
 
       return this.dataCache
@@ -326,6 +349,7 @@ class DataService {
   invalidateCache(): void {
     this.dataCache = null
     this.cacheTimestamp = 0
+    this.loadingPromise = null
     
     if (DATA_CONFIG.useLocalStorage) {
       Object.values(CACHE_KEYS).forEach(key => {

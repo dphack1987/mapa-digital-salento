@@ -498,7 +498,7 @@ function LazyMount({ children, minHeight = 120, watchId }: { children: ReactNode
       document.getElementById(watchId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }, [mounted, watchId])
-  return <div ref={ref}>{mounted ? children : <div style={{ minHeight }} aria-hidden="true" />}</div>
+  return <div ref={ref} id={!mounted && watchId ? watchId : undefined}>{mounted ? children : <div style={{ minHeight }} aria-hidden="true" />}</div>
 }
 
 function App() {
@@ -580,21 +580,18 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Rotar fondos solo con la sección visible: el tick re-renderiza App
     // completa; fuera de pantalla es trabajo puro contra el TBT.
-    let visible = false
-    const section = document.getElementById('servicios')
-    let io: IntersectionObserver | null = null
-    if (section && typeof IntersectionObserver !== 'undefined') {
-      io = new IntersectionObserver((entries) => {
-        visible = entries.some((e) => e.isIntersecting)
-      }, { rootMargin: '200px 0px' })
-      io.observe(section)
-    } else {
-      visible = true
-    }
+    // La sección está en LazyMount: mientras no se monta, el placeholder
+    // conserva id="servicios" y este chequeo lo encuentra igual.
     const id = window.setInterval(() => {
-      if (visible && !document.hidden) setServiceTick((prev) => prev + 1)
+      if (document.hidden) return
+      const section = document.getElementById('servicios')
+      if (!section) return
+      const rect = section.getBoundingClientRect()
+      if (rect.top < window.innerHeight + 200 && rect.bottom > -200) {
+        setServiceTick((prev) => prev + 1)
+      }
     }, 5000)
-    return () => { window.clearInterval(id); io?.disconnect() }
+    return () => window.clearInterval(id)
   }, [])
 
   const [search, setSearch] = useState('')
@@ -1347,7 +1344,7 @@ function App() {
       <header className="mobile-header site-header">
         <div className="identity-header">
           <div className="brand-mobile">
-            <img src="/logo_salento2026-400.webp" srcSet="/logo_salento2026-192.png 192w, /logo_salento2026-400.webp 400w" sizes="140px" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
+            <img src="/logo_salento2026-256.webp" srcSet="/logo_salento2026-160.webp 160w, /logo_salento2026-256.webp 256w, /logo_salento2026-400.webp 400w" sizes="(max-width: 820px) 84px, 140px" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
             <div className="brand-text">
               <h1>{t('header.title', 'Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026')}</h1>
               <p className="subtitle">{t('header.subtitle', 'Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.')}</p>
@@ -1638,6 +1635,7 @@ function App() {
             <button type="button" className="visitor-banner-close" aria-label="Cerrar" onClick={() => setVisitorBannerDismissed(true)}>✕</button>
           </div>
         )}
+        <LazyMount minHeight={1200} watchId="pedidos">
         <section className="quick-section" id="pedidos">
           <div className="section-heading"><div><p className="eyebrow">{t('nearby')}</p><h2>{t('directory.heading', 'Directorio local')}</h2></div><button className="text-button" onClick={() => { setActiveCategory('Todo'); setSearch(''); setQuickFilter('all'); scrollToSection('pedidos') }}>Ver todo <ArrowRight size={16} /></button></div>
           <div className="directory-search search-box">
@@ -1688,8 +1686,9 @@ function App() {
             </div>
           )}
         </section>
+        </LazyMount>
 
-
+        <LazyMount minHeight={600} watchId="pedidos-directos">
         <section className="direct-orders-banner" id="pedidos-directos" aria-labelledby="direct-orders-title">
           <div className="direct-orders-copy">
             <p className="eyebrow">{t('orders.eyebrow', 'Compra local, directo')}</p>
@@ -1714,6 +1713,7 @@ function App() {
             <div><span className="direct-orders-icon"><Bike size={18} /></span><strong>{t('orders.domicilios', 'Domicilios')}</strong><small>{t('orders.domiciliosDesc', 'Cabecera y alrededores')}</small></div>
           </div>
         </section>
+        </LazyMount>
 
         <LazyMount minHeight={200}>
           <Suspense fallback={<LoadingFallback />}>
@@ -1789,7 +1789,7 @@ function App() {
               <picture>
                 <source
                   type="image/webp"
-                  srcSet="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w"
+                  srcSet="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-600.webp 600w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w"
                   sizes="(max-width: 720px) 90vw, 420px"
                 />
                 <img
@@ -1828,6 +1828,7 @@ function App() {
         </LazyMount>
 
 
+        <LazyMount minHeight={900} watchId="hoy-salento">
         <section className="hoy-salento" id="hoy-salento" aria-labelledby="hoy-salento-title">
           <div className="hoy-salento-inner">
             <header className="hoy-salento-header">
@@ -1883,7 +1884,9 @@ function App() {
             </div>
           </div>
         </section>
+        </LazyMount>
 
+        <LazyMount minHeight={700} watchId="servicios">
         <section className="mobile-dashboard" id="servicios">
           <div className="services-grid">
             <button className="service-card accommodation" style={{ backgroundImage: `url(${rotateServiceImage(serviceCardImageSets.accommodation, serviceTick + 0)})` }} onClick={() => goToCategory('Alojamientos')}>
@@ -2021,6 +2024,7 @@ function App() {
             </button>
           </div>
         </section>
+        </LazyMount>
 
         {todayEvents.length > 0 && (
           <LazyMount minHeight={420}>
@@ -2166,6 +2170,7 @@ function App() {
         </section>
         </LazyMount>
 
+        <LazyMount minHeight={400} watchId="cafe-premium">
         <section className="coffee-premium-banner" id="cafe-premium" aria-labelledby="cafe-premium-title">
           <div className="coffee-premium-inner">
             <div className="coffee-premium-copy">
@@ -2195,6 +2200,7 @@ function App() {
             </div>
           </div>
         </section>
+        </LazyMount>
 
 
         <LazyMount minHeight={1400} watchId="guia-salento">
@@ -2344,10 +2350,12 @@ function App() {
         <section className="principles-strip"><div><MapPin size={20} /><strong>{t('principles.mapTitle', 'Mapa ligero')}</strong><span>{t('principles.mapDesc', 'Encuentra sin perderte')}</span></div><div><Bike size={20} /><strong>{t('principles.deliveryTitle', 'Entrega local')}</strong><span>{t('principles.deliveryDesc', 'Directo a tu hospedaje')}</span></div><div><MessageCircle size={20} /><strong>{t('principles.barrierTitle', 'Sin barreras')}</strong><span>{t('principles.barrierDesc', 'Idioma y moneda a tu medida')}</span></div><div><Sparkles size={20} /><strong>{t('principles.economyTitle', 'Economía local')}</strong><span>{t('principles.economyDesc', 'Compra directo en Salento')}</span></div></section>
         </LazyMount>
 
+        <LazyMount minHeight={500} watchId="guia-offline">
         <section className="offline-guide" id="guia-offline">
           <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2>{t('offline.title', 'Salento también\n<i>se lleva guardado.</i>')}</h2><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
           <div className="offline-guide-grid"><article><span className="offline-number">01</span><strong>{t('offline.place1Title', 'Valle del Cocora')}</strong><p>{t('offline.place1Desc', 'Sal temprano, lleva agua y confirma el transporte antes de salir.')}</p></article><article><span className="offline-number">02</span><strong>{t('offline.place2Title', 'Cascada Santa Rita')}</strong><p>{t('offline.place2Desc', 'Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.')}</p></article><article><span className="offline-number">03</span><strong>{t('offline.place3Title', 'Ayuda local')}</strong><p><a href="tel:123">{t('offline.emergency1', 'Emergencias 123')}</a><br /><a href="tel:132">{t('offline.emergency2', 'Cruz Roja 132')}</a></p></article></div>
         </section>
+        </LazyMount>
 
         <LazyMount minHeight={380}>
         <section className="salento-photo-strip" aria-label={t('photos.aria', 'Paisajes de Salento')}>
@@ -2544,7 +2552,7 @@ function App() {
         <button
           type="button"
           className="chucho-trigger"
-          aria-label={t('donChucho.open', 'Abrir asistente Don Chucho')}
+          aria-label={`${t('donChucho.open', 'Abrir asistente Don Chucho')}: ${isChristmas ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : t('donChucho.greeting', '¡Hola, pues!')}`}
           onClick={() => setShowDonChuchoAI(true)}
         >
           <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" loading="lazy" decoding="async" />

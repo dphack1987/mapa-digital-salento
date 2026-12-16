@@ -13,8 +13,8 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
         <div class="wsa-nomination-inner">
           <div class="wsa-nomination-media">
             <picture>
-              <source type="image/webp" srcset="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w" sizes="(max-width: 720px) 90vw, 420px" />
-              <img src="/logos/wsa-national-nominee-2026.png" alt="Logotipo oficial WSA National Nominee 2026 de Salento a la Mano" width="1200" height="666" loading="eager" decoding="async" />
+              <source type="image/webp" srcset="/logos/wsa-national-nominee-2026-400.webp 400w, /logos/wsa-national-nominee-2026-600.webp 600w, /logos/wsa-national-nominee-2026-800.webp 800w, /logos/wsa-national-nominee-2026.webp 1200w" sizes="(max-width: 720px) 90vw, 420px" />
+              <img src="/logos/wsa-national-nominee-2026-800.webp" alt="Logotipo oficial WSA National Nominee 2026 de Salento a la Mano" width="1200" height="666" loading="lazy" decoding="async" />
             </picture>
             <p class="wsa-nomination-badge-label">WSA National Nominee 2026 · Colombia</p>
           </div>

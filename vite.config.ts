@@ -69,6 +69,19 @@ function optimizeCssLoading() {
         '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
       )
 
+      // CSS muy pequeno (p. ej. preload-helper de chunks lazy): inlinearlo evita
+      // una peticion render-blocking de ~160-330 ms en movil.
+      html = html.replace(
+        /<link rel="stylesheet" crossorigin href="\/assets\/([^"]+\.css)">/g,
+        (match, file: string) => {
+          const cssPath = resolve(distDir, 'assets', file)
+          if (!fs.existsSync(cssPath)) return match
+          const css = fs.readFileSync(cssPath, 'utf8')
+          if (css.length > 4096) return match
+          return `<style>${css}</style>`
+        }
+      )
+
       // main.css: carga asíncrona con preload (no bloquea render, se aplica al llegar)
       html = html.replace(
         /<link rel="stylesheet" crossorigin href="\/assets\/(main-[^"]+\.css)">/g,
