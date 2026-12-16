@@ -31,12 +31,26 @@ describe('traducciones adicionales', () => {
     }
   })
 
-  it('el servicio de traducción fusiona los extras', () => {
+  it('el servicio de traducción carga y fusiona los extras', async () => {
     ;(globalThis as any).localStorage = { getItem: () => null, setItem: () => {} }
-    for (const language of LOCALIZED) {
-      translationService.setLanguage(language)
-      expect(translationService.translate('nav.home'), language).not.toBe('nav.home')
-      expect(translationService.translate('donChucho.title'), language).not.toBe('donChucho.title')
+    const originalFetch = (globalThis as any).fetch
+    const requested: string[] = []
+    ;(globalThis as any).fetch = async (input: string) => {
+      requested.push(String(input))
+      const lang = String(input).match(/\/i18n\/([a-z]+)\.json/)?.[1] as Language
+      return { ok: true, json: async () => JSON.parse(JSON.stringify(TRANSLATION_EXTRAS[lang] || {})) }
+    }
+    try {
+      for (const language of LOCALIZED) {
+        translationService.setLanguage(language)
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        expect(translationService.translate('nav.home'), language).not.toBe('nav.home')
+        expect(translationService.translate('donChucho.title'), language).not.toBe('donChucho.title')
+      }
+      expect(requested.length).toBe(LOCALIZED.length)
+      expect(requested.every((url) => url.includes('?v=')), requested.join(', ')).toBe(true)
+    } finally {
+      ;(globalThis as any).fetch = originalFetch
     }
   })
 

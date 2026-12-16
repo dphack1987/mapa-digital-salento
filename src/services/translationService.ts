@@ -23,7 +23,9 @@ class TranslationService {
     }
 
     try {
-      const response = await fetch(`/i18n/${lang}.json`)
+      // El query evita 404 antiguos cacheados en el CDN (Cloudflare) desde antes
+      // de que existieran los JSON por idioma. Subir la versión si cambian las traducciones.
+      const response = await fetch(`/i18n/${lang}.json?v=2`)
       if (!response.ok) throw new Error(`Failed to load ${lang}`)
       const dict = await response.json()
       this.translations[lang] = dict

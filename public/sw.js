@@ -15,8 +15,9 @@ const DATA_SHELL = [
   '/data/mapMarkers.json',
   '/data/products.json',
   '/data/safety-data.json',
-  '/i18n/es.json',
-  '/i18n/en.json',
+  // Mismo query que translationService: evita el 404 viejo cacheado en Cloudflare.
+  '/i18n/es.json?v=2',
+  '/i18n/en.json?v=2',
 ]
 
 const APP_SHELL = [
