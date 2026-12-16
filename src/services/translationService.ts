@@ -9,9 +9,23 @@ class TranslationService {
   private currentLanguage: Language = 'es';
   private translations: Partial<Record<Language, TranslationDict>> = {}
   private loadedLanguages: Set<Language> = new Set()
+  private listeners: Set<() => void> = new Set()
 
   constructor() {
     // Inicializar con español por defecto (cargado dinámicamente en initialize)
+  }
+
+  /**
+   * Suscribirse a cambios (carga de un idioma). La app re-renderiza al llegar
+   * las traducciones para que el cambio de idioma se vea al instante.
+   */
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener)
+    return () => { this.listeners.delete(listener) }
+  }
+
+  private emitChange(): void {
+    this.listeners.forEach(listener => listener())
   }
 
   /**
@@ -30,6 +44,7 @@ class TranslationService {
       const dict = await response.json()
       this.translations[lang] = dict
       this.loadedLanguages.add(lang)
+      this.emitChange()
       return dict
     } catch (e) {
       console.warn(`No se pudo cargar traducciones para ${lang}, usando fallback`)
@@ -81,6 +96,9 @@ class TranslationService {
 
     // Cargar traducciones del idioma actual de forma asíncrona (fire and forget)
     this.loadLanguage(this.currentLanguage)
+    // Inglés como red de seguridad: cualquier clave sin traducir se muestra en
+    // inglés (no en español ni como clave cruda) a los turistas.
+    if (this.currentLanguage !== 'en') this.loadLanguage('en')
 
     // Guardar preferencia inicial
     if (!savedLang) {
@@ -98,6 +116,7 @@ class TranslationService {
   setLanguage(language: Language): void {
     this.currentLanguage = language
     this.loadLanguage(language)
+    if (language !== 'en') this.loadLanguage('en')
 
     try {
       localStorage.setItem('salento_language', language)

@@ -608,14 +608,19 @@ function App() {
         const path = window.location.pathname
         const localeMatch = path.match(/^\/(en|de|fr|pt|it|zh|ja|ko|th|vi|id|ms|ar)\//)
         if (localeMatch) {
-          const localeCode = localeMatch[1].toUpperCase()
-          return localeCode as Language
+          // Las claves de Language son minúsculas ('fr'), no 'FR'.
+          return localeMatch[1] as Language
         }
       }
       return translationService.initialize()
     } catch (e) { console.warn('[init] translation lazy fallback es:', e); return 'es' as Language }
   })
   const [currency, setCurrency] = useState<Currency>('COP')
+
+  // Re-render cuando terminan de cargar las traducciones de un idioma:
+  // sin esto, cambiar de idioma no actualizaba la página (carga async).
+  const [, setI18nTick] = useState(0)
+  useEffect(() => translationService.subscribe(() => setI18nTick(v => v + 1)), [])
 
   useEffect(() => {
     if (typeof document === 'undefined') return
