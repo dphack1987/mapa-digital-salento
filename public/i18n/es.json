@@ -439,5 +439,6 @@
   "detail.contactSubtitle": "Llama o escribe al número de WhatsApp del negocio para confirmar disponibilidad, hacer reservas o pedir más información.",
   "detail.askWhatsApp": "Contactar por WhatsApp",
   "detail.call": "Llamar por teléfono",
-  "detail.email": "Enviar correo electrónico"
+  "detail.email": "Enviar correo electrónico",
+  "donChucho.greeting": "¿Alguna duda? Pregúntale a Don Chucho"
 }

@@ -665,5 +665,6 @@
   "svcStrip.coffee": "Premium coffee",
   "svcStrip.directory": "Directory",
   "svcStrip.map": "Map + AR",
-  "svcStrip.assistant": "Assistant"
+  "svcStrip.assistant": "Assistant",
+  "donChucho.greeting": "Any questions? Ask Don Chucho"
 }

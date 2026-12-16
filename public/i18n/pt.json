@@ -662,5 +662,6 @@
   "svcStrip.coffee": "Café premium",
   "svcStrip.directory": "Diretório",
   "svcStrip.map": "Mapa + RA",
-  "svcStrip.assistant": "Assistente"
+  "svcStrip.assistant": "Assistente",
+  "donChucho.greeting": "Alguma dúvida? Pergunte ao Don Chucho"
 }

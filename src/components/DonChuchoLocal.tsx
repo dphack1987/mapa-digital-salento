@@ -529,7 +529,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         }}
       >
         <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" />
-        {showGreeting && <span className="chucho-greeting">{isChristmasSeason() ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : '¡Hola, pues!'}</span>}
+        {showGreeting && <span className="chucho-greeting">{t('donChucho.greeting', '¿Alguna duda? Pregúntale a Don Chucho')}</span>}
       </button>
     </div>
   )

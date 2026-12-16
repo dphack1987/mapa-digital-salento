@@ -2549,15 +2549,17 @@ function App() {
         </button>
       </div>
       {!donChuchoLocalOpen && !chuchoMounted && (
-        <button
-          type="button"
-          className="chucho-trigger"
-          aria-label={`${t('donChucho.open', 'Abrir asistente Don Chucho')}: ${isChristmas ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : t('donChucho.greeting', '¡Hola, pues!')}`}
-          onClick={() => setShowDonChuchoAI(true)}
-        >
-          <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" loading="lazy" decoding="async" />
-          <span className="chucho-greeting">{isChristmas ? t('donChucho.greetingChristmas', '¡Felices fiestas, pues!') : t('donChucho.greeting', '¡Hola, pues!')}</span>
-        </button>
+        <div className="chucho-widget">
+          <button
+            type="button"
+            className="chucho-trigger"
+            aria-label={`${t('donChucho.open', 'Abrir asistente Don Chucho')}: ${t('donChucho.greeting', '¿Alguna duda? Pregúntale a Don Chucho')}`}
+            onClick={() => setShowDonChuchoAI(true)}
+          >
+            <img src="/don-chucho-boton-128.webp" alt="Don Chucho" width={38} height={38} className="chucho-button-image" loading="lazy" decoding="async" />
+            <span className="chucho-greeting">{t('donChucho.greeting', '¿Alguna duda? Pregúntale a Don Chucho')}</span>
+          </button>
+        </div>
       )}
       {(donChuchoLocalOpen || chuchoMounted) && (
       <Suspense fallback={null}>
