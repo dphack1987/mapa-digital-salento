@@ -1823,7 +1823,7 @@ function App() {
           </Suspense>
 
           <Suspense fallback={<LoadingFallback />}>
-            <FeaturedHomeMenus places={places} />
+            <FeaturedHomeMenus places={places} currency={currency} />
           </Suspense>
         </LazyMount>
 

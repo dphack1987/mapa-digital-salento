@@ -250,7 +250,7 @@ export default function OrderCheckout({ items, totalCOP, placeName, whatsapp, ho
                 <div key={item.id} className="checkout-summary-item">
                   <span className="checkout-summary-qty">{item.quantity}x</span>
                   <span className="checkout-summary-name">{item.name}</span>
-                  <span className="checkout-summary-price">{formatCOP(item.price * item.quantity)}</span>
+                  <span className="checkout-summary-price">{currency && currency !== 'COP' ? currencyService.formatAmount(currencyService.convertFromCOP(item.price * item.quantity, currency), currency) : formatCOP(item.price * item.quantity)}</span>
                 </div>
               ))}
               <div className="checkout-summary-total">

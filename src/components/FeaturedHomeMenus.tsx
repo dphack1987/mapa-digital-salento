@@ -1,12 +1,14 @@
 import { ArrowRight, Clock3, MapPin, MessageCircle, Star, Utensils, ShoppingBag, Coffee } from 'lucide-react'
-import type { Place } from '../types'
+import type { Currency, Place } from '../types'
 import { placeCtaLabel } from '../utils/placeCta'
 import translationService from '../services/translationService'
+import { currencyService } from '../services/currencyService'
 
 const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 type FeaturedHomeMenusProps = {
   places: Place[]
+  currency?: Currency
 }
 
 function hasPautasAsset(place: Place): boolean {
@@ -30,7 +32,7 @@ function getMenuItems(place: Place) {
   return items
 }
 
-export default function FeaturedHomeMenus({ places }: FeaturedHomeMenusProps) {
+export default function FeaturedHomeMenus({ places, currency = 'COP' }: FeaturedHomeMenusProps) {
   const candidates = places.filter(
     (p) =>
       (p.foodServiceDetails?.menuItems?.length || p.foodServiceDetails?.menuHighlights?.length || p.name === 'Fonda Boquía') &&
@@ -98,7 +100,7 @@ export default function FeaturedHomeMenus({ places }: FeaturedHomeMenusProps) {
                         {menuItems.map((item, idx) => (
                           <li key={idx}>
                             <span className="menu-item-name">{item.name}</span>
-                            <span className="menu-item-price">${item.price.toLocaleString('es-CO')}</span>
+                            <span className="menu-item-price">{currencyService.formatPriceRange(String(item.price), currency)}</span>
                           </li>
                         ))}
                       </ul>
