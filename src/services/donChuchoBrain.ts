@@ -111,12 +111,9 @@ function extractContextualAnswer(item: KnowledgeItem, query: string, language: L
   }
 
   if (selected.length === 0) {
-    // Se pidió un aspecto concreto (precio, horario...) pero el tema no lo
-    // menciona: decirlo en vez de soltar frases que no responden la pregunta.
+
     if (askedAspect) return ''
-    // Follow-up genérico ("más", "y qué más", "otro"): continuar la respuesta
-    // con las oraciones restantes. Si ya se agotaron, devolver '' para que el
-    // llamador cierre con gracia en vez de repetir las primeras frases.
+
     const rest = sentences.slice(2)
     if (rest.length > 0) return rest.slice(0, 2).join(' ').trim()
     return ''
@@ -124,8 +121,6 @@ function extractContextualAnswer(item: KnowledgeItem, query: string, language: L
   return selected.slice(0, 2).join(' ').trim()
 }
 
-// Etiqueta corta del tema para que los follow-ups digan de qué hablan
-// ("Sobre el Valle del Cocora: ...") y no queden huérfanos.
 function topicLabel(item: KnowledgeItem): string {
   const keyword = (item.keywords || []).find(k => k && k.length > 3 && !FOLLOW_UP_WORDS.has(k))
   return keyword ? keyword.replace(/\b\w/g, c => c.toUpperCase()) : item.category
@@ -220,8 +215,6 @@ export function answerDonChucho(
     return contextReply(context.lastItem)
   }
 
-  // "precio", "cuánto cuesta", "dónde" sin tema previo: pedir aclaración
-  // en vez de inventar una respuesta sobre un tema aleatorio.
   if (!context.lastItem && isBareFollowUpQuery(cleaned)) {
     return {
       text: replyLanguage === 'es'
@@ -239,8 +232,6 @@ export function answerDonChucho(
     }
   }
 
-  // Si la consulta nombra un lugar concreto, responder con sus datos reales
-  // (productos, servicios, tarifas, contacto) antes de la base temática.
   if (places.length) {
     const matchedPlace = matchPlaceByQuery(cleaned, places)
     if (matchedPlace) {

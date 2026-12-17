@@ -1,7 +1,4 @@
-/**
- * Landing Page: Valle del Cocora Accesible 100
- * Optimizada para keywords: "valle cocora accesible", "palmas de cera", "senderismo"
- */
+
 
 import { useState, useEffect } from 'react'
 import translationService from '../services/translationService'
@@ -60,7 +57,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
 
   return (
     <div className="landing-page-valle-cocora">
-      {/* Header */}
+      { }
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
@@ -79,7 +76,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </header>
 
-      {/* Resumen de Accesibilidad */}
+      { }
       <section className="accessibility-summary">
         <div className="summary-card">
           <div className="summary-icon">
@@ -122,7 +119,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Información Principal */}
+      { }
       <section className="main-info">
         <div className="info-card">
           <h2>{tr('lpvc.palmsTitle','🌴 Las Palmas de Cera del Quindío')}</h2>
@@ -146,11 +143,11 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Rutas de Senderismo */}
+      { }
       <section className="hiking-routes">
         <h2>{tr('lpvc.routesTitle','🥾 Rutas de Senderismo Disponibles')}</h2>
         <p className="section-description">{tr('lpvc.routesDesc','Todas las rutas están 100% accesibles y en condiciones óptimas')}</p>
-        
+
         <div className="routes-grid">
           {senderismoRoutes.map((ruta, index) => (
             <div key={index} className="route-card">
@@ -181,11 +178,11 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Tours Disponibles */}
+      { }
       <section className="tours-section">
         <h2>{tr('lpvc.toursTitle','🚙 Tours Operativos')}</h2>
         <p className="section-description">{tr('lpvc.toursDesc','Experiencias guiadas disponibles en el Valle del Cocora')}</p>
-        
+
         <div className="tours-grid">
           {toursDisponibles.map((tour, index) => (
             <div key={index} className="tour-card">
@@ -209,7 +206,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Recomendaciones */}
+      { }
       <section className="recommendations-section">
         <h2>{tr('lpvc.recTitle','📋 Recomendaciones para tu Visita')}</h2>
         <div className="recommendations-list">
@@ -222,7 +219,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Cómo Llegar */}
+      { }
       <section className="how-to-reach">
         <h2>{tr('lpvc.howTitle','🚗 Cómo Llegar al Valle del Cocora')}</h2>
         <div className="transport-options">
@@ -236,7 +233,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               <span className="transport-price">{tr('lpvc.jeepPrice','$8.000 COP por trayecto')}</span>
             </div>
           </div>
-          
+
           <div className="transport-option">
             <div className="transport-icon">
               <MapPin size={32} />
@@ -247,7 +244,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
               <span className="transport-price">{tr('lpvc.carPrice','Combustible aprox. $10.000 COP')}</span>
             </div>
           </div>
-          
+
           <div className="transport-option">
             <div className="transport-icon">
               <TreePine size={32} />
@@ -261,7 +258,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Call to Action */}
+      { }
       <section className="cta-section">
         <div className="cta-content">
           <h2>{tr('lpvc.ctaTitle','¿Listo para el Valle del Cocora?')}</h2>
@@ -281,7 +278,7 @@ const LandingPageValleCocora: React.FC<LandingPageValleCocoraProps> = ({ onClose
         </div>
       </section>
 
-      {/* Footer */}
+      { }
       <footer className="landing-footer">
         <div className="footer-content">
           <h3>{tr('lpvc.footerTitle','Valle del Cocora - Salento a la Mano')}</h3>

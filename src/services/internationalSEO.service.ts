@@ -1,7 +1,4 @@
-/**
- * Servicio especializado en SEO Internacional
- * Optimizado para mercados globales: China (Baidu), Rusia (Yandex), Asia, Europa
- */
+
 
 interface InternationalMarket {
   country: string
@@ -49,23 +46,14 @@ class InternationalSEOService {
   private domain: string = 'https://www.salentoalamano.com'
   private brandName: string = 'Salento a la Mano'
 
-  /**
-   * Inicializar el servicio (necesario para compatibilidad)
-   */
   initialize(): void {
     console.log('International SEO Service initialized')
   }
 
-  /**
-   * Generar meta tags (para compatibilidad con dashboard existente)
-   */
   generateMetaTags(): string {
     return this.generateInternationalMetaTags()
   }
 
-  /**
-   * Generar Schema.org (para compatibilidad con dashboard existente)
-   */
   generateBrandSchema(): string {
     return JSON.stringify({
       "@context": "https://schema.org",
@@ -92,9 +80,6 @@ class InternationalSEOService {
     }, null, 2)
   }
 
-  /**
-   * Obtener todos los mercados internacionales prioritarios
-   */
   getPageByLang(lang: string): {
     title: string
     description: string
@@ -288,9 +273,6 @@ class InternationalSEOService {
     ], ...EUROPEAN_MARKETS]
   }
 
-  /**
-   * Generar configuración hreflang para SEO internacional
-   */
   generateHreflangConfiguration(): HreflangConfiguration[] {
     const baseUrl = this.domain
     const pages = [
@@ -309,17 +291,17 @@ class InternationalSEOService {
         lang: 'es',
         region: 'CO',
         alternate: [
-          'es-CO', // Colombia (idioma original)
-          'en-US', // Estados Unidos
-          'zh-CN', // China
-          'ru-RU', // Rusia
-          'ja-JP', // Japón
-          'ko-KR', // Corea del Sur
-          'de-DE', // Alemania
-          'fr-FR', // Francia
-          'en-GB', // Reino Unido
-          'pt-BR', // Brasil
-          'es-MX'  // México
+          'es-CO',
+          'en-US',
+          'zh-CN',
+          'ru-RU',
+          'ja-JP',
+          'ko-KR',
+          'de-DE',
+          'fr-FR',
+          'en-GB',
+          'pt-BR',
+          'es-MX'
         ]
       })
     })
@@ -327,9 +309,6 @@ class InternationalSEOService {
     return configurations
   }
 
-  /**
-   * Generar meta tags específicos para mercados internacionales
-   */
   generateInternationalMetaTags(): string {
     return `
 <!-- Meta tags para SEO Internacional -->
@@ -374,9 +353,6 @@ class InternationalSEOService {
 `
   }
 
-  /**
-   * Generar robots.txt optimizado para crawlers internacionales
-   */
   generateInternationalRobotsTxt(): string {
     return `# Robots.txt para SEO Internacional - ${this.brandName}
 # Dominio: ${this.domain}
@@ -451,9 +427,6 @@ Host: salentoalamano.com
 `
   }
 
-  /**
-   * Generar guía de implementación para SEO internacional
-   */
   generateInternationalImplementationGuide(): string {
     return `# Guía de Implementación SEO Internacional - ${this.brandName}
 
@@ -599,9 +572,6 @@ Host: salentoalamano.com
 `
   }
 
-  /**
-   * Obtener estado actual de implementación internacional
-   */
   getInternationalImplementationStatus(): {
     overallStatus: string
     markets: InternationalMarket[]

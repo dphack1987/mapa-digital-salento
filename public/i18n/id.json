@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho menceritakan…",
   "arv.viewFile": "Lihat berkas",
   "arv.planeDetected": "✓ Pesawat terdeteksi",
-  "arv.palmAlt": "Lihat pohon palem lilin dalam augmented reality"
+  "arv.palmAlt": "Lihat pohon palem lilin dalam augmented reality",
+  "donChucho.homeStatus": "Tanggapi dalam bahasa Anda · 14 bahasa",
+  "donChucho.homePlaceholder": "Tanyakan padanya apa saja: ikan trout, hotel, Cocora, jeep...",
+  "donChucho.homeAsk": "Bertanya",
+  "donChucho.topicFood": "Makanan dan kopi",
+  "donChucho.topicStay": "Akomodasi",
+  "donChucho.topicCocora": "Cocora dan rute",
+  "donChucho.topicTransport": "Mengangkut",
+  "donChucho.topicWeather": "Iklim",
+  "donChucho.topicEmergency": "Keadaan darurat",
+  "donChucho.homeLead": "Semua jawaban yang Anda butuhkan dari Salento, di satu tempat, mudah diakses dan dalam bahasa Anda: makanan, kafe, akomodasi, tur, rute, transportasi, cuaca, dan saran.",
+  "donChucho.homeNote": "Tidak ada perantara atau komisi · Juga bekerja secara offline"
 }

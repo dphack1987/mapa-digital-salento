@@ -1,7 +1,4 @@
-/**
- * Landing Page: Estado Actual Salento 2026
- * Optimizada para keywords: "estado actual salento terremoto", "salento abierto hoy"
- */
+
 
 import { useState, useEffect } from 'react'
 import translationService from '../services/translationService'
@@ -24,7 +21,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
   })
 
   useEffect(() => {
-    // Simular carga de datos
+
     setTimeout(() => {
       setLoading(false)
     }, 1000)
@@ -62,7 +59,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
 
   return (
     <div className="landing-page-estado-actual">
-      {/* Header SEO */}
+      { }
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
@@ -81,7 +78,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </header>
 
-      {/* Resumen Ejecutivo */}
+      { }
       <section className="executive-summary">
         <div className="summary-card">
           <div className="summary-icon">
@@ -124,7 +121,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Mensaje de Autoridades */}
+      { }
       <section className="authorities-message">
         <div className="message-icon">
           <CheckCircle size={48} />
@@ -141,11 +138,11 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Hoteles Disponibles */}
+      { }
       <section className="hotels-section">
         <h2>{tr('lpea.hotelsTitle','🏨 Hoteles Abiertos en Salento')}</h2>
         <p className="section-description">{tr('lpea.hotelsDesc','Alojamiento disponible y operativo para tu visita')}</p>
-        
+
         <div className="hotels-grid">
           {hotelesDisponibles.map((hotel, index) => (
             <div key={index} className="hotel-card">
@@ -178,11 +175,11 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Estado de Vías */}
+      { }
       <section className="roads-section">
         <h2>{tr('lpea.roadsTitle','🛣️ Estado de Vías y Acceso')}</h2>
         <p className="section-description">{tr('lpvias.statusDesc','Información actualizada sobre las carreteras principales')}</p>
-        
+
         <div className="roads-table">
           <table>
             <thead>
@@ -209,11 +206,11 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Actividades Disponibles */}
+      { }
       <section className="activities-section">
         <h2>{tr('lpea.actTitle','🎯 Actividades y Experiencias Disponibles')}</h2>
         <p className="section-description">{tr('lpea.actDesc','Planes turísticos operativos y seguros')}</p>
-        
+
         <div className="activities-grid">
           {actividadesDisponibles.map((actividad, index) => (
             <div key={index} className="activity-card">
@@ -232,7 +229,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Recomendaciones para Turistas */}
+      { }
       <section className="recommendations-section">
         <h2>{tr('lpea.recTitle','📋 Recomendaciones para tu Visita')}</h2>
         <div className="recommendations-list">
@@ -259,7 +256,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Call to Action */}
+      { }
       <section className="cta-section">
         <div className="cta-content">
           <h2>{tr('lpea.ctaTitle','¿Listo para visitar Salento?')}</h2>
@@ -279,7 +276,7 @@ const LandingPageEstadoActual: React.FC<LandingPageEstadoActualProps> = ({ onClo
         </div>
       </section>
 
-      {/* Footer SEO */}
+      { }
       <footer className="landing-footer">
         <div className="footer-content">
           <h3>{tr('lpea.footerTitle','Salento a la Mano - Tu Guía Digital 2026')}</h3>

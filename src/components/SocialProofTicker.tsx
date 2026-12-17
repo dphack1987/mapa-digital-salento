@@ -1,5 +1,4 @@
-// Ticker de social proof en tiempo real
-// Muestra actividad reciente y usuarios activos para generar confianza
+
 
 import { useState, useEffect } from 'react'
 import { Users, Activity } from 'lucide-react'
@@ -27,7 +26,7 @@ const SocialProofTicker: React.FC = () => {
   ]
 
   useEffect(() => {
-    // Actualizar contador de usuarios activos cada 30 segundos
+
     const usersInterval = setInterval(() => {
       setActiveUsers(prev => {
         const change = Math.floor(Math.random() * 5) - 2
@@ -35,7 +34,6 @@ const SocialProofTicker: React.FC = () => {
       })
     }, 30000)
 
-    // Rotar actividades cada 8 segundos
     const activityInterval = setInterval(() => {
       setActivityIndex(prev => (prev + 1) % activities.length)
     }, 8000)

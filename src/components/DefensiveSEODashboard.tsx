@@ -1,6 +1,4 @@
-// Componente Dashboard de SEO Defensivo
-// Muestra el estado del plan de contrataque contra desinformación
-// Optimizado para salentoalamano.com y marca Salento a la Mano
+
 
 import { useState, useEffect } from 'react'
 import { Shield, AlertTriangle, CheckCircle, TrendingUp, Globe, FileText, Download, RefreshCw, ExternalLink, Search, BarChart, Chrome, SearchIcon, Target } from 'lucide-react'
@@ -32,9 +30,7 @@ const DefensiveSEODashboard: React.FC<DefensiveSEODashboardProps> = ({ onClose }
   const [backlinkStats, setBacklinkStats] = useState<any>(null)
   const [contentLocalization, setContentLocalization] = useState<any[]>([])
   const [showRealWorldEngines, setShowRealWorldEngines] = useState(false)
-  
-  
-  
+
   const [showBaiduVerification, setShowBaiduVerification] = useState(false)
   const [showYandexVerification, setShowYandexVerification] = useState(false)
   const targetDomain = 'https://www.salentoalamano.com'
@@ -182,13 +178,13 @@ const DefensiveSEODashboard: React.FC<DefensiveSEODashboardProps> = ({ onClose }
 
   const handleBaiduVerify = (code: string) => {
     console.log('Baidu verification code:', code)
-    // Aquí implementar la lógica para guardar el código de Baidu
+
     alert('Código de Baidu guardado: ' + code)
   }
 
   const handleYandexVerify = (code: string) => {
     console.log('Yandex verification code:', code)
-    // Aquí implementar la lógica para guardar el código de Yandex
+
     alert('Código de Yandex guardado: ' + code)
   }
 
@@ -642,7 +638,7 @@ const DefensiveSEODashboard: React.FC<DefensiveSEODashboardProps> = ({ onClose }
                 ))}
 
                 <h5>🌏 Sureste Asiático (Google) - PRIORIDAD MEDIA</h5>
-                {backlinkSources.filter((source: any) => 
+                {backlinkSources.filter((source: any) =>
                   ['Tailandia', 'Vietnam', 'Indonesia', 'Malasia', 'Singapur'].includes(source.country)
                 ).map((source: any, index: number) => (
                   <div key={index} className={`backlink-source-card priority-${source.priority}`}>

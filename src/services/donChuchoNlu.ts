@@ -62,7 +62,7 @@ export function normalizeText(input: string): string {
 }
 
 const PHRASE_MAP: Array<[string, string]> = [
-  // Frases multilingües frecuentes → español
+
   ['ca phe', 'cafe'], ['quan ca phe', 'cafe'], ['thoi tiet', 'clima'],
   ['giao thong', 'transporte'], ['thung lung', 'valle'], ['cuoi ngua', 'cabalgata'],
   ['an toan', 'seguridad'], ['mua sam', 'comprar'], ['thu cong', 'artesanias'],
@@ -217,7 +217,7 @@ const PHRASE_MAP: Array<[string, string]> = [
 ]
 
 const WORD_MAP: Record<string, string> = {
-  // Árabe
+
   'قهوة': 'cafe', 'مقهى': 'cafe', 'طعام': 'comida', 'أكل': 'comer', 'اكل': 'comer',
   'مطعم': 'restaurante', 'فندق': 'hotel', 'نوم': 'dormir', 'إقامة': 'hospedaje',
   'جولة': 'tour', 'جولات': 'tours', 'طقس': 'clima', 'مطر': 'lluvia',
@@ -225,41 +225,41 @@ const WORD_MAP: Record<string, string> = {
   'أسعار': 'precio', 'وادي': 'valle', 'شلال': 'cascada', 'خيل': 'cabalgata',
   'آمن': 'seguridad', 'أمان': 'seguridad', 'واي فاي': 'wifi', 'إنترنت': 'internet',
   'تسوق': 'comprar', 'حرف': 'artesanias',
-  // Japonés
+
   'コーヒー': 'cafe', 'カフェ': 'cafe', '食事': 'comida', '食べる': 'comer',
   'レストラン': 'restaurante', 'ホテル': 'hotel', '宿': 'hospedaje', '泊まる': 'dormir',
   'ツアー': 'tour', '天気': 'clima', '雨': 'lluvia', '交通': 'transporte',
   'バス': 'bus', 'タクシー': 'taxi', '価格': 'precio', '料金': 'precio',
   '渓谷': 'valle', '滝': 'cascada', '乗馬': 'cabalgata', '安全': 'seguridad',
   '買い物': 'comprar', '工芸': 'artesanias',
-  // Coreano
+
   '커피': 'cafe', '카페': 'cafe', '음식': 'comida', '식사': 'comida', '먹다': 'comer',
   '식당': 'restaurante', '호텔': 'hotel', '숙소': 'hospedaje', '자다': 'dormir',
   '투어': 'tour', '날씨': 'clima', '비': 'lluvia', '교통': 'transporte',
   '버스': 'bus', '택시': 'taxi', '가격': 'precio', '계곡': 'valle', '폭포': 'cascada',
   '승마': 'cabalgata', '안전': 'seguridad', '와이파이': 'wifi', '쇼핑': 'comprar',
   '공예': 'artesanias',
-  // Tailandés
+
   'กาแฟ': 'cafe', 'คาเฟ่': 'cafe', 'อาหาร': 'comida', 'กิน': 'comer',
   'ร้านอาหาร': 'restaurante', 'โรงแรม': 'hotel', 'ที่พัก': 'hospedaje', 'นอน': 'dormir',
   'ทัวร์': 'tour', 'อากาศ': 'clima', 'ฝน': 'lluvia', 'การเดินทาง': 'transporte',
   'รถบัส': 'bus', 'แท็กซี่': 'taxi', 'ราคา': 'precio', 'หุบเขา': 'valle',
   'น้ำตก': 'cascada', 'ขี่ม้า': 'cabalgata', 'ปลอดภัย': 'seguridad', 'ไวไฟ': 'wifi',
   'ช้อปปิ้ง': 'comprar', 'หัตถกรรม': 'artesanias',
-  // Vietnamita (normalizado sin acentos)
+
   'ca phe': 'cafe', 'do an': 'comida', 'an': 'comer', 'nha hang': 'restaurante',
   'khach san': 'hotel', 'luu tru': 'hospedaje', 'ngu': 'dormir', 'thoi tiet': 'clima',
   'mua': 'lluvia', 'giao thong': 'transporte', 'xe bus': 'bus', 'gia': 'precio',
   'thung lung': 'valle', 'thac': 'cascada', 'cuoi ngua': 'cabalgata',
   'an toan': 'seguridad', 'mua sam': 'comprar', 'thu cong': 'artesanias',
-  // Indonesio
+
   'kopi': 'cafe', 'kafe': 'cafe', 'makanan': 'comida', 'makan': 'comer',
   'restoran': 'restaurante', 'penginapan': 'hospedaje', 'tidur': 'dormir',
   'tur': 'tour', 'cuaca': 'clima', 'hujan': 'lluvia', 'transportasi': 'transporte',
   'taksi': 'taxi', 'harga': 'precio', 'lembah': 'valle',
   'air terjun': 'cascada', 'berkuda': 'cabalgata', 'aman': 'seguridad',
   'belanja': 'comprar', 'kerajinan': 'artesanias',
-  // Malayo
+
   'lawatan': 'tour', 'pengangkutan': 'transporte', 'bas': 'bus', 'teksi': 'taxi',
   'menunggang kuda': 'cabalgata', 'selamat': 'seguridad', 'beli belah': 'comprar',
   'kraf': 'artesanias',
@@ -584,7 +584,7 @@ const WORD_MAP: Record<string, string> = {
   notte: 'noche',
   storia: 'historia',
   museo: 'museo',
-  // Chino (hanzi: el matching CJK busca estas claves dentro del token)
+
   '咖啡': 'cafe', '咖啡馆': 'cafe', '食物': 'comida', '吃': 'comer', '餐厅': 'restaurante',
   '饭店': 'restaurante', '酒店': 'hotel', '旅馆': 'hostal', '住宿': 'hospedaje',
   '旅游': 'tour', '旅行': 'tour', '天气': 'clima', '下雨': 'lluvia',
@@ -756,8 +756,7 @@ export function expandQuery(query: string): string {
     if (mapped) extras.push(mapped)
     const synonyms = SPANISH_SYNONYMS[token]
     if (synonyms) extras.push(...synonyms)
-    // Japonés, coreano, chino y tailandés suelen escribirse sin espacios:
-    // buscamos palabras conocidas dentro del token.
+
     if (CJK_OR_THAI.test(token)) {
       for (const [key, value] of Object.entries(WORD_MAP)) {
         if (key.length >= 2 && CJK_OR_THAI.test(key) && token.includes(key)) {

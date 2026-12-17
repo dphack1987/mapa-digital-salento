@@ -1,11 +1,7 @@
-/*
- * Navidad del Eje Cafetero — páginas estáticas (nov–ene).
- * Sincrónico en <head>: setea data-season ANTES del primer paint (sin FOUC)
- * e inyecta la alert bar editorial al cargar el body.
- */
+
 (function () {
   try {
-    var month = new Date().getMonth() // 10=nov, 11=dic, 0=ene
+    var month = new Date().getMonth()
     if (month !== 10 && month !== 11 && month !== 0) return
 
     document.documentElement.setAttribute('data-season', 'christmas')
@@ -31,5 +27,5 @@
     } else {
       injectAlert()
     }
-  } catch (e) { /* sin romper la página */ }
+  } catch (e) {  }
 })()

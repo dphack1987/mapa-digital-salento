@@ -38,11 +38,11 @@ async function main() {
     catch (e) { results.push({ name, ok: false, detail: String(e).slice(0, 200) }) }
   }
 
-  // ===== HOME =====
+
   await page.goto(BASE, { waitUntil: 'networkidle2', timeout: 45000 })
   await new Promise(r => setTimeout(r, 3500))
 
-  // Hero search input — find it
+
   const heroSel = await page.evaluate(() => {
     const inputs = [...document.querySelectorAll('input[type="search"], input[type="text"], input:not([type])')]
     const hero = inputs.find(i => (i.placeholder || '').toLowerCase().includes('qué buscas') || (i.placeholder || '').includes('café'))
@@ -57,17 +57,17 @@ async function main() {
     for (const q of QUERIES) {
       await t(`Hero search "${q}"`, async () => {
         await typeAndWait(page, heroSel, q)
-        // wait for possible navigation/results
+
         await new Promise(r => setTimeout(r, 500))
         const url = page.url()
         return { url }
       })
     }
-    // clear
+
     await page.evaluate((s) => { const i = document.querySelector(s); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })) } }, heroSel)
   }
 
-  // Directory search
+
   const dirSel = '.directory-search input'
   const hasDir = await page.evaluate((s) => !!document.querySelector(s), dirSel)
   if (hasDir) {
@@ -84,7 +84,7 @@ async function main() {
     results.push({ name: 'Directory search existe', ok: false, detail: 'no input' })
   }
 
-  // ===== CATEGORY PAGES =====
+
   const catPages = ['alojamientos', 'restaurantes', 'cafes', 'coffee-tours', 'experiencias', 'atractivos-turisticos', 'artesanias', 'tiendas', 'servicios', 'camping', 'eventos', 'reservas-naturales', 'restaurante-bar', 'postres-y-dulces-tipicos']
   for (const cat of catPages) {
     await t(`Categoría ${cat}: búsqueda`, async () => {

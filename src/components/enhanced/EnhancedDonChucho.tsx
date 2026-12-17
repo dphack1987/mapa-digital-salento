@@ -45,6 +45,7 @@ interface EnhancedDonChuchoProps {
   onFallback?: () => void
   onClose?: () => void
   existingComponent?: React.ReactNode
+  initialQuestion?: string
 }
 
 function toLocalPlace(place: Place): LocalPlace {
@@ -95,7 +96,7 @@ function splitForSpeech(text: string, maxLength = 180): string[] {
   return chunks.filter(Boolean)
 }
 
-function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingComponent }: EnhancedDonChuchoProps) {
+function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingComponent, initialQuestion }: EnhancedDonChuchoProps) {
   const christmas = isChristmasSeason()
   const welcomeText = christmas
     ? t('donChucho.welcomeChristmas', '¡Felices fiestas! Soy Don Chucho, arriero quindiano y tu guía local en Salento. En diciembre el pueblo brilla: posadas, mercados navideños, buñuelos y el Valle del Cocora. ¿Qué plan navideño armamos?')
@@ -135,6 +136,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
   const messageIdRef = useRef(1)
   const lastItemRef = useRef<KnowledgeItem | null>(null)
   const onFallbackRef = useRef(onFallback)
+  const initialQuestionSentRef = useRef(false)
   onFallbackRef.current = onFallback
   const lastSpokenFollowUpRef = useRef<Record<string, string>>({})
 
@@ -568,6 +570,14 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
       setIsListening(false)
     }
   }
+
+  useEffect(() => {
+    if (initialQuestionSentRef.current) return
+    const q = (initialQuestion || '').trim()
+    if (!q) return
+    initialQuestionSentRef.current = true
+    void handleSendMessage(q)
+  }, [])
 
   if (pythonStatus === 'offline' && existingComponent) {
     return <>{existingComponent}</>

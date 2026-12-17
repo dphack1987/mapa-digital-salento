@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho叙述…",
   "arv.viewFile": "查看文件",
   "arv.planeDetected": "✓ 检测到平面",
-  "arv.palmAlt": "在增强现实中查看蜡棕榈"
+  "arv.palmAlt": "在增强现实中查看蜡棕榈",
+  "donChucho.homeStatus": "用您的语言回复 · 14 种语言",
+  "donChucho.homePlaceholder": "问他任何事情：鳟鱼、酒店、可可拉、吉普车......",
+  "donChucho.homeAsk": "问",
+  "donChucho.topicFood": "食物和咖啡",
+  "donChucho.topicStay": "住宿",
+  "donChucho.topicCocora": "科科拉和路线",
+  "donChucho.topicTransport": "运输",
+  "donChucho.topicWeather": "气候",
+  "donChucho.topicEmergency": "紧急情况",
+  "donChucho.homeLead": "您需要的所有萨伦托答案，都可以在一处以您的语言随时获得：食物、咖啡馆、住宿、旅游、路线、交通、天气和建议。",
+  "donChucho.homeNote": "无中介或佣金 · 也可离线工作"
 }

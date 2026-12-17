@@ -89,7 +89,6 @@ class AnalyticsService {
     const distribution: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
     let remaining = total
 
-    // Distribución basada en el promedio
     const fiveStarRatio = average >= 4.5 ? 0.6 : average >= 4 ? 0.4 : average >= 3.5 ? 0.3 : 0.2
     distribution[5] = Math.floor(total * fiveStarRatio)
     remaining -= distribution[5]
@@ -117,7 +116,7 @@ class AnalyticsService {
       date.setDate(date.getDate() - i)
       const dateStr = date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' })
 
-      const variance = Math.random() * 0.4 - 0.2 // ±20%
+      const variance = Math.random() * 0.4 - 0.2
       const dayViews = Math.floor(baseViews * (0.1 + variance))
       const dayOrders = Math.floor(baseOrders * (0.1 + variance))
 
@@ -147,7 +146,7 @@ class AnalyticsService {
     const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun']
 
     months.forEach((month, index) => {
-      const growth = 1 + (index * 0.1) // Crecimiento mensual
+      const growth = 1 + (index * 0.1)
       const variance = Math.random() * 0.2 - 0.1
       const monthViews = Math.floor(baseViews * (0.16 * growth + variance))
       const monthOrders = Math.floor(baseOrders * (0.16 * growth + variance))
@@ -208,7 +207,7 @@ class AnalyticsService {
   getCategoryAnalytics(category: string): AnalyticsData[] {
     return Array.from(this.analyticsData.values())
       .filter(data => {
-        // En una implementación real, filtraríamos por categoría del lugar
+
         return true
       })
   }
@@ -219,14 +218,12 @@ class AnalyticsService {
 
     const insights = []
 
-    // Análisis de rendimiento
     if (data.views > data.benchmarks.categoryAverage) {
       insights.push('Tu perfil tiene un rendimiento superior al promedio de tu categoría')
     } else {
       insights.push('Considera mejorar tus fotos y descripción para aumentar las visitas')
     }
 
-    // Análisis de conversión
     const conversionRate = (data.orders / data.views) * 100
     if (conversionRate > 10) {
       insights.push('Excelente tasa de conversión de visitas a pedidos')
@@ -234,14 +231,12 @@ class AnalyticsService {
       insights.push('Tu tasa de conversión es baja - revisa precios y disponibilidad')
     }
 
-    // Análisis de reseñas
     if (data.reviews.averageRating >= 4.5) {
       insights.push('Tus reseñas son excelentes - úsalas en tu marketing')
     } else if (data.reviews.averageRating < 3.5) {
       insights.push('Las reseñas necesitan atención - responde a los comentarios negativos')
     }
 
-    // Análisis de contacto
     const totalClicks = Object.values(data.clicks).reduce((a, b) => a + b, 0)
     const clickRate = (totalClicks / data.views) * 100
     if (clickRate > 20) {

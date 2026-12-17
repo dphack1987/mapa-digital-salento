@@ -9,7 +9,7 @@ function fmtPrice(range: string | undefined, currency: Currency): string {
   return currencyService.formatPriceRange(range, currency)
 }
 
-export type UserIntent = 
+export type UserIntent =
   | 'explore-restaurants'
   | 'explore-hotels'
   | 'explore-activities'
@@ -32,12 +32,12 @@ interface GenerativeUIProps {
 }
 
 function RestaurantCards({ places, language, currency = 'COP', onPlaceSelect }: { places: Place[]; language: Language; currency?: Currency; onPlaceSelect: (p: Place) => void }) {
-  const restaurants = places.filter(p => 
+  const restaurants = places.filter(p =>
     p.type === 'Restaurantes' || p.type === 'Restaurante Bar' || p.type === 'Cafés'
   ).slice(0, 4)
-  
+
   if (restaurants.length === 0) return null
-  
+
   return (
     <div className="gen-ui-restaurant-cards">
       <h4>{language === 'es' ? '🍽️ Restaurantes cerca' : '🍽️ Restaurants nearby'}</h4>
@@ -63,12 +63,12 @@ function RestaurantCards({ places, language, currency = 'COP', onPlaceSelect }: 
 }
 
 function HotelCards({ places, language, currency = 'COP', onPlaceSelect }: { places: Place[]; language: Language; currency?: Currency; onPlaceSelect: (p: Place) => void }) {
-  const hotels = places.filter(p => 
+  const hotels = places.filter(p =>
     p.type === 'Alojamientos'
   ).slice(0, 3)
-  
+
   if (hotels.length === 0) return null
-  
+
   return (
     <div className="gen-ui-hotel-cards">
       <h4>{language === 'es' ? '🏨 Alojamientos disponibles' : '🏨 Available accommodations'}</h4>
@@ -94,18 +94,18 @@ function HotelCards({ places, language, currency = 'COP', onPlaceSelect }: { pla
 }
 
 function RoutePlanner({ places, language, phase }: { places: Place[]; language: Language; phase: TravelPhase }) {
-  const morningPlaces = places.filter(p => 
+  const morningPlaces = places.filter(p =>
     p.type === 'Coffee Tours'
   ).slice(0, 2)
-  
+
   const afternoonPlaces = places.filter(p =>
     p.type === 'Atractivos Turísticos'
   ).slice(0, 2)
-  
-  const eveningPlaces = places.filter(p => 
+
+  const eveningPlaces = places.filter(p =>
     p.type === 'Restaurantes' || p.type === 'Restaurante Bar'
   ).slice(0, 2)
-  
+
   return (
     <div className="gen-ui-route">
       <h4>{language === 'es' ? '📍 Tu ruta del día' : '📍 Your day route'}</h4>
@@ -177,12 +177,12 @@ function TransportFinder({ language }: { language: Language }) {
 }
 
 function QuickOrder({ places, language, onWhatsApp }: { places: Place[]; language: Language; onWhatsApp: (phone: string, msg: string) => void }) {
-  const foodPlaces = places.filter(p => 
+  const foodPlaces = places.filter(p =>
     p.type === 'Restaurantes' || p.type === 'Restaurante Bar' || p.type === 'Cafés'
   ).filter(p => p.contact?.whatsapp).slice(0, 3)
-  
+
   if (foodPlaces.length === 0) return null
-  
+
   return (
     <div className="gen-ui-quick-order">
       <h4>{language === 'es' ? '📱 Pedido rápido' : '📱 Quick order'}</h4>
@@ -190,7 +190,7 @@ function QuickOrder({ places, language, onWhatsApp }: { places: Place[]; languag
         {foodPlaces.map(p => (
           <div key={p.id} className="gen-ui-order-item">
             <span>{p.name}</span>
-            <button 
+            <button
               className="gen-ui-order-btn"
               onClick={() => onWhatsApp(p.contact!.whatsapp!, `¡Hola! Me gustaría hacer un pedido. ¿Me pueden enviar el menú?`)}
             >
@@ -239,7 +239,7 @@ export function GenerativeUI({ intent, places, language, phase, currency = 'COP'
 
 export function detectIntent(text: string): UserIntent {
   const lower = text.toLowerCase()
-  
+
   if (/restaurante|comer|trucha|almuerzo|cena|desayuno|food|restaurant|eat/.test(lower)) {
     if (/pedir|ordenar|domicilio|order/.test(lower)) return 'order-food'
     return 'explore-restaurants'
@@ -262,6 +262,6 @@ export function detectIntent(text: string): UserIntent {
   if (/emergencia|policía|hospital|ambulancia|emergency|police|hospital/.test(lower)) {
     return 'emergency'
   }
-  
+
   return 'general-info'
 }

@@ -12,7 +12,7 @@ type ServiceBanner = {
   cta: string
 }
 
-// Banners principales para el home (solo 2 para no saturar)
+
 const HOME_BANNERS: ServiceBanner[] = [
   {
     id: 'realidad-aumentada',
@@ -32,7 +32,7 @@ const HOME_BANNERS: ServiceBanner[] = [
   }
 ]
 
-// Banners adicionales para otras páginas
+
 const SECONDARY_BANNERS: ServiceBanner[] = [
   {
     id: 'domicilios',
@@ -88,7 +88,7 @@ export default function ServiceBanners() {
   )
 }
 
-// Componente para banners secundarios (para usar en otras páginas)
+
 export function SecondaryServiceBanners() {
   return (
     <section className="service-banners secondary" aria-label={tr('services.more', 'Más servicios')}>

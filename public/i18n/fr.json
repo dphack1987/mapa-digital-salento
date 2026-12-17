@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho narration…",
   "arv.viewFile": "Voir le dossier",
   "arv.planeDetected": "✓ Avion détecté",
-  "arv.palmAlt": "Voir le palmier à cire en réalité augmentée"
+  "arv.palmAlt": "Voir le palmier à cire en réalité augmentée",
+  "donChucho.homeStatus": "Répondez dans votre langue · 14 langues",
+  "donChucho.homePlaceholder": "Demandez-lui n'importe quoi : truites, hôtels, Cocora, jeeps...",
+  "donChucho.homeAsk": "Demander",
+  "donChucho.topicFood": "Nourriture et cafés",
+  "donChucho.topicStay": "Hébergements",
+  "donChucho.topicCocora": "Cocora et itinéraires",
+  "donChucho.topicTransport": "Transport",
+  "donChucho.topicWeather": "Climat",
+  "donChucho.topicEmergency": "Urgences",
+  "donChucho.homeLead": "Toutes les réponses dont vous avez besoin du Salento, en un seul endroit, à portée de main et dans votre langue : nourriture, cafés, hébergement, visites, itinéraires, transports, météo et conseils.",
+  "donChucho.homeNote": "Pas d'intermédiaires ni de commissions · Fonctionne également hors ligne"
 }

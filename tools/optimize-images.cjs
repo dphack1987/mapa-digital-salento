@@ -1,11 +1,4 @@
-/**
- * Optimización general de imágenes de public/:
- *  A) raster no-webp (jpg/png/jfif/avif) -> webp, con actualización de referencias
- *     y borrado del original solo si quedan 0 referencias viejas.
- *  B) webp >250KB -> recomprimir in situ (mismo nombre, sin tocar referencias).
- * Uso: node tools/optimize-images.cjs [--dry] [subcarpeta-de-public]
- *  Ej: node tools/optimize-images.cjs public/banners
- */
+
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');

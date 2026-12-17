@@ -10,7 +10,7 @@ const BASE = process.argv[2] || 'https://www.salentoalamano.com/'
   await new Promise(r => setTimeout(r, 3500))
   const bundle = await p.evaluate(() => { const m = [...document.scripts].map(s => s.src).find(s => s.includes('main-')); return m })
   console.log('bundle:', bundle)
-  // hero search
+
   await p.evaluate(() => {
     const inp = document.querySelector('.directory-search input')
     if (!inp) return
@@ -18,7 +18,7 @@ const BASE = process.argv[2] || 'https://www.salentoalamano.com/'
     s.call(inp, 'trucha'); inp.dispatchEvent(new Event('input', { bubbles: true }))
   })
   await new Promise(r => setTimeout(r, 1500))
-  // click a result card if present (this is where adaptPlaceForCompatibility crashed)
+
   const clicked = await p.evaluate(() => {
     const card = document.querySelector('.place-grid .place-card, .provider-card')
     if (card) { card.click(); return true } return false

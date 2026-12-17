@@ -1,5 +1,4 @@
-// Componente Panel de Notificaciones
-// Muestra las notificaciones del sistema de aliados
+
 
 import { useState, useEffect } from 'react'
 import { Bell, X, Check, Trash2, AlertCircle, CheckCircle, Info, Settings } from 'lucide-react'
@@ -17,7 +16,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
   const [filter, setFilter] = useState<'all' | 'unread' | 'high'>('all')
 
   useEffect(() => {
-    // Suscribirse a cambios en notificaciones
+
     const unsubscribe = notificationsService.subscribe((newNotifications) => {
       setNotifications(newNotifications)
     })
@@ -92,7 +91,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
           )}
         </div>
         <div className="header-actions">
-          <button 
+          <button
             className="icon-button"
             onClick={handleMarkAllAsRead}
             disabled={unreadCount === 0}
@@ -100,7 +99,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
           >
             <Check size={16} />
           </button>
-          <button 
+          <button
             className="icon-button"
             onClick={handleClearAll}
             disabled={notifications.length === 0}
@@ -108,7 +107,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
           >
             <Trash2 size={16} />
           </button>
-          <button 
+          <button
             className="icon-button"
             onClick={onClose}
             aria-label="Cerrar"
@@ -119,19 +118,19 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
       </div>
 
       <div className="notifications-filters">
-        <button 
+        <button
           className={`filter-button ${filter === 'all' ? 'active' : ''}`}
           onClick={() => setFilter('all')}
         >
           Todas ({notifications.length})
         </button>
-        <button 
+        <button
           className={`filter-button ${filter === 'unread' ? 'active' : ''}`}
           onClick={() => setFilter('unread')}
         >
           No leídas ({unreadCount})
         </button>
-        <button 
+        <button
           className={`filter-button ${filter === 'high' ? 'active' : ''}`}
           onClick={() => setFilter('high')}
         >
@@ -147,7 +146,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
           </div>
         ) : (
           filteredNotifications.map((notification) => (
-            <div 
+            <div
               key={notification.id}
               className={`notification-item ${notification.read ? 'read' : 'unread'} ${getPriorityColor(notification.priority)}`}
             >
@@ -170,7 +169,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
                   </span>
                 </div>
                 {notification.action && (
-                  <button 
+                  <button
                     className="notification-action"
                     onClick={() => {
                       notification.action?.handler()
@@ -183,7 +182,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
               </div>
               <div className="notification-actions">
                 {!notification.read && (
-                  <button 
+                  <button
                     className="icon-button"
                     onClick={() => handleMarkAsRead(notification.id)}
                     aria-label={tr('notif.markRead', 'Marcar como leída')}
@@ -191,7 +190,7 @@ const NotificationsPanel: React.FC<NotificationsPanelProps> = ({ onClose }) => {
                     <Check size={14} />
                   </button>
                 )}
-                <button 
+                <button
                   className="icon-button"
                   onClick={() => handleDelete(notification.id)}
                   aria-label="Eliminar"

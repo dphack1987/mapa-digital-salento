@@ -39,7 +39,7 @@ const typeToMarkerType = {
 placesData.places.forEach(place => {
   if (place.id >= 47 && !existingPlaceIds.has(place.id)) {
     newMarkers.push({
-      id: 200 + place.id, // Offset for marker IDs to avoid conflict
+      id: 200 + place.id,
       label: place.name,
       type: typeToMarkerType[place.type] || 'Turístico',
       placeId: place.id,

@@ -1,5 +1,5 @@
-// Aplica precios reales de public/pautas/*.md a los initMenu de paginas-pautantes.
-// También convierte "precio":0 de ítems a "consultar" en precio:null (sin comillas: null).
+
+
 const fs = require('fs');
 const path = require('path');
 
@@ -25,7 +25,6 @@ function item(cfg, id) {
   return it;
 }
 
-// 1) Parque Mirador La Vida es Bella — entrada $20.000 (fuente .md)
 {
   const { file, html } = readPage('parque-mirador-la-vida-es-bella');
   const out = patchMenu(html, cfg => {
@@ -38,7 +37,6 @@ function item(cfg, id) {
   console.log('OK la-vida-bella');
 }
 
-// 2) Mirador Manos de Cocora — catálogo real (fuente .md)
 {
   const { file, html } = readPage('mirador-manos-de-cocora');
   const out = patchMenu(html, cfg => {
@@ -60,7 +58,6 @@ function item(cfg, id) {
   console.log('OK manos-de-cocora');
 }
 
-// 3) Cabalgatas — corta $110.000, media/larga a consultar (rango .md)
 {
   const { file, html } = readPage('cabalgatas-cocora-magica');
   const out = patchMenu(html, cfg => {
@@ -78,7 +75,6 @@ function item(cfg, id) {
   console.log('OK cabalgatas');
 }
 
-// 4) Don Elías — tarifas 55/65/75k (QUINDIO TRAVEL 7/10/2026); reservas de tour vía web
 {
   const { file, html } = readPage('finca-cafetera-don-elias');
   const out = patchMenu(html, cfg => {
@@ -99,7 +95,6 @@ function item(cfg, id) {
   console.log('OK don-elias');
 }
 
-// 5) El Recuerdo — precios correctos (50/65k), completar descripciones
 {
   const { file, html } = readPage('el-recuerdo-coffee-tour');
   const out = patchMenu(html, cfg => {
@@ -116,7 +111,6 @@ function item(cfg, id) {
   console.log('OK el-recuerdo');
 }
 
-// 6) Don Eduardo — mantener 100.000, añadir nota de temporada
 {
   const { file, html } = readPage('finca-don-eduardo-coffee-tour');
   const out = patchMenu(html, cfg => {
@@ -128,21 +122,19 @@ function item(cfg, id) {
   console.log('OK don-eduardo');
 }
 
-// 7) Hotel La Floresta — desde $124.000 (web oficial)
 {
   const { file, html } = readPage('hotel-la-floresta-salento');
   const out = patchMenu(html, cfg => {
     const hab = item(cfg, 1);
     hab.precio = 124000;
     hab.desc = 'Estándar / doble / triple / cuádruple / familiar · desde $124.000 COP por noche (temporada puede variar)';
-    item(cfg, 2).precio = null; // suite jacuzzi
-    item(cfg, 3).precio = null; // paquete parejas
+    item(cfg, 2).precio = null;
+    item(cfg, 3).precio = null;
   });
   writePage(file, out);
   console.log('OK la-floresta');
 }
 
-// 8) Hoteles sin tarifa pública → null (Consultar) en habitaciones y planes "consultar"
 const consultPages = {
   'hotel-salento-real': { rooms: [1,2,3,4,5,6,7], serviciosKeepZero: [8,9,10,11,12] },
   'mahalo-hostel-salento': { rooms: [1,2,3,4,5,6,7,8,9,10,11], serviciosKeepZero: [12,13,14,15,16,17,18,19] },
@@ -163,7 +155,6 @@ for (const [slug, spec] of Object.entries(consultPages)) {
   console.log('OK consult', slug);
 }
 
-// 9) Green House y Los Barranqueros — reemplazar ítems-basura por catálogo real de habitaciones
 {
   const { file, html } = readPage('hotel-green-house-salento');
   const out = patchMenu(html, cfg => {
@@ -207,7 +198,6 @@ for (const [slug, spec] of Object.entries(consultPages)) {
   console.log('OK barranqueros');
 }
 
-// 10) Al Sabor de la Leña — comida de campo colombiana desde $20.000
 {
   const { file, html } = readPage('restaurante-don-elias');
   const out = patchMenu(html, cfg => {

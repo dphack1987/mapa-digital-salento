@@ -6,17 +6,13 @@ const formatDist = (m: number) => (m < 1000 ? `${Math.round(m)} m` : `${(m / 100
 interface WalkRouteProps {
   from: [number, number]
   to: [number, number]
-  /** Distancia directa (haversine) en metros */
+
   distM: number
-  /** Punto cardinal del rumbo directo */
+
   bearing: string
 }
 
-/**
- * Línea "📍 A X · rumbo Y · ~N min a pie (+Z m desnivel)" del popup.
- * Muestra al instante la estimación andina (recta × circunvalación, ~4 km/h)
- * y se actualiza sola con la ruta real por senderos de OSRM + elevación cuando hay red.
- */
+
 export default function WalkRoute({ from, to, distM, bearing }: WalkRouteProps) {
   const [route, setRoute] = useState<WalkResult | null>(null)
 

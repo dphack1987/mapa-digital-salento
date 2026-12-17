@@ -1,5 +1,4 @@
-// Componente de Registro de Aliados
-// Formulario completo para que negocios locales se registren en el sistema
+
 
 import { useState, useEffect } from 'react'
 import { Building2, MapPin, Phone, Mail, Globe, Facebook, Instagram, Clock, CheckCircle, AlertCircle, Upload, X, User, Navigation } from 'lucide-react'
@@ -19,7 +18,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
     phone: '',
     whatsapp: '',
     address: '',
-    location: { lat: 4.638, lng: -75.4 }, // Coordenadas aprox de Salento
+    location: { lat: 4.638, lng: -75.4 },
     description: '',
     services: [] as string[],
     operatingHours: {
@@ -98,8 +97,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
   }
 
   const handleLocationSelect = () => {
-    // En un sistema real, esto abriría un mapa para seleccionar ubicación
-    // Por ahora, usamos las coordenadas aproximadas de Salento
+
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -219,12 +217,11 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
 
       setSuccess(true)
       setRegisteredAllyId(registration.id)
-      
+
       if (onSuccess) {
         onSuccess(registration.id)
       }
 
-      // Reiniciar formulario después de 3 segundos
       setTimeout(() => {
         if (onClose) onClose()
       }, 3000)
@@ -243,7 +240,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
         return (
           <div className="registration-step">
             <h3>📋 Información Básica</h3>
-            
+
             <div className="form-group">
               <label>Nombre del Negocio *</label>
               <input
@@ -292,7 +289,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
         return (
           <div className="registration-step">
             <h3>📞 Información de Contacto</h3>
-            
+
             <div className="form-group">
               <label>Email *</label>
               <div className="input-with-icon">
@@ -368,7 +365,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
         return (
           <div className="registration-step">
             <h3>📝 Descripción y Servicios</h3>
-            
+
             <div className="form-group">
               <label>Descripción del Negocio *</label>
               <textarea
@@ -406,7 +403,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
         return (
           <div className="registration-step">
             <h3>🕐 Horarios de Operación</h3>
-            
+
             <div className="operating-hours-grid">
               {Object.entries(formData.operatingHours).map(([day, hours]) => (
                 <div key={day} className="hours-input">
@@ -429,7 +426,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
         return (
           <div className="registration-step">
             <h3>🌐 Presencia Digital (Opcional)</h3>
-            
+
             <div className="form-group">
               <label>Sitio Web</label>
               <div className="input-with-icon">
@@ -546,15 +543,15 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
 
       <div className="form-progress">
         <div className="progress-bar">
-          <div 
-            className="progress-fill" 
+          <div
+            className="progress-fill"
             style={{ width: `${(currentStep / 5) * 100}%` }}
           />
         </div>
         <div className="progress-steps">
           {[1, 2, 3, 4, 5].map(step => (
-            <div 
-              key={step} 
+            <div
+              key={step}
               className={`progress-step ${currentStep >= step ? 'active' : ''} ${currentStep === step ? 'current' : ''}`}
             >
               {step}
@@ -576,7 +573,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
 
       <div className="form-actions">
         {currentStep > 1 && (
-          <button 
+          <button
             className="secondary-button"
             onClick={handlePreviousStep}
             disabled={loading}
@@ -584,9 +581,9 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
             Anterior
           </button>
         )}
-        
+
         {currentStep < 5 ? (
-          <button 
+          <button
             className="primary-button"
             onClick={handleNextStep}
             disabled={loading}
@@ -594,7 +591,7 @@ const AllyRegistrationForm: React.FC<AllyRegistrationFormProps> = ({ onClose, on
             {loading ? 'Procesando...' : 'Siguiente'}
           </button>
         ) : (
-          <button 
+          <button
             className="primary-button"
             onClick={handleSubmit}
             disabled={loading}

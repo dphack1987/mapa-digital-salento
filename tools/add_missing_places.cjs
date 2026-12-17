@@ -151,7 +151,6 @@ const newPlaces = [
   }
 ];
 
-// Verificar que no existan ya
 const data = JSON.parse(raw);
 const existingIds = new Set(data.places.map((p) => p.id));
 const existingNames = new Set(data.places.map((p) => p.name));
@@ -161,7 +160,6 @@ if (toAdd.length === 0) {
   process.exit(0);
 }
 
-// Insertar antes del cierre del array places (justo antes de "lastUpdated")
 const nl = raw.includes('\r\n') ? '\r\n' : '\n';
 const anchor = nl + '  ],' + nl + '  "lastUpdated"';
 const idx = raw.lastIndexOf(anchor);
@@ -175,7 +173,7 @@ const serialized = toAdd
 raw = raw.slice(0, idx) + ',' + nl + serialized + raw.slice(idx);
 raw = raw.replace(/"lastUpdated": "[^"]+"/, '"lastUpdated": "2026-10-08"');
 
-JSON.parse(raw); // validar
+JSON.parse(raw);
 fs.writeFileSync(file, raw, 'utf8');
 console.log('Agregados:', toAdd.map((p) => `${p.id} ${p.name} [${p.type}]`).join(' | '));
 console.log('Total lugares:', JSON.parse(raw).places.length);

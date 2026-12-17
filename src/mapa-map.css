@@ -66,7 +66,7 @@
 .salmap-footer strong { color: #2b241a; }
 .salmap-offline { font-weight: 600; }
 
-/* Pines del mapa */
+
 .map-pin-wrap { background: transparent; border: 0; }
 .map-pin {
   width: 34px; height: 42px; position: relative;
@@ -86,7 +86,7 @@
 }
 .map-pin-wrap:hover .map-pin { transform: translateY(-3px) scale(1.12); transition: transform .15s ease; }
 
-/* Popup */
+
 .salmap-popup .leaflet-popup-content-wrapper {
   border-radius: 16px; padding: 0; overflow: hidden;
   box-shadow: 0 14px 40px -10px rgba(30,25,15,.35);
@@ -119,7 +119,7 @@
 .salmap-popup-btn.ar { background: linear-gradient(135deg, #6d28d9, #3b82f6); color: #fff; }
 .salmap-popup-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); }
 
-/* Leaflet chrome */
+
 .salmap-leaflet .leaflet-control-zoom {
   border: 0; box-shadow: 0 6px 20px rgba(30,25,15,.2); border-radius: 12px; overflow: hidden;
 }
@@ -132,7 +132,7 @@
 }
 .salmap-leaflet .leaflet-popup-close-button { color: #8a7f68; font-size: 18px; padding: 6px 10px 0 0; }
 
-/* Botón mi ubicación (control flotante dentro del mapa) */
+
 .salmap-locate {
   position: absolute; top: 12px; right: 12px; z-index: 500;
 }
@@ -146,7 +146,7 @@
 .salmap-locate button:hover { transform: scale(1.06); }
 .salmap-locate button:active { transform: scale(.96); }
 
-/* Marcador de ubicación del usuario */
+
 .salmap-user-wrap { background: transparent; border: 0; }
 .salmap-user-dot {
   width: 18px; height: 18px; border-radius: 50%;
@@ -164,7 +164,7 @@
   100% { transform: scale(1.6); opacity: 0; }
 }
 
-/* Mensajes de geolocalización */
+
 .salmap-locmsg { font-size: 12.5px; color: #8a5a2b; margin: 0; font-weight: 600; }
 .salmap-chip--trail { border-style: dashed; }
 .salmap-chip--trail.is-active { background: #2e7d4f; border-color: #2e7d4f; }

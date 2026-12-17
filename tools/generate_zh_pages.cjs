@@ -1,9 +1,4 @@
-/**
- * Genera las páginas estáticas /zh/ (index + 6 guías + conservación) a partir
- * de las plantillas /es/, agrega hreflang zh-CN + enlace ZH al nav en las 48
- * páginas de idiomas existentes, y actualiza el sitemap con las URLs zh y el
- * alternate zh-CN en todos los bloques con set completo de idiomas.
- */
+
 const fs = require('fs');
 const path = require('path');
 
@@ -21,8 +16,6 @@ function exists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
 let errors = [];
 function assert(cond, msg) { if (!cond) errors.push(msg); }
 
-// ---------- utilidades comunes ----------
-
 function insertHreflangZh(html, zhUrl, label) {
   if (html.includes('hreflang="zh-CN"')) return html;
   const anchor = '<link rel="alternate" hreflang="x-default"';
@@ -37,7 +30,7 @@ function insertNavZh(html, label) {
   assert(m, label + ': falta enlace IT en nav');
   if (!m) return html;
   const zhHref = m[1].replace(/^\/(es|en|de|fr|pt|it)\//, '/zh/').replace(/^\/$/, '/zh/');
-  // raíz: /it/ -> /zh/ ; guías: /it/guias/x -> /zh/guias/x ; conservación similar
+
   let zh = m[1];
   if (zh === '/it/') zh = '/zh/';
   else zh = zh.replace(/^\/it\//, '/zh/');
@@ -45,7 +38,7 @@ function insertNavZh(html, label) {
 }
 
 function zhUrlFor(relFile) {
-  // relFile: ruta relativa bajo public/
+
   if (relFile === 'conservacion-salento.html') return BASE + '/zh/conservacion-salento.html';
   if (relFile === 'zh/index.html') return BASE + '/zh/';
   if (relFile.startsWith('zh/')) return BASE + '/' + relFile;
@@ -55,8 +48,6 @@ function zhUrlFor(relFile) {
   if (rest === 'index.html') return BASE + '/zh/';
   return BASE + '/zh/' + rest;
 }
-
-// ---------- A. traducciones para generar /zh/ ----------
 
 function applyReplacements(html, pairs, label) {
   for (const [find, replace] of pairs) {
@@ -273,35 +264,31 @@ for (const page of ZH_PAGES) {
   if (!exists(page.src)) { errors.push('Falta plantilla ' + page.src); continue; }
   let html = read(page.src);
 
-  // lang
   html = html.replace('<html lang="es-CO">', '<html lang="zh">');
-  // title
+
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`);
-  // description si existe
+
   const descMatch = html.match(/<meta name="description" content="[^"]*"\/?>/);
   if (descMatch) {
     if (page.desc) html = html.replace(descMatch[0], `<meta name="description" content="${page.desc}">`);
     else errors.push(page.dst + ': tiene meta description pero no definí traducción');
   }
-  // canonical -> zh
+
   const zhUrl = zhUrlFor(page.dst.replace(/^public\//, ''));
   html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${zhUrl}"`);
-  // hreflang zh-CN
+
   html = insertHreflangZh(html, zhUrl, page.dst);
-  // nav ZH
+
   html = insertNavZh(html, page.dst);
-  // textos
+
   html = applyReplacements(html, page.pairs, page.dst);
 
-  // verificación: no debe quedar español obvio en textos visibles
   const leftover = html.match(/>[^<>]*(Guía |consulta |Cómo |Explora |Búsquedas |itinerario)[^<>]*</i);
   if (leftover) errors.push(page.dst + ': posible texto español restante: ' + leftover[0].slice(0, 90));
 
   write(page.dst, html);
   console.log('  OK ' + page.dst);
 }
-
-// ---------- B. patch hreflang zh-CN + nav ZH en páginas existentes ----------
 
 console.log('=== B. Patcheando páginas de idiomas existentes ===');
 const langFiles = [];
@@ -334,8 +321,6 @@ for (const rel of langFiles) {
   }
 }
 
-// ---------- C. sitemap ----------
-
 console.log('=== C. Actualizando sitemap.xml ===');
 let sm = read('public/sitemap.xml');
 
@@ -348,7 +333,6 @@ function locToZh(loc) {
   return null;
 }
 
-// dividir en bloques url
 const blocks = [];
 const re = /<url>[\s\S]*?<\/url>/g;
 let m2;
@@ -357,7 +341,7 @@ while ((m2 = re.exec(sm)) !== null) blocks.push(m2[0]);
 let patched = 0;
 const zhBlocks = [];
 const seenZh = new Set();
-// idempotencia: excluir bloques zh ya presentes en el sitemap
+
 for (const b of blocks) {
   const lm = b.match(/<loc>([^<]+)<\/loc>/);
   if (lm && lm[1].startsWith(BASE + '/zh/')) seenZh.add(lm[1]);
@@ -385,19 +369,17 @@ for (let i = 0; i < blocks.length; i++) {
     patched++;
   }
 
-  // clonar como bloque zh solo desde el counterpart es (raíz, /es/*, conservación raíz)
   const isEsCounterpart = loc === BASE + '/' ||
     loc === BASE + '/conservacion-salento.html' ||
     /^https:\/\/www\.salentoalamano\.com\/es\//.test(loc);
   if (isEsCounterpart && !seenZh.has(zhUrl)) {
     seenZh.add(zhUrl);
-    let clone = nb.includes('hreflang="zh-CN"') ? nb : nb; // ya tiene zh-CN si se parchó arriba
+    let clone = nb.includes('hreflang="zh-CN"') ? nb : nb;
     clone = clone.replace(/<loc>[^<]+<\/loc>/, `<loc>${zhUrl}</loc>`);
     zhBlocks.push(clone);
   }
 }
 
-// reconstruir sitemap: bloques originales (parcheados) + bloques zh nuevos
 const head = sm.slice(0, sm.indexOf('<url>'));
 const tail = sm.slice(sm.indexOf('</urlset>'));
 sm = head + blocks.join('\n    ') + '\n    ' + zhBlocks.join('\n    ') + '\n  ' + tail;
@@ -407,7 +389,6 @@ const zhTotal = (sm.match(/<loc>[^<]*\/zh\//g) || []).length;
 if (zhTotal !== 8) errors.push('sitemap: se esperaban 8 URLs zh, hay ' + zhTotal);
 if (!sm.includes('hreflang="zh-CN"')) errors.push('sitemap: no se agregó zh-CN');
 
-// ---------- resumen ----------
 console.log('');
 if (errors.length) {
   console.log('ERRORES (' + errors.length + '):');

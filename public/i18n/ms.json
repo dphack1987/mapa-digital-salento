@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho menceritakan…",
   "arv.viewFile": "Lihat fail",
   "arv.planeDetected": "✓ Pesawat dikesan",
-  "arv.palmAlt": "Lihat sawit lilin dalam realiti tambahan"
+  "arv.palmAlt": "Lihat sawit lilin dalam realiti tambahan",
+  "donChucho.homeStatus": "Jawab dalam bahasa anda · 14 bahasa",
+  "donChucho.homePlaceholder": "Tanya dia apa sahaja: trout, hotel, Cocora, jip...",
+  "donChucho.homeAsk": "Tanya",
+  "donChucho.topicFood": "Makanan dan kopi",
+  "donChucho.topicStay": "Penginapan",
+  "donChucho.topicCocora": "Cocora dan laluan",
+  "donChucho.topicTransport": "Pengangkutan",
+  "donChucho.topicWeather": "iklim",
+  "donChucho.topicEmergency": "Kecemasan",
+  "donChucho.homeLead": "Semua jawapan yang anda perlukan daripada Salento, di satu tempat, di tangan dan dalam bahasa anda: makanan, kafe, penginapan, lawatan, laluan, pengangkutan, cuaca dan nasihat.",
+  "donChucho.homeNote": "Tiada perantara atau komisen · Juga berfungsi di luar talian"
 }

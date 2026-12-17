@@ -1,4 +1,4 @@
-/* Auditoría EXHAUSTIVA de imágenes: cubre todos los patrones posibles */
+
 const fs = require('fs');
 const path = require('path');
 
@@ -19,7 +19,7 @@ function walk(dir, skip = ['node_modules', '.git', 'dist', 'venv', '__pycache__'
 }
 
 function fileExistsInPublic(pubPath) {
-  // pubPath puede empezar con /
+
   let clean = pubPath.replace(/^\//, '');
   try { clean = decodeURIComponent(clean); } catch {}
   return fs.existsSync(path.join(PUBLIC, clean));
@@ -35,7 +35,6 @@ function findEquivalent(pubPath) {
   return null;
 }
 
-/* Extraer TODAS las cadenas que parezcan ruta de imagen */
 function extractImageRefs(content, file) {
   const refs = [];
   const lines = content.split(/\r?\n/);
@@ -44,25 +43,20 @@ function extractImageRefs(content, file) {
     const ln = lines[i];
     const lineNo = i + 1;
 
-    // Patrón 1: cualquier cadena entre quotes que contenga ext de imagen
-    // Cubre: '...', "...", `...`
-    // Ignorar concatenaciones JS como P+'archivo.jpg'
     const strRe = /['"`]([^'"`\n]*\.(?:png|jpe?g|webp|gif|svg|ico|avif|bmp)(?:[?#][^'"`\n]*)?)['"`]/gi;
     let m;
     while ((m = strRe.exec(ln)) !== null) {
-      // Skip si es parte de concatenación JS (precedido por +)
+
       const before = ln.substring(Math.max(0, m.index - 2), m.index);
       if (before.endsWith('+')) continue;
       refs.push({ line: lineNo, raw: m[1] });
     }
 
-    // Patrón 2: url(...) en CSS
     const urlRe = /url\(\s*['"]?([^'")\s]+?\.(?:png|jpe?g|webp|gif|svg|ico|avif|bmp)(?:[?#][^'")\s]*)?)['"]?\s*\)/gi;
     while ((m = urlRe.exec(ln)) !== null) {
       refs.push({ line: lineNo, raw: m[1] });
     }
 
-    // Patrón 3: src=... href=... content=... (sin quotes previas ya capturados)
     const attrRe = /(?:src|href|content|poster|data-src)\s*=\s*['"]([^'"]+\.(?:png|jpe?g|webp|gif|svg|ico|avif|bmp)(?:[?#][^'"]*)?)['"]/gi;
     while ((m = attrRe.exec(ln)) !== null) {
       refs.push({ line: lineNo, raw: m[1] });
@@ -73,18 +67,17 @@ function extractImageRefs(content, file) {
 
 function resolveRef(raw, file) {
   let clean = raw.replace(/[?#].*$/, '');
-  // Ignorar URLs externas, data URIs, blobs
+
   if (/^(https?:|data:|blob:|mailto:|\/\/|javascript:)/i.test(clean)) return null;
-  // Ignorar template literals de JS minificado
+
   if (clean.includes('${') || (clean.includes('}') && !clean.match(/^\/[a-z]/i))) return null;
-  // Ignorar concatenaciones JS como P+'...' (falsos positivos de variables)
+
   if (/^[A-Za-z_$][\w$]*\s*\+/.test(clean)) return null;
-  // Solo interesan rutas que parecen locales
+
   if (clean.startsWith('/')) return clean;
 
-  // Ruta relativa al archivo
   const abs = path.resolve(path.dirname(file), clean);
-  // Debe estar dentro de public/
+
   const rel = path.relative(PUBLIC, abs).replace(/\\/g, '/');
   if (rel.startsWith('..')) return null;
   return '/' + rel;
@@ -92,7 +85,7 @@ function resolveRef(raw, file) {
 
 const allFiles = walk(ROOT).filter(f => {
   const rel = path.relative(ROOT, f).replace(/\\/g, '/');
-  // Excluir backups, builds viejos, minificados, y scripts de auditoría
+
   if (rel.includes('.backup-')) return false;
   if (rel.startsWith('public/assets/')) return false;
   if (rel.startsWith('tools/backup-')) return false;
@@ -105,7 +98,7 @@ const results = [];
 
 for (const file of allFiles) {
   const ext = path.extname(file).toLowerCase();
-  // Escanear estos tipos de archivo
+
   const scanExts = ['.html', '.htm', '.tsx', '.ts', '.jsx', '.js', '.css', '.json', '.xml', '.webmanifest', '.txt', '.md', '.mjs', '.cjs'];
   if (!scanExts.includes(ext)) continue;
 
@@ -116,10 +109,10 @@ for (const file of allFiles) {
   for (const r of refs) {
     const resolved = resolveRef(r.raw, file);
     if (!resolved) continue;
-    // Solo rutas que apuntan a áreas de imágenes conocidas o con ruta local
+
     if (!resolved.match(/^\/(pautas|imagenes-salento|img|images|assets|logo|avatar|don|icons|favicon|screenshots|imagenes)\//i)
         && !resolved.match(/^\/[^/]+\.(png|jpe?g|webp|gif|svg|ico|avif|bmp)$/i)) {
-      // ruta local en subdirectorio - verificar también
+
     }
     const exists = fileExistsInPublic(resolved);
     const equiv = exists ? null : findEquivalent(resolved);
@@ -134,7 +127,6 @@ for (const file of allFiles) {
   }
 }
 
-// Deduplicar por file:line:resolved
 const seen = new Set();
 const unique = results.filter(r => {
   const k = `${r.file}:${r.line}:${r.resolved}`;
@@ -176,7 +168,6 @@ if (unfixable.length) {
   }
 }
 
-// Fix automático
 if (process.argv.includes('--fix') && fixable.length) {
   console.log('\n--- APLICANDO CORRECCIONES ---');
   const byFile = {};
@@ -198,7 +189,6 @@ if (process.argv.includes('--fix') && fixable.length) {
   }
 }
 
-// Guardar inventario
 const inv = {
   generatedAt: new Date().toISOString(),
   total: unique.length,

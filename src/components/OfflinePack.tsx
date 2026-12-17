@@ -13,11 +13,6 @@ interface PackProgress {
 
 const ESTIMATED_MB = 50
 
-/**
- * Botón "Guardar Salento offline": pide al Service Worker la descarga
- * explícita del paquete offline (tiles del mapa + datos del directorio)
- * y muestra el progreso real reportado por el SW.
- */
 export default function OfflinePack() {
   const [state, setState] = useState<PackState>('checking')
   const [progress, setProgress] = useState<PackProgress>({ done: 0, total: 0 })
@@ -44,7 +39,7 @@ export default function OfflinePack() {
         } else if (data.type === 'offlinePack:progress') {
           setState('downloading')
         } else {
-          // Estado inicial del SW: progreso parcial → mostrar botón para completar
+
           setState('idle')
         }
       }

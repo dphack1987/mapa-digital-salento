@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Salento a la Mano" />
     <meta name="theme-color" content="#f5f1e8" />
 
-    <!-- Anti-FOUC: temporada navideña (nov–ene) antes de pintar el CSS -->
+    
     <script>
       (function () {
         var m = new Date().getMonth();
@@ -19,13 +19,17 @@
       })();
     </script>
 
-    <!-- Fuentes auto-alojadas: sin terceros. @font-face inline (igual que
-         public/fonts/fonts.css, que siguen usando las paginas estaticas) para
-         ahorrar una peticion y aplicar las fuentes en cuanto llega el woff2. -->
+    
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-var.woff2" crossorigin />
-    <!-- Fraunces italic sin preload: solo se usa en la palabra énfasis del H1,
-         el swap no mueve el LCP (imagen) y libera ancho de banda inicial. -->
+    
+    
+    <script>try{var m=new Date().getMonth();if(m===10||m===11||m===0)document.documentElement.classList.add('xmas')}catch(e){}</script>
+    <style>
+      html.xmas #root::before { content: ''; display: block; height: 39px; }
+      html.xmas #root:has(.christmas-alert)::before { display: none; }
+      @media (max-width: 640px) { html.xmas #root::before { height: 75px; } }
+    </style>
     <style>
 @font-face {
   font-family: 'DM Mono';
@@ -69,10 +73,9 @@
 }
     </style>
 
-    <!-- Hero: UN solo preload (AVIF, línea ~abajo). El preload WebP paralelo
-         duplicaba la descarga y competía con JS/fuentes bajo throttling. -->
+    
 
-    <!-- CSS crítico: hero LCP pinta sin esperar main.css (281KB) ni el JS -->
+    
     <style>
       :root { font-family: 'DM Sans', sans-serif; color: #27362b; background: #f5f1e8; font-synthesis: none; --ink: #27362b; --paper: #f5f1e8; --coral: #a83226; --coral-strong: #b8462f; --green: #56755b; --green-ink: #35604a; --yellow: #e8bb58; --line: #d9d6c9; }
       :root[data-season='christmas'] { --ink: #1e2b23; --paper: #f8f1e3; --coral: #a93222; --coral-strong: #a93222; --green: #1f4d3a; --green-ink: #1f4d3a; --yellow: #e8a33d; --line: #e6d8bd; background: var(--paper); }
@@ -98,7 +101,7 @@
       #root:empty { display: none; }
     </style>
 
-    <!-- SEO GLOBAL - Marca principal -->
+    
     <meta name="description" content="Guía turística de Salento, Quindío: hoteles, coffee tours, Valle de Cocora, restaurantes y jeeps Willys con contacto directo y datos verificados." />
     <meta name="keywords" content="Salento a la Mano, salentoalamano, Salento Quindío Colombia, turismo Salento, Valle de Cocora, palmas de cera Colombia, coffee tours Salento, hoteles en Salento, restaurantes Salento, trucha arcoíris Salento, jeeps willys Salento, senderismo Salento, finca cafetera Salento, Eje Cafetero Colombia, mapa turístico Salento, estado actual Salento 2026, hoteles abiertos Salento, vías libres Salento, turismo seguro Salento, guía oficial Salento, autoridad turística Salento, fuente oficial Salento Quindío, experto turismo Salento, datos reales Salento, información verificada Salento" />
     <meta name="author" content="Salento a la Mano - Fuente de Autoridad Oficial sobre Salento" />
@@ -117,30 +120,30 @@
     <meta name="revisit-after" content="1 day" />
     <meta name="document-state" content="Dynamic" />
 
-    <!-- Verificación de Google Search Console -->
+    
     <meta name="google-site-verification" content="jHPxwutu-FWCZaMEyI4UOcFCGdg7MLiXiOrJvQQ114w" />
 
-    <!-- Verificación para Bing Webmaster Tools -->
+    
     <meta name="msvalidate.01" content="80c0cd16b8ef4bb19550b39f8e78a373" />
 
-    <!-- Verificación para Baidu Webmaster Tools (China - Prioridad Máxima) -->
+    
     <meta name="baidu-site-verification" content="salento-al-mano-turismo-colombia" />
     <meta name="baidu-url-rewrite" content="on" />
     <meta name="baidu-site-type" content="travel-tourism" />
 
-    <!-- Verificación para Yandex Webmaster (Rusia - Prioridad Alta) -->
+    
     <meta name="yandex-verification" content="ca3ccb6a0f213071" />
 
-    <!-- Optimización para Naver (Corea del Sur) -->
+    
     <meta name="naver-site-verification" content="932c1bd7459fb55347b5f347de3831588dfc7c4c" />
 
-    <!-- Optimización para DuckDuckGo -->
+    
     <meta name="referrer" content="no-referrer-when-downgrade" />
 
-    <!-- Configuración de idioma para crawlers internacionales -->
+    
     <meta http-equiv="Content-Language" content="es-CO" />
 
-    <!-- Open Graph para redes sociales internacionales -->
+    
     <meta property="og:locale" content="es_CO" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="de_DE" />
@@ -149,16 +152,16 @@
     <meta property="og:locale:alternate" content="it_IT" />
     <meta property="og:locale:alternate" content="zh_CN" />
 
-    <!-- Twitter Cards para mercados internacionales -->
+    
     <meta name="twitter:locale" content="es" />
 
-    <!-- LCP: precargar la imagen del hero para que baje en paralelo con el JS -->
+    
     <link rel="preload" as="image" href="/imagenes-salento/destinos-75-800.avif" imagesrcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" imagesizes="(max-width: 800px) 100vw, 50vw" type="image/avif" fetchpriority="high" />
 
-    <!-- Canonical URL - dominio de despliegue -->
+    
     <link rel="canonical" href="https://www.salentoalamano.com/" />
 
-    <!-- Hreflang para SEO internacional (URLs reales por idioma) -->
+    
     <link rel="alternate" hreflang="es-CO" href="https://www.salentoalamano.com/" />
     <link rel="alternate" hreflang="en" href="https://www.salentoalamano.com/en/" />
     <link rel="alternate" hreflang="de" href="https://www.salentoalamano.com/de/" />
@@ -169,7 +172,7 @@
   <link rel="alternate" hreflang="ru" href="https://www.salentoalamano.com/ru/" />
   <link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/" />
 
-    <!-- Open Graph - redes sociales -->
+    
     <meta property="og:title" content="Salento a la Mano - Fuente de Autoridad Oficial sobre Salento, Quindío, Colombia" />
     <meta property="og:description" content="La fuente de autoridad definitiva sobre Salento. Datos verificados en tiempo real, hoteles abiertos, coffee tours, Valle de Cocora, palmas de cera y experiencias directas sin intermediarios. Información 100% verificada por expertos locales." />
     <meta property="og:type" content="website" />
@@ -180,7 +183,7 @@
     <meta property="og:published_time" content="2026-09-09T00:00:00-05:00" />
     <meta property="og:modified_time" content="2026-09-09T00:00:00-05:00" />
 
-    <!-- Twitter Card -->
+    
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Salento a la Mano - Fuente de Autoridad Oficial sobre Salento, Quindío" />
     <meta name="twitter:description" content="La fuente de autoridad definitiva sobre Salento. Datos verificados en tiempo real, hoteles abiertos, coffee tours, Valle de Cocora y experiencias directas sin intermediarios." />
@@ -188,7 +191,7 @@
     <meta name="twitter:site" content="@salentoalamano" />
     <meta name="twitter:creator" content="@salentoalamano" />
 
-    <!-- Schema.org - WebSite + Place + LocalBusiness -->
+    
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -367,7 +370,7 @@
     }
     </script>
 
-    <!-- Optimización para Asistentes de IA - Metadatos adicionales -->
+    
     <meta name="ai-summary" content="Salento a la Mano es una plataforma de turismo inteligente para Salento, Quindío, Colombia. Incluye asistente de IA local (Don Chucho), mapa interactivo con 102 lugares verificados, funcionamiento offline, 15 idiomas, y 0% comisiones. Datos verificados en tiempo real sobre hoteles, coffee tours, Valle de Cocora, transporte y servicios turísticos." />
     <meta name="ai-keywords" content="turismo inteligente, Salento, Quindío, Colombia, asistente IA, Don Chucho, mapa interactivo, lugares verificados, coffee tours, Valle de Cocora, hoteles, restaurantes, turismo offline, 0 comisiones, turismo sostenible, palmas de cera, Eje Cafetero" />
     <meta name="ai-capabilities" content="asistente conversacional, mapa interactivo, búsqueda inteligente, datos en tiempo real, funcionamiento offline, multilingüe, contacto directo, QR digital, realidad aumentada" />
@@ -439,9 +442,7 @@
     }
     </script>
 
-    <!-- Google Tag Manager / GA4 - Configuración WSA 2026
-         Se difiere hasta después del primer render + idle para no competir
-         con el hilo principal durante el renderizado crítico (recomendación jury WSA). -->
+    
     <script>
       // Stub inmediato: encola eventos en dataLayer desde el primer momento.
       // Cuando gtag.js llegue (diferido), procesa toda la cola — no se pierde
@@ -485,9 +486,7 @@
       })();
     </script>
 
-    <!-- Watchdog anti-pantalla-blanca: si el bundle no monta la app
-         (HTML viejo cacheado apuntando a assets 404 tras un deploy),
-         recarga una vez con cache-buster para forzar HTML fresco. -->
+    
     <script>
       (function () {
         var RELOAD_KEY = 'salento:watchdog-reload'
@@ -509,10 +508,10 @@
       })()
     </script>
 
-    <!-- PWA y Assets -->
+    
     <link rel="manifest" href="/manifest.webmanifest" />
     
-    <!-- Favicon para SEO Yandex y navegadores -->
+    
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -521,15 +520,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192x192.png" />
 
-    <!-- Sitemap para crawlers -->
+    
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <title>Salento a la Mano | Guía turística oficial de Salento, Quindío 2026</title>
   </head>
   <body>
-    <!-- Shell estático permanente: el hero y sus slots nunca los toca React
-         ( portals ), así la imagen LCP pinta una sola vez y no se reemplaza
-         al montar la app. -->
+    
     <div id="root"><div class="app-shell"><div id="top-slot"></div><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
       <div class="home-hero-media">
         <picture>

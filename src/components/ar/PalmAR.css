@@ -37,7 +37,7 @@
   border-radius: 14px;
 }
 
-/* Botón AR de model-viewer: estilo acorde a la app */
+
 .palm-ar-mv::part(default-progress-bar) {
   display: none;
 }

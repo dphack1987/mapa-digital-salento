@@ -1,18 +1,4 @@
-/**
- * Enriquece de forma ADITIVA el JSON-LD de las fichas de paginas-pautantes.
- *
- * - Trabaja sobre el bloque de la entidad principal (no BreadcrumbList).
- * - Añade solo propiedades derivadas de datos YA presentes en la propia ficha:
- *     speakable       -> selectores existentes en la ficha (h1, .lead)
- *     contactPoint    -> telephone / email ya declarados en el nodo
- *     potentialAction -> ReserveAction apuntando al enlace wa.me de la ficha
- * - Idempotente: si la propiedad ya existe, no la duplica.
- * - No modifica HTML visible, CSS ni contenido: solo el bloque JSON-LD.
- *
- * Uso:
- *   node tools/enrich_ficha_structured_data.cjs           (dry-run)
- *   node tools/enrich_ficha_structured_data.cjs --apply   (aplica)
- */
+
 const fs = require('fs');
 const path = require('path');
 

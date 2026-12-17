@@ -44,7 +44,7 @@ class SupportService {
   }
 
   private generateSampleData() {
-    // Generate sample FAQs
+
     this.faqs = [
       {
         id: 'faq1',
@@ -111,7 +111,6 @@ class SupportService {
       }
     ]
 
-    // Generate emergency contacts
     this.emergencyContacts = [
       {
         id: 'emergency1',
@@ -215,9 +214,9 @@ class SupportService {
 
   searchFAQs(query: string, language: 'es' | 'en'): FAQ[] {
     const lowerQuery = query.toLowerCase()
-    return this.faqs.filter(faq => 
-      faq.language === language && 
-      (faq.question.toLowerCase().includes(lowerQuery) || 
+    return this.faqs.filter(faq =>
+      faq.language === language &&
+      (faq.question.toLowerCase().includes(lowerQuery) ||
        faq.answer.toLowerCase().includes(lowerQuery))
     )
   }

@@ -65,5 +65,4 @@ for (const f of walk('public')) {
 console.log('LOGO_HEROS', logoHero, 'BROKEN', broken, 'THIN', thin, 'MISSING_512', missing512.length);
 missing512.slice(0, 30).forEach(x => console.log('  M512', x));
 
-// Check no deleted: compare git for deletions
 console.log('DONE');

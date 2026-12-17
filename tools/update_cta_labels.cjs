@@ -1,10 +1,4 @@
-/**
- * Actualiza CTAs de botones por categoría sin borrar contenido:
- * - Restaurantes/Cafés/Bars → Ver menú
- * - Alojamientos/Camping → Reservar ya
- * - Resto → Ver información
- * Solo toca <a class="btn primary"> con texto Ver ficha / Ver página.
- */
+
 const fs = require('node:fs')
 const path = require('node:path')
 

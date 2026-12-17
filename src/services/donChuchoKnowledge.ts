@@ -1,5 +1,4 @@
-// Base de conocimiento local para Don Chucho
-// Contiene información específica sobre Salento y el Quindío
+
 
 import type { Language } from '../types'
 import {
@@ -21,13 +20,13 @@ export interface KnowledgeItem {
   answer: {
     es: string
     en: string
-    // Opcionales: pickAnswer cae a `en` y luego a `es` si faltan.
+
     de?: string
     fr?: string
     pt?: string
     it?: string
-    zh?: string  // chino simplificado opcional
-    // Locales adicionales (opcionales): si no hay traducción se hace fallback a `es`
+    zh?: string
+
     ja?: string
     ko?: string
     th?: string
@@ -62,9 +61,7 @@ const QUERY_STOPWORDS = new Set([
 ])
 
 const knowledgeBase: KnowledgeItem[] = [
-  // ═══════════════════════════════════════════════════════════
-  // GASTRONOMÍA
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['trucha', 'trucha arcoiris', 'trucha al ajillo', 'trucha frita', 'trucha horno'],
     category: 'gastronomia',
@@ -763,9 +760,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cascada Santa Rita?', '¿Fincas cafeteras?', '¿Cómo llegar?'],
     relatedPlaces: [15]
   },
-  // ═══════════════════════════════════════════════════════════
-  // DEFENSIVOS
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['peligro', 'inseguro', 'no vengas', 'alarmante', 'cierre', 'riesgo', 'seguro', 'es seguro', 'tranquilo'],
     category: 'defensivo',
@@ -856,9 +851,7 @@ const knowledgeBase: KnowledgeItem[] = [
     defensiveActions: ['Ver reporte oficial', 'Contactar autoridades', 'Consultar boletines'],
     sources: ['Gobernación del Quindío', 'Alcaldía de Salento', 'Defensa Civil']
   },
-  // ═══════════════════════════════════════════════════════════
-  // HOSPEDAJE
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['hospedaje', 'hostal', 'hostales', 'hotel', 'hoteles', 'dónde dormir', 'dormir', 'duermo', 'duerme', 'airbnb', 'camping', 'posada', 'alojamiento', 'dónde me hospedo', 'dormitorio'],
     category: 'hospedaje',
@@ -873,9 +866,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Hoteles con vista?', '¿Fincas cafeteras?', '¿Cómo reservar?'],
     relatedPlaces: [5, 15]
   },
-  // ═══════════════════════════════════════════════════════════
-  // CÓMO LLEGAR / UBICACIÓN
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['cómo llego', 'como llego', 'llego a salento', 'llegar a salento', 'ubicación', 'dónde queda', 'donde queda', 'lejos de bogotá', 'distancia', 'kilómetros', 'cuánto está', 'pereira', 'aeropuerto', 'aeropuerto matecaña', 'matecaña', 'desde pereira'],
     category: 'transporte',
@@ -890,9 +881,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cómo llego desde Armenia?', '¿Hay buses?', '¿Cuál es la mejor ruta?'],
     relatedPlaces: [113]
   },
-  // ═══════════════════════════════════════════════════════════
-  // QUÉ HACER / VISITAR
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['qué hacer', 'que hacer', 'qué puedo hacer', 'que puedo hacer', 'visitar', 'actividades', 'planes', 'cosas que hacer', 'qué recomiendas', 'recomiendas hacer', 'me recomiendas', 'recomiéndame', 'recomienda', 'sugerencias', 'sugerencia', 'qué me sugieres'],
     category: 'turismo',
@@ -907,9 +896,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cabalgatas?', '¿Cascadas?', '¿Coffee tours?', '¿Qué hago hoy?'],
     relatedPlaces: [104, 15, 20]
   },
-  // ═══════════════════════════════════════════════════════════
-  // RESTAURANTES / COMIDA GENERAL
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['restaurante', 'restaurantes', 'dónde como', 'donde puedo almorzar', 'almorzar', 'comida', 'comer', 'menú', 'almuerzo', 'cena', 'desayuno', 'vegano', 'vegetariano', 'opciones vegetarianas'],
     category: 'gastronomia',
@@ -924,9 +911,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Dónde como trucha?', '¿Comida típica?', '¿Desayuno?'],
     relatedPlaces: [45, 21]
   },
-  // ═══════════════════════════════════════════════════════════
-  // MUSEOS
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['museo', 'museos'],
     category: 'turismo',
@@ -941,9 +926,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Museo del Oro?', '¿Armenia?', '¿Arte local?'],
     relatedPlaces: []
   },
-  // ═══════════════════════════════════════════════════════════
-  // SALUDO / IDENTIDAD / UBICACIÓN GENERAL
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['hola', 'buenas', 'buenos días', 'buenas tardes', 'buenas noches', 'gracias', 'quién eres', 'que eres', 'qué eres', 'cómo te llamas', 'qué sabes', 'háblame', 'háblame de', 'info', 'información'],
     category: 'general',
@@ -972,9 +955,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Cómo llego?', '¿Qué es el Quindío?', '¿Clima?'],
     relatedPlaces: []
   },
-  // ═══════════════════════════════════════════════════════════
-  // SERVICIOS DEL SITIO (domicilios, transporte, reservas, pautantes)
-  // ═══════════════════════════════════════════════════════════
+
   {
     keywords: ['domicilio', 'domicilios', 'pedido a domicilio', 'pedir desde el hotel', 'pedido desde el hotel', 'entrega a domicilio', 'delivery', 'llevar comida', 'comida a domicilio', 'pedir comida'],
     category: 'comida',
@@ -1332,8 +1313,7 @@ class DonChuchoKnowledge {
     const queryWordList = [...queryWords]
     const intent = detectKnowledgeIntent(original)
     const intentCategories = intent ? INTENT_CATEGORIES[intent] : []
-    // Temporada navideña: si la pregunta menciona Navidad, prioriza el plan navideño
-    // por encima de entradas genéricas como "qué hacer".
+
     const christmasQuery = ['navidad', 'navide', 'nochebuena', 'christmas', 'xmas', 'weihnachten', 'noel', 'natal']
       .some(term => original.includes(term))
     const results: Array<{ item: KnowledgeItem; score: number }> = []
@@ -1402,7 +1382,6 @@ class DonChuchoKnowledge {
   }
 }
 
-// Función de búsqueda simple para uso directo en componentes
 export function searchLocalKnowledge(query: string, language: Language = 'es'): KnowledgeItem | null {
   return donChuchoKnowledge.findAnswer(query, language)
 }

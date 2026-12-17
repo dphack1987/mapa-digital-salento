@@ -7,7 +7,6 @@ type ChristmasBannerProps = {
   onExploreMap: () => void
 }
 
-/** Nochebuena estilizada: la flor navideña colombiana, motivo original de la temporada. */
 function Poinsettia({ className }: { className?: string }) {
   const outer = [0, 51.4, 102.9, 154.3, 205.7, 257.1, 308.6]
   const inner = outer.map((a) => a + 25.7)
@@ -30,7 +29,6 @@ function Poinsettia({ className }: { className?: string }) {
   )
 }
 
-/** Banner de temporada navideña bajo el hero (nov–ene): marco dorado + nochebuena. */
 export default function ChristmasBanner({ onExploreMap }: ChristmasBannerProps) {
   return (
     <section className="christmas-banner" id="navidad" aria-labelledby="christmas-banner-title">

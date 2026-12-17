@@ -21,7 +21,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
     const pageData = seoLandingService.getPage(slug)
     setPage(pageData)
     setLoading(false)
-    
+
     if (pageData) {
       setLastUpdated(new Date(pageData.lastUpdated).toLocaleString('es-ES'))
     }
@@ -63,7 +63,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
         alert('Enlace copiado al portapapeles')
       }
     } catch {
-      // usuario canceló o portapapeles no disponible
+
     }
   }
 
@@ -73,21 +73,21 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
         <title>{metaTags.title}</title>
         <meta name="description" content={metaTags.description} />
         <meta name="keywords" content={metaTags.keywords} />
-        
-        {/* Open Graph */}
+
+        { }
         <meta property="og:title" content={metaTags['og:title']} />
         <meta property="og:description" content={metaTags['og:description']} />
         <meta property="og:url" content={metaTags['og:url']} />
         <meta property="og:type" content={metaTags['og:type']} />
         <meta property="og:image" content={metaTags['og:image']} />
-        
-        {/* Twitter Card */}
+
+        { }
         <meta name="twitter:card" content={metaTags['twitter:card']} />
         <meta name="twitter:title" content={metaTags['twitter:title']} />
         <meta name="twitter:description" content={metaTags['twitter:description']} />
         <meta name="twitter:image" content={metaTags['twitter:image']} />
-        
-        {/* Schema.org */}
+
+        { }
         <script type="application/ld+json">
           {JSON.stringify(schema)}
         </script>
@@ -101,7 +101,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
           </div>
           <h1>{page.title}</h1>
           <p className="landing-description">{page.description}</p>
-          
+
           <div className="landing-meta">
             <div className="meta-item">
               <Clock size={16} />
@@ -126,7 +126,7 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
 
       <div className="landing-content">
         <div className="landing-container">
-          <div 
+          <div
             className="landing-body"
             dangerouslySetInnerHTML={{ __html: page.content }}
           />
@@ -164,11 +164,11 @@ const DynamicLandingPage: React.FC<DynamicLandingPageProps> = ({ slug, onClose }
                 <p>{tr('dlp.source','Esta información es proporcionada por la Red de Prestadores Turísticos de Salento, garantizando veracidad y actualización constante.')}</p>
               </div>
             </div>
-            
+
             <div className="contact-info">
               <h4>{tr('dlp.needMore','¿Necesitas más información?')}</h4>
               <p>{tr('dlp.contactAllies','Contacta directamente con nuestros aliados locales:')}</p>
-              <button 
+              <button
                 className="contact-button"
                 onClick={() => window.open('https://wa.me/573174426044?text=Hola%20Salento%20a%20la%20Mano%20-%20Información%20Oficial', '_blank')}
               >

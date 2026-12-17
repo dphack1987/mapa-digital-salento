@@ -1,5 +1,4 @@
-// Servicio de reservas para cabalgatas tradicionales
-// Especializado en el sello insignia de Salento
+
 
 interface HorsebackRidingOperator {
   id: string
@@ -33,9 +32,9 @@ interface HorsebackRoute {
   id: string
   name: string
   description: string
-  duration: number // en minutos
+  duration: number
   difficulty: 'fácil' | 'moderado' | 'difícil'
-  distance: number // en km
+  distance: number
   highlights: string[]
   pricePerPerson: number
   maxPeople: number
@@ -69,9 +68,6 @@ class HorsebackRidingService {
   private reservations: Map<string, HorsebackReservation> = new Map()
   private reservationCounter = 0
 
-  /**
-   * Inicializar con operadores de ejemplo
-   */
   initialize() {
     const sampleOperators: HorsebackRidingOperator[] = [
       {
@@ -171,23 +167,14 @@ class HorsebackRidingService {
     sampleOperators.forEach(op => this.operators.set(op.id, op))
   }
 
-  /**
-   * Obtener todos los operadores
-   */
   getOperators(): HorsebackRidingOperator[] {
     return Array.from(this.operators.values())
   }
 
-  /**
-   * Obtener operador por ID
-   */
   getOperator(operatorId: string): HorsebackRidingOperator | undefined {
     return this.operators.get(operatorId)
   }
 
-  /**
-   * Obtener rutas disponibles
-   */
   getAvailableRoutes(): HorsebackRoute[] {
     const routes: HorsebackRoute[] = []
     this.operators.forEach(operator => {
@@ -196,9 +183,6 @@ class HorsebackRidingService {
     return routes
   }
 
-  /**
-   * Obtener ruta por ID
-   */
   getRoute(routeId: string): HorsebackRoute | undefined {
     for (const operator of this.operators.values()) {
       const route = operator.routes.find(r => r.id === routeId)
@@ -207,9 +191,6 @@ class HorsebackRidingService {
     return undefined
   }
 
-  /**
-   * Crear reserva de cabalgata
-   */
   createReservation(reservationData: {
     operatorId: string
     routeId: string
@@ -222,7 +203,7 @@ class HorsebackRidingService {
   }): HorsebackReservation {
     const operator = this.operators.get(reservationData.operatorId)
     const route = operator?.routes.find(r => r.id === reservationData.routeId)
-    
+
     if (!operator || !route) {
       throw new Error('Operador o ruta no encontrados')
     }
@@ -257,43 +238,28 @@ class HorsebackRidingService {
     return reservation
   }
 
-  /**
-   * Obtener reserva por ID
-   */
   getReservation(reservationId: string): HorsebackReservation | undefined {
     return this.reservations.get(reservationId)
   }
 
-  /**
-   * Obtener reservas por cliente
-   */
   getReservationsByCustomer(customerPhone: string): HorsebackReservation[] {
     return Array.from(this.reservations.values()).filter(
       r => r.customerInfo.phone === customerPhone
     )
   }
 
-  /**
-   * Obtener reservas por operador
-   */
   getReservationsByOperator(operatorId: string): HorsebackReservation[] {
     return Array.from(this.reservations.values()).filter(
       r => r.operatorId === operatorId
     )
   }
 
-  /**
-   * Obtener reservas por fecha
-   */
   getReservationsByDate(date: Date): HorsebackReservation[] {
     return Array.from(this.reservations.values()).filter(
       r => r.date.toDateString() === date.toDateString()
     )
   }
 
-  /**
-   * Confirmar reserva
-   */
   confirmReservation(reservationId: string): boolean {
     const reservation = this.reservations.get(reservationId)
     if (reservation && reservation.status === 'pending') {
@@ -305,9 +271,6 @@ class HorsebackRidingService {
     return false
   }
 
-  /**
-   * Cancelar reserva
-   */
   cancelReservation(reservationId: string, reason?: string): boolean {
     const reservation = this.reservations.get(reservationId)
     if (reservation && reservation.status !== 'completed') {
@@ -321,9 +284,6 @@ class HorsebackRidingService {
     return false
   }
 
-  /**
-   * Completar reserva
-   */
   completeReservation(reservationId: string): boolean {
     const reservation = this.reservations.get(reservationId)
     if (reservation && reservation.status === 'confirmed') {
@@ -334,9 +294,6 @@ class HorsebackRidingService {
     return false
   }
 
-  /**
-   * Generar mensaje de WhatsApp para reserva
-   */
   generateWhatsAppMessage(reservationId: string, language: 'es' | 'en' = 'es'): string {
     const reservation = this.reservations.get(reservationId)
     const operator = reservation ? this.operators.get(reservation.operatorId) : null
@@ -406,50 +363,42 @@ class HorsebackRidingService {
     return message + footer
   }
 
-  /**
-   * Verificar disponibilidad
-   */
   checkAvailability(operatorId: string, date: Date, time: string, participants: number): { available: boolean; message?: string } {
     const operator = this.operators.get(operatorId)
     if (!operator) {
       return { available: false, message: 'Operador no encontrado' }
     }
 
-    // Verificar horario de operación
     const [hours, minutes] = operator.operatingHours.start.split(':').map(Number)
     const [endHours, endMinutes] = operator.operatingHours.end.split(':').map(Number)
     const [requestedHours, requestedMinutes] = time.split(':').map(Number)
-    
+
     const requestedTime = requestedHours * 60 + requestedMinutes
     const startTime = hours * 60 + minutes
     const endTime = endHours * 60 + endMinutes
 
     if (requestedTime < startTime || requestedTime > endTime) {
-      return { 
-        available: false, 
-        message: `Horario no disponible. Operamos de ${operator.operatingHours.start} a ${operator.operatingHours.end}` 
+      return {
+        available: false,
+        message: `Horario no disponible. Operamos de ${operator.operatingHours.start} a ${operator.operatingHours.end}`
       }
     }
 
-    // Verificar capacidad en esa fecha
     const existingReservations = this.getReservationsByDate(date)
       .filter(r => r.operatorId === operatorId && r.time === time && r.status !== 'cancelled')
-    
+
     const totalParticipants = existingReservations.reduce((sum, r) => sum + r.participants, 0)
-    
+
     if (totalParticipants + participants > operator.capacity.maxPeoplePerGroup * operator.capacity.maxGroups) {
-      return { 
-        available: false, 
-        message: 'Capacidad máxima alcanzada para este horario' 
+      return {
+        available: false,
+        message: 'Capacidad máxima alcanzada para este horario'
       }
     }
 
     return { available: true }
   }
 
-  /**
-   * Obtener estadísticas
-   */
   getStatistics(): {
     totalReservations: number
     totalRevenue: number
@@ -458,11 +407,11 @@ class HorsebackRidingService {
     averageParticipants: number
   } {
     const reservations = Array.from(this.reservations.values())
-    
+
     const totalReservations = reservations.length
     const totalRevenue = reservations.reduce((sum, r) => sum + r.totalPrice, 0)
-    const averageParticipants = totalReservations > 0 
-      ? reservations.reduce((sum, r) => sum + r.participants, 0) / totalReservations 
+    const averageParticipants = totalReservations > 0
+      ? reservations.reduce((sum, r) => sum + r.participants, 0) / totalReservations
       : 0
 
     const reservationsByStatus: Record<string, number> = {}
@@ -482,14 +431,10 @@ class HorsebackRidingService {
     }
   }
 
-  /**
-   * Generar ID de reserva
-   */
   private generateReservationId(): string {
     return `CAB-${Date.now().toString().slice(-6)}-${Math.random().toString(36).substr(2, 4).toUpperCase()}`
   }
 }
 
-// Exportar instancia singleton
 export const horsebackRidingService = new HorsebackRidingService()
 export default horsebackRidingService

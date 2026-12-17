@@ -1,7 +1,4 @@
-/**
- * Landing Page: Vías Salento Libres Acceso
- * Optimizada para keywords: "vías salento libres", "acceso salento", "carreteras salento"
- */
+
 
 import { useState, useEffect } from 'react'
 import translationService from '../services/translationService'
@@ -29,74 +26,74 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
   }, [])
 
   const viasEstado = [
-    { 
-      ruta: "Armenia - Salento", 
-      distancia: "25 km", 
-      tiempo: "40 min", 
-      estado: tr('lpvias.statusOpen','Libre'), 
+    {
+      ruta: "Armenia - Salento",
+      distancia: "25 km",
+      tiempo: "40 min",
+      estado: tr('lpvias.statusOpen','Libre'),
       observaciones: tr('lpvias.obs1','Tránsito normal, vía pavimentada'),
       mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
-    { 
-      ruta: "Salento - Valle Cocora", 
-      distancia: "11 km", 
-      tiempo: "25 min", 
-      estado: tr('lpvias.statusOpen','Libre'), 
+    {
+      ruta: "Salento - Valle Cocora",
+      distancia: "11 km",
+      tiempo: "25 min",
+      estado: tr('lpvias.statusOpen','Libre'),
       observaciones: tr('lpvias.obs2','Jeeps operativos, vía en buen estado'),
       mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
-    { 
-      ruta: "Salento - Filandia", 
-      distancia: "15 km", 
-      tiempo: "30 min", 
-      estado: tr('lpvias.statusOpen','Libre'), 
+    {
+      ruta: "Salento - Filandia",
+      distancia: "15 km",
+      tiempo: "30 min",
+      estado: tr('lpvias.statusOpen','Libre'),
       observaciones: tr('lpvias.obs3','Vía pavimentada, tránsito fluido'),
       mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     },
-    { 
-      ruta: "Acceso Norte (Pereira)", 
-      distancia: "35 km", 
-      tiempo: "50 min", 
-      estado: tr('lpvias.statusCaution','Con precaución'), 
+    {
+      ruta: "Acceso Norte (Pereira)",
+      distancia: "35 km",
+      tiempo: "50 min",
+      estado: tr('lpvias.statusCaution','Con precaución'),
       observaciones: tr('lpvias.obs4','Algunos tramos en mantenimiento'),
       mantenimiento: tr('lpvias.maintScheduled','Mantenimiento leve programado')
     },
-    { 
-      ruta: "Circuito Vial Quindío", 
-      distancia: "60 km", 
-      tiempo: "1.5 horas", 
-      estado: tr('lpvias.statusOpen','Libre'), 
+    {
+      ruta: "Circuito Vial Quindío",
+      distancia: "60 km",
+      tiempo: "1.5 horas",
+      estado: tr('lpvias.statusOpen','Libre'),
       observaciones: tr('lpvias.obs5','Ruta turística operativa'),
       mantenimiento: tr('lpvias.noMaint','Sin mantenimiento programado')
     }
   ]
 
   const transporteOptions = [
-    { 
-      tipo: tr('lpvias.tJeep','Jeep Willys'), 
-      disponibilidad: tr('lpvias.availHigh','Alta'), 
-      precio: "$8.000 - $15.000", 
+    {
+      tipo: tr('lpvias.tJeep','Jeep Willys'),
+      disponibilidad: tr('lpvias.availHigh','Alta'),
+      precio: "$8.000 - $15.000",
       estado: tr('lpvias.operational','Operativo'),
       ruta: "Salento - Valle Cocora"
     },
-    { 
-      tipo: tr('lpvias.tBus','Bus Intermunicipal'), 
-      disponibilidad: tr('lpvias.availMed','Media'), 
-      precio: "$12.000 - $18.000", 
+    {
+      tipo: tr('lpvias.tBus','Bus Intermunicipal'),
+      disponibilidad: tr('lpvias.availMed','Media'),
+      precio: "$12.000 - $18.000",
       estado: tr('lpvias.operational','Operativo'),
       ruta: "Armenia - Salento"
     },
-    { 
-      tipo: tr('lpvias.tTaxi','Taxi/Moto'), 
-      disponibilidad: tr('lpvias.availHigh','Alta'), 
-      precio: "$20.000 - $35.000", 
+    {
+      tipo: tr('lpvias.tTaxi','Taxi/Moto'),
+      disponibilidad: tr('lpvias.availHigh','Alta'),
+      precio: "$20.000 - $35.000",
       estado: tr('lpvias.operational','Operativo'),
       ruta: tr('lpvias.allRoutes','Todas las rutas')
     },
-    { 
-      tipo: tr('lpvias.tCar','Vehículo Propio'), 
-      disponibilidad: "N/A", 
-      precio: tr('lpvias.fuel','Combustible'), 
+    {
+      tipo: tr('lpvias.tCar','Vehículo Propio'),
+      disponibilidad: "N/A",
+      precio: tr('lpvias.fuel','Combustible'),
       estado: tr('lpvias.recommended','Recomendado'),
       ruta: tr('lpvias.allRoutes','Todas las rutas')
     }
@@ -122,7 +119,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
 
   return (
     <div className="landing-page-vias">
-      {/* Header */}
+      { }
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
@@ -141,7 +138,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </header>
 
-      {/* Resumen de Vías */}
+      { }
       <section className="roads-summary">
         <div className="summary-card">
           <div className="summary-icon">
@@ -184,11 +181,11 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Estado de Vías */}
+      { }
       <section className="roads-status">
         <h2>{tr('lpvias.statusTitle','🛣️ Estado de Vías Principales')}</h2>
         <p className="section-description">{tr('lpvias.statusDesc','Información actualizada sobre las carreteras principales')}</p>
-        
+
         <div className="roads-table">
           <table>
             <thead>
@@ -234,11 +231,11 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Opciones de Transporte */}
+      { }
       <section className="transport-section">
         <h2>{tr('lpvias.transportTitle','🚗 Opciones de Transporte')}</h2>
         <p className="section-description">{tr('lpvias.transportDesc','Transporte disponible y operativo para llegar a Salento')}</p>
-        
+
         <div className="transport-grid">
           {transporteOptions.map((option, index) => (
             <div key={index} className="transport-card">
@@ -263,7 +260,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Recomendaciones */}
+      { }
       <section className="recommendations-section">
         <h2>{tr('lpvias.recTitle','📋 Recomendaciones para el Viaje')}</h2>
         <div className="recommendations-list">
@@ -276,7 +273,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Puntos de Control */}
+      { }
       <section className="control-points">
         <h2>{tr('lpvias.pointsTitle','📍 Puntos de Control y Ayuda')}</h2>
         <div className="control-points-grid">
@@ -290,7 +287,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
               <span className="point-status">{tr('lpvias.open247','Operativo 24/7')}</span>
             </div>
           </div>
-          
+
           <div className="control-point">
             <div className="point-icon">
               <MapPin size={24} />
@@ -301,7 +298,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
               <span className="point-status">{tr('lpvias.open8','Operativo 8am-8pm')}</span>
             </div>
           </div>
-          
+
           <div className="control-point">
             <div className="point-icon">
               <Construction size={24} />
@@ -315,7 +312,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Call to Action */}
+      { }
       <section className="cta-section">
         <div className="cta-content">
           <h2>{tr('lpvias.ctaTitle','¿Listo para Viajar a Salento?')}</h2>
@@ -335,7 +332,7 @@ const LandingPageVias: React.FC<LandingPageViasProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Footer */}
+      { }
       <footer className="landing-footer">
         <div className="footer-content">
           <h3>{tr('lpvias.footerTitle','Vías Salento - Salento a la Mano')}</h3>

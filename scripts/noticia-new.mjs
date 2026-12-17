@@ -1,9 +1,5 @@
 #!/usr/bin/env node
-/**
- * CLI helper para agregar artículos a content/noticias.json
- * Uso: node scripts/noticia-new.mjs
- * Interactivo: pregunta título, slug, categoría, etc.
- */
+
 
 import fs from 'fs'
 import path from 'path'

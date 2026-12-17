@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho narrando…",
   "arv.viewFile": "Ver ficha",
   "arv.planeDetected": "✓ Plano detectado",
-  "arv.palmAlt": "Ver la palma de cera en realidad aumentada"
+  "arv.palmAlt": "Ver la palma de cera en realidad aumentada",
+  "donChucho.homeStatus": "Responde en tu idioma · 14 idiomas",
+  "donChucho.homeLead": "Todas las respuestas que necesitas de Salento, en un solo lugar, a la mano y en tu idioma: comida, cafés, alojamientos, tours, rutas, transporte, clima y consejos.",
+  "donChucho.homePlaceholder": "Pregúntale lo que sea: trucha, hoteles, Cocora, jeeps…",
+  "donChucho.homeAsk": "Preguntar",
+  "donChucho.topicFood": "Comida y cafés",
+  "donChucho.topicStay": "Alojamientos",
+  "donChucho.topicCocora": "Cocora y rutas",
+  "donChucho.topicTransport": "Transporte",
+  "donChucho.topicWeather": "Clima",
+  "donChucho.topicEmergency": "Emergencias",
+  "donChucho.homeNote": "Sin intermediarios ni comisiones · También funciona sin conexión"
 }

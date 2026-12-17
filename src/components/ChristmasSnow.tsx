@@ -10,16 +10,12 @@ type Snowflake = {
   blur: number
 }
 
-/**
- * Nieve con profundidad de campo (3 planos): lejos nítidos y lentos,
- * cerca grandes, desenfocados y rápidos — look cinematográfico, nunca tapa el contenido.
- */
 const SNOW_COUNT = 18
 
-const layerOf = (i: number): number => i % 3 // 0 lejos · 1 medio · 2 cerca (bokeh)
+const layerOf = (i: number): number => i % 3
 
 export default function ChristmasSnow() {
-  // Page Visibility: pausa la animación cuando la pestaña está oculta (ahorro de CPU/GPU).
+
   const [pageVisible, setPageVisible] = useState(true)
   useEffect(() => {
     const onVisibility = () => setPageVisible(document.visibilityState !== 'hidden')

@@ -1,5 +1,5 @@
-// Mueve <section id="menu-interactivo"> (+ bloques cart-float/cart-modal) justo después del hero
-// e inyecta CTA "Ver precios y reservar" en .actions del hero. Idempotente.
+
+
 const fs = require('fs');
 const path = require('path');
 
@@ -20,7 +20,6 @@ for (const slug of dirs) {
 
   const orig = html;
 
-  // 1) CTA en el hero (si falta)
   if (!html.includes('href="#menu-interactivo"')) {
     const heroStart = html.indexOf('<section class="hero">');
     if (heroStart !== -1) {
@@ -39,7 +38,6 @@ for (const slug of dirs) {
     }
   }
 
-  // 2) Mover sección de menú + carrito justo después del hero (si no está ya)
   const menuIdIdx = html.indexOf('id="menu-interactivo"');
   const menuStart = html.lastIndexOf('<section', menuIdIdx);
   const heroStart2 = html.indexOf('<section class="hero">');
@@ -47,12 +45,12 @@ for (const slug of dirs) {
   const firstSecAfterHero = html.indexOf('<section', heroEnd2);
 
   if (firstSecAfterHero !== menuStart) {
-    // fin del bloque: siguiente <section> tras el menú (o fin de archivo)
+
     let blockEnd = html.indexOf('<section', menuStart + 10);
     if (blockEnd === -1) blockEnd = html.length;
     const block = html.slice(menuStart, blockEnd);
     const rest = html.slice(0, menuStart) + html.slice(blockEnd);
-    // reinsertar tras hero (posiciones pueden haber cambiado solo si CTA se inyectó antes del hero — no aplica)
+
     const heroEnd3 = rest.indexOf('</section>', rest.indexOf('<section class="hero">')) + '</section>'.length;
     html = rest.slice(0, heroEnd3) + '\n      ' + block.trimEnd() + html.slice(heroEnd3);
     moved++;

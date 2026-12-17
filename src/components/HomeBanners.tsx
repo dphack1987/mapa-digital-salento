@@ -16,10 +16,6 @@ type HomeBanner = {
   size?: 'hero' | 'card'
 }
 
-/** Espacio creativo bajo el hero.
- *  Imágenes: *-arte-publicitario.webp en cada carpeta de public/pautas/.
- *  No borres entradas; solo reemplaza rutas/textos si hace falta.
- *  Todos los pautantes se muestran siempre (sin rotación); tarjetas compactas en grilla vertical. */
 const BANNERS: HomeBanner[] = [
   {
     id: 'ocaso',
@@ -325,7 +321,7 @@ const BANNERS: HomeBanner[] = [
 
 function bannerSrcSet(image: string): string {
   const base = image.replace(/\.webp$/i, '')
-  // encodeURI: srcset no acepta espacios sin codificar en las URLs
+
   return `${encodeURI(base)}-400.webp 400w, ${encodeURI(base)}-800.webp 800w`
 }
 

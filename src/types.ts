@@ -1,10 +1,8 @@
-﻿// Tipos base del sistema
+﻿
 export type Category = 'Todo' | 'Alojamientos' | 'Restaurantes' | 'Restaurante Bar' | 'Cafés' | 'Coffee Tours' | 'Artesanías' | 'Tiendas' | 'Eventos' | 'Atractivos Turísticos' | 'Servicios' | 'Camping'
 
-// String literal type para idiomas (evita inconsistencias de tipos)
 export type Language = 'es' | 'en' | 'fr' | 'de' | 'pt' | 'it' | 'ru' | 'zh' | 'ja' | 'ko' | 'th' | 'vi' | 'id' | 'ms' | 'en-gb';
 
-// Objeto de idioma para compatibilidad con código existente
 export const LanguageConst = {
   es: 'es',
   en: 'en',
@@ -27,7 +25,6 @@ export type Currency = 'COP' | 'USD' | 'EUR'
 export type PriceRange = '$' | '$$' | '$$$' | '$$$$' | 'Gratis'
 export type DeliveryAvailability = 'Disponible' | 'Solo_pickup' | 'No_disponible' | 'Consultar'
 
-// Información de contacto
 export type ContactInfo = {
   phone?: string
   whatsapp?: string
@@ -37,15 +34,13 @@ export type ContactInfo = {
   facebook?: string
 }
 
-// Ubicación geográfica
 export type Location = {
   lat: number
   lng: number
   address?: string
-  landmark?: string // Referencia cercana
+  landmark?: string
 }
 
-// Horarios de operación
 export type OperatingHours = {
   monday?: string
   tuesday?: string
@@ -57,7 +52,6 @@ export type OperatingHours = {
   notes?: string
 }
 
-// Información específica para alojamientos
 export type AccommodationDetails = {
   categoryLabel: string
   description?: string
@@ -74,7 +68,6 @@ export type AccommodationDetails = {
   bookingNotes?: string
 }
 
-// Ítem estructurado del menú (para menú interactivo visual)
 export type MenuItemData = {
   id: string
   name: string
@@ -85,7 +78,6 @@ export type MenuItemData = {
   image?: string
 }
 
-// Información específica para restaurantes/cafés
 export type FoodServiceDetails = {
   cuisineType: string[]
   specialties: string[]
@@ -103,7 +95,6 @@ export type FoodServiceDetails = {
   }
 }
 
-// Información específica para experiencias turísticas
 export type ExperienceDetails = {
   duration: string
   difficulty: 'Fácil' | 'Moderada' | 'Difícil'
@@ -114,10 +105,9 @@ export type ExperienceDetails = {
   languages: string[]
   meetingPoint: string
   cancellationPolicy: string
-  tariff?: string // Tarifas verificadas en texto (ej: "10 min: $15.000 · 15 min: $20.000")
+  tariff?: string
 }
 
-// Información específica para comercios
 export type CommerceDetails = {
   productTypes: string[]
   mainProducts: string[]
@@ -131,7 +121,6 @@ export type CommerceDetails = {
   }
 }
 
-// Información específica para transporte (Jeeps Willys, motos, taxis locales)
 export type TransportDetails = {
   transportType: 'Jeep Willys' | 'Moto Aventura' | 'Taxi Local' | 'Shuttle' | 'Bus'
   routes: string[]
@@ -146,7 +135,6 @@ export type TransportDetails = {
   advanceBookingRequired?: boolean
 }
 
-// Información específica para cabalgatas
 export type HorsebackRidingDetails = {
   trails: string[]
   horseBreeds: string[]
@@ -164,7 +152,6 @@ export type HorsebackRidingDetails = {
   requirements?: string[]
 }
 
-// Información específica para servicios turísticos generales
 export type TourismDetails = {
   attractions: string[]
   languages: string[]
@@ -179,11 +166,8 @@ export type TourismDetails = {
   photoStops?: string[]
 }
 
-// Tipos extendidos Fase2 — SEO voz/IA, guías, FAQs, internacionalización
-// Tipos de idiomas: TODOS los planificados para la estrategia internacional
 export type I18nLocale = 'ES' | 'EN' | 'DE' | 'FR' | 'PT' | 'IT' | 'ZH' | 'JA' | 'KO' | 'TH' | 'VI' | 'ID' | 'MS' | 'EN_GB' | 'RU'
 
-// Idiomas con URL real implementada (activos en hreflang y sitemap)
 export type ActiveLocale = 'ES' | 'EN' | 'DE' | 'FR' | 'PT' | 'IT' | 'ZH' | 'JA' | 'KO' | 'TH' | 'VI' | 'ID' | 'MS' | 'EN_GB' | 'RU'
 
 export type HowToStep = {
@@ -226,7 +210,6 @@ export type FAQ = {
   speakableCss?: { question: string; answer: string }
 }
 
-// Producto para catálogo
 export type Product = {
   id: string
   name: string
@@ -239,7 +222,6 @@ export type Product = {
   preparationTime?: string
 }
 
-// Catálogo de productos por comercio
 export type ProductCatalog = {
   commerceId: number
   commerceName: string
@@ -247,7 +229,6 @@ export type ProductCatalog = {
   lastUpdated: string
 }
 
-// Pedido
 export type Order = {
   id: string
   commerceId: number
@@ -277,7 +258,6 @@ export type DeliveryInfo = {
   deliveryType: 'reception' | 'room' | 'agreed_point'
 }
 
-// Hotel para formulario de pedidos
 export type Hotel = {
   id: string
   name: string
@@ -286,7 +266,6 @@ export type Hotel = {
   isPartner: boolean
 }
 
-// Lugar genérico (base para todos los tipos)
 export type Place = {
   id: number
   name: string
@@ -295,25 +274,24 @@ export type Place = {
   priceRange: PriceRange
   rating: string
   timeInfo: string
-  price: PriceRange // Alias para compatibilidad con código existente
-  time: string // Alias para compatibilidad con código existente
+  price: PriceRange
+  time: string
   badge: string
   color: string
-  icon: any // Se mantendrá como any por compatibilidad con Lucide React
+  icon: any
   contact?: ContactInfo
   location?: Location
   photos?: string[]
   operatingHours?: OperatingHours
   tags?: string[]
-  verified: boolean // Indica si los datos están validados comercialmente
-  active: boolean // Indica si el lugar está activo en el sistema
-  isFree?: boolean // Indica si la actividad es gratuita / sin costo de entrada
-  isPautante?: boolean // Indica si tiene landing page propia (pautante patrocinado)
-  parentBrand?: string // Marca padre cuando el lugar es una sub-marca
-  brandSlug?: string // Slug estable de la marca dentro del complejo
-  siblingBrands?: { name: string; slug: string; path: string }[] // Otras marcas del mismo complejo
+  verified: boolean
+  active: boolean
+  isFree?: boolean
+  isPautante?: boolean
+  parentBrand?: string
+  brandSlug?: string
+  siblingBrands?: { name: string; slug: string; path: string }[]
 
-  // Detalles específicos según tipo
   accommodationDetails?: AccommodationDetails
   foodServiceDetails?: FoodServiceDetails
   experienceDetails?: ExperienceDetails
@@ -321,32 +299,28 @@ export type Place = {
   transportDetails?: TransportDetails
   horsebackRidingDetails?: HorsebackRidingDetails
   tourismDetails?: TourismDetails
-  // Prácticas de sostenibilidad auto-declaradas y verificadas con la fuente del pautante.
-  // Solo se publica cuando existe evidencia en la ficha oficial; nunca se inventa.
+
   sustainability?: string[]
 
-  // Campos extendidos Fase2 — SEO voz/IA y SERP features
   aggregateRating?: { ratingValue: number | string; reviewCount?: number }
   actionTarget?: { reserveUrl?: string; orderUrl?: string; viewUrl?: string }
   speakable?: string[]
 }
 
-// Marcador para el mapa
 export type MapMarker = {
   id: number
   label: string
   type: 'Turístico' | 'Gastronómico' | 'Comercial'
-  coord: [number, number] // [lat, lng]
+  coord: [number, number]
   tone: 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'coral' | 'green' | 'yellow'
-  placeId?: number // Referencia al lugar completo
+  placeId?: number
   note?: string
 }
 
-// Datos del sistema
 export type SystemData = {
   places: Place[]
   mapMarkers: MapMarker[]
-  // Clave real usada en public/data/mapMarkers.json (fuente de la verdad)
+
   markers?: MapMarker[]
   hotels: Hotel[]
   productCatalogs: ProductCatalog[]
@@ -354,7 +328,6 @@ export type SystemData = {
   version: string
 }
 
-// Catálogo 14 locales internacionales Fase2 — SEO i18n
 export const LOCALES_ALL: Record<I18nLocale, {
   code: I18nLocale
   hreflang: string
@@ -380,7 +353,7 @@ export const LOCALES_ALL: Record<I18nLocale, {
   MS: { code: 'MS', hreflang: 'ms-MY', inLanguage: 'ms', ogLocale: 'ms_MY', label: 'Bahasa Melayu' },
   RU: { code: 'RU', hreflang: 'ru', inLanguage: 'ru', ogLocale: 'ru_RU', label: 'Русский' },
 } as const
-// Idiomas con URL real implementada actualmente (activos en hreflang y sitemap)
+
 export const LOCALES_ACTIVE: Record<ActiveLocale, typeof LOCALES_ALL[ActiveLocale]> = {
   ES: LOCALES_ALL.ES,
   EN: LOCALES_ALL.EN,

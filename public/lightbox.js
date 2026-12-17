@@ -1,4 +1,4 @@
-// Shared Gallery Lightbox
+
 (function(){
   let currentIndex = 0;
   let images = [];

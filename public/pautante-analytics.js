@@ -1,19 +1,13 @@
-/* Salento a la Mano — Analítica de páginas pautantes
- * Capa de medición del embudo comercial:
- *   page_view → menu_item_view → item_added → checkout_start → whatsapp_click
- * Envía eventos a GA4 (G-1Z70BRW660, misma propiedad que la app) y,
- * si el backend está disponible, los registra vía beacon en
- * POST /api/v1/analytics/event para alimentar dashboards de comercios.
- * Todo es tolerante a fallos: nunca bloquea la UX. */
+
 (function () {
   'use strict';
 
   var GA_ID = window.__PAUTANTE_GA_ID || 'G-1Z70BRW660';
-  var BACKEND = window.__PAUTANTE_API || ''; // ej. 'https://api.salentoalamano.com'
+  var BACKEND = window.__PAUTANTE_API || '';
   var SLUG = (location.pathname.match(/\/paginas-pautantes\/([^/]+)/) || [])[1] || '';
   var BUSINESS = SLUG ? SLUG.replace(/-/g, ' ') : document.title;
 
-  // --- dataLayer / gtag (mismo patrón que index.html) ---
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   gtag('js', new Date());
@@ -27,7 +21,7 @@
     document.head.appendChild(s);
   }
 
-  // --- Utilidades ---
+
   function baseParams() {
     return {
       business_slug: SLUG || undefined,
@@ -54,7 +48,7 @@
     queue.forEach(function (ev) { send(ev.name, ev.params); });
     queue = [];
   }
-  // gtag procesa dataLayer aunque el script aún no cargue; no hace falta esperar.
+
   setTimeout(flush, 0);
 
   function send(name, params) {
@@ -73,7 +67,7 @@
       }
     } catch (e) {}
 
-    // Resumen local (solo este navegador; útil para demos y depuración)
+
     try {
       var key = 'pa_events_' + (SLUG || 'home');
       var all = JSON.parse(localStorage.getItem(key) || '[]');
@@ -88,13 +82,13 @@
     slug: SLUG
   };
 
-  // --- Evento inicial: vista de ficha comercial ---
+
   queue.push({
     name: 'pautante_page_view',
     params: { page_title: document.title, referrer_path: document.referrer || undefined }
   });
 
-  // --- Clics en WhatsApp (cta de reserva/pedido, flotante, menús) ---
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (!a) return;
@@ -106,13 +100,13 @@
     });
   }, true);
 
-  // --- Eventos emitidos por pautante-common.js (menú/carrito) ---
+
   window.addEventListener('pautante:event', function (e) {
     var d = e.detail || {};
     queue.push({ name: d.type, params: d.params || {} });
   });
 
-  // Vista de tarjeta de menú cuando entra al viewport (una vez por sesión)
+
   var seenCards = {};
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -129,7 +123,7 @@
     }, { threshold: 0.5 });
     document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('.menu-card').forEach(function (c) { io.observe(c); });
-      // Re-observar tras re-renders del menú
+
       var grid = document.getElementById('menuGrid');
       if (grid && window.MutationObserver) {
         new MutationObserver(function () {

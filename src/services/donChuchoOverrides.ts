@@ -1,5 +1,5 @@
-// Respuestas localizadas de Don Chucho para idiomas que no forman parte
-// del conjunto base del NLU (árabe, japonés y coreano).
+
+
 import type { Language } from '../types'
 import type { SmallTalkIntent } from './donChuchoNlu'
 

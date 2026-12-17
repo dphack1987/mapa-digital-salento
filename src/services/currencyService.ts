@@ -34,11 +34,10 @@ class CurrencyService {
   private isUpdating = false
   private intervalId: number | null = null
 
-  
   private async fetchRatesFromAPI(): Promise<ExchangeRates> {
     try {
       const response = await fetch('https://api.exchangerate-api.com/v4/latest/COP')
-      
+
       if (!response.ok) {
         throw new Error(`API request failed: ${response.status}`)
       }
@@ -62,19 +61,18 @@ class CurrencyService {
     }
   }
 
-  
   async updateRates(): Promise<void> {
     if (this.isUpdating) return
-    
+
     this.isUpdating = true
 
     try {
       const newRates = await this.fetchRatesFromAPI()
       this.rates = newRates
       this.lastUpdate = Date.now()
-      
+
       this.saveRatesToStorage()
-      
+
       logger.log('Exchange rates updated:', this.rates)
     } catch (error) {
       logger.error('Error updating exchange rates:', error)
@@ -83,30 +81,26 @@ class CurrencyService {
     }
   }
 
-  
   getRates(): ExchangeRates {
     if (Date.now() - this.lastUpdate > this.updateInterval) {
       this.updateRates()
     }
-    
+
     return this.rates
   }
 
-  
   convertFromCOP(amount: number, toCurrency: Currency): number {
     const rates = this.getRates()
     const rate = rates[toCurrency]
     return Math.round(amount * rate * 100) / 100
   }
 
-  
   convertToCOP(amount: number, fromCurrency: Currency): number {
     const rates = this.getRates()
     const rate = rates[fromCurrency]
     return Math.round((amount / rate) * 100) / 100
   }
 
-  
   formatAmount(amount: number, currency: Currency): string {
     const info = CURRENCY_INFO[currency]
     const isForeign = currency !== 'COP'
@@ -117,24 +111,20 @@ class CurrencyService {
     return `${info.symbol}${formatted}`
   }
 
-  
   formatAmountWithInfo(amount: number, currency: Currency): string {
     const info = CURRENCY_INFO[currency]
     const formatted = this.formatAmount(amount, currency)
     return `${formatted} ${info.code}`
   }
 
-  
   getCurrencyInfo(currency: Currency): CurrencyInfo {
     return CURRENCY_INFO[currency]
   }
 
-  
   getAvailableCurrencies(): CurrencyInfo[] {
     return Object.values(CURRENCY_INFO)
   }
 
-  
   private saveRatesToStorage(): void {
     try {
       localStorage.setItem('salento_exchange_rates', JSON.stringify({
@@ -146,7 +136,6 @@ class CurrencyService {
     }
   }
 
-  
   private loadRatesFromStorage(): void {
     try {
       const stored = localStorage.getItem('salento_exchange_rates')
@@ -162,20 +151,17 @@ class CurrencyService {
     }
   }
 
-  
   getLastUpdate(): Date {
     return new Date(this.lastUpdate)
   }
 
-  
   areRatesFresh(): boolean {
     return Date.now() - this.lastUpdate < this.updateInterval
   }
 
-  
   initialize(): void {
     this.loadRatesFromStorage()
-    
+
     if (!this.areRatesFresh() || this.lastUpdate === 0) {
       this.updateRates()
     }
@@ -185,7 +171,6 @@ class CurrencyService {
     }, this.updateInterval)
   }
 
-  
   cleanup(): void {
     if (this.intervalId !== null) {
       clearInterval(this.intervalId)
@@ -193,7 +178,6 @@ class CurrencyService {
     }
   }
 
-  
   formatPriceRange(range: string | undefined, currency: Currency): string {
     if (!range) return ''
     const text = String(range)
@@ -215,7 +199,6 @@ class CurrencyService {
     return converted.replace(/COP/gi, currency)
   }
 
-  
   getQuickReference(amountCOP: number): Record<Currency, string> {
     return {
       COP: this.formatAmount(amountCOP, 'COP'),

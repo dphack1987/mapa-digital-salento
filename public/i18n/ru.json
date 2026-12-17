@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho рассказывает…",
   "arv.viewFile": "Посмотреть файл",
   "arv.planeDetected": "✓ Самолет обнаружен",
-  "arv.palmAlt": "Увидеть восковую пальму в дополненной реальности"
+  "arv.palmAlt": "Увидеть восковую пальму в дополненной реальности",
+  "donChucho.homeStatus": "Отвечайте на своем языке · 14 языков",
+  "donChucho.homePlaceholder": "Спросите его о чем угодно: форель, отели, кокора, джипы...",
+  "donChucho.homeAsk": "Просить",
+  "donChucho.topicFood": "Еда и кофе",
+  "donChucho.topicStay": "Размещение",
+  "donChucho.topicCocora": "Кокора и маршруты",
+  "donChucho.topicTransport": "Транспорт",
+  "donChucho.topicWeather": "Климат",
+  "donChucho.topicEmergency": "Чрезвычайные ситуации",
+  "donChucho.homeLead": "Все ответы, которые вам нужны в Саленто, в одном месте, под рукой и на вашем языке: еда, кафе, размещение, туры, маршруты, транспорт, погода и советы.",
+  "donChucho.homeNote": "Никаких посредников и комиссий · Также работает офлайн"
 }

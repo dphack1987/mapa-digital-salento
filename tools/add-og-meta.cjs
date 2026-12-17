@@ -1,8 +1,4 @@
-/**
- * Inserta Open Graph / Twitter Cards y absolutiza URLs en JSON-LD
- * de las landings estáticas, sin regenerar el contenido.
- * Uso: node tools/add-og-meta.cjs
- */
+
 const fs = require('fs');
 const path = require('path');
 
@@ -29,10 +25,8 @@ function processFile(file) {
     return false;
   }
 
-  // --- 1. URLs relativas -> absolutas dentro de JSON-LD ---
   html = html.replace(/"(url|item|image)":"\/(?!\/)/g, (m, key) => `"${key}":"${SITE}/`);
 
-  // --- 2. Insertar OG/Twitter si faltan ---
   if (!html.includes('property="og:title"')) {
     const titleM = html.match(/<title>([^<]+)<\/title>/);
     if (!titleM) return console.log('SKIP (sin title): ' + file);
@@ -44,7 +38,6 @@ function processFile(file) {
     const canonM = html.match(/<link rel="canonical" href="([^"]+)"/);
     const url = canonM ? absolute(canonM[1]) : null;
 
-    // imagen: JSON-LD image > primer <img src> > url() del hero
     let image = null;
     const ldImg = html.match(/"image":"([^"]+)"/);
     if (ldImg) image = absolute(ldImg[1].replace(/\\"/g, '"'));

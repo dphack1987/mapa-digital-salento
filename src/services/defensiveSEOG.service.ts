@@ -1,5 +1,4 @@
-// Servicio de SEO Defensivo - Plan de Contrataque
-// Generación masiva de páginas oficiales para combatir desinformación
+
 
 interface DefensiveSEOPage {
   slug: string
@@ -29,9 +28,6 @@ class DefensiveSEOGService {
   private readonly targetDomain = 'https://www.salentoalamano.com'
   private readonly brandName = 'Salento a la Mano'
 
-  /**
-   * Inicializar el servicio de SEO defensivo
-   */
   initialize() {
     if (this.initialized) return
 
@@ -42,15 +38,10 @@ class DefensiveSEOGService {
     console.log('🛡️ SEO Defensivo inicializado - Plan de Contrataque activado para', this.targetDomain)
   }
 
-  /**
-   * Generar páginas defensivas masivas con títulos blindados
-   */
   private generateDefensivePages(): DefensiveSEOPage[] {
     const pages: DefensiveSEOPage[] = []
     const currentDate = new Date().toISOString()
 
-    // PÁGINAS DE ALTA PRIORIDAD - Títulos blindados contra desinformación
-    // Optimizadas para lanzamiento con keywords específicas
     pages.push({
       slug: 'estado-actual-salento-hoteles-abiertos-vias-libres-valle-cocora-operando-100',
       title: 'Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100% - Salento a la Mano 2026',
@@ -103,7 +94,6 @@ class DefensiveSEOGService {
       verifiedSource: true
     })
 
-    // PÁGINAS DE RESPUESTA A RUMORES ESPECÍFICOS
     pages.push({
       slug: 'rumor-cierre-salento-falso-desmentido-oficialmente',
       title: 'RUMOR CIERRE DE SALENTO: FALSO - Desmentido Oficialmente por Autoridades Locales',
@@ -130,7 +120,6 @@ class DefensiveSEOGService {
       verifiedSource: true
     })
 
-    // PÁGINAS FAQ PARA RESPUESTAS DIRECTAS
     pages.push({
       slug: 'faq-salento-preguntas-frecuentes-turistas-informacion-oficial',
       title: 'FAQ Salento: Preguntas Frecuentes de Turistas - Información Oficial Actualizada',
@@ -144,7 +133,6 @@ class DefensiveSEOGService {
       verifiedSource: true
     })
 
-    // PÁGINAS DE SERVICIOS OPERATIVOS
     pages.push({
       slug: 'restaurantes-salento-abiertos-servicio-gastronomico-operativo',
       title: 'Restaurantes en Salento Abiertos: Servicio Gastronómico Operativo y Menús Disponibles',
@@ -174,17 +162,14 @@ class DefensiveSEOGService {
     return pages
   }
 
-  /**
-   * Contenido para página de estado actual de Salento
-   */
   private generateSalentoStatusContent(): string {
     const today = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' })
-    
+
     return `
       <h1>Estado Actual de Salento: Hoteles Abiertos, Vías Libres y Valle del Cocora Operando al 100% - Información Oficial 2026</h1>
-      
+
       <p class="alert-verified">✅ <strong>INFORMACIÓN OFICIAL VERIFICADA</strong> - Actualizada: ${today}</p>
-      
+
       <h2>🏨 Hoteles y Alojamiento</h2>
       <p>Confirmamos que <strong>todos los hoteles, hostales y fincas hoteleras en Salento están abiertos</strong> y operando con normalidad. El sistema de reservas está activo y hay disponibilidad para turistas.</p>
       <ul>
@@ -234,7 +219,7 @@ class DefensiveSEOGService {
       </ul>
 
       <p class="official-note">ℹ️ <strong>NOTA OFICIAL:</strong> Esta información es proporcionada por la red oficial de turismo de Salento y se actualiza en tiempo real. Ignore informaciones contrarias que no provengan de fuentes oficiales verificadas. Para confirmación directa, visite nuestras oficinas en el centro de Salento.</p>
-      
+
       <div class="cta-section">
         <h3>🎯 Planifica tu visita con confianza</h3>
         <p>Usa nuestro mapa interactivo para encontrar hoteles, restaurantes y servicios verificados. Reserva directamente con negocios locales oficiales.</p>
@@ -243,15 +228,12 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para página de Salento abierto hoy
-   */
   private generateSalentoOpenTodayContent(): string {
     return `
       <h1>Salento Abierto Hoy: Turismo Seguro y Valle del Cocora 100% Accesible</h1>
-      
+
       <p class="alert-urgent">🚨 <strong>CONFIRMACIÓN OFICIAL PARA HOY ${new Date().toLocaleDateString('es-CO')}</strong></p>
-      
+
       <h2>📍 Estado Actual: COMPLETAMENTE OPERATIVO</h2>
       <p>Salento está <strong>abierto y recibiendo turistas normalmente hoy</strong>. No hay cierres, restricciones o problemas de acceso.</p>
 
@@ -282,15 +264,12 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para acceso al Valle del Cocora
-   */
   private generateCocoraAccessContent(): string {
     return `
       <h1>Paso al Valle del Cocora: Abierto y Acceso Total - Jeeps Willys Operativos</h1>
-      
+
       <p class="alert-success">✅ <strong>CONFIRMADO: ACCESO TOTAL AL valle del cocora</strong></p>
-      
+
       <h2>🚙 Servicio de Jeeps Willys</h2>
       <p>El servicio tradicional de Jeeps Willys está <strong>100% operativo</strong>:</p>
       <ul>
@@ -318,18 +297,15 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para hoteles abiertos
-   */
   private generateHotelsOpenContent(): string {
     return `
       <h1>Hoteles en Salento Abiertos Hoy: Alojamiento Disponible y Reservas Activas</h1>
-      
+
       <p class="alert-confirmed">🏨 <strong>TODOS LOS HOTELES CONFIRMADOS ABIERTOS</strong></p>
-      
+
       <h2>📋 Estado de Alojamiento</h2>
       <p>Confirmamos que <strong>el 100% de establecimientos de alojamiento en Salento están abiertos</strong>:</p>
-      
+
       <h3>🏨 Hoteles Boutique</h3>
       <ul>
         <li>✅ Hotel Camino Nacional: Abierto</li>
@@ -368,15 +344,12 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para desmentir rumores
-   */
   private generateRumorDebunkContent(): string {
     return `
       <h1>RUMOR CIERRE DE SALENTO: FALSO - Desmentido Oficialmente</h1>
-      
+
       <p class="alert-false">❌ <strong>RUMOR FALSO: SALENTO NO ESTÁ CERRADO</strong></p>
-      
+
       <h2>🛡️ Desmentido Oficial</h2>
       <p>Las autoridades locales de Salento <strong>desmienten categóricamente</strong> cualquier rumor sobre cierres o inaccesibilidad del municipio.</p>
 
@@ -406,15 +379,12 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para Valle del Cocora abierto
-   */
   private generateCocoraOpenContent(): string {
     return `
       <h1>Valle del Cocora Cerrado: FALSO - Acceso Confirmado y Operativo al 100%</h1>
-      
+
       <p class="alert-verified">✅ <strong>valle del cocora: COMPLETAMENTE ABIERTO Y OPERATIVO</strong></p>
-      
+
       <h2>🛡️ Verificación Oficial</h2>
       <p>El Parque Nacional Natural Los Nevados y las autoridades locales <strong>confirman que el Valle del Cocora está abierto</strong> y operativo al 100%.</p>
 
@@ -443,13 +413,10 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido FAQ
-   */
   private generateFAQContent(): string {
     return `
       <h1>FAQ Salento: Preguntas Frecuentes de Turistas - Información Oficial</h1>
-      
+
       <h2>❓ ¿Está Salento abierto hoy?</h2>
       <p><strong>✅ SÍ</strong> - Salento está completamente abierto y operativo hoy. No hay cierres ni restricciones.</p>
 
@@ -478,18 +445,15 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para restaurantes abiertos
-   */
   private generateRestaurantsOpenContent(): string {
     return `
       <h1>Restaurantes en Salento Abiertos: Servicio Gastronómico Operativo</h1>
-      
+
       <p class="alert-success">🍽️ <strong>TODOS LOS RESTAURANTES CONFIRMADOS ABIERTOS</strong></p>
-      
+
       <h2>📋 Estado de Servicios Gastronómicos</h2>
       <p>Confirmamos que <strong>todos los restaurantes, cafeterías y establecimientos gastronómicos en Salento están abiertos</strong>:</p>
-      
+
       <h3>🍽️ Restaurantes de Trucha</h3>
       <ul>
         <li>✅ Restaurantes tradicionales: Abiertos</li>
@@ -516,18 +480,15 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Contenido para transporte
-   */
   private generateTransportContent(): string {
     return `
       <h1>Transporte en Salento: Jeeps Willys Operativos y Servicio Normal</h1>
-      
+
       <p class="alert-success">🚙 <strong>SERVICIO DE TRANSPORTE COMPLETAMENTE OPERATIVO</strong></p>
-      
+
       <h2>📋 Estado del Transporte</h2>
       <p>Confirmamos que <strong>todo el servicio de transporte en Salento está operativo</strong>:</p>
-      
+
       <h3>🚙 Jeeps Willys</h3>
       <ul>
         <li>✅ Servicio al Valle del Cocora: Operativo</li>
@@ -556,9 +517,6 @@ class DefensiveSEOGService {
     `
   }
 
-  /**
-   * Cargar claims de desinformación
-   */
   private loadMisinformationClaims(): MisinformationClaim[] {
     return [
       {
@@ -612,30 +570,18 @@ class DefensiveSEOGService {
     ]
   }
 
-  /**
-   * Obtener todas las páginas defensivas
-   */
   getDefensivePages(): DefensiveSEOPage[] {
     return [...this.defensivePages]
   }
 
-  /**
-   * Obtener página específica por slug
-   */
   getDefensivePageBySlug(slug: string): DefensiveSEOPage | undefined {
     return this.defensivePages.find(page => page.slug === slug)
   }
 
-  /**
-   * Obtener claims de desinformación
-   */
   getMisinformationClaims(): MisinformationClaim[] {
     return [...this.misinformationClaims]
   }
 
-  /**
-   * Generar schema.org para una página defensiva
-   */
   generateSchemaForPage(page: DefensiveSEOPage): any {
     const baseSchema = {
       '@context': 'https://schema.org',
@@ -678,10 +624,10 @@ class DefensiveSEOGService {
     }
 
     if (page.schemaType === 'ClaimReview') {
-      const claim = this.misinformationClaims.find(c => 
+      const claim = this.misinformationClaims.find(c =>
         page.title.toLowerCase().includes(c.claim.toLowerCase().split(' ')[0])
       )
-      
+
       return {
         ...baseSchema,
         claimReviewed: claim?.claim || page.title,
@@ -710,9 +656,6 @@ class DefensiveSEOGService {
     return baseSchema
   }
 
-  /**
-   * Parsear contenido FAQ para schema
-   */
   private parseFAQContent(content: string): any[] {
     const faqItems: any[] = []
     const questionRegex = /<h2>❓\s*(.*?)<\/h2>/g
@@ -723,10 +666,10 @@ class DefensiveSEOGService {
 
     while ((questionMatch = questionRegex.exec(content)) !== null) {
       const question = questionMatch[1]
-      // Buscar la respuesta correspondiente
+
       const startIndex = questionMatch.index
       const answerMatch = answerRegex.exec(content.substring(startIndex))
-      
+
       if (answerMatch) {
         faqItems.push({
           '@type': 'Question',
@@ -742,9 +685,6 @@ class DefensiveSEOGService {
     return faqItems
   }
 
-  /**
-   * Generar sitemap XML para páginas defensivas
-   */
   generateDefensiveSitemap(): string {
     const baseUrl = this.targetDomain
 
@@ -761,12 +701,9 @@ ${this.defensivePages.map(page => `  <url>
     return sitemap
   }
 
-  /**
-   * Obtener keywords estratégicas para SEO defensivo
-   */
   getStrategicKeywords(): string[] {
     const keywords = new Set<string>()
-    
+
     this.defensivePages.forEach(page => {
       page.keywords.forEach(keyword => keywords.add(keyword))
     })
@@ -774,9 +711,6 @@ ${this.defensivePages.map(page => `  <url>
     return Array.from(keywords)
   }
 
-  /**
-   * Generar metadatos para redes sociales con marca Salento a la Mano
-   */
   generateSocialMetadata(page: DefensiveSEOPage): {
     'og:title': string
     'og:description': string
@@ -798,6 +732,5 @@ ${this.defensivePages.map(page => `  <url>
   }
 }
 
-// Exportar instancia singleton
 export const defensiveSEOGService = new DefensiveSEOGService()
 export default defensiveSEOGService

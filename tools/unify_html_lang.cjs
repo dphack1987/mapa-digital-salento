@@ -1,25 +1,13 @@
-/**
- * Unifica el atributo <html lang> con el idioma declarado en hreflang/canonical.
- *
- * - Reescribe ÚNICAMENTE las coincidencias exactas de la tabla REPLACEMENTS.
- * - Idempotente: volver a ejecutarlo no produce más cambios.
- * - No altera CSS ni estructura: solo el atributo lang del elemento <html>.
- *
- * Uso:
- *   node tools/unify_html_lang.cjs --check   (dry-run)
- *   node tools/unify_html_lang.cjs           (aplica)
- */
+
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
-// Solo se corrigen etiquetas que no coinciden con el hreflang declarado en el
-// propio documento (en, de, fr, it ya son correctas y no se tocan).
 const REPLACEMENTS = [
-  { from: '<html lang="es">', to: '<html lang="es-CO">' }, // default + /es/ (hreflang es-CO)
-  { from: '<html lang="pt">', to: '<html lang="pt-BR">' }, // /pt/ (hreflang pt-BR)
+  { from: '<html lang="es">', to: '<html lang="es-CO">' },
+  { from: '<html lang="pt">', to: '<html lang="pt-BR">' },
 ];
 
 function walk(dir, acc) {

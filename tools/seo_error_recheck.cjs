@@ -50,7 +50,6 @@ for (const f of files) {
   const canon = getCanon(t);
   const h1 = (t.match(/<h1\b/gi) || []).length;
 
-  // Mirror audit rules but treat redirects intentionally
   if (!title) errors.push(['missing-title', f]);
   else if (title.length > 65) warnings.push(['long-title:' + title.length, f]);
   if (!desc && !redir) warnings.push(['missing-desc', f]);
@@ -62,7 +61,6 @@ for (const f of files) {
   if (h1 !== 1 && !redir && !noix) warnings.push(['h1:' + h1, f]);
 }
 
-// root index.html special (react shell skips h1)
 const root = fs.readFileSync('index.html', 'utf8');
 const rootDesc = getDesc(root);
 const rootTitle = getTitle(root);
@@ -71,7 +69,6 @@ else if (rootTitle.length > 65) warnings.push(['long-title:' + rootTitle.length,
 if (rootDesc.length > 170) warnings.push(['long-desc:' + rootDesc.length, 'index.html']);
 if (!getCanon(root)) errors.push(['missing-canonical', 'index.html']);
 
-// group
 function group(list) {
   const g = {};
   for (const [k, f] of list) g[k] = (g[k] || []).concat([f]);
@@ -94,7 +91,6 @@ for (const [k, files] of Object.entries(gw).sort((a, b) => b[1].length - a[1].le
 }
 console.log('total warnings', warnings.length);
 
-// placeholders remaining
 console.log('\n=== PLACEHOLDER CHECK ===');
 const phoneRe = /\+57[\s-]?300[\s-]?123[\s-]?4567|\+573001234567|\+573009876543|NAVER_VERIFICATION_CODE|555-\d{4}/;
 for (const f of walk('public').concat(['index.html', 'src/App.tsx', 'src/services/seoLandingService.ts', 'src/services/horsebackRidingService.ts'])) {

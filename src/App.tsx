@@ -266,7 +266,7 @@ const iconMap: Record<string, any> = {
 }
 
 function getIconComponent(iconName: string): any {
-  return iconMap[iconName] || Coffee // Fallback a Coffee
+  return iconMap[iconName] || Coffee
 }
 
 function adaptPlaceForCompatibility(place: Place): any {
@@ -398,13 +398,11 @@ function placeMatchesSearch(place: Place, normalizedQuery: string): boolean {
 }
 
 function initializeAllServicesSafely() {
-  // Crítico para el primer render: moneda (formateo de precios)
+
   try { currencyService.initialize() } catch (e: any) { console.warn('[init] currencyService:', e?.message || e) }
 
   const defer = (fn: () => void) => {
-    // Mínimo 5s: requestIdleCallback solo disparaba en cuanto había un hueco
-    // (durante la ventana de medición de Lighthouse / primeros segundos del
-    // usuario) y esas tareas largas contaban contra el TBT.
+
     const run = () => {
       if (typeof requestIdleCallback === 'function') {
         requestIdleCallback(fn, { timeout: 3000 })
@@ -415,7 +413,6 @@ function initializeAllServicesSafely() {
     setTimeout(run, 5000)
   }
 
-  // Servicios no críticos para el primer pintado: se ejecutan en tiempo ocioso
   defer(() => {
     void import('./services/horsebackRidingService').then(m => m.default.initialize()).catch((e: any) => console.warn('[init] horsebackRidingService:', e?.message || e))
     try { reviewsService.generateSampleReviews() } catch (e: any) { console.warn('[init] reviewsService:', e?.message || e) }
@@ -578,10 +575,7 @@ function App() {
   const [serviceTick, setServiceTick] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // Rotar fondos solo con la sección visible: el tick re-renderiza App
-    // completa; fuera de pantalla es trabajo puro contra el TBT.
-    // La sección está en LazyMount: mientras no se monta, el placeholder
-    // conserva id="servicios" y este chequeo lo encuentra igual.
+
     const id = window.setInterval(() => {
       if (document.hidden) return
       const section = document.getElementById('servicios')
@@ -618,8 +612,6 @@ function App() {
   })
   const [currency, setCurrency] = useState<Currency>('COP')
 
-  // Re-render cuando terminan de cargar las traducciones de un idioma:
-  // sin esto, cambiar de idioma no actualizaba la página (carga async).
   const [i18nTick, setI18nTick] = useState(0)
   useEffect(() => translationService.subscribe(() => setI18nTick(v => v + 1)), [])
 
@@ -647,15 +639,13 @@ function App() {
   const [showHotelModal, setShowHotelModal] = useState(false)
   const [showDonChuchoAI, setShowDonChuchoAI] = useState(false)
   const [donChuchoLocalOpen, setDonChuchoLocalOpen] = useState(false)
-  // DonChuchoLocal solo se monta la primera vez que se abre: montarlo siempre
-  // precargaba heavy-components + don-chucho (441KB) en el primer paint.
+  const [chuchoInitialQuestion, setChuchoInitialQuestion] = useState('')
+  const [chuchoHomeQuery, setChuchoHomeQuery] = useState('')
+
   const [chuchoMounted, setChuchoMounted] = useState(false)
   useEffect(() => {
     if (donChuchoLocalOpen) setChuchoMounted(true)
   }, [donChuchoLocalOpen])
-  // Sin auto-apertura: abrir EnhancedDonChucho (+ conocimiento ~418KB) a los
-  // 900ms disparaba el TBT de Lighthouse y tapaba el hero al usuario real.
-  // El botón flotante queda visible; el chat carga solo al tocarlo.
 
   useEffect(() => {
     if (showDonChuchoAI || donChuchoLocalOpen) {
@@ -858,7 +848,7 @@ function App() {
       setSelectedPlace(provider)
     }
   }, [places])
-  
+
   const t = (key: string, fallback?: string) => translationService.translate(key, fallback)
   const rich = (text: string) => ({ __html: text.replace(/\n/g, '<br/>') })
 
@@ -938,9 +928,6 @@ function App() {
       setLoading(true)
       setDataError(false)
 
-      // Sin lectura IndexedDB en el camino crítico: el SW cachea /data/*.json
-      // y dataService ya usa localStorage. Leer+escribir IDB en cada carga
-      // sumaba trabajo de hilo principal antes del primer contenido útil.
       let loadedPlaces: Place[] = []
       let loadedMarkers: MapMarker[] = []
       let loadedHotels: HotelType[] = []
@@ -957,8 +944,6 @@ function App() {
         ])
       } catch (e) { console.warn('[App] data fetch partial fail:', e) }
 
-      // startTransition: pintar 100+ lugares re-renderiza medio App; como
-      // transición React puede trocearla/yield en vez de bloquear el hilo.
       startTransition(() => {
         if (loadedPlaces?.length) setPlaces(loadedPlaces)
         if (loadedMarkers?.length) setMapMarkers(loadedMarkers)
@@ -968,7 +953,6 @@ function App() {
         setDataError(!loadedPlaces?.length)
       })
 
-      // Guardado offline en tiempo ocioso, no durante la carga inicial.
       const saveOffline = () => {
         void (async () => {
           try {
@@ -1158,23 +1142,11 @@ function App() {
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     setLanguage(newLanguage)
     translationService.setLanguage(newLanguage as any)
-    const localeMap: Partial<Record<Language, string>> = {
-      es: '/', en: '/en/', de: '/de/', fr: '/fr/', pt: '/pt/', it: '/it/', zh: '/zh/'
-    }
-    const newPath = localeMap[newLanguage]
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href)
-      if (newPath) {
-        if (url.pathname !== newPath) {
-          url.pathname = newPath
-          url.searchParams.delete('lang')
-          window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
-        }
-      } else {
-        url.pathname = '/'
-        url.searchParams.set('lang', newLanguage)
-        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
-      }
+      if (newLanguage === 'es') url.searchParams.delete('lang')
+      else url.searchParams.set('lang', newLanguage)
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
     }
     ga4Service.trackLanguageChange(newLanguage, language)
   }, [language])
@@ -1344,7 +1316,9 @@ function App() {
       <header className="mobile-header site-header">
         <div className="identity-header">
           <div className="brand-mobile">
-            <img src="/logo_salento2026-256.webp" srcSet="/logo_salento2026-160.webp 160w, /logo_salento2026-256.webp 256w, /logo_salento2026-400.webp 400w" sizes="(max-width: 820px) 84px, 140px" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
+            <a className="brand-logo-link" href="/" aria-label={t('aria.home', 'Volver al inicio')}>
+              <img src="/logo_salento2026-256.webp" srcSet="/logo_salento2026-160.webp 160w, /logo_salento2026-256.webp 256w, /logo_salento2026-400.webp 400w" sizes="(max-width: 820px) 84px, 140px" alt={t('header.imgAlt', 'Salento a la Mano - Mapa turístico digital de Salento, Quindío')} className="mobile-logo" width={140} height={140} />
+            </a>
             <div className="brand-text">
               <h1>{t('header.title', 'Salento a la Mano 🇨🇴 - Guía Turística Oficial de Salento, Quindío 2026')}</h1>
               <p className="subtitle">{t('header.subtitle', 'Descubre hoteles abiertos, restaurantes auténticos, coffee tours, Valle del Cocora, palmas de cera y experiencias únicas con el mapa turístico digital más completo de Salento, Quindío. Tu guía oficial para turismo responsable y directo con locales.')}</p>
@@ -1688,6 +1662,41 @@ function App() {
         </section>
         </LazyMount>
 
+        <LazyMount minHeight={220}>
+        <section className="chucho-home" aria-label={t('donChucho.homeAria', 'Don Chucho, tu asistente')}>
+          <div className="chucho-home-media">
+            <img src="/avatar-don-chucho.webp" alt="Don Chucho" width={120} height={120} className="chucho-home-img" loading="lazy" />
+            <span className="chucho-home-status">{t('donChucho.homeStatus', 'Responde en tu idioma · 14 idiomas')}</span>
+          </div>
+          <div className="chucho-home-copy">
+            <p className="eyebrow">{t('donChucho.homeEyebrow', 'Asistente local')}</p>
+            <h2>{t('donChucho.homeTitle', 'Don Chucho')}</h2>
+            <p className="chucho-home-lead">{t('donChucho.homeLead', 'Todas las respuestas que necesitas de Salento, en un solo lugar y a la mano: comida, cafés, alojamientos, tours, rutas, transporte, clima y consejos.')}</p>
+            <form className="chucho-home-chat" onSubmit={(e) => { e.preventDefault(); setChuchoInitialQuestion(chuchoHomeQuery.trim()); setShowDonChuchoAI(true); setChuchoHomeQuery('') }}>
+              <input
+                value={chuchoHomeQuery}
+                onChange={(e) => setChuchoHomeQuery(e.target.value)}
+                placeholder={t('donChucho.homePlaceholder', 'Pregúntale lo que sea: trucha, hoteles, Cocora, jeeps…')}
+                aria-label={t('donChucho.homePlaceholder', 'Pregúntale lo que sea: trucha, hoteles, Cocora, jeeps…')}
+              />
+              <button type="submit" className="dark-button">{t('donChucho.homeAsk', 'Preguntar')}</button>
+            </form>
+            <ul className="chucho-home-topics">
+              <li>🍽️ {t('donChucho.topicFood', 'Comida y cafés')}</li>
+              <li>🛏️ {t('donChucho.topicStay', 'Alojamientos')}</li>
+              <li>🌴 {t('donChucho.topicCocora', 'Cocora y rutas')}</li>
+              <li>🚌 {t('donChucho.topicTransport', 'Transporte')}</li>
+              <li>🌦️ {t('donChucho.topicWeather', 'Clima')}</li>
+              <li>🚨 {t('donChucho.topicEmergency', 'Emergencias')}</li>
+            </ul>
+            <div className="chucho-home-actions">
+              <button type="button" className="text-button" onClick={() => setShowDonChuchoAI(true)}>{t('donChucho.homeCta', 'Abrir Don Chucho')}</button>
+              <small>{t('donChucho.homeNote', 'Respuesta directa, sin intermediarios · También funciona sin conexión')}</small>
+            </div>
+          </div>
+        </section>
+        </LazyMount>
+
         <LazyMount minHeight={600} watchId="pedidos-directos">
         <section className="direct-orders-banner" id="pedidos-directos" aria-labelledby="direct-orders-title">
           <div className="direct-orders-copy">
@@ -1826,7 +1835,6 @@ function App() {
             <FeaturedHomeMenus places={places} currency={currency} />
           </Suspense>
         </LazyMount>
-
 
         <LazyMount minHeight={900} watchId="hoy-salento">
         <section className="hoy-salento" id="hoy-salento" aria-labelledby="hoy-salento-title">
@@ -2079,29 +2087,29 @@ function App() {
             <h3>🛡️ {t('official.title', 'Información Oficial')}</h3>
             <p>{t('official.desc', 'Reportes actualizados del estado de Salento')}</p>
             <div className="official-links">
-              <a 
-                className="official-link" 
+              <a
+                className="official-link"
                 href="/vias-salento-libres-acceso.html"
               >
                 <MapPin size={16} />
                 {t('official.vias', 'Estado de Vías')}
               </a>
-              <a 
-                className="official-link" 
+              <a
+                className="official-link"
                 href="/hoteles-abiertos-salento.html"
               >
                 <Hotel size={16} />
                 {t('official.alojamientos', 'Alojamientos')}
               </a>
-              <a 
-                className="official-link" 
+              <a
+                className="official-link"
                 href="/valle-cocora-accesible-100.html"
               >
                 <Mountain size={16} />
                 {t('official.cocora', 'Valle del Cocora')}
               </a>
-              <a 
-                className="official-link" 
+              <a
+                className="official-link"
                 href="/seguridad-salento-emergencias.html"
               >
                 <Shield size={16} />
@@ -2201,7 +2209,6 @@ function App() {
           </div>
         </section>
         </LazyMount>
-
 
         <LazyMount minHeight={1400} watchId="guia-salento">
         <section className="home-content-guide" id="guia-salento" aria-labelledby="guia-salento-title">
@@ -2350,19 +2357,7 @@ function App() {
         <section className="principles-strip"><div><MapPin size={20} /><strong>{t('principles.mapTitle', 'Mapa ligero')}</strong><span>{t('principles.mapDesc', 'Encuentra sin perderte')}</span></div><div><Bike size={20} /><strong>{t('principles.deliveryTitle', 'Entrega local')}</strong><span>{t('principles.deliveryDesc', 'Directo a tu hospedaje')}</span></div><div><MessageCircle size={20} /><strong>{t('principles.barrierTitle', 'Sin barreras')}</strong><span>{t('principles.barrierDesc', 'Idioma y moneda a tu medida')}</span></div><div><Sparkles size={20} /><strong>{t('principles.economyTitle', 'Economía local')}</strong><span>{t('principles.economyDesc', 'Compra directo en Salento')}</span></div></section>
         </LazyMount>
 
-        <LazyMount minHeight={220}>
-        <section className="chucho-home" aria-label={t('donChucho.homeAria', 'Don Chucho, tu asistente')}>
-          <div className="chucho-home-media">
-            <img src="/avatar-don-chucho.webp" alt="Don Chucho" width={120} height={120} className="chucho-home-img" loading="lazy" />
-          </div>
-          <div className="chucho-home-copy">
-            <p className="eyebrow">{t('donChucho.homeEyebrow', 'Asistente local')}</p>
-            <h2>{t('donChucho.homeTitle', 'Don Chucho')}</h2>
-            <p>{t('donChucho.homeDesc', 'Don Chucho sirve para todo: comida, cafetería, hospedaje, tours, transporte y consejos de Salento.')}</p>
-            <button type="button" className="text-button" onClick={() => setShowDonChuchoAI(true)}>{t('donChucho.homeCta', 'Abrir Don Chucho')}</button>
-          </div>
-        </section>
-        </LazyMount>
+
 
         <LazyMount minHeight={500} watchId="guia-offline">
         <section className="offline-guide" id="guia-offline">
@@ -2501,7 +2496,11 @@ function App() {
             language={language}
             t={t}
             places={places}
-            onClose={() => setShowDonChuchoAI(false)}
+            initialQuestion={chuchoInitialQuestion}
+            onClose={() => {
+              setShowDonChuchoAI(false)
+              setChuchoInitialQuestion('')
+            }}
             onFallback={() => {
               setShowDonChuchoAI(false)
               setDonChuchoLocalOpen(true)
@@ -2509,7 +2508,7 @@ function App() {
           />
         )}
         {showHotelModal && (
-          <HotelInfoModal 
+          <HotelInfoModal
             isOpen={showHotelModal}
             onClose={() => setShowHotelModal(false)}
             onSubmit={handleHotelInfoSubmit}
@@ -2542,8 +2541,8 @@ function App() {
           />
         )}
         {showAllyVerification && selectedAllyForVerification && (
-          <AllyVerification 
-            allyId={selectedAllyForVerification} 
+          <AllyVerification
+            allyId={selectedAllyForVerification}
             onClose={() => {
               setShowAllyVerification(false)
               setSelectedAllyForVerification(null)
@@ -2795,7 +2794,6 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
 function InfoList({ title, items, t }: { title: string; items: string[]; t?: (key: string, fallback?: string) => string }) {
   return <section className="info-list"><p className="eyebrow">{t ? t('detail.moreInfo', 'Información detallada') : 'Información detallada'}</p><h2>{title}</h2><div className="info-list-items">{items.map((item) => <span key={item}>{item}</span>)}</div></section>
 }
-
 
 export type PaymentMethod = 'efectivo' | 'transferencia' | 'tarjeta'
 

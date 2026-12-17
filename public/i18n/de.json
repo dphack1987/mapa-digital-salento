@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho erzählen…",
   "arv.viewFile": "Siehe Datei",
   "arv.planeDetected": "✓ Flugzeug erkannt",
-  "arv.palmAlt": "Sehen Sie die Wachspalme in Augmented Reality"
+  "arv.palmAlt": "Sehen Sie die Wachspalme in Augmented Reality",
+  "donChucho.homeStatus": "Antworten Sie in Ihrer Sprache · 14 Sprachen",
+  "donChucho.homePlaceholder": "Fragen Sie ihn alles: Forellen, Hotels, Cocora, Jeeps ...",
+  "donChucho.homeAsk": "Fragen",
+  "donChucho.topicFood": "Essen und Kaffee",
+  "donChucho.topicStay": "Unterkünfte",
+  "donChucho.topicCocora": "Cocora und Routen",
+  "donChucho.topicTransport": "Transport",
+  "donChucho.topicWeather": "Klima",
+  "donChucho.topicEmergency": "Notfälle",
+  "donChucho.homeLead": "Alle Antworten, die Sie aus Salento benötigen, an einem Ort, griffbereit und in Ihrer Sprache: Essen, Cafés, Unterkünfte, Touren, Routen, Transport, Wetter und Ratschläge.",
+  "donChucho.homeNote": "Keine Vermittler oder Provisionen · Funktioniert auch offline"
 }

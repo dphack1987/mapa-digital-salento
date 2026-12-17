@@ -1,10 +1,10 @@
-// Componente de reseñas y calificaciones
+
 import { useState } from 'react'
-import { 
-  Star, 
-  ThumbsUp, 
-  MessageSquare, 
-  X, 
+import {
+  Star,
+  ThumbsUp,
+  MessageSquare,
+  X,
   CheckCircle,
   AlertCircle
 } from 'lucide-react'
@@ -53,15 +53,14 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
         rating: reviewData.rating,
         title: reviewData.title,
         comment: reviewData.comment,
-        verified: false, // En producción, esto se verificaría
+        verified: false,
         language
       })
       pushReview(created)
 
       setSuccess(true)
       setShowReviewForm(false)
-      
-      // Limpiar formulario después de 2 segundos
+
       setTimeout(() => {
         setSuccess(false)
         setReviewData({ userName: '', rating: 5, title: '', comment: '' })
@@ -129,8 +128,8 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
               <div key={rating} className="distribution-bar">
                 <span className="rating-label">{rating} ⭐</span>
                 <div className="bar-container">
-                  <div 
-                    className="bar-fill" 
+                  <div
+                    className="bar-fill"
                     style={{ width: `${stats.totalReviews > 0 ? (stats.ratingDistribution[rating] / stats.totalReviews) * 100 : 0}%` }}
                   />
                 </div>
@@ -166,7 +165,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
                         {review.createdAt.toLocaleDateString(language === 'es' ? 'es-CO' : 'en-US')}
                       </div>
                     </div>
-                    
+
                     <div className="review-rating">
                       {renderStars(review.rating)}
                     </div>
@@ -175,7 +174,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
                     <p className="review-comment">{review.comment}</p>
 
                     <div className="review-footer">
-                      <button 
+                      <button
                         className="helpful-button"
                         onClick={() => handleMarkHelpful(review.id)}
                       >
@@ -211,7 +210,7 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
         ) : (
           <>
             <div className="review-form-header">
-              <button 
+              <button
                 className="back-button"
                 onClick={() => setShowReviewForm(false)}
               >
@@ -237,8 +236,8 @@ export default function Reviews({ placeId, placeName, placeType, onClose, langua
 
                 <div className="form-group">
                   <label>{isSpanish ? 'Tu nombre' : 'Your name'}</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={reviewData.userName}
                     onChange={(e) => setReviewData({ ...reviewData, userName: e.target.value })}
                     required

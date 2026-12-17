@@ -5,13 +5,7 @@ import './PalmAR.css'
 
 const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
-/**
- * Visor 3D + AR anclado de la palma de cera.
- * model-viewer se carga solo cuando el componente se monta (lazy).
- * - Android Chrome → Scene Viewer (ARCore, anclaje en plano real)
- * - iOS Safari → AR Quick Look
- * - WebXR → si el navegador lo soporta
- */
+
 function PalmAR({ height = 170, label = 'Ver la palma de cera en realidad aumentada' }: { height?: number; label?: string }) {
   const [ready, setReady] = useState(false)
   const [planeDetected, setPlaneDetected] = useState(false)

@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho raccontare…",
   "arv.viewFile": "Vedi dossier",
   "arv.planeDetected": "✓ Aereo rilevato",
-  "arv.palmAlt": "Guarda la palma di cera in realtà aumentata"
+  "arv.palmAlt": "Guarda la palma di cera in realtà aumentata",
+  "donChucho.homeStatus": "Rispondi nella tua lingua · 14 lingue",
+  "donChucho.homePlaceholder": "Chiedetegli qualunque cosa: trote, alberghi, Cocora, jeep...",
+  "donChucho.homeAsk": "Chiedere",
+  "donChucho.topicFood": "Cibo e caffè",
+  "donChucho.topicStay": "Alloggi",
+  "donChucho.topicCocora": "Cocora e percorsi",
+  "donChucho.topicTransport": "Trasporto",
+  "donChucho.topicWeather": "Clima",
+  "donChucho.topicEmergency": "Emergenze",
+  "donChucho.homeLead": "Tutte le risposte di cui hai bisogno dal Salento, in un unico posto, a portata di mano e nella tua lingua: cibo, caffè, alloggi, tour, itinerari, trasporti, meteo e consigli.",
+  "donChucho.homeNote": "Nessun intermediario o commissione · Funziona anche offline"
 }

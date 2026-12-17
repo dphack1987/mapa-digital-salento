@@ -18,7 +18,7 @@ const BASE = process.argv[2] || 'https://www.salentoalamano.com/'
   }))
   console.log('STATE:', JSON.stringify(info1))
 
-  // directorio: buscar 'trucha'
+
   await p.evaluate(() => {
     const inp = document.querySelector('.directory-search input')
     const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set

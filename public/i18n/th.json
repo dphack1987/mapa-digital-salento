@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho กำลังบรรยาย...",
   "arv.viewFile": "ดูไฟล์",
   "arv.planeDetected": "✓ ตรวจพบเครื่องบิน",
-  "arv.palmAlt": "ดูฝ่ามือขี้ผึ้งในความเป็นจริงยิ่ง"
+  "arv.palmAlt": "ดูฝ่ามือขี้ผึ้งในความเป็นจริงยิ่ง",
+  "donChucho.homeStatus": "ตอบกลับในภาษาของคุณ · 14 ภาษา",
+  "donChucho.homePlaceholder": "ถามเขาอะไรก็ได้: ปลาเทราท์, โรงแรม, โคโคร่า, รถจี๊ป...",
+  "donChucho.homeAsk": "ถาม",
+  "donChucho.topicFood": "อาหารและกาแฟ",
+  "donChucho.topicStay": "ที่พัก",
+  "donChucho.topicCocora": "Cocora และเส้นทาง",
+  "donChucho.topicTransport": "ขนส่ง",
+  "donChucho.topicWeather": "ภูมิอากาศ",
+  "donChucho.topicEmergency": "กรณีฉุกเฉิน",
+  "donChucho.homeLead": "คำตอบทั้งหมดที่คุณต้องการจาก Salento ในที่เดียวและในภาษาของคุณ: อาหาร ร้านกาแฟ ที่พัก ทัวร์ เส้นทาง การเดินทาง สภาพอากาศ และคำแนะนำ",
+  "donChucho.homeNote": "ไม่มีตัวกลางหรือค่าคอมมิชชั่น · ทำงานแบบออฟไลน์ได้ด้วย"
 }

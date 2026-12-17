@@ -1,7 +1,4 @@
-/**
- * Landing Page: Salento Seguro Turismo
- * Optimizada para keywords: "salento seguro", "turismo seguro salento", "seguridad salento"
- */
+
 
 import { useState, useEffect } from 'react'
 import translationService from '../services/translationService'
@@ -64,7 +61,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
 
   return (
     <div className="landing-page-salento-seguro">
-      {/* Header */}
+      { }
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
@@ -83,7 +80,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </header>
 
-      {/* Resumen de Seguridad */}
+      { }
       <section className="security-summary">
         <div className="summary-card">
           <div className="summary-icon">
@@ -126,7 +123,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Mensaje de Seguridad */}
+      { }
       <section className="security-message">
         <div className="message-icon">
           <CheckCircle size={48} />
@@ -143,11 +140,11 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Contactos de Emergencia */}
+      { }
       <section className="emergency-contacts">
         <h2>{tr('lpss.contactsTitle','📞 Contactos de Emergencia')}</h2>
         <p className="section-description">{tr('lpss.contactsDesc','Autoridades y servicios de emergencia disponibles 24/7')}</p>
-        
+
         <div className="contacts-grid">
           {autoridadesContacto.map((contacto, index) => (
             <div key={index} className="contact-card">
@@ -179,7 +176,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Medidas de Seguridad */}
+      { }
       <section className="security-measures">
         <h2>{tr('lpss.measuresTitle','🛡️ Medidas de Seguridad Implementadas')}</h2>
         <div className="measures-list">
@@ -192,7 +189,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Recomendaciones */}
+      { }
       <section className="recommendations-section">
         <h2>{tr('lpss.recTitle','📋 Recomendaciones para Turistas')}</h2>
         <div className="recommendations-list">
@@ -205,7 +202,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Zonas Seguras */}
+      { }
       <section className="safe-zones">
         <h2>{tr('lpss.zonesTitle','📍 Zonas Seguras en Salento')}</h2>
         <div className="zones-grid">
@@ -219,7 +216,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
               <span className="zone-status">{tr('lpss.verySafe','Muy Seguro')}</span>
             </div>
           </div>
-          
+
           <div className="zone-card">
             <div className="zone-icon">
               <Building2 size={24} />
@@ -230,7 +227,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
               <span className="zone-status">{tr('lpss.verySafe','Muy Seguro')}</span>
             </div>
           </div>
-          
+
           <div className="zone-card">
             <div className="zone-icon">
               <Shield size={24} />
@@ -244,7 +241,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Call to Action */}
+      { }
       <section className="cta-section">
         <div className="cta-content">
           <h2>{tr('lpss.ctaTitle','¿Visita Segura Garantizada?')}</h2>
@@ -264,7 +261,7 @@ const LandingPageSalentoSeguro: React.FC<LandingPageSalentoSeguroProps> = ({ onC
         </div>
       </section>
 
-      {/* Footer */}
+      { }
       <footer className="landing-footer">
         <div className="footer-content">
           <h3>{tr('lpss.footerTitle','Salento Seguro - Salento a la Mano')}</h3>

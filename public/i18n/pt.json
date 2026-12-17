@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho narrando…",
   "arv.viewFile": "Ver arquivo",
   "arv.planeDetected": "✓ Avião detectado",
-  "arv.palmAlt": "Veja a palma de cera em realidade aumentada"
+  "arv.palmAlt": "Veja a palma de cera em realidade aumentada",
+  "donChucho.homeStatus": "Responda no seu idioma · 14 idiomas",
+  "donChucho.homePlaceholder": "Pergunte qualquer coisa a ele: trutas, hotéis, Cocora, jipes...",
+  "donChucho.homeAsk": "Perguntar",
+  "donChucho.topicFood": "Comida e cafés",
+  "donChucho.topicStay": "Acomodações",
+  "donChucho.topicCocora": "Cocora e rotas",
+  "donChucho.topicTransport": "Transporte",
+  "donChucho.topicWeather": "Clima",
+  "donChucho.topicEmergency": "Emergências",
+  "donChucho.homeLead": "Todas as respostas que você precisa do Salento, em um só lugar, à mão e no seu idioma: comida, cafés, alojamento, passeios, rotas, transporte, clima e conselhos.",
+  "donChucho.homeNote": "Sem intermediários ou comissões · Também funciona offline"
 }

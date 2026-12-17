@@ -1,7 +1,7 @@
-// Servicio de datos de seguridad y clima para Salento.
-// Lee /data/safety-data.json (same-origin), generado en build por
-// scripts/fetch-safety-data.mjs desde Open-Meteo (clima).
-// Sin llamadas a terceros en runtime: sin CORS, funciona offline via SW.
+
+
+
+
 
 export interface SafetyWeatherCurrent {
   time: string | null;
@@ -61,7 +61,7 @@ export async function getSafetyData(): Promise<SafetyData> {
   }
 }
 
-/** Descripción legible de un weather_code WMO */
+
 export function weatherCodeLabel(code: number | null, lang: string = 'es'): string {
   const labels: Record<number, Record<string, string>> = {
     0: { es: 'despejado', en: 'clear sky', de: 'klar', fr: 'ciel dégagé', pt: 'céu limpo', it: 'sereno' },
@@ -91,19 +91,19 @@ export function weatherCodeLabel(code: number | null, lang: string = 'es'): stri
   return `${lang === 'es' ? 'condición' : 'condition'} ${code}`;
 }
 
-/** Horas con probabilidad de lluvia >= umbral en las próximas N horas */
+
 export function rainyHours(data: SafetyData, hours = 48, minProb = 50): SafetyWeatherHour[] {
   if (!data.weather) return [];
   return data.weather.hourly.filter(h => (h.precipProb ?? 0) >= minProb).slice(0, hours);
 }
 
-/** Días de la semana con prob. de lluvia alta */
+
 export function rainyDays(data: SafetyData, minProb = 60): SafetyWeatherDay[] {
   if (!data.weather) return [];
   return data.weather.daily.filter(d => (d.precipProbMax ?? 0) >= minProb);
 }
 
-/** Formatea fecha ISO a "4 nov" según idioma */
+
 export function formatDay(dateStr: string, lang: string = 'es'): string {
   try {
     const d = new Date(dateStr + 'T12:00:00');

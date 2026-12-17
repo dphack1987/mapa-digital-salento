@@ -22,7 +22,7 @@ function resolveHref(href) {
     path.join('public', p + '.html'),
     path.join('public', p, 'index.html'),
     path.join('public', p),
-    // Vite root shell lives at project root, not public/
+
     path.join(p + '.html'),
     path.join(p, 'index.html'),
     path.join(p),
@@ -43,7 +43,7 @@ const broken = new Map();
 for (const f of files) {
   const h = fs.readFileSync(f, 'utf8');
   const isRedirect = /http-equiv=["']refresh["']|location\.replace/.test(h);
-  // Prefer robots meta content=noindex; also catch legacy name=noindex
+
   const robotsMeta =
     h.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']*)["']/i) ||
     h.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']robots["']/i) ||
@@ -88,7 +88,6 @@ for (const [c, list] of canonicalMap) {
   }
 }
 
-// .html vs extensionless self-canonical mismatch
 console.log('\n=== SELF-CANONICAL .html vs extensionless ===');
 let canonMismatch = 0;
 for (const f of files) {
@@ -100,7 +99,7 @@ for (const f of files) {
   const c = cm[1].replace('https://www.salentoalamano.com', '');
   const isRedir = /http-equiv=["']refresh["']|location\.replace/.test(h);
   if (isRedir) continue;
-  // page path relative to public/
+
   const rel = f
     .replace(/^public[\\/]/, '')
     .replace(/\\/g, '/')
@@ -123,7 +122,6 @@ for (const [k, v] of broken) {
   console.log(' ', k, '<=', [...v].slice(0, 3).join(' | '));
 }
 
-// sitemap noindex
 const sm = fs.readFileSync('public/sitemap.xml', 'utf8');
 const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
   m[1].replace('https://www.salentoalamano.com', '').replace(/^\/+|\/+$/g, '')
@@ -169,7 +167,6 @@ for (const u of urls) {
 }
 console.log('sitemap noindex', smNoindex, 'missing', smMissing);
 
-// robots.txt Allow vs HTML noindex conflict
 const robotsTxt = fs.readFileSync('public/robots.txt', 'utf8');
 const allows = [...robotsTxt.matchAll(/^Allow:\s*(\/\S*)\s*$/gmi)].map((m) => m[1]);
 console.log('\n=== ROBOTS.TXT Allow vs META NOINDEX ===');

@@ -1,7 +1,4 @@
-/**
- * Servicio de Estrategia de Backlinks Internacionales
- * Especializado en generar backlinks para SEO internacional, especialmente para China y Asia
- */
+
 
 interface BacklinkSource {
   platform: string
@@ -28,9 +25,6 @@ class BacklinkStrategyService {
   private domain: string = 'https://www.salentoalamano.com'
   private brandName: string = 'Salento a la Mano'
 
-  /**
-   * Obtener fuentes de backlinks chinas para Baidu
-   */
   getChineseBacklinkSources(): BacklinkSource[] {
     return [
       {
@@ -113,9 +107,6 @@ class BacklinkStrategyService {
     ]
   }
 
-  /**
-   * Obtener fuentes de backlinks para Taiwán y Hong Kong (Google)
-   */
   getTaiwanHongKongBacklinkSources(): BacklinkSource[] {
     return [
       {
@@ -165,9 +156,6 @@ class BacklinkStrategyService {
     ]
   }
 
-  /**
-   * Obtener fuentes de backlinks para Sureste Asiático (Google)
-   */
   getSoutheastAsiaBacklinkSources(): BacklinkSource[] {
     return [
       {
@@ -228,9 +216,6 @@ class BacklinkStrategyService {
     ]
   }
 
-  /**
-   * Obtener necesidades de localización de contenido
-   */
   getContentLocalizationNeeds(): ContentLocalization[] {
     return [
       {
@@ -357,9 +342,6 @@ class BacklinkStrategyService {
     ]
   }
 
-  /**
-   * Generar estrategia completa de backlinks internacionales
-   */
   generateInternationalBacklinkStrategy(): string {
     return '# Estrategia Completa de Backlinks Internacionales\n\n'
       + '## Dominio: ' + this.domain + '\n'
@@ -367,7 +349,7 @@ class BacklinkStrategyService {
       + '## Estrategia Principal: Backlinks para Indexación Internacional\n\n'
       + '### 🇨🇳 China (Baidu) - PRIORIDAD MÁXIMA\n\n'
       + '#### Fuentes de Backlinks Chinos:\n\n'
-      + this.getChineseBacklinkSources().map(source => 
+      + this.getChineseBacklinkSources().map(source =>
         `**${source.platform}** (Prioridad: ${source.priority})\n`
         + `- Impacto: ${source.estimatedImpact}\n`
         + `- Dificultad: ${source.difficulty}\n`
@@ -438,9 +420,6 @@ class BacklinkStrategyService {
       + '- **Calidad sobre cantidad** en backlinks\n'
   }
 
-  /**
-   * Obtener estadísticas de estrategia de backlinks
-   */
   getBacklinkStrategyStats(): {
     totalSources: number
     highPrioritySources: number

@@ -1,10 +1,10 @@
-// Auditoria multilingue: cambia idioma y mide cuanto texto queda sin traducir
+
 const puppeteer = require('puppeteer-core');
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const URL = 'http://localhost:4173/';
 
-// Palabras claramente españolas que no deberían aparecer en UI inglesa/francesa
+
 const ES_MARKERS = [
   /\\b(el|la|los|las|de|del|para|con|por|una|tu|tu negocio|lugares disponibles|directorio local|con whatsapp|ver mapa|explorar directorio|dormir|comer|café|hoy en salento|cerca de ti|qué buscas hoy|sin comisiones|negocios verificados|hazte visible|registra tu negocio|pautas que llegan)/i
 ];
@@ -20,14 +20,14 @@ async function main() {
   await page.goto(URL, { waitUntil: 'networkidle2', timeout: 60000 });
   await new Promise(r => setTimeout(r, 3500));
 
-  // Busca el selector de idioma (select en el nav)
+
   const hasSelect = await page.evaluate(() => !!document.querySelector('select'));
   console.log('select encontrado:', hasSelect);
 
   const results = {};
   for (const lang of ['en', 'fr', 'de', 'pt', 'it', 'ru', 'zh', 'ja', 'ko', 'th', 'vi', 'id', 'ms']) {
     await page.select('select', lang).catch(async () => {
-      // quizas el value es el code tipo 'EN'
+
       await page.evaluate((l) => {
         const s = document.querySelector('select');
         if (s) { s.value = l.toUpperCase(); s.dispatchEvent(new Event('change', { bubbles: true })); }

@@ -1,5 +1,5 @@
-// Componente para compartir la página mediante QR code y redes sociales
-// Facilita el acceso rápido y compartición del sitio
+
+
 
 import { useState, useEffect } from 'react'
 import { Share2, Download, Copy, X, QrCode } from 'lucide-react'
@@ -16,8 +16,8 @@ interface QRShareProps {
   description?: string
 }
 
-const QRShare: React.FC<QRShareProps> = ({ 
-  onClose, 
+const QRShare: React.FC<QRShareProps> = ({
+  onClose,
   url = typeof window !== 'undefined' ? window.location.href : 'https://www.salentoalamano.com',
   title = 'Salento a la Mano',
   description = tr('qr.defaultDesc', 'Escané para acceder al mapa digital de Salento')
@@ -35,17 +35,17 @@ const QRShare: React.FC<QRShareProps> = ({
     try {
       setLoading(true)
       setError('')
-      
+
       const qrDataURL = await qrCodeGenerator.generateQRCodeDataURL(url, {
         width: 300,
         margin: 2,
         color: {
-          dark: '#27362b', // Color del branding
-          light: '#f5f1e8'  // Color del branding
+          dark: '#27362b',
+          light: '#f5f1e8'
         },
-        errorCorrectionLevel: 'H' // Alta corrección de errores
+        errorCorrectionLevel: 'H'
       })
-      
+
       setQRCode(qrDataURL)
     } catch (err) {
       console.error('Error generating QR code:', err)
@@ -98,8 +98,8 @@ const QRShare: React.FC<QRShareProps> = ({
             <QrCode size={20} />
             <span>{tr('qr.shareTitle', 'Compartir con QR')}</span>
           </div>
-          <button 
-            className="icon-button" 
+          <button
+            className="icon-button"
             onClick={onClose}
             aria-label="Cerrar"
           >
@@ -123,9 +123,9 @@ const QRShare: React.FC<QRShareProps> = ({
           ) : (
             <>
               <div className="qr-code-container">
-                <img 
-                  src={qrCode} 
-                  alt={tr('qr.alt', 'Código QR de Salento a la Mano')} 
+                <img
+                  src={qrCode}
+                  alt={tr('qr.alt', 'Código QR de Salento a la Mano')}
                   className="qr-code-image"
                 />
                 <div className="qr-branding">

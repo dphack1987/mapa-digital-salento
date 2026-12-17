@@ -1,12 +1,12 @@
-// Deduplica imagenes repetidas en las tarjetas de las paginas de categorias.
-// Las imagenes que se repiten (fallback generico) se reemplazan por imagenes
-// distintas de un pool por categoria, para que cada negocio tenga imagen propia.
+
+
+
 const fs = require('fs')
 const path = require('path')
 
 const DIR = 'public/categorias'
 
-// Pools de imagenes genericas (no de un negocio especifico)
+
 const IMG = '/imagenes-salento/'
 const BAN = '/banners/'
 const POOLS = {
@@ -69,12 +69,12 @@ for (const file of fs.readdirSync(DIR).filter(f => f.endsWith('.html') && f !== 
   const fp = path.join(DIR, file)
   let html = fs.readFileSync(fp, 'utf8')
 
-  // Extraer bloques de tarjetas provider-card con su imagen
+
   const cardRe = /<article class="provider-card"[\s\S]*?<\/article>/g
   const cards = [...html.matchAll(cardRe)]
   if (!cards.length) continue
 
-  // Contar uso de cada imagen SOLO dentro de tarjetas
+
   const usage = {}
   const cardImgs = cards.map(c => {
     const m = c[0].match(/background-image:url\('([^']+)'\)/)
@@ -87,7 +87,7 @@ for (const file of fs.readdirSync(DIR).filter(f => f.endsWith('.html') && f !== 
   const usedInPage = new Set(cardImgs.filter(Boolean))
   let poolIdx = 0
   const nextPoolImg = () => {
-    // preferir imagenes del pool que aun no se usan en la pagina
+
     for (let i = 0; i < pool.length * 2; i++) {
       const cand = pool[poolIdx % pool.length]
       poolIdx++
@@ -97,7 +97,7 @@ for (const file of fs.readdirSync(DIR).filter(f => f.endsWith('.html') && f !== 
   }
 
   let replaced = 0
-  // Reemplazar solo en tarjetas cuya imagen se repite (>1 uso en la pagina)
+
   const repeated = new Set(Object.entries(usage).filter(([, c]) => c > 1).map(([u]) => u))
   let cursor = 0
   html = html.replace(cardRe, (block) => {

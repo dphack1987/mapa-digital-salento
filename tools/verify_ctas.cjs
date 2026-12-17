@@ -59,7 +59,6 @@ for (const r of rows) {
 if (oldCount === 0) console.log('\nOK: no old CTA button labels anywhere.');
 else console.log('\nFAIL: old CTA labels remain in', oldCount, 'files.');
 
-// Check no regenerated extra pages / duplicates
 const cat = fs.readdirSync('public/categorias').filter(f => f.endsWith('.html'));
 console.log('\ncategorias HTML count:', cat.length, cat.join(', '));
 
@@ -69,21 +68,17 @@ console.log('paginas-pautantes folders:', paginas.length);
 const pautantesHtml = fs.readdirSync('public/pautantes').filter(f => f.endsWith('.html'));
 console.log('pautantes HTML:', pautantesHtml.length);
 
-// Verify featuredPautantes has no slice(0,4)
 const app = fs.readFileSync('src/App.tsx', 'utf8');
 const hasSlice = /featuredPautantes[\s\S]{0,400}?slice\(\s*0\s*,\s*4\s*\)/.test(app);
 console.log('\nfeaturedPautantes still slice(0,4)?', hasSlice ? 'YES (BAD)' : 'NO (OK - shows all)');
 
-// Verify placeCta usage count
 const uses = (app.match(/placeCtaLabel|markerCtaLabel/g) || []).length;
 console.log('App.tsx placeCta/markerCta references:', uses);
 
-// FeaturedHomeMenus
 const fhm = fs.readFileSync('src/components/FeaturedHomeMenus.tsx', 'utf8');
 console.log('FeaturedHomeMenus uses placeCtaLabel:', fhm.includes('placeCtaLabel'));
 console.log('FeaturedHomeMenus includes Fonda:', fhm.includes('Fonda Boquía'));
 
-// translation keys
 const tr = fs.readFileSync('src/services/translationService.ts', 'utf8');
 console.log('translation map.viewMenu:', tr.includes("'map.viewMenu'"));
 console.log('translation map.viewReserve:', tr.includes("'map.viewReserve'"));

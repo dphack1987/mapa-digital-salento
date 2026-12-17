@@ -1,5 +1,4 @@
-// Servicio de Backlinks Locales para Aliados
-// Sistema para que hoteles, restaurantes y transportadores generen enlaces hacia la plataforma oficial
+
 
 interface AllyBusiness {
   id: string
@@ -39,9 +38,6 @@ class LocalBacklinksService {
   private backlinkStats: Map<string, BacklinkStats> = new Map()
   private initialized = false
 
-  /**
-   * Inicializar el servicio de backlinks locales
-   */
   initialize() {
     if (this.initialized) return
 
@@ -52,9 +48,6 @@ class LocalBacklinksService {
     console.log('🔗 Sistema de Backlinks Locales inicializado - Aliados conectados')
   }
 
-  /**
-   * Cargar aliados de muestra
-   */
   private loadSampleAllies(): AllyBusiness[] {
     return [
       {
@@ -119,14 +112,11 @@ class LocalBacklinksService {
     ]
   }
 
-  /**
-   * Generar opciones de backlinks para aliados
-   */
   private generateBacklinkOptions(): BacklinkOption[] {
     const baseUrl = 'https://www.salentoalamano.com'
-    
+
     return [
-      // BADGE OFICIAL
+
       {
         type: 'badge',
         name: 'Badge Oficial Verificado',
@@ -137,7 +127,7 @@ class LocalBacklinksService {
         preview: `${baseUrl}/badges/official-ally-badge.png`,
         size: 'medium'
       },
-      // WIDGET DE ESTADO
+
       {
         type: 'widget',
         name: 'Widget de Estado en Vivo',
@@ -165,7 +155,7 @@ class LocalBacklinksService {
         preview: `${baseUrl}/widgets/status-widget-preview.png`,
         size: 'medium'
       },
-      // ENLACE DE TEXTO SEO
+
       {
         type: 'text-link',
         name: 'Enlace de Texto SEO',
@@ -176,7 +166,7 @@ class LocalBacklinksService {
         preview: '🌿 Salento Abierto Hoy - Información Oficial de Turismo',
         size: 'small'
       },
-      // BOTÓN DE VERIFICACIÓN
+
       {
         type: 'badge',
         name: 'Botón de Verificación',
@@ -190,7 +180,7 @@ class LocalBacklinksService {
         preview: '🛡️ Verificar Info Oficial',
         size: 'small'
       },
-      // WIDGET DE PREGUNTAS FRECUENTES
+
       {
         type: 'widget',
         name: 'Widget FAQ Oficial',
@@ -214,7 +204,7 @@ class LocalBacklinksService {
         preview: `${baseUrl}/widgets/faq-widget-preview.png`,
         size: 'large'
       },
-      // CÓDIGO QR COMPARTIBLE
+
       {
         type: 'qr-code',
         name: 'Código QR de Acceso Rápido',
@@ -228,7 +218,7 @@ class LocalBacklinksService {
         preview: `${baseUrl}/qr/salento-oficial-qr.png`,
         size: 'medium'
       },
-      // WIDGET DE NOTICIAS
+
       {
         type: 'widget',
         name: 'Widget de Noticias Oficiales',
@@ -253,7 +243,7 @@ class LocalBacklinksService {
         preview: `${baseUrl}/widgets/news-widget-preview.png`,
         size: 'large'
       },
-      // TEXTO ANCLA SEO AVANZADO
+
       {
         type: 'text-link',
         name: 'Texto Ancla SEO Avanzado',
@@ -267,35 +257,24 @@ class LocalBacklinksService {
     ]
   }
 
-  /**
-   * Obtener todas las opciones de backlinks
-   */
   getBacklinkOptions(): BacklinkOption[] {
     return [...this.backlinkOptions]
   }
 
-  /**
-   * Obtener opciones de backlinks por tipo
-   */
   getBacklinkOptionsByType(type: BacklinkOption['type']): BacklinkOption[] {
     return this.backlinkOptions.filter(option => option.type === type)
   }
 
-  /**
-   * Obtener código de backlink personalizado para un aliado
-   */
   getCustomBacklinkCode(allyId: string, optionType: BacklinkOption['type']): string {
     const ally = this.allies.find(a => a.id === allyId)
     const option = this.backlinkOptions.find(o => o.type === optionType)
-    
+
     if (!ally || !option) return ''
 
     let customCode = option.code
-    
-    // Reemplazar placeholder de ID de aliado
+
     customCode = customCode.replace(/YOUR_ID/g, allyId)
-    
-    // Agregar parámetros de tracking
+
     const trackingParams = `?utm_source=${ally.type}&utm_medium=backlink&utm_campaign=seo_defensivo&utm_content=${optionType}`
     customCode = customCode.replace(/href="([^"]*)"/g, (match, url) => {
       if (url.includes('salentoalamano.com')) {
@@ -307,19 +286,15 @@ class LocalBacklinksService {
     return customCode
   }
 
-  /**
-   * Registrar un nuevo aliado
-   */
   registerAlly(business: Omit<AllyBusiness, 'verified' | 'joinDate'>): AllyBusiness {
     const newAlly: AllyBusiness = {
       ...business,
-      verified: false, // Requiere verificación manual
+      verified: false,
       joinDate: new Date().toISOString()
     }
 
     this.allies.push(newAlly)
-    
-    // Inicializar estadísticas
+
     this.backlinkStats.set(newAlly.id, {
       allyId: newAlly.id,
       clicks: 0,
@@ -332,9 +307,6 @@ class LocalBacklinksService {
     return newAlly
   }
 
-  /**
-   * Verificar un aliado
-   */
   verifyAlly(allyId: string): boolean {
     const ally = this.allies.find(a => a.id === allyId)
     if (ally) {
@@ -344,54 +316,37 @@ class LocalBacklinksService {
     return false
   }
 
-  /**
-   * Obtener todos los aliados
-   */
   getAllies(): AllyBusiness[] {
     return [...this.allies]
   }
 
-  /**
-   * Obtener aliados por tipo
-   */
   getAlliesByType(type: AllyBusiness['type']): AllyBusiness[] {
     return this.allies.filter(ally => ally.type === type)
   }
 
-  /**
-   * Obtener estadísticas de backlinks de un aliado
-   */
   getBacklinkStats(allyId: string): BacklinkStats | undefined {
     return this.backlinkStats.get(allyId)
   }
 
-  /**
-   * Registrar un clic en backlink
-   */
   trackBacklinkClick(allyId: string, referrer: string = 'direct') {
     const stats = this.backlinkStats.get(allyId)
     if (stats) {
       stats.clicks++
       stats.lastClick = new Date().toISOString()
-      
-      // Actualizar top referrers
+
       if (!stats.topReferrers.includes(referrer)) {
         stats.topReferrers.push(referrer)
         if (stats.topReferrers.length > 5) {
           stats.topReferrers.shift()
         }
       }
-      
-      // Recalcular tasa de conversión
+
       stats.conversionRate = stats.impressions > 0 ? (stats.clicks / stats.impressions) * 100 : 0
-      
+
       this.backlinkStats.set(allyId, stats)
     }
   }
 
-  /**
-   * Registrar una impresión de backlink
-   */
   trackBacklinkImpression(allyId: string) {
     const stats = this.backlinkStats.get(allyId)
     if (stats) {
@@ -401,9 +356,6 @@ class LocalBacklinksService {
     }
   }
 
-  /**
-   * Generar dashboard de backlinks para un aliado
-   */
   generateAllyDashboard(allyId: string): {
     ally: AllyBusiness | undefined
     stats: BacklinkStats | undefined
@@ -416,8 +368,7 @@ class LocalBacklinksService {
   } {
     const ally = this.allies.find(a => a.id === allyId)
     const stats = this.backlinkStats.get(allyId)
-    
-    // Recomendar opciones basadas en el tipo de negocio
+
     const recommendedOptions = this.backlinkOptions.filter(option => {
       if (ally?.type === 'hotel') {
         return ['badge', 'widget', 'qr-code'].includes(option.type)
@@ -428,13 +379,12 @@ class LocalBacklinksService {
       return true
     })
 
-    // Calcular performance general
     const allStats = Array.from(this.backlinkStats.values())
     const performance = {
       totalClicks: allStats.reduce((sum, s) => sum + s.clicks, 0),
       totalImpressions: allStats.reduce((sum, s) => sum + s.impressions, 0),
-      averageConversionRate: allStats.length > 0 
-        ? allStats.reduce((sum, s) => sum + s.conversionRate, 0) / allStats.length 
+      averageConversionRate: allStats.length > 0
+        ? allStats.reduce((sum, s) => sum + s.conversionRate, 0) / allStats.length
         : 0
     }
 
@@ -446,9 +396,6 @@ class LocalBacklinksService {
     }
   }
 
-  /**
-   * Generar código de integración para redes sociales
-   */
   generateSocialMediaIntegration(allyId: string): {
     facebook: string
     instagram: string
@@ -465,9 +412,6 @@ class LocalBacklinksService {
     }
   }
 
-  /**
-   * Generar reporte de impacto SEO
-   */
   generateSEOImpactReport(): {
     totalAllies: number
     verifiedAllies: number
@@ -478,11 +422,9 @@ class LocalBacklinksService {
   } {
     const verifiedAllies = this.allies.filter(a => a.verified).length
     const totalBacklinks = this.allies.length * this.backlinkOptions.length
-    
-    // Estimar impacto en Domain Authority (0-100)
+
     const estimatedDAImpact = Math.min(100, (verifiedAllies * 2) + (totalBacklinks * 0.5))
-    
-    // Cobertura de keywords
+
     const keywordCoverage = [
       'salento abierto hoy',
       'valle cocora operativo',
@@ -493,7 +435,6 @@ class LocalBacklinksService {
       'restaurantes salento abiertos'
     ]
 
-    // Top aliados por performance
     const topPerformingAllies = Array.from(this.backlinkStats.entries())
       .map(([allyId, stats]) => ({
         name: this.allies.find(a => a.id === allyId)?.name || 'Unknown',
@@ -513,9 +454,6 @@ class LocalBacklinksService {
     }
   }
 
-  /**
-   * Generar script de tracking para backlinks
-   */
   generateTrackingScript(): string {
     return `
 // Script de tracking para backlinks de aliados
@@ -525,7 +463,7 @@ class LocalBacklinksService {
   function trackBacklink(event) {
     const allyId = event.currentTarget.dataset.allyId;
     const backlinkType = event.currentTarget.dataset.backlinkType;
-    
+
     if (allyId && backlinkType) {
       // Enviar datos al servidor solo si hay backend configurado
       // (en GitHub Pages estatico no existe /api/*; se guarda local)
@@ -556,7 +494,7 @@ class LocalBacklinksService {
     const backlinks = document.querySelectorAll('[data-ally-id]');
     backlinks.forEach(backlink => {
       backlink.addEventListener('click', trackBacklink);
-      
+
       // Track impresión
       const allyId = backlink.dataset.allyId;
       if (allyId) {
@@ -582,6 +520,5 @@ class LocalBacklinksService {
   }
 }
 
-// Exportar instancia singleton
 export const localBacklinksService = new LocalBacklinksService()
 export default localBacklinksService

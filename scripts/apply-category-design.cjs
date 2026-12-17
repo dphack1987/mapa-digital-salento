@@ -1,4 +1,4 @@
-// Aplica el diseño compartido de categorías a todas las páginas de public/categorias/
+
 const fs = require('fs');
 const path = require('path');
 
@@ -10,7 +10,7 @@ for (const file of files) {
   let html = fs.readFileSync(fp, 'utf8');
   const orig = html;
 
-  // 1) Extraer imagen hero-visual del <style> inline o del estilo inline del div
+
   const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
   let heroBg = '';
   if (styleMatch) {
@@ -22,21 +22,21 @@ for (const file of files) {
     if (inlineMatch) heroBg = inlineMatch[1];
   }
 
-  // 2) Reemplazar <style> por link al CSS compartido (+ hero-bg mínimo)
+
   const replacement =
     `<link rel="stylesheet" href="/page-theme.css" />\n` +
     `<link rel="stylesheet" href="/categorias/categoria.css" />` +
     (heroBg ? `\n    <style>.hero-visual{background-image:url('${heroBg}')}</style>` : '');
   html = html.replace(/<style>[\s\S]*?<\/style>/, replacement);
-  // quitar el link a page-theme.css duplicado que quede después
+
   html = html.replace(/<link rel="stylesheet" href="\/page-theme\.css" \/>\s*<link rel="stylesheet" href="\/page-theme\.css" \/>/, '<link rel="stylesheet" href="/page-theme.css" />');
 
-  // 3) Datos de la página
+
   const h1 = (html.match(/<h1>([^<]+)<\/h1>/) || [])[1] || 'Categoría';
   const sub = (html.match(/<div class="sub">([\s\S]*?)<\/div>/) || [])[1] || '';
   const count = (html.match(/class="provider-card"/g) || []).length;
 
-  // 4) Hero: stats dentro de hero-copy, después de .sub
+
   const statsHtml = `
           <div class="stats">
             <div class="stat"><strong>${count}</strong><span>lugares</span></div>
@@ -46,11 +46,11 @@ for (const file of files) {
   if (html.includes('</div>\n        <div class="hero-visual"')) {
     html = html.replace('</div>\n        <div class="hero-visual"', statsHtml + '\n        </div>\n        <div class="hero-visual"');
   } else {
-    // fallback: antes del cierre de hero-copy
+
     html = html.replace(/<div class="sub">[\s\S]*?<\/div>/, m => m + statsHtml);
   }
 
-  // 5) Breadcrumb antes del hero
+
   const slug = file.replace('.html', '');
   const breadcrumb = `      <nav class="breadcrumb" aria-label="Migas de pan">
         <a href="/">Inicio</a><span class="sep">/</span>
@@ -59,10 +59,10 @@ for (const file of files) {
       </nav>
 `;
   html = html.replace(/(<\/div>\s*<section class="hero">)/, '$1\n' + breadcrumb.replace(/^/, '      ').replace('      <nav', '<nav'));
-  // insertar antes de <section class="hero">
+
   html = html.replace('<section class="hero">', breadcrumb + '\n      <section class="hero">');
 
-  // 6) Toolbar con buscador antes del grid
+
   const tools = `      <div class="directory-tools">
         <label class="search-box" for="cat-search">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -77,7 +77,7 @@ for (const file of files) {
 `;
   html = html.replace('<div class="provider-grid">', tools + '\n      <div class="provider-grid">');
 
-  // 7) Footer antes del cierre del container
+
   const footer = `
       <footer class="site-footer">
         <div class="site-footer-inner">
@@ -115,7 +115,7 @@ for (const file of files) {
       </footer>`;
   html = html.replace(/\s*<\/div>\s*<\/div>\s*<\/body>/, footer + '\n    </div>\n  </body>');
 
-  // 8) Script de filtrado antes de </body>
+
   const script = `    <script>
       (function () {
         var input = document.getElementById('cat-search');

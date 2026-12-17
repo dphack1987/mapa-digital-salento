@@ -1,4 +1,4 @@
-// Smoke test: verifica que los botones del hero y navegación funcionen.
+
 const puppeteer = require('puppeteer-core')
 
 const BASE = process.argv[2] || 'http://localhost:4173/'
@@ -10,14 +10,14 @@ async function main() {
     args: ['--no-sandbox', '--disable-gpu'],
   })
   const page = await browser.newPage()
-  await page.setViewport({ width: 390, height: 844 }) // móvil como el usuario
+  await page.setViewport({ width: 390, height: 844 })
 
   const errors = []
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
   page.on('pageerror', (e) => errors.push('PAGEERROR: ' + String(e).slice(0, 300)))
 
   await page.goto(BASE, { waitUntil: 'networkidle2', timeout: 45000 })
-  await new Promise(r => setTimeout(r, 3500)) // dejar cargar datos
+  await new Promise(r => setTimeout(r, 3500))
 
   const report = { url: BASE, errors, tests: [] }
 
@@ -28,7 +28,7 @@ async function main() {
 
   const scrollY = () => page.evaluate(() => window.scrollY)
 
-  // 1. Botones del hero
+
   await t('Explorar directorio -> scroll a #pedidos', async () => {
     const y0 = await scrollY()
     await page.evaluate(() => {
@@ -65,7 +65,7 @@ async function main() {
     })
   })
 
-  // 2. Links de servicios del hero (navegación real)
+
   for (const [label, href] of [
     ['Solicitar domicilios', '/servicios/pedidos-domicilio.html'],
     ['Necesitas transporte', '/servicios/transporte-salento.html'],
@@ -86,7 +86,7 @@ async function main() {
     })
   }
 
-  // 3. Chips del hero
+
   await t('Chip Café filtra', async () => {
     await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 })
     await new Promise(r => setTimeout(r, 2500))
@@ -101,7 +101,7 @@ async function main() {
     }).then(r => typeof r === 'string' && !r.includes('no-'))
   })
 
-  // 4. Buscador principal
+
   await t('Buscador hero no crashea', async () => {
     await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 })
     await new Promise(r => setTimeout(r, 2500))
@@ -117,7 +117,7 @@ async function main() {
     return err.length === 0
   })
 
-  // 5. Probar AR ahora -> scroll a mapa
+
   await t('Probar AR ahora -> #mapa', async () => {
     await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 })
     await new Promise(r => setTimeout(r, 1500))

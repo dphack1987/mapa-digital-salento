@@ -1,7 +1,4 @@
-/**
- * Landing Page: Hoteles Abiertos Salento
- * Optimizada para keywords: "hoteles abiertos salento", "alojamiento salento", "hoteles salento"
- */
+
 
 import { useState, useEffect } from 'react'
 import translationService from '../services/translationService'
@@ -29,56 +26,56 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
   }, [])
 
   const hotelesDisponibles = [
-    { 
-      nombre: "Hotel KAWA", 
-      estrellas: 4, 
-      precio: "$180.000 - $280.000", 
-      capacidad: "80%", 
+    {
+      nombre: "Hotel KAWA",
+      estrellas: 4,
+      precio: "$180.000 - $280.000",
+      capacidad: "80%",
       servicios: [tr('lph.svcSpa','Spa'), tr('lph.svcRestaurant','Restaurante'), "WiFi", tr('lph.svcBreakfastInc','Desayuno incluido'), tr('lph.svcMountainView','Vista montaña')],
       telefono: "310 123 4567",
       estado: tr('lph.open','Abierto')
     },
-    { 
-      nombre: "Brisas del Río", 
-      estrellas: 3, 
-      precio: "$120.000 - $200.000", 
-      capacidad: "90%", 
+    {
+      nombre: "Brisas del Río",
+      estrellas: 3,
+      precio: "$120.000 - $200.000",
+      capacidad: "90%",
       servicios: [tr('lph.svcWellness','Bienestar'), tr('lph.svcNature','Naturaleza'), tr('lph.svcGastronomy','Gastronomía'), tr('lph.svcPrivateRiver','Río privado'), "Yoga"],
       telefono: "314 508 3065",
       estado: tr('lph.open','Abierto')
     },
-    { 
-      nombre: "La Floresta", 
-      estrellas: 4, 
-      precio: "$150.000 - $250.000", 
-      capacidad: "75%", 
+    {
+      nombre: "La Floresta",
+      estrellas: 4,
+      precio: "$150.000 - $250.000",
+      capacidad: "75%",
       servicios: [tr('lph.svcMassages','Masajes'), tr('lph.svcCouplePlan','Plan Pareja'), tr('lph.svcBreakfast','Desayuno'), "WiFi", tr('lph.svcFireplace','Chimenea')],
       telefono: "320 987 6543",
       estado: tr('lph.open','Abierto')
     },
-    { 
-      nombre: "Canela Mountain Villa", 
-      estrellas: 5, 
-      precio: "$250.000 - $400.000", 
-      capacidad: "85%", 
+    {
+      nombre: "Canela Mountain Villa",
+      estrellas: 5,
+      precio: "$250.000 - $400.000",
+      capacidad: "85%",
       servicios: [tr('lph.svcCoffeeFarm','Cafetera'), tr('lpvc.hiking','Senderismo'), "Yoga", tr('lph.svcPanoramic','Vista panorámica'), tr('lph.svcJacuzzi','Jacuzzi')],
       telefono: "300 456 7890",
       estado: tr('lph.open','Abierto')
     },
-    { 
-      nombre: "Hotel El Mirador del Cocora", 
-      estrellas: 4, 
-      precio: "$200.000 - $350.000", 
-      capacidad: "70%", 
+    {
+      nombre: "Hotel El Mirador del Cocora",
+      estrellas: 4,
+      precio: "$200.000 - $350.000",
+      capacidad: "70%",
       servicios: [tr('lph.svcValleyView','Vista Valle'), tr('lph.svcTerrace','Terraza'), tr('lph.svcBreakfast','Desayuno'), "WiFi", tr('lph.svcParking','Parqueadero')],
       telefono: "315 234 5678",
       estado: tr('lph.open','Abierto')
     },
-    { 
-      nombre: "Posada El Caminante", 
-      estrellas: 2, 
-      precio: "$80.000 - $120.000", 
-      capacidad: "95%", 
+    {
+      nombre: "Posada El Caminante",
+      estrellas: 2,
+      precio: "$80.000 - $120.000",
+      capacidad: "95%",
       servicios: [tr('lph.svcBudget','Económico'), tr('lph.svcSharedKitchen','Cocina compartida'), "WiFi", tr('lph.svcGarden','Jardín')],
       telefono: "321 345 6789",
       estado: tr('lph.open','Abierto')
@@ -102,7 +99,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
 
   return (
     <div className="landing-page-hoteles">
-      {/* Header */}
+      { }
       <header className="landing-header">
         <div className="header-content">
           <div className="header-main">
@@ -121,7 +118,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </header>
 
-      {/* Resumen de Hoteles */}
+      { }
       <section className="hotels-summary">
         <div className="summary-card">
           <div className="summary-icon">
@@ -164,7 +161,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Categorías */}
+      { }
       <section className="categories-section">
         <h2>{tr('lph.catsTitle','🏨 Categorías de Alojamiento')}</h2>
         <div className="categories-grid">
@@ -178,11 +175,11 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Hoteles Disponibles */}
+      { }
       <section className="hotels-section">
         <h2>{tr('lph.availableTitle','🏠 Hoteles Disponibles')}</h2>
         <p className="section-description">{tr('lph.availableDesc','Alojamiento operativo con disponibilidad confirmada')}</p>
-        
+
         <div className="hotels-grid">
           {hotelesDisponibles.map((hotel, index) => (
             <div key={index} className="hotel-card">
@@ -199,7 +196,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
                   {hotel.estado}
                 </span>
               </div>
-              
+
               <div className="hotel-price">
                 <span className="price-range">{hotel.precio}</span>
                 <span className="price-period">{tr('lph.perNight','por noche')}</span>
@@ -246,7 +243,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Recomendaciones */}
+      { }
       <section className="recommendations-section">
         <h2>{tr('lph.recTitle','📋 Recomendaciones para Reserva')}</h2>
         <div className="recommendations-list">
@@ -269,7 +266,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Call to Action */}
+      { }
       <section className="cta-section">
         <div className="cta-content">
           <h2>{tr('lph.ctaTitle','¿Listo para Reservar tu Alojamiento?')}</h2>
@@ -289,7 +286,7 @@ const LandingPageHoteles: React.FC<LandingPageHotelesProps> = ({ onClose }) => {
         </div>
       </section>
 
-      {/* Footer */}
+      { }
       <footer className="landing-footer">
         <div className="footer-content">
           <h3>{tr('lph.footerTitle','Hoteles Salento - Salento a la Mano')}</h3>

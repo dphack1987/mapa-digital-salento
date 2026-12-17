@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho kể lại…",
   "arv.viewFile": "Xem tập tin",
   "arv.planeDetected": "✓ Phát hiện máy bay",
-  "arv.palmAlt": "Xem cọ sáp trong thực tế mở rộng"
+  "arv.palmAlt": "Xem cọ sáp trong thực tế mở rộng",
+  "donChucho.homeStatus": "Trả lời bằng ngôn ngữ của bạn · 14 ngôn ngữ",
+  "donChucho.homePlaceholder": "Hỏi anh ta bất cứ điều gì: cá hồi, khách sạn, Cocora, xe jeep...",
+  "donChucho.homeAsk": "Hỏi",
+  "donChucho.topicFood": "Thực phẩm và cà phê",
+  "donChucho.topicStay": "Chỗ ở",
+  "donChucho.topicCocora": "Cocora và các tuyến đường",
+  "donChucho.topicTransport": "Chuyên chở",
+  "donChucho.topicWeather": "Khí hậu",
+  "donChucho.topicEmergency": "trường hợp khẩn cấp",
+  "donChucho.homeLead": "Tất cả câu trả lời bạn cần từ Salento, ở một nơi, trong tầm tay và bằng ngôn ngữ của bạn: đồ ăn, quán cà phê, chỗ ở, chuyến tham quan, tuyến đường, phương tiện đi lại, thời tiết và lời khuyên.",
+  "donChucho.homeNote": "Không qua trung gian hoặc hoa hồng · Cũng hoạt động ngoại tuyến"
 }

@@ -1,4 +1,4 @@
-/* AR Map Button Styles for App.tsx */
+
 .map-actions {
   display: flex;
   gap: 12px;
@@ -33,17 +33,16 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .map-actions {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .ar-toggle-button {
     justify-content: center;
   }
-  
+
   .ar-map-visual {
     height: 300px;
   }

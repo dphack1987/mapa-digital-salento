@@ -3,7 +3,7 @@ import notificationsService from './notifications.service'
 const configuredUrl = import.meta.env.VITE_PYTHON_API_URL as string | undefined
 const isDev = import.meta.env.DEV === true || import.meta.env.MODE === 'development'
 const isLocalhost = !configuredUrl || /localhost|127\.0\.0\.1/i.test(configuredUrl)
-// Solo intenta el backend FastAPI si hay URL real de prod, o en dev local
+
 const PYTHON_API_URL = configuredUrl && !(isLocalhost && !isDev)
   ? configuredUrl
   : ''
@@ -72,9 +72,7 @@ class AllyRegistrationService {
   private initialized = false
   private useBackend: boolean = true
 
-  /**
-   * Inicializar el servicio de registro
-   */
+
   initialize() {
     if (this.initialized) return
 
@@ -99,9 +97,7 @@ class AllyRegistrationService {
     this.initialized = true
   }
 
-  /**
-   * Verificar si el backend está disponible
-   */
+
   private async checkBackendAvailability(): Promise<boolean> {
     try {
       const response = await fetch(`${BACKEND_URL}/health`)
@@ -111,9 +107,7 @@ class AllyRegistrationService {
     }
   }
 
-  /**
-   * Registrar un nuevo aliado (usando backend real)
-   */
+
   async registerAlly(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
     if (this.useBackend) {
       return await this.registerAllyBackend(registration)
@@ -122,9 +116,7 @@ class AllyRegistrationService {
     }
   }
 
-  /**
-   * Registrar usando el backend Python
-   */
+
   private async registerAllyBackend(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
     try {
       const response = await fetch(`${BACKEND_URL}/api/v1/allies/register`, {
@@ -159,9 +151,7 @@ class AllyRegistrationService {
     }
   }
 
-  /**
-   * Registrar usando localStorage (fallback)
-   */
+
   private async registerAllyLocal(registration: Omit<AllyRegistration, 'id' | 'verificationStatus' | 'registrationDate' | 'lastUpdated' | 'metrics'>): Promise<AllyRegistration> {
     const newRegistration: AllyRegistration = {
       ...registration,
@@ -188,9 +178,7 @@ class AllyRegistrationService {
     return newRegistration
   }
 
-  /**
-   * Obtener todos los registros (del backend si está disponible)
-   */
+
   async getAllRegistrations(): Promise<AllyRegistration[]> {
     if (this.useBackend) {
       try {
@@ -210,9 +198,7 @@ class AllyRegistrationService {
     return [...this.registrations]
   }
 
-  /**
-   * Obtener registros por estado de verificación
-   */
+
   async getRegistrationsByStatus(status: AllyRegistration['verificationStatus']): Promise<AllyRegistration[]> {
     if (this.useBackend) {
       try {
@@ -230,9 +216,7 @@ class AllyRegistrationService {
     return this.registrations.filter(r => r.verificationStatus === status)
   }
 
-  /**
-   * Obtener registro por ID
-   */
+
   async getRegistrationById(id: string): Promise<AllyRegistration | undefined> {
     if (this.useBackend) {
       try {
@@ -250,9 +234,7 @@ class AllyRegistrationService {
     return this.registrations.find(r => r.id === id)
   }
 
-  /**
-   * Verificar un aliado (del backend si está disponible)
-   */
+
   async verifyAlly(allyId: string, action: 'approve' | 'reject', reason?: string): Promise<{ success: boolean; message: string }> {
     if (this.useBackend) {
       try {
@@ -284,9 +266,7 @@ class AllyRegistrationService {
     return await this.verifyAllyLocal(allyId, action, reason)
   }
 
-  /**
-   * Verificar un aliado localmente (fallback)
-   */
+
   private async verifyAllyLocal(allyId: string, action: 'approve' | 'reject', reason?: string): Promise<{ success: boolean; message: string }> {
     const ally = this.registrations.find(r => r.id === allyId)
     if (!ally) {
@@ -310,9 +290,7 @@ class AllyRegistrationService {
     return { success: true, message: `Aliado ${action === 'approve' ? 'verificado' : 'rechazado'} exitosamente` }
   }
 
-  /**
-   * Obtener cola de verificación
-   */
+
   async getVerificationQueue(): Promise<any[]> {
     if (this.useBackend) {
       try {
@@ -330,9 +308,7 @@ class AllyRegistrationService {
     return this.registrations.filter(r => r.verificationStatus === 'pending')
   }
 
-  /**
-   * Obtener estadísticas
-   */
+
   async getStats(): Promise<any> {
     if (this.useBackend) {
       try {
@@ -350,9 +326,7 @@ class AllyRegistrationService {
     return this.generateRegistrationReport()
   }
 
-  /**
-   * Actualizar información de un aliado
-   */
+
   updateAlly(allyId: string, updates: Partial<AllyRegistration>): AllyRegistration | null {
     const ally = this.registrations.find(r => r.id === allyId)
     if (!ally) return null
@@ -363,9 +337,7 @@ class AllyRegistrationService {
     return ally
   }
 
-  /**
-   * Añadir servicio a un aliado
-   */
+
   addService(allyId: string, service: string): boolean {
     const ally = this.registrations.find(r => r.id === allyId)
     if (!ally) return false
@@ -379,9 +351,7 @@ class AllyRegistrationService {
     return false
   }
 
-  /**
-   * Eliminar servicio de un aliado
-   */
+
   removeService(allyId: string, service: string): boolean {
     const ally = this.registrations.find(r => r.id === allyId)
     if (!ally) return false
@@ -396,9 +366,7 @@ class AllyRegistrationService {
     return false
   }
 
-  /**
-   * Actualizar horarios de operación
-   */
+
   updateOperatingHours(allyId: string, hours: AllyRegistration['operatingHours']): boolean {
     const ally = this.registrations.find(r => r.id === allyId)
     if (!ally) return false
@@ -409,9 +377,7 @@ class AllyRegistrationService {
     return true
   }
 
-  /**
-   * Actualizar información de contacto
-   */
+
   updateContactInfo(allyId: string, contactInfo: {
     phone?: string
     whatsapp?: string
@@ -433,9 +399,7 @@ class AllyRegistrationService {
     return true
   }
 
-  /**
-   * Eliminar un registro
-   */
+
   deleteAlly(allyId: string): boolean {
     const index = this.registrations.findIndex(r => r.id === allyId)
     if (index === -1) return false
@@ -445,9 +409,7 @@ class AllyRegistrationService {
     return true
   }
 
-  /**
-   * Incrementar métricas de un aliado
-   */
+
   async incrementMetrics(allyId: string, metric: keyof AllyRegistration['metrics']): Promise<void> {
     if (this.useBackend) {
       try {
@@ -458,8 +420,8 @@ class AllyRegistrationService {
           const ally = this.registrations.find(r => r.id === allyId)
           if (ally) {
             ally.metrics[metric]++
-            ally.metrics.conversionRate = ally.metrics.backlinkClicks > 0 
-              ? (ally.metrics.profileViews / ally.metrics.backlinkClicks) * 100 
+            ally.metrics.conversionRate = ally.metrics.backlinkClicks > 0
+              ? (ally.metrics.profileViews / ally.metrics.backlinkClicks) * 100
               : 0
             ally.lastUpdated = new Date().toISOString()
             this.saveToLocalStorage()
@@ -474,17 +436,15 @@ class AllyRegistrationService {
     const ally = this.registrations.find(r => r.id === allyId)
     if (ally) {
       ally.metrics[metric]++
-      ally.metrics.conversionRate = ally.metrics.backlinkClicks > 0 
-        ? (ally.metrics.profileViews / ally.metrics.backlinkClicks) * 100 
+      ally.metrics.conversionRate = ally.metrics.backlinkClicks > 0
+        ? (ally.metrics.profileViews / ally.metrics.backlinkClicks) * 100
         : 0
       ally.lastUpdated = new Date().toISOString()
       this.saveToLocalStorage()
     }
   }
 
-  /**
-   * Generar reporte de registros
-   */
+
   generateRegistrationReport(): {
     total: number
     pending: number
@@ -521,9 +481,7 @@ class AllyRegistrationService {
     }
   }
 
-  /**
-   * Guardar en localStorage
-   */
+
   private saveToLocalStorage(): void {
     try {
       localStorage.setItem('ally_registrations', JSON.stringify(this.registrations))
@@ -532,23 +490,17 @@ class AllyRegistrationService {
     }
   }
 
-  /**
-   * Generar ID único
-   */
+
   private generateId(): string {
     return `ally_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
   }
 
-  /**
-   * Exportar datos de aliados
-   */
+
   exportAlliesData(): string {
     return JSON.stringify(this.registrations, null, 2)
   }
 
-  /**
-   * Importar datos de aliados
-   */
+
   importAlliesData(data: string): { success: boolean; imported: number; errors: string[] } {
     try {
       const importedData = JSON.parse(data) as AllyRegistration[]

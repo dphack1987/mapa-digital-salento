@@ -1,5 +1,4 @@
-/* Navegación rápida (subir/bajar) para páginas estáticas.
-   Mismo estilo que el toolbar flotante de la app React. */
+
 (function () {
   if (window.__quickNavInjected) return;
   window.__quickNavInjected = true;

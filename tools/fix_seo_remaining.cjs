@@ -1,6 +1,5 @@
 const fs = require('fs');
 
-// es/index.html hreflang: es-CO and x-default -> root (match index.html)
 let es = fs.readFileSync('public/es/index.html', 'utf8');
 const before = es;
 es = es.replace(
@@ -18,7 +17,6 @@ if (es !== before) {
   console.log('es/index.html no change needed or pattern miss');
 }
 
-// google verification file: add title + canonical so audit is clean
 const g = 'public/googleac76b27847921d06.html';
 if (fs.existsSync(g)) {
   let gt = fs.readFileSync(g, 'utf8');
@@ -33,7 +31,6 @@ if (fs.existsSync(g)) {
   }
 }
 
-// Find placeholder hit in index.html
 const idx = fs.readFileSync('index.html', 'utf8');
 const phoneRe = /\+57[\s-]?300[\s-]?123[\s-]?4567|\+573001234567|\+573009876543|NAVER_VERIFICATION_CODE|555-\d{4}/;
 const m = idx.match(phoneRe);

@@ -90,15 +90,15 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
       const hasDocuments = documents.length > 0
       const action = hasDocuments ? 'approve' : 'reject'
       const reason = hasDocuments ? undefined : 'No se proporcionaron documentos de verificación'
-      
+
       const result = await allyRegistrationService.verifyAlly(allyId, action, reason)
-      
+
       if (result.success) {
         setSuccess(true)
         if (onVerified) {
           onVerified(allyId)
         }
-        
+
         setTimeout(() => {
           loadAllyData()
         }, 1000)
@@ -188,7 +188,7 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
           <div className="summary-header">
             <h3>{ally.businessName}</h3>
             <span className={`status-badge ${ally.verificationStatus}`}>
-              {ally.verificationStatus === 'verified' ? 'Verificado' : 
+              {ally.verificationStatus === 'verified' ? 'Verificado' :
                ally.verificationStatus === 'rejected' ? 'Rechazado' : 'Pendiente'}
             </span>
           </div>
@@ -288,7 +288,7 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
                 />
               </div>
 
-              <button 
+              <button
                 className="add-document-button"
                 onClick={handleAddDocument}
               >
@@ -311,7 +311,7 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
                         {doc.expirationDate && <p>Expira: {new Date(doc.expirationDate).toLocaleDateString('es-CO')}</p>}
                       </div>
                     </div>
-                    <button 
+                    <button
                       className="remove-document-button"
                       onClick={() => handleRemoveDocument(index)}
                       aria-label="Eliminar documento"
@@ -332,14 +332,14 @@ const AllyVerification: React.FC<AllyVerificationProps> = ({ allyId, onClose, on
           )}
 
           <div className="verification-actions">
-            <button 
+            <button
               className="secondary-button"
               onClick={onClose}
               disabled={verifying}
             >
               Cancelar
             </button>
-            <button 
+            <button
               className="primary-button"
               onClick={handleVerify}
               disabled={verifying || documents.length === 0}

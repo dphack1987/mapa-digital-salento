@@ -1,6 +1,6 @@
-// Sistema de reseñas y calificaciones
-// Permite que los turistas califiquen lugares y servicios
-// Sync con backend Python para persistencia centralizada
+
+
+
 
 const configuredUrl = import.meta.env.VITE_PYTHON_API_URL as string | undefined
 const isDev = import.meta.env.DEV === true || import.meta.env.MODE === 'development'
@@ -17,21 +17,21 @@ interface Review {
   placeType: string
   userId: string
   userName: string
-  rating: number // 1-5
+  rating: number
   title: string
   comment: string
   photos?: string[]
   createdAt: Date
   updatedAt?: Date
-  verified: boolean // Si el usuario realmente visitó el lugar
-  helpful: number // Número de usuarios que marcaron la reseña como útil
+  verified: boolean
+  helpful: number
   language: 'es' | 'en'
 }
 
 interface ReviewStats {
   averageRating: number
   totalReviews: number
-  ratingDistribution: Record<number, number> // Distribución de calificaciones 1-5
+  ratingDistribution: Record<number, number>
   recentReviews: Review[]
   topRatedReviews: Review[]
 }
@@ -45,7 +45,7 @@ class ReviewsService {
     this.hydrate()
   }
 
-  /** Carga reseñas persistidas (sobrevive recargas; antes vivían solo en memoria) */
+
   private hydrate(): void {
     try {
       const raw = localStorage.getItem(this.storageKey)
@@ -60,20 +60,18 @@ class ReviewsService {
         } as Review)
       }
     } catch {
-      // Datos corruptos o storage no disponible: empezar limpio
-      try { localStorage.removeItem(this.storageKey) } catch { /* noop */ }
+
+      try { localStorage.removeItem(this.storageKey) } catch {  }
     }
   }
 
   private persist(): void {
     try {
       localStorage.setItem(this.storageKey, JSON.stringify(Array.from(this.reviews.values())))
-    } catch { /* storage lleno o no disponible: la sesión sigue funcionando */ }
+    } catch {  }
   }
 
-  /**
-   * Crear nueva reseña
-   */
+
   createReview(reviewData: {
     placeId: string
     placeName: string
@@ -87,7 +85,7 @@ class ReviewsService {
     verified?: boolean
     language?: 'es' | 'en'
   }): Review {
-    // Validar datos
+
     if (reviewData.rating < 1 || reviewData.rating > 5) {
       throw new Error('La calificación debe estar entre 1 y 5')
     }
@@ -125,34 +123,26 @@ class ReviewsService {
     return review
   }
 
-  /**
-   * Obtener reseña por ID
-   */
+
   getReview(reviewId: string): Review | undefined {
     return this.reviews.get(reviewId)
   }
 
-  /**
-   * Obtener reseñas de un lugar
-   */
+
   getReviewsByPlace(placeId: string): Review[] {
     return Array.from(this.reviews.values())
       .filter(review => review.placeId === placeId)
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
   }
 
-  /**
-   * Obtener reseñas de un usuario
-   */
+
   getReviewsByUser(userId: string): Review[] {
     return Array.from(this.reviews.values())
       .filter(review => review.userId === userId)
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
   }
 
-  /**
-   * Obtener estadísticas de reseñas de un lugar
-   */
+
   getPlaceStats(placeId: string): ReviewStats {
     const placeReviews = this.getReviewsByPlace(placeId)
 
@@ -180,7 +170,7 @@ class ReviewsService {
       .slice(0, 3)
 
     return {
-      averageRating: Math.round(averageRating * 10) / 10, // Redondear a 1 decimal
+      averageRating: Math.round(averageRating * 10) / 10,
       totalReviews: placeReviews.length,
       ratingDistribution,
       recentReviews,
@@ -188,9 +178,7 @@ class ReviewsService {
     }
   }
 
-  /**
-   * Obtener estadísticas generales
-   */
+
   getOverallStats(): {
     totalReviews: number
     averageRating: number
@@ -223,9 +211,7 @@ class ReviewsService {
     }
   }
 
-  /**
-   * Marcar reseña como útil
-   */
+
   markAsHelpful(reviewId: string): boolean {
     const review = this.reviews.get(reviewId)
     if (review) {
@@ -237,9 +223,7 @@ class ReviewsService {
     return false
   }
 
-  /**
-   * Actualizar reseña
-   */
+
   updateReview(reviewId: string, updates: Partial<Omit<Review, 'id' | 'createdAt' | 'userId'>>): boolean {
     const review = this.reviews.get(reviewId)
     if (review) {
@@ -251,60 +235,50 @@ class ReviewsService {
     return false
   }
 
-  /**
-   * Eliminar reseña
-   */
+
   deleteReview(reviewId: string): boolean {
     const ok = this.reviews.delete(reviewId)
     if (ok) this.persist()
     return ok
   }
 
-  /**
-   * Obtener reseñas destacadas (altamente calificadas)
-   */
+
   getFeaturedReviews(limit: number = 10): Review[] {
     return Array.from(this.reviews.values())
       .filter(review => review.rating >= 4 && review.verified)
       .sort((a, b) => {
-        // Primero por calificación, luego por número de helpful
+
         if (b.rating !== a.rating) return b.rating - a.rating
         return b.helpful - a.helpful
       })
       .slice(0, limit)
   }
 
-  /**
-   * Obtener reseñas recientes
-   */
+
   getRecentReviews(limit: number = 20): Review[] {
     return Array.from(this.reviews.values())
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
       .slice(0, limit)
   }
 
-  /**
-   * Buscar reseñas por texto
-   */
+
   searchReviews(query: string, language?: 'es' | 'en'): Review[] {
     const normalizedQuery = query.toLowerCase()
-    
+
     return Array.from(this.reviews.values())
       .filter(review => {
         const matchesLanguage = !language || review.language === language
-        const matchesQuery = 
+        const matchesQuery =
           review.title.toLowerCase().includes(normalizedQuery) ||
           review.comment.toLowerCase().includes(normalizedQuery) ||
           review.placeName.toLowerCase().includes(normalizedQuery)
-        
+
         return matchesLanguage && matchesQuery
       })
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
   }
 
-  /**
-   * Generar resumen de reseñas para mostrar en UI
-   */
+
   generateReviewSummary(placeId: string, placeName: string): {
     rating: number
     count: number
@@ -312,7 +286,7 @@ class ReviewsService {
     latestReviews: Array<{ userName: string; rating: number; comment: string; date: string }>
   } {
     const stats = this.getPlaceStats(placeId)
-    
+
     return {
       rating: stats.averageRating,
       count: stats.totalReviews,
@@ -326,9 +300,7 @@ class ReviewsService {
     }
   }
 
-  /**
-   * Validar si un usuario puede reseñar un lugar
-   */
+
   canUserReview(userId: string, placeId: string): boolean {
     const existingReview = Array.from(this.reviews.values()).find(
       review => review.userId === userId && review.placeId === placeId
@@ -336,15 +308,12 @@ class ReviewsService {
     return !existingReview
   }
 
-  /** Todas las reseñas (para sync con backend) */
+
   getAllReviews(): Review[] {
     return Array.from(this.reviews.values())
   }
 
-  /**
-   * Importa reseñas remotas: unión por id; en conflicto gana la más
-   * reciente (updatedAt ?? createdAt). Persiste si hubo cambios.
-   */
+
   importReviews(remote: Review[]): number {
     let changed = 0
     for (const r of remote) {
@@ -361,12 +330,7 @@ class ReviewsService {
     return changed
   }
 
-  /**
-   * Sincroniza reseñas con el backend Python
-   * 1. Envía reseñas locales al backend
-   * 2. Recibe reseñas actualizadas del backend
-   * 3. Merge de cambios (backend tiene prioridad en conflictos)
-   */
+
   async syncWithBackend(): Promise<{ success: boolean; imported: number; exported: number }> {
     if (!BACKEND_ENABLED) {
       return { success: false, imported: 0, exported: 0 }
@@ -375,7 +339,7 @@ class ReviewsService {
     try {
       const localReviews = this.getAllReviews()
 
-      // Enviar reseñas locales al backend
+
       const syncResponse = await fetch(`${PYTHON_API_URL}/api/v1/reviews/sync`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -407,7 +371,7 @@ class ReviewsService {
 
       const syncData = await syncResponse.json()
 
-      // Importar reseñas del backend
+
       if (syncData.reviews && Array.isArray(syncData.reviews)) {
         const backendReviews: Review[] = syncData.reviews.map((r: any) => ({
           id: r.id,
@@ -438,9 +402,7 @@ class ReviewsService {
     }
   }
 
-  /**
-   * Crea una reseña y sincroniza con el backend
-   */
+
   async createReviewWithSync(reviewData: {
     placeId: string
     placeName: string
@@ -456,7 +418,7 @@ class ReviewsService {
   }): Promise<Review> {
     const review = this.createReview(reviewData)
 
-    // Sync con backend si está habilitado
+
     if (BACKEND_ENABLED) {
       await this.syncWithBackend()
     }
@@ -464,9 +426,7 @@ class ReviewsService {
     return review
   }
 
-  /**
-   * Obtiene estadísticas de un lugar desde el backend si está disponible
-   */
+
   async getPlaceStatsFromBackend(placeId: string): Promise<ReviewStats | null> {
     if (!BACKEND_ENABLED) return null
 
@@ -519,27 +479,23 @@ class ReviewsService {
     }
   }
 
-  /**
-   * Generar ID de reseña
-   */
+
   private generateReviewId(): string {
     return `REV-${Date.now().toString().slice(-6)}-${Math.random().toString(36).substr(2, 4).toUpperCase()}`
   }
 
-  /**
-   * Generar datos de ejemplo para desarrollo
-   */
+
   generateSampleReviews(): void {
-    // Intencionalmente vacío: las muestras anteriores referenciaban negocios
-    // inexistentes ('Café Quindío', 'La Fogata') y nunca coincidían con el
-    // catálogo real, por lo que todos los lugares mostraban 0 reseñas igual.
-    // Publicar testimonios ficticios como verificados violaría la fuente de
-    // la verdad. Las reseñas reales se crean con createReview() desde el
-    // formulario del componente Reviews. Se conserva el método para no romper
-    // la llamada existente en la inicialización de la app.
+
+
+
+
+
+
+
   }
 }
 
-// Exportar instancia singleton
+
 export const reviewsService = new ReviewsService()
 export default reviewsService

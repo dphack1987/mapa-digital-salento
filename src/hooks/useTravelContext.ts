@@ -1,5 +1,4 @@
-// Context-Aware UI Hook - Detecta la fase del viaje del usuario
-// y adapta la interfaz dinámicamente
+
 
 import { useState, useEffect, useCallback } from 'react'
 
@@ -38,44 +37,43 @@ function detectTravelPhase(): TravelPhase {
         const tripDate = new Date(data.tripDate)
         const now = new Date()
         const diffDays = Math.ceil((tripDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
-        
+
         if (diffDays > 0 && diffDays <= 30) return 'planning'
         if (diffDays <= 0 && diffDays >= -7) return 'on-trip'
         if (diffDays < -7) return 'post-trip'
       }
     }
   } catch {}
-  
-  // Detectar por comportamiento
+
   try {
     const interactions = JSON.parse(localStorage.getItem(INTERACTION_KEY) || '[]')
     const recentCategories = interactions.slice(-10).map((i: any) => i.category)
-    
+
     const planningSignals = ['hotel', 'hospedaje', 'ruta', 'como llegar', 'transporte']
     const onTripSignals = ['restaurante', 'comer', 'cerca', 'ahora', 'abierto']
-    
-    const planningCount = recentCategories.filter((c: string) => 
+
+    const planningCount = recentCategories.filter((c: string) =>
       planningSignals.some(s => c.includes(s))
     ).length
-    
-    const onTripCount = recentCategories.filter((c: string) => 
+
+    const onTripCount = recentCategories.filter((c: string) =>
       onTripSignals.some(s => c.includes(s))
     ).length
-    
+
     if (planningCount > onTripCount && planningCount >= 2) return 'planning'
     if (onTripCount > planningCount && onTripCount >= 2) return 'on-trip'
   } catch {}
-  
+
   return 'planning'
 }
 
 function detectLocation(): boolean {
-  // Por ahora, asumir que si busca cosas "cerca" o "ahora", está en Salento
+
   try {
     const interactions = JSON.parse(localStorage.getItem(INTERACTION_KEY) || '[]')
     const last5 = interactions.slice(-5)
     const locationSignals = ['cerca', 'ahi', 'como llego', 'donde est', 'mapa']
-    return last5.some((i: any) => 
+    return last5.some((i: any) =>
       locationSignals.some(s => i.text?.toLowerCase().includes(s))
     )
   } catch {
@@ -96,10 +94,10 @@ export function useTravelContext(): TravelContext {
     try {
       const interactions = JSON.parse(localStorage.getItem(INTERACTION_KEY) || '[]')
       interactions.push({ text, category, timestamp: Date.now() })
-      // Mantener solo las últimas 50 interacciones
+
       if (interactions.length > 50) interactions.splice(0, interactions.length - 50)
       localStorage.setItem(INTERACTION_KEY, JSON.stringify(interactions))
-      
+
       setLastSearchCategory(category)
       setRecentInteractions(interactions.slice(-10).map((i: any) => i.text))
     } catch {}
@@ -114,7 +112,7 @@ export function useTravelContext(): TravelContext {
   useEffect(() => {
     const detectedPhase = detectTravelPhase()
     const isInSalento = detectLocation()
-    
+
     setPhase(detectedPhase)
     setIsCurrentlyInSalento(isInSalento)
     setTimeOfDay(getTimeOfDay())
@@ -134,10 +132,9 @@ export function useTravelContext(): TravelContext {
   }
 }
 
-// Helper para obtener mensajes contextuales
 export function getContextualMessage(context: TravelContext): string {
   const { phase, timeOfDay, isCurrentlyInSalento } = context
-  
+
   const messages: Record<string, Record<TravelPhase, string>> = {
     morning: {
       planning: '☀️ Buenos días! ¿Planeando tu viaje a Salento? Te ayudo a preparar todo.',
@@ -160,6 +157,6 @@ export function getContextualMessage(context: TravelContext): string {
       'post-trip': '🌙 Buenas noches! ¿Soñando con regresar a Salento?'
     }
   }
-  
+
   return messages[timeOfDay]?.[phase] || messages.morning.planning
 }

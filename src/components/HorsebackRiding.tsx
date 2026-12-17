@@ -1,12 +1,12 @@
-// Componente de reservas de cabalgatas tradicionales
+
 import { useState } from 'react'
-import { 
-  Zap, 
-  MapPin, 
-  Clock, 
-  Users, 
-  Mountain, 
-  Star, 
+import {
+  Zap,
+  MapPin,
+  Clock,
+  Users,
+  Mountain,
+  Star,
   Calendar,
   Phone,
   MessageCircle,
@@ -68,7 +68,6 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
         return
       }
 
-      // Verificar disponibilidad
       const availability = horsebackRidingService.checkAvailability(
         operator.id,
         new Date(formData.date),
@@ -81,7 +80,6 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
         return
       }
 
-      // Crear reserva
       const reservation = horsebackRidingService.createReservation({
         operatorId: operator.id,
         routeId: selectedRoute,
@@ -99,16 +97,13 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
         specialRequests: formData.specialRequests
       })
 
-      // Generar mensaje de WhatsApp
       const whatsappMessage = horsebackRidingService.generateWhatsAppMessage(reservation.reservationId, language)
-      
-      // Enviar por WhatsApp
+
       const whatsappUrl = `https://wa.me/${operator.contact.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`
       window.open(whatsappUrl, '_blank')
 
       setSuccess(true)
-      
-      // Limpiar formulario después de 3 segundos
+
       setTimeout(() => {
         setSuccess(false)
         setShowReservationForm(false)
@@ -182,14 +177,14 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                       </div>
                     </div>
                     <div className="operator-contact">
-                      <button 
+                      <button
                         className="contact-button whatsapp"
                         onClick={() => window.open(`https://wa.me/${operator.contact.whatsapp}`, '_blank')}
                       >
                         <MessageCircle size={16} />
                         WhatsApp
                       </button>
-                      <button 
+                      <button
                         className="contact-button phone"
                         onClick={() => window.open(`tel:${operator.contact.phone}`, '_self')}
                       >
@@ -214,7 +209,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                       </span>
                     </div>
                     <p className="route-description">{route.description}</p>
-                    
+
                     <div className="route-details">
                       <div className="route-detail">
                         <Clock size={14} />
@@ -241,7 +236,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                       ))}
                     </div>
 
-                    <button 
+                    <button
                       className="reserve-button"
                       onClick={() => handleRouteSelect(route.id)}
                     >
@@ -255,7 +250,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
         ) : (
           <>
             <div className="reservation-header">
-              <button 
+              <button
                 className="back-button"
                 onClick={() => setShowReservationForm(false)}
               >
@@ -284,8 +279,8 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   <div className="form-row">
                     <div className="form-group">
                       <label>{isSpanish ? 'Nombre' : 'Name'}</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         required
@@ -293,8 +288,8 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                     </div>
                     <div className="form-group">
                       <label>{isSpanish ? 'Teléfono' : 'Phone'}</label>
-                      <input 
-                        type="tel" 
+                      <input
+                        type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         required
@@ -303,8 +298,8 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   </div>
                   <div className="form-group">
                     <label>Email</label>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
@@ -317,16 +312,16 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   <div className="form-row">
                     <div className="form-group">
                       <label>{isSpanish ? 'Hotel (opcional)' : 'Hotel (optional)'}</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={formData.hotel}
                         onChange={(e) => setFormData({ ...formData, hotel: e.target.value })}
                       />
                     </div>
                     <div className="form-group">
                       <label>{isSpanish ? 'Habitación (opcional)' : 'Room (optional)'}</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={formData.roomNumber}
                         onChange={(e) => setFormData({ ...formData, roomNumber: e.target.value })}
                       />
@@ -339,8 +334,8 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   <div className="form-row">
                     <div className="form-group">
                       <label>{isSpanish ? 'Fecha' : 'Date'}</label>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={formData.date}
                         onChange={(e) => setFormData({ ...formData, date: e.target.value })}
                         required
@@ -349,7 +344,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                     </div>
                     <div className="form-group">
                       <label>{isSpanish ? 'Hora' : 'Time'}</label>
-                      <select 
+                      <select
                         value={formData.time}
                         onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                       >
@@ -366,8 +361,8 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   <div className="form-row">
                     <div className="form-group">
                       <label>{isSpanish ? 'Participantes' : 'Participants'}</label>
-                      <input 
-                        type="number" 
+                      <input
+                        type="number"
                         min="1"
                         max="10"
                         value={formData.participants}
@@ -377,7 +372,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                     </div>
                     <div className="form-group">
                       <label>{isSpanish ? 'Nivel de Experiencia' : 'Experience Level'}</label>
-                      <select 
+                      <select
                         value={formData.experienceLevel}
                         onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
                       >
@@ -389,7 +384,7 @@ export default function HorsebackRiding({ onClose, language }: HorsebackRidingPr
                   </div>
                   <div className="form-group">
                     <label>{isSpanish ? 'Solicitudes Especiales (opcional)' : 'Special Requests (optional)'}</label>
-                    <textarea 
+                    <textarea
                       value={formData.specialRequests}
                       onChange={(e) => setFormData({ ...formData, specialRequests: e.target.value })}
                       rows={3}

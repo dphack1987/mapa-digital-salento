@@ -1,9 +1,9 @@
-// Agentic Don Chucho - Extiende el chatbot con capacidades de agente
-// Puede ejecutar acciones: reservar, navegar, compartir, guardar favoritos
+
+
 
 import { Place, Language } from '../types'
 
-export type AgentAction = 
+export type AgentAction =
   | { type: 'navigate'; destination: string }
   | { type: 'whatsapp'; phone: string; message: string }
   | { type: 'call'; phone: string }
@@ -20,72 +20,72 @@ interface AgentResponse {
   followUp?: string[]
 }
 
-// Parser de intenciones mejorado - detecta intención de acción
+
 export function parseActionIntent(text: string, language: Language): {
   wantsAction: boolean
   actionType: string
   confidence: number
 } {
   const lower = text.toLowerCase()
-  
-  // Intenciones de navegación
+
+
   const navigatePatterns = [
     /como llego|cómo llego|como llegar|cómo llegar|how do i get|directions|ir a|llevame|llévame/,
     /wie komme ich|anfahrt|bring mich|comment aller|comment se rendre|itinéraire|emmen|come arriv|indicazioni|portami|como chegar|onde fica|levar-me/,
     /direccion|dirección|ubicación|dónde queda|where is|location|wo ist|où est|dove si trova/,
     /mapa|map|ruta|route|karte|carte|mappa/
   ]
-  
-  // Intenciones de contacto
+
+
   const contactPatterns = [
     /llamar|call|teléfono|phone|celular|anrufen|telefon|handy|appeler|téléphone|chiamare|telefono|ligar/,
     /whatsapp|escribir|write|mensaje|message|nachricht|schreiben|écrire|messaggio|scrivere|mensagem/,
     /contacto|contact|reservar|book|reserva|kontakt|contatto|contato/
   ]
-  
-  // Intenciones de pedido
+
+
   const orderPatterns = [
     /pedir|ordenar|order|domicilio|delivery|bestellen|bestellung|lieferung|commander|livraison|ordinare|consegna|entrega/,
     /enviar|send|traer|bring/
   ]
-  
-  // Intenciones de compartir
+
+
   const sharePatterns = [
     /compartir|share|enviar a|send to|teilen|partager|condividi|compartilhar/,
     /guardar|save|favorito|favorite|favoritos|speichern|favorit|enregistrer|favori|salva|preferito|salvar/
   ]
-  
-  // Intenciones de tours
+
+
   const tourPatterns = [
     /reservar tour|book tour|agendar|schedule|tour buchen|réserver un tour|prenota tour|reservar um tour/,
     /tour del café|coffee tour|cabalgata|horseback|kaffeetour|ausritt|tour du café|balade à cheval|tour del caffè|cavalcata|passeio a cavalo/,
     /experiencia|experience|actividad|activity|erlebnis|expérience|esperienza|experiência/
   ]
-  
+
   for (const pattern of navigatePatterns) {
     if (pattern.test(lower)) return { wantsAction: true, actionType: 'navigate', confidence: 0.85 }
   }
-  
+
   for (const pattern of contactPatterns) {
     if (pattern.test(lower)) return { wantsAction: true, actionType: 'contact', confidence: 0.9 }
   }
-  
+
   for (const pattern of orderPatterns) {
     if (pattern.test(lower)) return { wantsAction: true, actionType: 'order', confidence: 0.85 }
   }
-  
+
   for (const pattern of sharePatterns) {
     if (pattern.test(lower)) return { wantsAction: true, actionType: 'share', confidence: 0.8 }
   }
-  
+
   for (const pattern of tourPatterns) {
     if (pattern.test(lower)) return { wantsAction: true, actionType: 'tour', confidence: 0.85 }
   }
-  
+
   return { wantsAction: false, actionType: 'none', confidence: 0 }
 }
 
-// Generar acciones basadas en intención y contexto
+
 export function generateActions(
   intent: string,
   places: Place[],
@@ -94,7 +94,7 @@ export function generateActions(
 ): AgentAction[] {
   const actions: AgentAction[] = []
   const isEn = language === 'en' || language === 'en-gb'
-  
+
   switch (intent) {
     case 'navigate':
       if (selectedPlace?.location) {
@@ -105,7 +105,7 @@ export function generateActions(
           label: selectedPlace.name
         })
       } else {
-        // Navegar a Salento centro
+
         actions.push({
           type: 'open-map',
           lat: 4.6364,
@@ -114,13 +114,13 @@ export function generateActions(
         })
       }
       break
-      
+
     case 'contact':
       if (selectedPlace?.contact?.whatsapp) {
         actions.push({
           type: 'whatsapp',
           phone: selectedPlace.contact.whatsapp,
-          message: isEn 
+          message: isEn
             ? `Hello! I'm interested in ${selectedPlace.name}. Can you help me?`
             : `¡Hola! Estoy interesado en ${selectedPlace.name}. ¿Me pueden ayudar?`
         })
@@ -129,7 +129,7 @@ export function generateActions(
         actions.push({ type: 'call', phone: selectedPlace.contact.phone })
       }
       break
-      
+
     case 'order':
       if (selectedPlace?.contact?.whatsapp) {
         actions.push({
@@ -141,7 +141,7 @@ export function generateActions(
         })
       }
       break
-      
+
     case 'share':
       if (selectedPlace) {
         actions.push({
@@ -154,7 +154,7 @@ export function generateActions(
         })
       }
       break
-      
+
     case 'tour':
       if (selectedPlace) {
         actions.push({ type: 'book-tour', placeId: selectedPlace.id })
@@ -170,34 +170,34 @@ export function generateActions(
       }
       break
   }
-  
+
   return actions
 }
 
-// Ejecutar acción agente
+
 export function executeAction(action: AgentAction): void {
   switch (action.type) {
     case 'navigate':
       window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(action.destination)}`, '_blank')
       break
-      
+
     case 'whatsapp':
       window.open(`https://wa.me/${action.phone}?text=${encodeURIComponent(action.message)}`, '_blank')
       break
-      
+
     case 'call':
       window.open(`tel:${action.phone}`, '_self')
       break
-      
+
     case 'share':
       if (navigator.share) {
         navigator.share({ title: action.title, text: action.text, url: action.url })
       } else {
-        // Fallback: copiar al portapapeles
+
         navigator.clipboard.writeText(`${action.title}\n${action.text}\n${action.url || ''}`).catch(() => {})
       }
       break
-      
+
     case 'save-favorite':
       try {
         const favorites = JSON.parse(localStorage.getItem('salento_favorites') || '[]')
@@ -207,28 +207,28 @@ export function executeAction(action: AgentAction): void {
         }
       } catch {}
       break
-      
+
     case 'open-map':
       window.open(`https://www.google.com/maps/dir/?api=1&destination=${action.lat},${action.lng}&query=${encodeURIComponent(action.label)}`, '_blank')
       break
-      
+
     case 'open-web':
       window.open(action.url, '_blank')
       break
-      
+
     case 'show-places':
-      // Emitir evento personalizado para que la app muestre places
+
       window.dispatchEvent(new CustomEvent('salento:show-places', { detail: { category: action.category } }))
       break
-      
+
     case 'book-tour':
-      // Emitir evento para abrir modal de reserva
+
       window.dispatchEvent(new CustomEvent('salento:book-tour', { detail: { placeId: action.placeId, date: action.date } }))
       break
   }
 }
 
-// Generar respuesta con acciones integradas
+
 export function generateAgenticResponse(
   text: string,
   places: Place[],
@@ -236,20 +236,20 @@ export function generateAgenticResponse(
 ): AgentResponse {
   const lower = text.toLowerCase()
   const { wantsAction, actionType, confidence } = parseActionIntent(text, language)
-  
+
   if (!wantsAction || confidence < 0.7) {
     return { text: '', actions: [] }
   }
-  
-  // Buscar lugar mencionado
-  const mentionedPlace = places.find(p => 
+
+
+  const mentionedPlace = places.find(p =>
     lower.includes(p.name.toLowerCase())
   )
-  
+
   const actions = generateActions(actionType, places, mentionedPlace || null, language)
-  
-  // Textos localizados para los 6 idiomas con cobertura humana.
-  // El resto de idiomas cae al idioma base (español) según la política del proyecto.
+
+
+
   interface AgentPhrases {
     navigatePlace: (n: string) => string
     navigateMap: string
@@ -336,13 +336,13 @@ export function generateAgenticResponse(
       tourAsk: 'Quale tour ti interessa?'
     }
   }
-  // `en-gb` reutiliza los textos en inglés; el resto sin cobertura cae al base (español).
+
   const p = phrasesByLang[language] || (language === 'en-gb' ? phrasesByLang.en! : phrasesByLang.es!)
-  
-  // Generar texto de respuesta
+
+
   let responseText = ''
   const followUp: string[] = []
-  
+
   switch (actionType) {
     case 'navigate':
       responseText = mentionedPlace
@@ -350,31 +350,31 @@ export function generateAgenticResponse(
         : p.navigateMap
       followUp.push(p.followNavigate)
       break
-      
+
     case 'contact':
       responseText = mentionedPlace
         ? p.contactPlace(mentionedPlace.name)
         : p.contactAsk
       break
-      
+
     case 'order':
       responseText = mentionedPlace
         ? p.orderPlace(mentionedPlace.name)
         : p.orderAsk
       break
-      
+
     case 'share':
       responseText = mentionedPlace
         ? p.sharePlace(mentionedPlace.name)
         : ''
       break
-      
+
     case 'tour':
       responseText = mentionedPlace
         ? p.tourPlace(mentionedPlace.name)
         : p.tourAsk
       break
   }
-  
+
   return { text: responseText, actions, followUp }
 }

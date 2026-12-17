@@ -16,7 +16,6 @@ fs.mkdirSync(providerLandingDir, { recursive: true });
 const catalog = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const providers = Array.isArray(catalog.places) ? catalog.places : [];
 
-// Prioridad: los pautantes (carpeta propia en public/paginas-pautantes/ o fotos en public/pautas/) van primero en cada categoría
 const PAUTANTE_PAGE_SLUGS = new Set(
   fs.existsSync(providerLandingDir)
     ? fs.readdirSync(providerLandingDir, { withFileTypes: true })
@@ -41,14 +40,12 @@ const categoryMeta = {
 
 const categoryNames = Object.keys(categoryMeta);
 
-// Mapeo de proveedores a categorías adicionales (cross-category)
 const CROSS_CATEGORY_MAP = {
   'ruta-navarco': ['coffee-tours'],
   'ruta comunitaria navarco y sus tesoros': ['coffee-tours'],
   'camping-cascadas-de-santa-rita': ['Alojamientos', 'alojamientos'],
 };
 
-// Páginas de categoría especiales (fuera de categoryMeta / places.type)
 const EXTRA_CATEGORY_CARDS = [
   {
     slug: 'atractivos-turisticos',
@@ -223,11 +220,10 @@ function providerPhotos(provider) {
   const raw = Array.isArray(provider.photos) && provider.photos.length > 0
     ? provider.photos
     : (Array.isArray(provider.images) && provider.images.length > 0 ? provider.images : []);
-  // Política editorial: las fotos de carta/menú son material de extracción, no se publican
+
   return raw.filter((src) => !/menu-carta/i.test(String(src || '')));
 }
 
-// Imagen destacada por pautante en tarjetas de categoría (logo oficial del aliado)
 const CARD_IMAGE_OVERRIDES = {
   'cootracocora-ltda': '/pautas/cootracocora_ltda/imagenes/logo-cootracocora.webp',
 };
@@ -367,7 +363,7 @@ function buildSchemaJsonLd(provider) {
       name: 'Salento',
       containedIn: { '@type': 'State', name: 'Quindío' },
     },
-    // aggregateRating solo si hay rating REAL (regla Google)
+
     ...(ratingValue && parseFloat(ratingValue) > 0 ? {
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -1518,7 +1514,6 @@ for (const category of categoryNames) {
   fs.writeFileSync(categoryPath, renderCategoryPage(category, items));
 }
 
-// Extra category pages (from EXTRA_CATEGORY_CARDS)
 for (const extraCat of EXTRA_CATEGORY_CARDS) {
   if (onlyFilter.size > 0 && ![...onlyFilter].some((f) => f === extraCat.slug || f === `cat:${extraCat.slug}`)) continue;
   let items = providers.filter((item) => item.type === extraCat.title || String(item.type || '').toLowerCase() === extraCat.slug.toLowerCase());
@@ -1528,8 +1523,6 @@ for (const extraCat of EXTRA_CATEGORY_CARDS) {
   fs.writeFileSync(categoryPath, renderCategoryPage(extraCat.title, items, extraCat));
 }
 
-// Páginas artesanales que el generador nunca debe sobrescribir (mapa offline a medida)
-// El mapa offline SOLO existe en Camping y Reserva Natural Cascadas de Santa Rita.
 const PROTECT = new Set([
   'camping-cascadas-de-santa-rita',
   'reserva-natural-cascadas-de-santa-rita',
@@ -1541,7 +1534,7 @@ for (const provider of providers) {
   const providerPath = path.join(providerDir, `${slugify(provider.name)}.html`);
   if (!fs.existsSync(providerPath)) fs.writeFileSync(providerPath, renderRedirectStub(provider));
   const landingPath = path.join(providerLandingDir, slugify(provider.name), 'index.html');
-  // Fichas artesanales: solo se generan si NO existen (nunca sobrescribir ediciones manuales)
+
   if (!fs.existsSync(landingPath)) {
     fs.mkdirSync(path.dirname(landingPath), { recursive: true });
     fs.writeFileSync(landingPath, renderProviderLandingPage(provider));
@@ -1610,7 +1603,7 @@ const indexHtml = `<!DOCTYPE html>
   </body>
 </html>`;
 fs.writeFileSync(indexPath, indexHtml);
-} // end if onlyFilter empty (categorias index solo en regeneración completa)
+}
 
 console.log(`Se generaron páginas de categoría y fichas de pautantes${onlyFilter.size > 0 ? ` (filtro: ${[...onlyFilter].join(', ')})` : ''}.`);
 

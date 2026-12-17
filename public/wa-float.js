@@ -1,6 +1,4 @@
-/* Botón flotante de WhatsApp para páginas pautantes.
-   Detecta el primer enlace wa.me de la página y crea un CTA fijo.
-   Se omite si la página ya tiene .wa-float propio. */
+
 (function () {
   if (window.__waFloatInjected) return;
   window.__waFloatInjected = true;

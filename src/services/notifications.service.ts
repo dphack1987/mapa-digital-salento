@@ -1,5 +1,4 @@
-// Servicio de Notificaciones
-// Sistema de notificaciones para eventos del sistema de aliados
+
 
 export interface Notification {
   id: string
@@ -21,13 +20,9 @@ class NotificationsService {
   private listeners: ((notifications: Notification[]) => void)[] = []
   private initialized = false
 
-  /**
-   * Inicializar el servicio de notificaciones
-   */
   initialize() {
     if (this.initialized) return
 
-    // Cargar notificaciones desde localStorage si existen
     try {
       const savedNotifications = localStorage.getItem('notifications')
       if (savedNotifications) {
@@ -42,14 +37,10 @@ class NotificationsService {
     console.log('🔔 Servicio de Notificaciones inicializado')
   }
 
-  /**
-   * Agregar un listener para cambios en notificaciones
-   */
   subscribe(listener: (notifications: Notification[]) => void) {
     this.listeners.push(listener)
     listener(this.notifications)
 
-    // Retornar función para unsuscribir
     return () => {
       const index = this.listeners.indexOf(listener)
       if (index > -1) {
@@ -58,16 +49,10 @@ class NotificationsService {
     }
   }
 
-  /**
-   * Notificar a todos los listeners
-   */
   private notifyListeners() {
     this.listeners.forEach(listener => listener(this.notifications))
   }
 
-  /**
-   * Crear una nueva notificación
-   */
   createNotification(notification: Omit<Notification, 'id' | 'timestamp' | 'read'>): Notification {
     const newNotification: Notification = {
       ...notification,
@@ -83,9 +68,6 @@ class NotificationsService {
     return newNotification
   }
 
-  /**
-   * Notificar alerta de clima (invocado por App al cargar clima)
-   */
   generateWeatherAlert(weatherData: any): Notification {
     const place = weatherData?.location || weatherData?.place || 'Salento'
     const condition = weatherData?.condition || weatherData?.description || 'condiciones variables'
@@ -98,9 +80,6 @@ class NotificationsService {
     })
   }
 
-  /**
-   * Notificar evento local (invocado por App al cargar eventos)
-   */
   generateEventAlert(eventData: any): Notification {
     const title = eventData?.title || eventData?.name || 'Evento local'
     const when = eventData?.date || eventData?.startDate || eventData?.day || ''
@@ -112,9 +91,6 @@ class NotificationsService {
     })
   }
 
-  /**
-   * Notificar nuevo registro de aliado
-   */
   notifyNewRegistration(allyId: string, businessName: string, businessType: string): Notification {
     return this.createNotification({
       type: 'registration',
@@ -126,15 +102,12 @@ class NotificationsService {
         label: 'Ver Detalles',
         handler: () => {
           console.log('Navegar a detalles del aliado:', allyId)
-          // Aquí se podría navegar al dashboard del aliado
+
         }
       }
     })
   }
 
-  /**
-   * Notificar solicitud de verificación
-   */
   notifyVerificationRequest(allyId: string, businessName: string): Notification {
     return this.createNotification({
       type: 'verification',
@@ -146,15 +119,12 @@ class NotificationsService {
         label: 'Revisar Documentos',
         handler: () => {
           console.log('Navegar a verificación del aliado:', allyId)
-          // Aquí se podría abrir el modal de verificación
+
         }
       }
     })
   }
 
-  /**
-   * Notificar verificación exitosa
-   */
   notifyVerificationSuccess(allyId: string, businessName: string): Notification {
     return this.createNotification({
       type: 'verification',
@@ -166,15 +136,12 @@ class NotificationsService {
         label: 'Ver Dashboard',
         handler: () => {
           console.log('Navegar al dashboard del aliado:', allyId)
-          // Aquí se podría abrir el dashboard personal
+
         }
       }
     })
   }
 
-  /**
-   * Notificar rechazo de verificación
-   */
   notifyVerificationRejected(allyId: string, businessName: string, reason: string): Notification {
     return this.createNotification({
       type: 'verification',
@@ -186,15 +153,12 @@ class NotificationsService {
         label: 'Ver Detalles',
         handler: () => {
           console.log('Navegar a detalles del rechazo:', allyId)
-          // Aquí se podría mostrar detalles del rechazo
+
         }
       }
     })
   }
 
-  /**
-   * Notificar actualización de perfil
-   */
   notifyProfileUpdate(allyId: string, businessName: string): Notification {
     return this.createNotification({
       type: 'profile_update',
@@ -205,9 +169,6 @@ class NotificationsService {
     })
   }
 
-  /**
-   * Notificar actividad de backlinks
-   */
   notifyBacklinkActivity(allyId: string, businessName: string, clicks: number): Notification {
     return this.createNotification({
       type: 'backlink',
@@ -218,9 +179,6 @@ class NotificationsService {
     })
   }
 
-  /**
-   * Notificar evento del sistema
-   */
   notifySystemEvent(title: string, message: string, priority: 'low' | 'medium' | 'high' = 'low'): Notification {
     return this.createNotification({
       type: 'system',
@@ -230,9 +188,6 @@ class NotificationsService {
     })
   }
 
-  /**
-   * Marcar notificación como leída
-   */
   markAsRead(notificationId: string): boolean {
     const notification = this.notifications.find(n => n.id === notificationId)
     if (notification) {
@@ -244,18 +199,12 @@ class NotificationsService {
     return false
   }
 
-  /**
-   * Marcar todas las notificaciones como leídas
-   */
   markAllAsRead(): void {
     this.notifications.forEach(n => n.read = true)
     this.saveToLocalStorage()
     this.notifyListeners()
   }
 
-  /**
-   * Eliminar notificación
-   */
   deleteNotification(notificationId: string): boolean {
     const index = this.notifications.findIndex(n => n.id === notificationId)
     if (index > -1) {
@@ -267,51 +216,30 @@ class NotificationsService {
     return false
   }
 
-  /**
-   * Obtener todas las notificaciones
-   */
   getAllNotifications(): Notification[] {
     return [...this.notifications]
   }
 
-  /**
-   * Obtener notificaciones no leídas
-   */
   getUnreadNotifications(): Notification[] {
     return this.notifications.filter(n => !n.read)
   }
 
-  /**
-   * Obtener notificaciones por tipo
-   */
   getNotificationsByType(type: Notification['type']): Notification[] {
     return this.notifications.filter(n => n.type === type)
   }
 
-  /**
-   * Obtener notificaciones por prioridad
-   */
   getNotificationsByPriority(priority: Notification['priority']): Notification[] {
     return this.notifications.filter(n => n.priority === priority)
   }
 
-  /**
-   * Obtener notificaciones por aliado
-   */
   getNotificationsByAlly(allyId: string): Notification[] {
     return this.notifications.filter(n => n.allyId === allyId)
   }
 
-  /**
-   * Obtener conteo de notificaciones no leídas
-   */
   getUnreadCount(): number {
     return this.notifications.filter(n => !n.read).length
   }
 
-  /**
-   * Limpiar notificaciones antiguas (más de 30 días)
-   */
   clearOldNotifications(): void {
     const thirtyDaysAgo = new Date()
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
@@ -324,18 +252,12 @@ class NotificationsService {
     this.notifyListeners()
   }
 
-  /**
-   * Limpiar todas las notificaciones
-   */
   clearAllNotifications(): void {
     this.notifications = []
     this.saveToLocalStorage()
     this.notifyListeners()
   }
 
-  /**
-   * Guardar en localStorage
-   */
   private saveToLocalStorage(): void {
     try {
       localStorage.setItem('notifications', JSON.stringify(this.notifications))
@@ -344,16 +266,10 @@ class NotificationsService {
     }
   }
 
-  /**
-   * Generar ID único
-   */
   private generateId(): string {
     return `notif_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
   }
 
-  /**
-   * Obtener resumen de notificaciones
-   */
   getNotificationSummary(): {
     total: number
     unread: number
@@ -380,6 +296,5 @@ class NotificationsService {
   }
 }
 
-// Exportar instancia singleton
 export const notificationsService = new NotificationsService()
 export default notificationsService

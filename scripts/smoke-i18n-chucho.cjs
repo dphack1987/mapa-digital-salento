@@ -1,4 +1,4 @@
-// Smoke: detección de idioma + Don Chucho respondiendo en ese idioma
+
 const puppeteer = require('puppeteer-core')
 const BASE = process.argv[2] || 'https://www.salentoalamano.com/'
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
@@ -22,7 +22,7 @@ async function run(langFlag, label) {
       chuchoBtn: !!document.querySelector('.chucho-trigger'),
     }))
 
-    // abrir chat
+
     await page.click('.chucho-trigger').catch(() => {})
     await new Promise(r => setTimeout(r, 3500))
     const chatOpen = await page.evaluate(() => {
@@ -31,7 +31,7 @@ async function run(langFlag, label) {
       return { window: !!w, input: input ? (input.placeholder || input.type) : null }
     })
 
-    // preguntar algo y leer respuesta
+
     let reply = ''
     if (chatOpen.input) {
       const sel = await page.$('input')

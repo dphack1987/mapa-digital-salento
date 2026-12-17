@@ -22,14 +22,14 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('[ErrorBoundary] Error capturado:', error, errorInfo.componentStack)
-    // Chunk viejo tras un deploy: recargar con HTML fresco en vez de morir aquí.
+
     if (isChunkLoadError(error)) {
       reloadFresh()
     }
   }
 
   handleReset = () => {
-    // Recarga dura: re-ejecuta imports dinámicos contra el build actual.
+
     window.location.reload()
   }
 

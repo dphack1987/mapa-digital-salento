@@ -1,5 +1,5 @@
-// Traducciones suplementarias de respuestas de Don Chucho para idiomas
-// sin campo propio en KnowledgeItem.answer. Mismo formato que EXTRA_ANSWERS.
+
+
 export const EXTRA_ANSWERS_JA: Record<string, string> = {
   trucha: 'トラウトはサレントの看板料理です！ガーリックバター焼き、プランテン添え、オーブンのハーブ焼き、クランベリーソースなど。いちばん有名なのはLa Casonaレストラン、Brunch de Salentoもおすすめ。どう食べたいですか？',
   sancocho: 'チキンのサンコチョは心を温めるスープ。地鶏、キャッサバ、ジャガイモ、青いプランタン、トウモロコシ、コリアンダーにご飯、アボカド、唐辛子を添えて。寒い日にぴったり。広場の小さな店は家で作った味です。',

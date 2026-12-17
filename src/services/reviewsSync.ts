@@ -1,12 +1,12 @@
-// Sincronización de reseñas con Supabase (PostgREST).
-// Local-first: localStorage sigue siendo la fuente inmediata; este
-// servicio sube/baixa el conjunto completo cuando hay red.
-// Se desactiva solo si faltan las variables de entorno.
+
+
+
+
 
 import { reviewsService } from './reviewsService'
 import type { } from './reviewsService'
 
-// El tipo Review no se exporta; se infiere del servicio
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Review = any
 
@@ -77,7 +77,7 @@ const headers = (): Record<string, string> => ({
 
 let syncing = false
 
-/** Baja reseñas remotas y sube las locales que falten. Idempotente. */
+
 export async function syncReviews(): Promise<void> {
   if (!ENABLED || syncing || typeof navigator === 'undefined' || !navigator.onLine) return
   syncing = true
@@ -90,7 +90,7 @@ export async function syncReviews(): Promise<void> {
     const before = reviewsService.getAllReviews().length
     reviewsService.importReviews(remote.map(toLocal))
 
-    // Subir reseñas locales que no existen en remoto (o son más nuevas)
+
     const remoteIds = new Set(remote.map((r) => r.id))
     const remoteTime = new Map(remote.map((r) => [r.id, new Date(r.updated_at ?? r.created_at).getTime()]))
     const toPush = reviewsService.getAllReviews().filter((r) => {
@@ -108,13 +108,13 @@ export async function syncReviews(): Promise<void> {
       })
     }
   } catch {
-    // Sin red o backend caído: local-first, se reintenta luego
+
   } finally {
     syncing = false
   }
 }
 
-/** Sube una sola reseña nueva (upsert). Llamar tras createReview. */
+
 export function pushReview(review: Review): void {
   if (!ENABLED || typeof navigator === 'undefined' || !navigator.onLine) return
   void fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
@@ -124,12 +124,12 @@ export function pushReview(review: Review): void {
   }).catch(() => {})
 }
 
-/** Sube cambios de una reseña existente (helpful, update). */
+
 export function pushReviewUpdate(review: Review): void {
   pushReview(review)
 }
 
-/** Borra una reseña remota. */
+
 export function deleteRemoteReview(reviewId: string): void {
   if (!ENABLED) return
   void fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(reviewId)}`, {
@@ -138,12 +138,12 @@ export function deleteRemoteReview(reviewId: string): void {
   }).catch(() => {})
 }
 
-/** Activa sync automática: al cargar y cuando vuelve la conexión. */
+
 export function initReviewsSync(): void {
   if (!ENABLED) return
   void syncReviews()
   window.addEventListener('online', () => { void syncReviews() })
-  // Reintento periódico suave por si la primera falló
+
   window.setInterval(() => { void syncReviews() }, 10 * 60 * 1000)
 }
 

@@ -1,15 +1,4 @@
-/**
- * Enriquece de forma ADITIVA el JSON-LD de las páginas de categorías y landings.
- *
- * - categorías: nodo CollectionPage  -> speakable (h1, .sub) + inLanguage es-CO
- * - landings:   nodo WebPage         -> speakable (h1, .lead) + inLanguage es-CO
- * - Idempotente: si la propiedad ya existe/coincide, no la duplica ni la reescribe.
- * - No modifica HTML visible, CSS, textos ni el bloque BreadcrumbList/FAQPage.
- *
- * Uso:
- *   node tools/enrich_category_landing_structured_data.cjs           (dry-run)
- *   node tools/enrich_category_landing_structured_data.cjs --apply   (aplica)
- */
+
 const fs = require('fs');
 const path = require('path');
 
@@ -17,7 +6,6 @@ const ROOT = path.resolve(__dirname, '..');
 const apply = process.argv.includes('--apply');
 const BLOCK_RE = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 
-// Definición de frentes a enriquecer
 const CATEGORIAS = {
   dir: path.join(ROOT, 'public', 'categorias'),
   type: 'CollectionPage',
@@ -79,15 +67,13 @@ function processFile(file, cfg) {
   console.log(`${apply ? 'UPDATED      ' : 'WOULD_UPDATE '}${rel}  (+${report.join(', +')})`);
 }
 
-// Hub /categorias/index.html: no tiene JSON-LD propio -> se crea (aditivo, idempotente)
-// a partir de las tarjetas ya presentes en la página (href + <h3>).
 function enrichCategoriasHub() {
   const file = path.join(ROOT, 'public', 'categorias', 'index.html');
   if (!fs.existsSync(file)) return;
   let text = fs.readFileSync(file, 'utf8');
 
   const hasCollection = /"@type":"CollectionPage"/.test(text);
-  if (hasCollection) return; // ya enriquecido
+  if (hasCollection) return;
 
   const cardRe = /<a href="(\/categorias\/[^"]+\.html)"[^>]*>[\s\S]*?<h3>([^<]+)<\/h3>/g;
   const items = [];

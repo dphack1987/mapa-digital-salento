@@ -1,4 +1,4 @@
-// Servicio de traducción con carga dinámica por idioma
+
 import { Language } from '../types'
 
 interface TranslationDict {
@@ -12,13 +12,9 @@ class TranslationService {
   private listeners: Set<() => void> = new Set()
 
   constructor() {
-    // Inicializar con español por defecto (cargado dinámicamente en initialize)
+
   }
 
-  /**
-   * Suscribirse a cambios (carga de un idioma). La app re-renderiza al llegar
-   * las traducciones para que el cambio de idioma se vea al instante.
-   */
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener)
     return () => { this.listeners.delete(listener) }
@@ -28,19 +24,15 @@ class TranslationService {
     this.listeners.forEach(listener => listener())
   }
 
-  /**
-   * Cargar traducciones para un idioma específico desde public/i18n/
-   */
   private async loadLanguage(lang: Language): Promise<TranslationDict> {
-    // en-gb usa el mismo diccionario que en (evita un 404 innecesario)
+
     const file: Language = lang === 'en-gb' ? 'en' : lang
     if (this.loadedLanguages.has(file)) {
       return this.translations[file] || {}
     }
 
     try {
-      // El query evita 404 antiguos cacheados en el CDN (Cloudflare) desde antes
-      // de que existieran los JSON por idioma. Subir la versión si cambian las traducciones.
+
       const response = await fetch(`/i18n/${file}.json?v=3`)
       if (!response.ok) throw new Error(`Failed to load ${file}`)
       const dict = await response.json()
@@ -54,15 +46,11 @@ class TranslationService {
     }
   }
 
-  /**
-   * Inicializar el servicio con el idioma detectado (síncrono, sin cargar JSON)
-   */
   initialize(): Language {
-    // Detectar idioma del navegador
+
     const browserLang = navigator.language.toLowerCase()
     let detectedLang: Language = 'es'
 
-    // Mapeo de códigos de idioma a nuestros códigos
     const langMap: Record<string, Language> = {
       'es': 'es', 'es-es': 'es', 'es-co': 'es',
       'en': 'en', 'en-us': 'en', 'en-gb': 'en',
@@ -87,22 +75,18 @@ class TranslationService {
       }
     }
 
-    // Cargar preferencia guardada si existe
     let savedLang: Language | null = null
     try {
       savedLang = localStorage.getItem('salento_language') as Language | null
     } catch {
-      // localStorage no disponible (modo privado estricto)
+
     }
     this.currentLanguage = savedLang || detectedLang
 
-    // Cargar traducciones del idioma actual de forma asíncrona (fire and forget)
     this.loadLanguage(this.currentLanguage)
-    // Inglés como red de seguridad: cualquier clave sin traducir se muestra en
-    // inglés (no en español ni como clave cruda) a los turistas.
+
     if (this.currentLanguage !== 'en') this.loadLanguage('en')
 
-    // Guardar preferencia inicial
     if (!savedLang) {
       try {
         localStorage.setItem('salento_language', this.currentLanguage)
@@ -112,9 +96,6 @@ class TranslationService {
     return this.currentLanguage
   }
 
-  /**
-   * Establecer idioma actual
-   */
   setLanguage(language: Language): void {
     this.currentLanguage = language
     this.loadLanguage(language)
@@ -125,16 +106,10 @@ class TranslationService {
     } catch {}
   }
 
-  /**
-   * Obtener idioma actual
-   */
   getLanguage(): Language {
     return this.currentLanguage
   }
 
-  /**
-   * Traducir una clave
-   */
   translate(key: string, fallback?: string): string {
     const language: Language = this.currentLanguage === 'en-gb' ? 'en' : this.currentLanguage
     const value =
@@ -146,6 +121,5 @@ class TranslationService {
   }
 }
 
-// Exportar instancia singleton
 export const translationService = new TranslationService()
 export default translationService

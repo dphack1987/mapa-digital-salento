@@ -19,7 +19,7 @@ h1 { color: var(--ink); }
 button, select { font: inherit; }
 .brand { color: var(--ink); font-family: 'DM Sans', sans-serif; letter-spacing: 0; }
 .brand-logo { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; mix-blend-mode: multiply; }
-/* Fix WhatsApp / acciones: no cortar en móvil, reparto flexible */
+
 .topbar { flex-wrap: wrap; }
 .top-actions, .actions, .card-actions { flex-wrap: wrap; }
 .top-actions .button, .actions .button, .actions .action-btn, .card-actions .btn { flex: 1 1 160px; min-width: 0; white-space: normal; text-align: center; }
@@ -33,7 +33,6 @@ button, select { font: inherit; }
 .eyebrow { color: var(--coral); font-family: 'DM Mono', monospace; letter-spacing: .1em; }
 .pill, .highlight, .tag, .stat { border-radius: 2px; }
 
-/* Keep generated directory pages aligned with the main application. */
 .container { max-width: 1184px; padding-top: 28px; }
 .topbar { min-height: 64px; margin-bottom: 28px; }
 .nav-link, .back-btn, .button, .btn, .action-btn { border-radius: 4px; }
@@ -50,7 +49,7 @@ button, select { font: inherit; }
 .card-actions, .top-actions, .actions { align-items: stretch; }
 .card-actions .btn { flex: 1 1 auto; }
 .gallery img { border-radius: 2px; }
-/* Degradado para fotos verificadas pendientes: identifica qué imágenes faltan por pautante */
+
 .photo-pending { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, var(--ink), var(--coral)); color: var(--white); border-radius: 16px; border: 1px solid var(--line); text-align: center; padding: 16px; }
 .photo-pending span { font-size: 28px; }
 .photo-pending strong { font-size: 13px; }
@@ -72,7 +71,6 @@ button, select { font: inherit; }
   .top-actions > a, .actions > a { flex: 1 1 auto; min-height: 44px; }
 }
 
-/* Design pass: experiential tourism patterns (Airbnb / GetYourGuide / Lonely Planet) */
 .hero-visual { min-height: 300px; background-size: cover; background-position: center; }
 .hero { align-items: stretch; }
 .provider-grid, .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
@@ -98,8 +96,6 @@ button, select { font: inherit; }
   .provider-grid, .grid { grid-template-columns: 1fr; }
 }
 
-
-/* Logo de la empresa en el hero: el logo ocupa toda la tarjeta del hero */
 .hero-image { position: relative; overflow: hidden; }
 .hero-brand {
   position: absolute;
@@ -116,8 +112,6 @@ button, select { font: inherit; }
   filter: none;
 }
 
-
-/* ===== Temporada navideña "Navidad del Eje Cafetero" (nov–ene) ===== */
 :root[data-season='christmas'] { --xmas-gold: #e8a33d; --xmas-gold-soft: #f2c06a; --xmas-night: #16211a; }
 .christmas-alert { background: linear-gradient(90deg, #16211a 0%, #1f4d3a 50%, #16211a 100%); color: #fff8ec; text-align: center; font: 600 12.5px/1.4 'DM Sans', sans-serif; letter-spacing: .04em; border-bottom: 1px solid rgba(232,163,61,.55); }
 .christmas-alert a { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; justify-content: center; padding: 10px 16px; color: #fff8ec; text-decoration: none; }

@@ -58,7 +58,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(800);
   };
 
-  // ── BLOQUE A: idioma y moneda ────────────────────────────────
   await fresh();
   await check('A1 idioma es->en->es', async () => {
     const sel = await page.$('select[aria-label], select');
@@ -85,7 +84,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return `${antes.slice(0, 26)} -> ${usd.slice(0, 26)}`;
   });
 
-  // ── BLOQUE B: buscador, chips, categorías, carga, favoritos ──
   await fresh();
   await scrollAll();
   await check('B1 buscador del hero filtra', async () => {
@@ -141,7 +139,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return favs;
   });
 
-  // ── BLOQUE C: modales (cada uno con recarga) ────────────────
   const modalTest = async (name, trigger, expectSel) => {
     await fresh();
     await check(name, async () => {
@@ -160,7 +157,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await modalTest('C2 notificaciones', '.notifications-trigger', '.notifications-panel');
   await modalTest('C3 centro de soporte', '.support-trigger', '.support-modal');
 
-  // ── BLOQUE D: Don Chucho ────────────────────────────────────
   await fresh();
   await check('D1 Don Chucho responde', async () => {
     const ok = await clickSel('.chucho-trigger');
@@ -178,7 +174,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return reply.slice(0, 40).replace(/\n/g, ' ');
   });
 
-  // ── BLOQUE E: AR ────────────────────────────────────────────
   await fresh();
   await check('E1 AR abre y cierra', async () => {
     await scrollAll();
@@ -193,7 +188,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return info.slice(0, 90);
   });
 
-  // ── BLOQUE F: mapa y móvil ──────────────────────────────────
   await fresh();
   await check('F1 mapa Leaflet', async () => {
     await scrollAll();

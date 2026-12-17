@@ -1,8 +1,4 @@
-/**
- * Schema.org Dynamic Service
- * Genera Schema.org JSON-LD dinámico para lugares y categorías
- * Agregado para mejorar SEO y WSA 2026
- */
+
 
 import { Place, Category } from '../types'
 
@@ -64,13 +60,10 @@ interface SchemaFAQ {
 }
 
 class SchemaService {
-  /**
-   * Genera Schema.org para un lugar específico
-   */
+
   generatePlaceSchema(place: Place, language: string = 'es'): SchemaPlace | null {
     if (!place) return null
 
-    // Determinar el tipo de Schema basado en la categoría
     const schemaType = this.getSchemaTypeFromCategory(place.type)
 
     const schema: SchemaPlace = {
@@ -81,7 +74,6 @@ class SchemaService {
       url: `https://www.salentoalamano.com/paginas-pautantes/${this.slugify(place.name)}/`,
     }
 
-    // Dirección
     if (place.location?.address || place.location) {
       schema.address = {
         '@type': 'PostalAddress',
@@ -93,7 +85,6 @@ class SchemaService {
       }
     }
 
-    // Contacto
     if (place.contact?.phone) {
       schema.telephone = place.contact.phone
     }
@@ -101,17 +92,14 @@ class SchemaService {
       schema.email = place.contact.email
     }
 
-    // Imagen
     if (place.photos && place.photos.length > 0) {
       schema.image = place.photos[0]
     }
 
-    // Precio
     if (place.priceRange) {
       schema.priceRange = place.priceRange
     }
 
-    // Horarios (genérico para lugares)
     schema.openingHoursSpecification = [
       {
         '@type': 'OpeningHoursSpecification',
@@ -121,7 +109,6 @@ class SchemaService {
       }
     ]
 
-    // Geolocalización si tiene coordenadas
     if (place.location && typeof place.location === 'object' && 'lat' in place.location && 'lng' in place.location) {
       schema.geo = {
         '@type': 'GeoCoordinates',
@@ -130,7 +117,6 @@ class SchemaService {
       }
     }
 
-    // Propiedades específicas por tipo
     if (schemaType === 'Restaurant' || schemaType === 'CafeOrCoffeeShop') {
       if (place.foodServiceDetails?.cuisineType) {
         schema.servesCuisine = place.foodServiceDetails.cuisineType
@@ -153,22 +139,18 @@ class SchemaService {
       }
     }
 
-    // Calificación si tiene reviews
     if (place.rating) {
       const ratingValue = parseFloat(place.rating) || 4.5
       schema.aggregateRating = {
         '@type': 'AggregateRating',
         ratingValue: ratingValue,
-        reviewCount: 10 // Placeholder, debería venir de datos reales
+        reviewCount: 10
       }
     }
 
     return schema
   }
 
-  /**
-   * Genera Schema.org para una categoría
-   */
   generateCategorySchema(category: Category, places: Place[]): SchemaPlace | null {
     if (category === 'Todo') return null
 
@@ -186,9 +168,6 @@ class SchemaService {
     return schema
   }
 
-  /**
-   * Genera Schema.org FAQPage para preguntas frecuentes
-   */
   generateFAQSchema(faqs: Array<{ question: string; answer: string }>): SchemaFAQ | null {
     if (!faqs || faqs.length === 0) return null
 
@@ -208,9 +187,6 @@ class SchemaService {
     return schema
   }
 
-  /**
-   * FAQs comunes para Salento
-   */
   getSalentoFAQs(language: string = 'es'): Array<{ question: string; answer: string }> {
     const faqs: Record<string, Array<{ question: string; answer: string }>> = {
       en: [
@@ -372,9 +348,6 @@ class SchemaService {
     return faqs[language] || faqs.es
   }
 
-  /**
-   * Determina el tipo de Schema basado en la categoría
-   */
   private getSchemaTypeFromCategory(category: string): string {
     const categoryLower = category.toLowerCase()
 
@@ -403,20 +376,14 @@ class SchemaService {
     return 'LocalBusiness'
   }
 
-  /**
-   * Extrae número de estrellas de etiqueta de categoría
-   */
   private extractStars(categoryLabel: string): number {
     const match = categoryLabel.match(/(\d+)\s*estrellas?/i)
     if (match) {
       return parseInt(match[1], 10)
     }
-    return 3 // Default
+    return 3
   }
 
-  /**
-   * Convierte texto a slug URL-friendly
-   */
   private slugify(text: string): string {
     return text
       .toLowerCase()
@@ -428,9 +395,6 @@ class SchemaService {
       .trim()
   }
 
-  /**
-   * Convierte Schema a string JSON para uso en <script>
-   */
   schemaToString(schema: SchemaPlace | SchemaFAQ): string {
     return JSON.stringify(schema)
   }

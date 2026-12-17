@@ -85,10 +85,10 @@ const HotelInfoModal: React.FC<HotelInfoModalProps> = ({
               <MapPin size={16} />
               {t.hotelLabel}
             </label>
-            
+
             {!customHotel ? (
-              <select 
-                value={hotelName} 
+              <select
+                value={hotelName}
                 onChange={(e) => setHotelName(e.target.value)}
                 required
               >
@@ -107,10 +107,10 @@ const HotelInfoModal: React.FC<HotelInfoModalProps> = ({
                 required
               />
             )}
-            
+
             {!customHotel && (
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="text-link"
                 onClick={() => setCustomHotel(true)}
               >

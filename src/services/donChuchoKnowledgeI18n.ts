@@ -8,9 +8,9 @@ import { EXTRA_ANSWERS_ID } from './donChuchoKnowledgeI18nId'
 import { EXTRA_ANSWERS_MS } from './donChuchoKnowledgeI18nMs'
 import { EXTRA_ANSWERS_RU } from './donChuchoKnowledgeI18nRu'
 
-// Traducciones suplementarias para idiomas sin campo propio en KnowledgeItem.answer.
-// Clave: keyword normalizado (sin acentos, minúsculas) del item.
-// La búsqueda recorre item.keywords en orden y usa la primera clave mapeada.
+
+
+
 export const EXTRA_ANSWERS: Partial<Record<Language, Record<string, string>>> = {
   zh: {
     trucha: '虹鳟鱼是萨伦托的招牌菜！可以蒜香煎、配炸芭蕉片、烤箱香草烤，或红莓酱汁。最有名的是La Casona餐厅，Brunch de Salento也不错。你想怎么吃？',
@@ -110,7 +110,7 @@ export const EXTRA_ANSWERS: Partial<Record<Language, Record<string, string>>> = 
   ms: EXTRA_ANSWERS_MS,
   ru: EXTRA_ANSWERS_RU,}
 
-// Devuelve la traducción suplementaria para un item, si existe.
+
 export function extraAnswerFor(item: KnowledgeItem, language: Language): string | undefined {
   const table = EXTRA_ANSWERS[language]
   if (!table) return undefined

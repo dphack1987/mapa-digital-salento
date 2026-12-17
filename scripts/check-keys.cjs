@@ -7,13 +7,13 @@ while ((m = re.exec(src))) {
   const kws = [...m[1].matchAll(/'([^']+)'/g)].map(x => x[1])
   items.push(kws)
 }
-// normalizador equivalente a normalizeText (minúsculas, sin acentos)
+
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 const keyCount = {}
 items.forEach(kws => kws.forEach(k => { const n = norm(k); keyCount[n] = (keyCount[n] || 0) + 1 }))
 const chosen = items.map((kws, i) => {
-  if (i === 12) return 'orfebreria'   // item 13 quimbaya#1
-  if (i === 19) return 'panaca'       // item 20 quimbaya#2
+  if (i === 12) return 'orfebreria'
+  if (i === 19) return 'panaca'
   return norm(kws[0])
 })
 chosen.forEach((k, i) => {

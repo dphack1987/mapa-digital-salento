@@ -1,5 +1,5 @@
-// Inyecta el script de navegación rápida (/quick-nav.js) en las páginas HTML estáticas de public/.
-// Idempotente: omite archivos que ya lo incluyan o que no tengan </body>.
+
+
 const fs = require('fs');
 const path = require('path');
 

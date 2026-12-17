@@ -70,7 +70,7 @@ async function main() {
 
   await t('Botón favorito (heart) alterna estado', async () => {
     return await page.evaluate(() => {
-      // heart está oculto en grid pero existe; forzar click via JS
+
       const h = document.querySelector('.place-card .heart-button')
       if (!h) return 'no-heart'
       const before = h.classList.contains('is-favorite')

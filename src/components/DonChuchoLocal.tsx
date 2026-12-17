@@ -20,7 +20,7 @@ import { generateAgenticResponse, executeAction, AgentAction } from '../services
 import { isChristmasSeason } from '../utils/season'
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from '../services/donChuchoPlaceAnswer'
 
-// donChuchoKnowledge (161 KB) se carga bajo demanda al abrir el chat.
+
 let _donChuchoKnowledge: any = null
 let _donChuchoKnowledgePromise: Promise<any> | null = null
 const loadDonChuchoKnowledge = () => {
@@ -56,8 +56,8 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
   const [pendingActions, setPendingActions] = useState<AgentAction[]>([])
   const isEnglish = language === 'en' || language === 'en-gb'
   const kbLang: Language = language
-  
-  // Nuevos hooks para UX avanzado
+
+
   const travelContext = useTravelContext()
   const { speak, stop: stopSpeaking, isSpeaking } = useSpeechSynthesis()
   const [detailLevel] = useDetailLevel()
@@ -188,10 +188,10 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
     }
   }, [weather, todayEvents, isEnglish, travelContext])
 
-  // Lectura en voz alta de la última respuesta del asistente (texto → voz).
-  // Se controla con `speechOn` y respeta el idioma activo de la interfaz.
-  // El ref evita repetir la lectura cuando cambian dependencias no ligadas
-  // al contenido (p. ej. cuando el navegador termina de cargar las voces).
+
+
+
+
   const spokenCountRef = useRef(0)
   useEffect(() => {
     if (!speechOn || !open) return
@@ -204,10 +204,10 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
   }, [conversationHistory, speechOn, open, language, speak])
 
   function decorateDonChuchoReply(text: string, baseReply: string): string {
-    // Las respuestas de la KB ya vienen redactadas con voz de Don Chucho.
-    // Antes se anteponía un opener aleatorio y se agregaba un closer aleatorio
-    // a casi todas las respuestas → se percibía repetitivo y robótico.
-    // Ahora la respuesta se muestra tal cual: más fluida y natural.
+
+
+
+
     return baseReply.trim()
   }
 
@@ -241,19 +241,19 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
     if (!userMessageAlreadyAdded) {
       setConversationHistory(prev => [...prev, { role: 'user', text }])
     }
-    
-    // Track interaction for context-aware UI
+
+
     travelContext.trackInteraction(text, detectIntent(text))
 
-    // Asegurar la KB antes de resolver (si aún no cargó, await aquí)
+
     void loadDonChuchoKnowledge().catch(() => {}).then(() => {
     setTimeout(() => {
-      // Detectar intención para Generative UI
+
       const intent = detectIntent(text)
       setCurrentIntent(intent)
       setShowGenerativeUI(intent !== 'general-info' && intent !== 'get-weather')
 
-      // Intentar respuesta agente primero
+
       const agenticResponse = generateAgenticResponse(text, places, language)
       if (agenticResponse.text && agenticResponse.actions.length > 0) {
         const naturalAnswer = decorateDonChuchoReply(text, agenticResponse.text)
@@ -305,8 +305,8 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         return
       }
 
-      // Si la consulta nombra un lugar concreto, responder con sus datos reales
-      // (productos, servicios, tarifas, contacto de pautantes).
+
+
       const matchedPlace = matchPlaceByQuery(text, places)
       if (matchedPlace) {
         const placeAnswer = decorateDonChuchoReply(text, buildPlaceAnswer(matchedPlace, kbLang, text))
@@ -336,9 +336,9 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         const isDefensive = _donChuchoKnowledge?.isDefensiveResponse(text)
         const defensiveActions = _donChuchoKnowledge?.getDefensiveActions(text) || []
 
-        // Calcular el texto final (con lugares relacionados) ANTES de
-        // mostrarlo y de leerlo en voz alta: display y TTS usan el mismo
-        // string, así lo que se ve es lo que se oye.
+
+
+
         let finalAnswer = adaptedAnswer
         const relatedPlaceIds = _donChuchoKnowledge?.getRelatedPlaces(text) || []
         if (relatedPlaceIds.length > 0) {
@@ -367,7 +367,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         return
       }
 
-      // Fallback si no hay respuesta en base de conocimiento
+
       const fallbackAnswer = t('donChucho.fallbackAnswer', 'Soy tu guía local de Salento. Pregúntame sobre comida, hoteles, tours o cualquier cosa sobre Salento!')
       setAnswer(fallbackAnswer)
       setSuggestions([t('categories.Restaurantes', 'Restaurantes'), t('categories.Alojamientos', 'Alojamientos'), t('categories.Coffee Tours', 'Coffee Tours'), t('categories.Servicios', 'Servicios')])

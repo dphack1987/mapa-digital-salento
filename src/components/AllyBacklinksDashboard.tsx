@@ -1,5 +1,4 @@
-// Componente Dashboard de Backlinks para Aliados
-// Permite a los negocios locales generar e implementar backlinks hacia la plataforma oficial
+
 
 import { useState, useEffect } from 'react'
 import { Link, Copy, Download, Share2, Users, TrendingUp, Shield, Code, CheckCircle, AlertCircle, Plus, BarChart3 } from 'lucide-react'
@@ -29,15 +28,14 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
 
   const loadData = () => {
     setLoading(true)
-    
+
     try {
       const options = localBacklinksService.getBacklinkOptions()
       const dashboard = localBacklinksService.generateAllyDashboard(allyId)
-      
+
       setBacklinkOptions(options)
       setAllyDashboard(dashboard)
-      
-      // Seleccionar primera opción por defecto
+
       if (options.length > 0) {
         handleSelectOption(options[0])
       }
@@ -143,7 +141,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
               </div>
             </div>
           </div>
-          <button 
+          <button
             className="view-dashboard-button"
             onClick={() => setShowPersonalDashboard(true)}
           >
@@ -154,28 +152,28 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
       </div>
 
       <div className="ally-backlinks-tabs">
-        <button 
+        <button
           className={`tab-button ${activeTab === 'options' ? 'active' : ''}`}
           onClick={() => setActiveTab('options')}
         >
           <Code size={16} />
           Opciones de Backlinks
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'stats' ? 'active' : ''}`}
           onClick={() => setActiveTab('stats')}
         >
           <TrendingUp size={16} />
           Estadísticas
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'social' ? 'active' : ''}`}
           onClick={() => setActiveTab('social')}
         >
           <Share2 size={16} />
           Redes Sociales
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'impact' ? 'active' : ''}`}
           onClick={() => setActiveTab('impact')}
         >
@@ -189,8 +187,8 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
           <div className="backlinks-options-section">
             <div className="options-grid">
               {backlinkOptions.map((option, index) => (
-                <div 
-                  key={index} 
+                <div
+                  key={index}
                   className={`option-card ${selectedOption?.type === option.type ? 'selected' : ''}`}
                   onClick={() => handleSelectOption(option)}
                 >
@@ -213,7 +211,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
                 <div className="code-header">
                   <h3>Código Personalizado para {selectedOption.name}</h3>
                   <div className="code-actions">
-                    <button 
+                    <button
                       className="code-action-button"
                       onClick={handleCopyCode}
                       disabled={copied}
@@ -221,7 +219,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
                       <Copy size={16} />
                       {copied ? '¡Copiado!' : 'Copiar'}
                     </button>
-                    <button 
+                    <button
                       className="code-action-button"
                       onClick={handleDownloadCode}
                     >
@@ -294,7 +292,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
             <div className="social-card">
               <div className="social-header">
                 <span className="social-platform">Facebook</span>
-                <button 
+                <button
                   className="copy-button"
                   onClick={() => {
                     navigator.clipboard.writeText(socialIntegration.facebook)
@@ -310,7 +308,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
             <div className="social-card">
               <div className="social-header">
                 <span className="social-platform">Instagram</span>
-                <button 
+                <button
                   className="copy-button"
                   onClick={() => {
                     navigator.clipboard.writeText(socialIntegration.instagram)
@@ -326,7 +324,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
             <div className="social-card">
               <div className="social-header">
                 <span className="social-platform">WhatsApp</span>
-                <button 
+                <button
                   className="copy-button"
                   onClick={() => {
                     navigator.clipboard.writeText(socialIntegration.whatsapp)
@@ -406,7 +404,7 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
 
       <div className="ally-backlinks-footer">
         <div className="footer-actions">
-          <button 
+          <button
             className="new-ally-button"
             onClick={() => setShowRegistrationForm(true)}
           >
@@ -421,19 +419,19 @@ const AllyBacklinksDashboard: React.FC<AllyBacklinksDashboardProps> = ({ onClose
       </div>
 
       {showRegistrationForm && (
-        <AllyRegistrationForm 
+        <AllyRegistrationForm
           onClose={() => setShowRegistrationForm(false)}
           onSuccess={(allyId) => {
             console.log('Nuevo aliado registrado:', allyId)
             setShowRegistrationForm(false)
-            // Recargar datos del dashboard
+
             loadData()
           }}
         />
       )}
 
       {showPersonalDashboard && (
-        <AllyPersonalDashboard 
+        <AllyPersonalDashboard
           allyId={allyId}
           onClose={() => setShowPersonalDashboard(false)}
         />

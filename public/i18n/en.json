@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho narrating…",
   "arv.viewFile": "See file",
   "arv.planeDetected": "✓ Plane detected",
-  "arv.palmAlt": "See the wax palm in augmented reality"
+  "arv.palmAlt": "See the wax palm in augmented reality",
+  "donChucho.homeStatus": "Respond in your language · 14 languages",
+  "donChucho.homePlaceholder": "Ask him anything: trout, hotels, Cocora, jeeps...",
+  "donChucho.homeAsk": "Ask",
+  "donChucho.topicFood": "Food and coffees",
+  "donChucho.topicStay": "Accommodations",
+  "donChucho.topicCocora": "Cocora and routes",
+  "donChucho.topicTransport": "Transport",
+  "donChucho.topicWeather": "Climate",
+  "donChucho.topicEmergency": "Emergencies",
+  "donChucho.homeLead": "All the answers you need from Salento, in one place, at hand and in your language: food, cafes, accommodation, tours, routes, transport, weather and advice.",
+  "donChucho.homeNote": "No intermediaries or commissions · Also works offline"
 }

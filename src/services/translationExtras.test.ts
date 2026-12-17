@@ -47,8 +47,7 @@ describe('traducciones adicionales', () => {
         expect(translationService.translate('nav.home'), language).not.toBe('nav.home')
         expect(translationService.translate('donChucho.title'), language).not.toBe('donChucho.title')
       }
-      // +1: el inglés se precarga una vez como red de seguridad para las
-      // claves sin traducir (no se repite gracias a la caché del servicio).
+
       expect(requested.length).toBe(LOCALIZED.length + 1)
       expect(requested.every((url) => url.includes('?v=')), requested.join(', ')).toBe(true)
     } finally {

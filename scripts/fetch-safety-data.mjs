@@ -1,13 +1,5 @@
 #!/usr/bin/env node
-/**
- * Descarga datos reales de clima para Salento en tiempo de build.
- * Fuente oficial gratuita (sin API key):
- *  - Open-Meteo (pronóstico meteorológico, uso gratuito sin key)
- *
- * Salida: public/data/safety-data.json
- * Se ejecuta automaticamente con `npm run build` (hook prebuild).
- * Tambien manual: `npm run data:refresh`
- */
+
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,7 +30,7 @@ async function fetchWeather() {
   const hourly = data.hourly || {}
   const daily = data.daily || {}
 
-  // Próximas 48 horas
+
   const next48 = []
   const times = hourly.time || []
   const startIdx = times.findIndex(t => new Date(t) >= new Date(Date.now() - 3600_000))

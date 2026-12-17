@@ -1,4 +1,4 @@
-/// <reference types="vitest" />
+
 import { defineConfig } from 'vitest/config'
 import { resolve } from 'path'
 import fs from 'fs'
@@ -7,9 +7,6 @@ import react from '@vitejs/plugin-react'
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 
-// Páginas estáticas (categorías, pautantes, landings): inyecta el script de
-// temporada navideña en <head> (sincrónico → sin FOUC). Excluye las SPAs
-// React (index y mapa), que ya tienen su propio anti-FOUC.
 function injectChristmasStatic() {
   return {
     name: 'inject-christmas-static',
@@ -41,7 +38,6 @@ function injectChristmasStatic() {
   }
 }
 
-// Optimizar CSS no crítico: cargar con media="print" para no bloquear render
 function optimizeCssLoading() {
   return {
     name: 'optimize-css-loading',
@@ -53,9 +49,6 @@ function optimizeCssLoading() {
 
       let html = fs.readFileSync(indexPath, 'utf8')
 
-      // CSS crítico del hero ya está inline en el HTML
-      // Todos los CSS externos (main.css, mapa, heavy-components, leaflet) se cargan diferido
-      // Esto mejora el LCP porque el navegador no espera CSS antes de pintar
       html = html.replace(
         /<link rel="stylesheet" crossorigin href="\/assets\/(mapa-map-[^"]+\.css)">/g,
         '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
@@ -69,8 +62,6 @@ function optimizeCssLoading() {
         '<link rel="stylesheet" crossorigin href="/assets/$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
       )
 
-      // CSS muy pequeno (p. ej. preload-helper de chunks lazy): inlinearlo evita
-      // una peticion render-blocking de ~160-330 ms en movil.
       html = html.replace(
         /<link rel="stylesheet" crossorigin href="\/assets\/([^"]+\.css)">/g,
         (match, file: string) => {
@@ -82,7 +73,6 @@ function optimizeCssLoading() {
         }
       )
 
-      // main.css: carga asíncrona con preload (no bloquea render, se aplica al llegar)
       html = html.replace(
         /<link rel="stylesheet" crossorigin href="\/assets\/(main-[^"]+\.css)">/g,
         '<link rel="preload" crossorigin href="/assets/$1" as="style" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" crossorigin href="/assets/$1"></noscript>'
@@ -116,23 +106,22 @@ export default defineConfig({
         comments: false,
       },
     },
-    // Optimización: reducir TBT chunking el JavaScript principal
+
     target: 'esnext',
     cssCodeSplit: true,
     reportCompressedSize: true,
     assetsInlineLimit: 4096,
-    // Reducir el tamaño del chunk principal
+
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
         mapa: resolve(rootDir, 'mapa-interactivo-salento.html'),
       },
       output: {
-        // Rolldown 1.x: codeSplitting.groups es el API recomendado.
-        // Prioridad más alta para chunks críticos
+
         codeSplitting: {
           groups: [
-            // React core - cargar primero
+
             {
               name: 'react-core',
               test: (id: string) => {
@@ -145,7 +134,7 @@ export default defineConfig({
               },
               priority: 20,
             },
-            // Leaflet - cargar con baja prioridad (no crítico para LCP)
+
             {
               name: 'leaflet-vendor',
               test: (id: string) => {
@@ -158,23 +147,19 @@ export default defineConfig({
               },
               priority: 5,
             },
-            // Lucide icons - cargar después de React
+
             {
               name: 'icons-vendor',
               test: /node_modules[\\/]lucide-react[\\/]/,
               priority: 15,
             },
-            // SEO - carga temprana para metadatos
+
             {
               name: 'seo-vendor',
               test: /node_modules[\\/]react-helmet/,
               priority: 18,
             },
-            // SIN grupos para don-chucho/heavy/i18n/seo/tf/three/qr: esos grupos
-            // compartidos se volvían dependencias estáticas del chunk main y
-            // Vite los emitía como modulepreload en index.html (452KB de
-            // Don Chucho descargados+parseados en cada visita). Con splitting
-            // natural solo cargan cuando el import() lazy realmente ocurre.
+
           ],
         },
         chunkFileNames: 'assets/[name]-[hash].js',
@@ -186,7 +171,7 @@ export default defineConfig({
   publicDir: 'public',
   server: {
     port: 3000,
-    host: '0.0.0.0', // Permitir acceso desde dispositivos externos
+    host: '0.0.0.0',
     strictPort: false,
     open: false
   },

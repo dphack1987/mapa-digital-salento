@@ -1,13 +1,13 @@
 import type { Language, Place } from '../types'
 import { normalizeText, resolveBaseLanguage } from './donChuchoNlu'
 
-// Palabras que no aportan a identificar un lugar por nombre
+
 const NAME_STOPWORDS = new Set([
   'la', 'el', 'los', 'las', 'de', 'del', 'y', 'e', 'en', 'un', 'una', 'al',
   'los', 'las'
 ])
 
-// Tipos de token que aparecen en muchos nombres: solo cuentan como match parcial
+
 const WEAK_NAME_WORDS = new Set([
   'restaurante', 'restaurant', 'hotel', 'hostal', 'hosteria', 'parador', 'posada',
   'cafe', 'coffee', 'fonda', 'bar', 'grill', 'cocina', 'comida', 'turismo',
@@ -15,8 +15,8 @@ const WEAK_NAME_WORDS = new Set([
   'centro', 'norte', 'sur', 'oriente', 'occidente'
 ])
 
-// Palabras interrogativas/de intención: nunca identifican un lugar por nombre.
-// Sin esto, "dónde comprar artesanías" matcheaba "Restaurante Donde Laurita".
+
+
 const GENERIC_QUERY_TOKENS = new Set([
   'donde', 'dónde', 'cuando', 'cuándo', 'como', 'cómo', 'porque', 'porqué',
   'cuanto', 'cuánta', 'cuantos', 'cuántos', 'cuantas', 'cuántas', 'cuesta',
@@ -59,13 +59,7 @@ function buildIndex(places: Place[]): { entries: NameIndexEntry[]; tokenCounts: 
   return { entries, tokenCounts }
 }
 
-/**
- * Detecta si la consulta menciona un lugar por su nombre (total o parcial).
- * Reglas:
- *  - Nombre completo contenido en la consulta → match seguro.
- *  - ≥60% de los tokens "fuertes" del nombre presentes → match.
- *  - Un token distintivo (≥5 letras, único en todo el dataset) presente → match.
- */
+
 export function matchPlaceByQuery(query: string, places: Place[]): Place | null {
   const q = ` ${normalizeText(query)} `
   if (!q.trim() || !places?.length) return null
@@ -79,7 +73,7 @@ export function matchPlaceByQuery(query: string, places: Place[]): Place | null 
   for (const entry of entries) {
     const nameNorm = normalizeText(entry.place.name)
     if (nameNorm.length >= 6 && q.includes(` ${nameNorm} `)) {
-      return entry.place // coincidencia exacta de nombre completo
+      return entry.place
     }
 
     const strong = entry.strong.length ? entry.strong : entry.weak
@@ -87,7 +81,7 @@ export function matchPlaceByQuery(query: string, places: Place[]): Place | null 
     const strongScore = strong.length ? matchedStrong.length / strong.length : 0
 
     const matchedWeak = entry.weak.filter(token => queryTokens.has(token) && !strong.includes(token))
-    // Los tokens débiles (hotel, restaurante...) suman poco: máximo 0.3
+
     const weakScore = entry.weak.length
       ? (matchedWeak.length / entry.weak.length) * 0.3
       : 0
@@ -195,11 +189,7 @@ function detectAspect(query: string) {
   }
 }
 
-/**
- * Construye una respuesta que presenta el lugar y sus productos/servicios
- * reales según el tipo de ficha (comida, hotel, experiencia, comercio,
- * transporte, cabalgata, turismo), priorizando el aspecto preguntado.
- */
+
 export function buildPlaceAnswer(place: Place, language: Language, query = ''): string {
   const aspect = detectAspect(query)
   const parts: string[] = []

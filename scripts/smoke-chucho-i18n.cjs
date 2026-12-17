@@ -1,4 +1,4 @@
-// Don Chucho multilingue: preguntas en varios idiomas con UI en español y en aleman
+
 const puppeteer = require('puppeteer-core')
 const BASE = 'http://localhost:4173/'
 

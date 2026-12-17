@@ -56,10 +56,8 @@ function mapUrl(p) {
   return `https://www.google.com/maps/search/${encodeURIComponent(label)}`;
 }
 
-// Hand-maintained extras that appear on the atractivos page but not as type Atractivos
-const EXTRA_IDS = [19, 20]; // Moto Aventura, Cabalgatas
+const EXTRA_IDS = [19, 20];
 
-// Subcategoria fija por id o name
 function subcat(p) {
   const id = p.id;
   const name = String(p.name || '');
@@ -67,12 +65,12 @@ function subcat(p) {
   const type = String(p.type || '');
 
   if (id === 19 || id === 20 || type === 'Experiencias' || type === 'Servicios') return 'actividades';
-  if (id === 113 || id === 112) return 'actividades'; // jeeps, terminal
+  if (id === 113 || id === 112) return 'actividades';
   if (id === 102 || id === 105 || id === 14 || id === 33 || /mirador/i.test(name)) return 'miradores';
   if (id === 101 || id === 103 || id === 110 || id === 100 || id === 111) return 'historia';
   if (/cascada|cocora|sendero|puente|palmas|ecolog/i.test(name) || /cascada|sendero|cocora/.test(tags)) return 'naturaleza';
   if (id === 108 || id === 109 || id === 104) return 'naturaleza';
-  // caminata handcrafted
+
   if (/caminata/i.test(name)) return 'naturaleza';
   if (/parque principal/i.test(name)) return 'historia';
   return 'naturaleza';
@@ -109,7 +107,6 @@ const HANDCRAFTED = [
   },
 ];
 
-// Base atractivos (type) + extras 19/20
 const base = places
   .filter((p) => p.type === 'Atractivos Turísticos' || EXTRA_IDS.includes(p.id))
   .map((p) => ({
@@ -130,7 +127,6 @@ const base = places
     type: p.type,
   }));
 
-// Orden: pautas assets > isPautante > resto; luego rating desc
 function priority(a, b) {
   const pa = (a.pautas ? 3 : 0) + (a.pautante ? 1 : 0);
   const pb = (b.pautas ? 3 : 0) + (b.pautante ? 1 : 0);
@@ -141,7 +137,6 @@ function priority(a, b) {
 const extras = HANDCRAFTED.map((h) => ({ ...h, pautas: false, tags: [], type: 'Atractivos Turísticos' }));
 let items = [...base, ...extras].sort(priority);
 
-// Destacados = top pautas/pautante first subset (tag only for filter chip)
 const featuredIds = new Set(
   items.filter((i) => i.pautas || i.pautante).slice(0, 8).map((i) => i.id),
 );
@@ -197,8 +192,8 @@ const schemaItems = items.map((it, idx) => ({
 
 const chips = CAT_ORDER.map((key, i) =>
   `<button type="button" class="chip${i === 0 || key === 'todos' ? ' active' : ''}" data-filter="${key}">${SUBCATS[key] || 'Todos'}</button>`
-).join('').replace('class="chip active"', 'class="chip active"'); // destacados default? show todos first
-// Default filter: todos
+).join('').replace('class="chip active"', 'class="chip active"');
+
 const chipsHtml = [
   `<button type="button" class="chip active" data-filter="todos">Todos (${count})</button>`,
   ...CAT_ORDER.map((key) => {

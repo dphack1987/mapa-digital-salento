@@ -1,7 +1,4 @@
-/**
- * Componente de Visualización de Mercados Internacionales
- * Muestra todos los mercados donde estamos presentes con banderas y en tiempo real
- */
+
 
 import { useState, useEffect } from 'react'
 import { Globe, Eye, Clock, CheckCircle, AlertCircle, X } from 'lucide-react'
@@ -33,7 +30,7 @@ const InternationalMarketsDisplay: React.FC<InternationalMarketsDisplayProps> = 
 
   useEffect(() => {
     loadMarketData()
-    const interval = setInterval(loadMarketData, 30000) // Actualizar cada 30 segundos
+    const interval = setInterval(loadMarketData, 30000)
     return () => clearInterval(interval)
   }, [])
 

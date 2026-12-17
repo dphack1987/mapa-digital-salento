@@ -1,7 +1,4 @@
-// Dashboard de Negocio e Impacto — Salento a la Manó
-// Muestra métricas reales del catálogo (lugares, comercios, pautantes)
-// y proyecciones del modelo claramente identificadas.
-// Usado como vitrina para demos (jurado WSA, aliados, prensa).
+
 
 import { useMemo, useState, useEffect } from 'react'
 import { Store, Users, Globe, TrendingUp, Shield, X, BarChart3, MapPin, MessageCircle, Camera, BadgeCheck, Rocket, Cpu, Handshake, Leaf } from 'lucide-react'

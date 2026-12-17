@@ -1,4 +1,4 @@
-// Extrae pares clave->fallback de t('k','fb') / tr('k','fb') en todo src
+
 const fs = require('fs'), path = require('path')
 function walk(d) {
   let r = []
@@ -28,7 +28,7 @@ console.log('total keys:', Object.keys(pairs).length)
 console.log('with fallback:', Object.values(pairs).filter(p => p.fb).length)
 console.log('no fallback:', Object.values(pairs).filter(p => !p.fb).length)
 
-// Claves definidas en diccionarios (service + extras)
+
 const ts = fs.readFileSync('src/services/translationService.ts', 'utf8')
 const ex = fs.readFileSync('src/services/translationExtras.ts', 'utf8')
 const defined = new Set()

@@ -1,10 +1,4 @@
-/**
- * Respuestas de Don Chucho con datos reales de clima para Salento.
- * Los datos vienen de /data/safety-data.json (generado en build desde
- * Open-Meteo; ver scripts/fetch-safety-data.mjs).
- * Sin servicios de terceros en runtime: sin CORS y funciona offline via SW.
- * Don Chucho solo habla de cosas positivas: clima agradable, planes y recomendaciones.
- */
+
 import {
   getSafetyData,
   weatherCodeLabel,
@@ -17,14 +11,6 @@ type Lang = 'es' | 'en' | 'de' | 'fr' | 'pt' | 'it';
 
 const SUPPORTED_LANGS: readonly string[] = ['es', 'en', 'de', 'fr', 'pt', 'it'];
 
-/**
- * Normaliza el idioma recibido a los soportados por Osiris.
- * - `en-gb` / `en-us` → `en` (antes `t()` devolvía texto en español
- *   con locale TTS inglés).
- * - Idiomas sin contenido Osiris (ja, ko, th…) → `null`: el llamador
- *   cae a la base de conocimiento local en vez de hablar español
- *   fingiendo otro idioma.
- */
 export function normalizeOsirisLang(lang?: string): Lang | null {
   const raw = (lang || 'es').toLowerCase().replace(/_/g, '-');
   const base = raw.split('-')[0];
@@ -48,7 +34,6 @@ function updatedNote(data: SafetyData, lang: string): string {
   });
 }
 
-/** Condiciones actuales resumidas en una frase positiva */
 function currentMood(data: SafetyData, lang: string): string {
   const w = data.weather?.current;
   if (!w || w.temperature == null) return '';
@@ -75,7 +60,6 @@ function currentMood(data: SafetyData, lang: string): string {
   });
 }
 
-/** Planes recomendados según el clima, siempre en tono positivo */
 function positivePlans(data: SafetyData, lang: string): string {
   const w = data.weather?.current;
   const raining = w ? ((w.precipitation ?? 0) > 0.2 || (w.weatherCode != null && ((w.weatherCode >= 51 && w.weatherCode <= 67) || w.weatherCode >= 80))) : false;
@@ -156,7 +140,6 @@ export const OsirisEnhancedResponses = {
   },
 };
 
-/** Detecta si una pregunta es sobre el clima */
 export function shouldUseOsirisData(query: string): boolean {
   const keywords = [
     'clima', 'weather', 'rain', 'raining', 'lluvia', 'llover', 'lloviendo', 'tormenta',
@@ -171,7 +154,6 @@ export function shouldUseOsirisData(query: string): boolean {
   return keywords.some(keyword => lowerQuery.includes(keyword));
 }
 
-/** Detecta preguntas de clima estacional (meses o temporada) para responder con la KB. */
 function isSeasonalWeatherQuery(query: string): boolean {
   const lowerQuery = query.toLowerCase();
   const seasonalKeywords = [
@@ -193,21 +175,17 @@ function isSeasonalWeatherQuery(query: string): boolean {
   return seasonalKeywords.some(keyword => lowerQuery.includes(keyword));
 }
 
-/** Obtiene respuesta de clima real para una consulta */
 export async function getOsirisResponse(query: string, language: string = 'es'): Promise<string | null> {
   const lang = normalizeOsirisLang(language);
-  // Idioma sin contenido Osiris → null y el llamador usa knowledge local
+
   if (!lang) return null;
   if (!shouldUseOsirisData(query)) return null;
-  // Clima por mes o temporada → respuesta estacional de la base de conocimiento
+
   if (isSeasonalWeatherQuery(query)) return null;
 
   return await OsirisEnhancedResponses.clima(lang);
 }
 
-/**
- * Respuestas turísticas positivas con datos reales de clima
- */
 export const TourismEnhancedResponses = {
   actividadesAhora: async (language: string = 'es') => {
     const data = await getSafetyData();
@@ -252,7 +230,6 @@ export const TourismEnhancedResponses = {
   },
 };
 
-/** Detecta si una pregunta es una consulta turística */
 export function isTourismQuery(query: string): boolean {
   const tourismKeywords = [
     'actividades', 'activities', 'hacer', 'visitar', 'safe',
@@ -263,7 +240,6 @@ export function isTourismQuery(query: string): boolean {
   return tourismKeywords.some(keyword => lowerQuery.includes(keyword));
 }
 
-/** Obtiene respuesta turística positiva con datos reales */
 export async function getTourismResponse(query: string, language: string = 'es'): Promise<string | null> {
   const lang = normalizeOsirisLang(language);
   if (!lang) return null;
@@ -286,9 +262,6 @@ export async function getTourismResponse(query: string, language: string = 'es')
   return null;
 }
 
-/**
- * Respuestas predictivas positivas con pronóstico real de 7 días (Open-Meteo)
- */
 export const PredictiveEnhancedResponses = {
   mejorMomentoVisitar: async (language: string = 'es') => {
     const data = await getSafetyData();
@@ -362,7 +335,6 @@ export const PredictiveEnhancedResponses = {
   },
 };
 
-/** Detecta si una pregunta es una consulta predictiva */
 export function isPredictiveQuery(query: string): boolean {
   const predictiveKeywords = [
     'mejor momento', 'best time', 'cuándo visitar', 'cuándo venir', 'cuándo ir',
@@ -374,7 +346,6 @@ export function isPredictiveQuery(query: string): boolean {
   return predictiveKeywords.some(keyword => lowerQuery.includes(keyword));
 }
 
-/** Obtiene respuesta predictiva positiva con pronóstico real */
 export async function getPredictiveResponse(query: string, language: string = 'es'): Promise<string | null> {
   const lang = normalizeOsirisLang(language);
   if (!lang) return null;

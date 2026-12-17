@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
-import { 
-  LifeBuoy, 
-  Search, 
-  Phone, 
-  MessageSquare, 
-  AlertTriangle, 
-  CheckCircle, 
+import {
+  LifeBuoy,
+  Search,
+  Phone,
+  MessageSquare,
+  AlertTriangle,
+  CheckCircle,
   XCircle,
   Send,
   ChevronDown,
@@ -132,7 +132,7 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
     supportService.initialize()
   }, [])
 
-  const faqs = searchQuery 
+  const faqs = searchQuery
     ? supportService.searchFAQs(searchQuery, language)
     : supportService.getFAQs(language, selectedCategory === 'all' ? undefined : selectedCategory)
 
@@ -145,8 +145,8 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
 
   const handleTicketSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    
-    const priority = ticketForm.category === 'emergency' ? 'urgent' : 
+
+    const priority = ticketForm.category === 'emergency' ? 'urgent' :
                      ticketForm.category === 'complaint' ? 'high' : 'medium'
 
     supportService.createTicket({
@@ -160,8 +160,7 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
     })
 
     setSubmittedTicket(true)
-    
-    // Reset form after 3 seconds
+
     setTimeout(() => {
       setSubmittedTicket(false)
       setTicketForm({
@@ -354,7 +353,7 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
               ) : (
                 <form className="ticket-form" onSubmit={handleTicketSubmit}>
                   <h3>{t.ticket.title}</h3>
-                  
+
                   <div className="form-row">
                     <div className="form-group">
                       <label>{t.ticket.name}</label>

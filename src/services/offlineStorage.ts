@@ -1,5 +1,4 @@
-// Servicio de almacenamiento offline usando IndexedDB
-// Permite persistir datos críticos para funcionamiento sin conexión
+
 
 interface StorageConfig {
   dbName: string
@@ -48,9 +47,6 @@ class OfflineStorageService {
   private db: IDBDatabase | null = null
   private initialized = false
 
-  /**
-   * Inicializar la base de datos IndexedDB
-   */
   async initialize(): Promise<void> {
     if (this.initialized) return
 
@@ -72,7 +68,6 @@ class OfflineStorageService {
       request.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result
 
-        // Crear stores si no existen
         if (!db.objectStoreNames.contains(CONFIG.stores.places)) {
           const placesStore = db.createObjectStore(CONFIG.stores.places, { keyPath: 'id' })
           placesStore.createIndex('type', 'type', { unique: false })
@@ -102,9 +97,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Guardar múltiples lugares
-   */
   async savePlaces(places: any[]): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -128,9 +120,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener todos los lugares
-   */
   async getPlaces(): Promise<any[]> {
     if (!this.db) await this.initialize()
 
@@ -150,9 +139,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener lugares por categoría
-   */
   async getPlacesByType(type: string): Promise<any[]> {
     if (!this.db) await this.initialize()
 
@@ -173,9 +159,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener solo lugares verificados
-   */
   async getVerifiedPlaces(): Promise<any[]> {
     if (!this.db) await this.initialize()
 
@@ -196,9 +179,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Guardar hoteles
-   */
   async saveHotels(hotels: any[]): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -222,9 +202,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener hoteles
-   */
   async getHotels(): Promise<any[]> {
     if (!this.db) await this.initialize()
 
@@ -244,9 +221,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Guardar pedido offline
-   */
   async saveOrder(order: OfflineOrder): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -267,9 +241,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener pedidos pendientes
-   */
   async getPendingOrders(): Promise<OfflineOrder[]> {
     if (!this.db) await this.initialize()
 
@@ -290,9 +261,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Actualizar estado de pedido
-   */
   async updateOrderStatus(orderId: string, status: 'pending' | 'synced' | 'failed'): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -317,9 +285,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Guardar preferencias de usuario
-   */
   async saveUserPreferences(preferences: UserPreferences): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -340,9 +305,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener preferencias de usuario
-   */
   async getUserPreferences(): Promise<UserPreferences | null> {
     if (!this.db) await this.initialize()
 
@@ -362,9 +324,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Agregar lugar a favoritos
-   */
   async addToFavorites(placeId: number): Promise<void> {
     const prefs = await this.getUserPreferences()
     if (prefs) {
@@ -375,9 +334,6 @@ class OfflineStorageService {
     }
   }
 
-  /**
-   * Remover lugar de favoritos
-   */
   async removeFromFavorites(placeId: number): Promise<void> {
     const prefs = await this.getUserPreferences()
     if (prefs) {
@@ -386,9 +342,6 @@ class OfflineStorageService {
     }
   }
 
-  /**
-   * Guardar datos del mapa offline
-   */
   async saveMapData(key: string, data: any): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -409,9 +362,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Obtener datos del mapa offline
-   */
   async getMapData(key: string): Promise<any | null> {
     if (!this.db) await this.initialize()
 
@@ -431,9 +381,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Eliminar datos del mapa
-   */
   async deleteMapData(key: string): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -454,9 +401,6 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Limpiar datos antiguos (más de 7 días)
-   */
   async cleanOldData(): Promise<void> {
     if (!this.db) await this.initialize()
 
@@ -489,16 +433,10 @@ class OfflineStorageService {
     })
   }
 
-  /**
-   * Verificar si hay conexión a internet
-   */
   isOnline(): boolean {
     return navigator.onLine
   }
 
-  /**
-   * Escuchar cambios de conexión
-   */
   onConnectionChange(callback: (online: boolean) => void): () => void {
     const handler = () => callback(navigator.onLine)
     window.addEventListener('online', handler)
@@ -510,9 +448,6 @@ class OfflineStorageService {
     }
   }
 
-  /**
-   * Obtener tamaño de almacenamiento usado
-   */
   async getStorageSize(): Promise<number> {
     if (navigator.storage && navigator.storage.estimate) {
       try {
@@ -526,6 +461,5 @@ class OfflineStorageService {
   }
 }
 
-// Exportar instancia singleton
 export const offlineStorage = new OfflineStorageService()
 export default offlineStorage

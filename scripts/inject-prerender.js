@@ -96,42 +96,42 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
       <p>Mayor movimiento en ferias y eventos. Consulta <a href="/categorias/eventos.html">agenda de eventos</a> y el plan de <a href="/landing/que-hacer-salento-fin-de-semana/">fin de semana en Salento</a>.</p>
     </div>`;
 
-// #root ya contiene el shell estático del hero (LCP). El prerender SEO va
-// ANTES de #root; con JS se oculta, sin JS se ve. React reemplaza #root al montar.
+
+
 if (html.includes('<div id="root">')) {
   html = html.replace(
     '<div id="root">',
     `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root">'
   );
 } else {
-  // Fallback si el shell estático no está presente
+
   html = html.replace(
     '<div id="root"></div>',
     `<script>document.documentElement.classList.add('js')</script>\n    <style>html.js #prerender{display:none!important}</style>\n` + prerender + '\n    <div id="root"></div>'
   );
 }
 
-// main.css ya tiene media="print" aplicado por optimizeCssLoading plugin
-// No necesitamos modificarlo aquí, el plugin se encarga de la optimización
-// CSS crítico del hero ya está inline en el HTML
 
-// Canonical sin params (?lang= / ?q= -> versión limpia)
+
+
+
+
 if (!/<link rel="canonical"[^>]*>/.test(html)) {
   html = html.replace('</head>', '  <link rel="canonical" href="https://www.salentoalamano.com/" />\n  </head>');
 }
 html = html.replace(/<link rel="canonical" href="[^"]*\?[^"]*"\s*\/?>/g, '<link rel="canonical" href="https://www.salentoalamano.com/" />');
 
-// Preservar title/description/author/OG del index.html fuente.
-// Solo asegurar la verificación de Naver.
+
+
 html = html.replace(/<meta name="naver-site-verification" content="[^"]*"/, '<meta name="naver-site-verification" content="932c1bd7459fb55347b5f347de3831588dfc7c4c"');
-// Asegurar hreflang it en homepage
+
 if (!/hreflang="it"/i.test(html) && !/hrefLang="it"/.test(html)) {
   html = html.replace(
     /(<link rel="alternate" hreflang="pt-BR"[^>]*>)/,
     '$1\n    <link rel="alternate" hreflang="it" href="https://www.salentoalamano.com/it/" />'
   );
 }
-// Asegurar hreflang zh-CN en homepage
+
 if (!/hreflang="zh-CN"/i.test(html) && !/hrefLang="zh-CN"/.test(html)) {
   html = html.replace(
     /(<link rel="alternate" hreflang="it"[^>]*>)/,

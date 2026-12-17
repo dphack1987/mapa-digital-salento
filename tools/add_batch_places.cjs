@@ -87,7 +87,6 @@ const newPlaces = [
   }
 ];
 
-// Verificar que no existan ya
 const data = JSON.parse(raw);
 const existingIds = new Set(data.places.map((p) => p.id));
 const existingNames = new Set(data.places.map((p) => p.name.toLowerCase()));
@@ -98,7 +97,6 @@ if (toAdd.length === 0) {
   process.exit(0);
 }
 
-// Insertar antes del cierre del array places
 const nl = raw.includes('\r\n') ? '\r\n' : '\n';
 const anchor = nl + '  ],' + nl + '  "lastUpdated"';
 const idx = raw.lastIndexOf(anchor);

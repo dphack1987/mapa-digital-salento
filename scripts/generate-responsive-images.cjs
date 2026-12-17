@@ -1,10 +1,4 @@
-/**
- * Genera variantes responsive (-400.webp / -800.webp) para las imágenes
- * que la home muestra en tamaños pequeños. Idempotente: no sobrescribe
- * variantes ya generadas si son más recientes que el original.
- *
- * Uso: node scripts/generate-responsive-images.cjs
- */
+
 const fs = require('fs')
 const path = require('path')
 const sharp = require('sharp')
@@ -70,7 +64,6 @@ async function main() {
     }
   }
 
-  // Avatar del botón de Don Chucho: se muestra a 38-48 px.
   const avatar = path.join(PUBLIC, 'don-chucho-boton.webp')
   if (fs.existsSync(avatar)) {
     const tmp = `${avatar}.tmp.webp`

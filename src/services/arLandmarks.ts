@@ -1,6 +1,4 @@
-// Historias AR: contenido curado para los lugares icónicos de Salento.
-// Se ancla a placeIds reales de places.json; la AR los muestra como
-// tarjetas ✨ cuando el usuario apunta hacia ellos (GPS + brújula).
+
 
 export interface ARLandmark {
   placeId: number
@@ -325,7 +323,6 @@ export function landmarkForPlace(placeId: number): ARLandmark | null {
   return LANDMARK_BY_PLACE.get(placeId) ?? null
 }
 
-// Info de avistamiento para la detección visual (coco-ssd) en modo AR.
 export const BIRD_SPOTLIGHT = {
   title: 'Avistamiento: ave detectada en cámara',
   story:

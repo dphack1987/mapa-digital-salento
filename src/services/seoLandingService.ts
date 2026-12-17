@@ -182,9 +182,9 @@ class SEOLandingService {
   private generateRouteContent(): string {
     return `
       <h1>Estado de las Vías a Salento - Reporte Oficial</h1>
-      
+
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
-      
+
       <div class="status-indicator">
         <span class="status-dot green"></span>
         <span class="status-text">VÍAS OPERATIVAS</span>
@@ -218,9 +218,9 @@ class SEOLandingService {
   private generateAccommodationContent(): string {
     return `
       <h1>Hoteles y Hostales Abiertos en Salento</h1>
-      
+
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
-      
+
       <div class="status-indicator">
         <span class="status-dot green"></span>
         <span class="status-text">ALOJAMIENTOS OPERATIVOS 100%</span>
@@ -255,9 +255,9 @@ class SEOLandingService {
   private generateValleCocoraContent(): string {
     return `
       <h1>Valle del Cocora Operativo y Seguro</h1>
-      
+
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
-      
+
       <div class="status-indicator">
         <span class="status-dot green"></span>
         <span class="status-text">valle del cocora 100% OPERATIVO</span>
@@ -295,9 +295,9 @@ class SEOLandingService {
   private generateTourismStatusContent(): string {
     return `
       <h1>Turismo en Salento Hoy - Situación Actual</h1>
-      
+
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
-      
+
       <div class="status-indicator">
         <span class="status-dot green"></span>
         <span class="status-text">TURISMO OPERATIVO Y SEGURO</span>
@@ -344,9 +344,9 @@ class SEOLandingService {
   private generateTransportContent(): string {
     return `
       <h1>Transporte Jeeps a Salento - Servicios Activos</h1>
-      
+
       <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
-      
+
       <div class="status-indicator">
         <span class="status-dot green"></span>
         <span class="status-text">TRANSPORTE OPERATIVO</span>
@@ -590,7 +590,7 @@ class SEOLandingService {
   generateMultiLayerSchema(page: DynamicLandingPage): object {
     const baseSchema = page.schema
     const disinformationClaims = this.getDisinformationClaims(page.slug)
-    
+
     return {
       "@context": "https://schema.org",
       "@graph": [
@@ -673,14 +673,14 @@ class SEOLandingService {
         }
       ]
     }
-    
+
     return claimsMap[slug] || []
   }
 
   getPage(slug: string): DynamicLandingPage | undefined {
     const page = this.pages.get(slug)
     if (page) {
-      // Usar schema multicapa avanzado
+
       page.schema = this.generateMultiLayerSchema(page)
     }
     return page

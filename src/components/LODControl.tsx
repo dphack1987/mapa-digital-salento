@@ -1,5 +1,4 @@
-// LOD (Level of Detail) Adaptativo
-// Permite al usuario ajustar el nivel de detalle de la información
+
 
 import React, { useState, useEffect } from 'react'
 import { Minus, Plus, AlignJustify } from 'lucide-react'
@@ -25,7 +24,7 @@ const labels: Record<string, Record<DetailLevel, string>> = {
 
 export function LODControl({ level, onChange, language = 'es' }: LODControlProps) {
   const options: DetailLevel[] = ['quick', 'normal', 'detailed']
-  
+
   return (
     <div className="lod-control">
       <span className="lod-label">{labels[language]?.[level] || labels.es[level]}</span>
@@ -47,7 +46,6 @@ export function LODControl({ level, onChange, language = 'es' }: LODControlProps
   )
 }
 
-// Hook para manejar nivel de detalle
 export function useDetailLevel(): [DetailLevel, (level: DetailLevel) => void] {
   const [level, setLevel] = useState<DetailLevel>(() => {
     try {
@@ -66,8 +64,6 @@ export function useDetailLevel(): [DetailLevel, (level: DetailLevel) => void] {
   return [level, updateLevel]
 }
 
-// Corta en límite de palabra/frase para no partir palabras ni dejar
-// la frase a media (mejor para lectura en pantalla y TTS).
 function truncateAtWord(text: string, max: number): string {
   if (text.length <= max) return text
   const cut = text.slice(0, max)
@@ -78,25 +74,22 @@ function truncateAtWord(text: string, max: number): string {
   return `${base.trim()}...`
 }
 
-// Función para truncar texto según nivel de detalle
 export function adaptDetail(text: string, level: DetailLevel, maxLength?: number): string {
   if (level === 'quick') {
-    // Primera oración o máx 80 caracteres
+
     const firstSentence = text.split(/[.!?]+/)[0]
     const max = maxLength || 80
     return firstSentence.length > max ? truncateAtWord(firstSentence, max) : firstSentence
   }
-  
+
   if (level === 'detailed') {
-    return text // Texto completo
+    return text
   }
-  
-  // Normal: texto completo pero truncado si es muy largo
+
   const maxNormal = maxLength || 280
   return truncateAtWord(text, maxNormal)
 }
 
-// Componente de respuesta adaptativa
 export function AdaptiveResponse({
   text,
   detailLevel,
@@ -110,7 +103,7 @@ export function AdaptiveResponse({
 }) {
   const adaptedText = adaptDetail(text, detailLevel)
   const isTruncated = adaptedText !== text
-  
+
   return (
     <div className="adaptive-response">
       <p className="adaptive-text">{adaptedText}</p>

@@ -69,7 +69,6 @@ const typeEmoji = (type?: string) => {
   return '📍'
 }
 
-// Miniatura 400px para los chips de AR (las tarjetas se ven a ~44px).
 const poiPhoto = (place: Place): string | null => {
   const src = place.photos?.[0]
   if (!src) return null
@@ -97,10 +96,9 @@ type CvState = 'off' | 'loading' | 'on' | 'error'
 interface CvDetection {
   label: string
   score: number
-  bbox: [number, number, number, number] // x, y, w, h en px del video
+  bbox: [number, number, number, number]
 }
 
-// Clases COCO relevantes para Salento → etiqueta en español
 const CV_LABELS: Record<string, string> = {
   bird: 'Ave', horse: 'Caballo', person: 'Persona', dog: 'Perro', cat: 'Gato',
   bicycle: 'Bicicleta', car: 'Carro', bus: 'Bus', truck: 'Camión', motorcycle: 'Moto',
@@ -147,7 +145,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     return !!DOE && typeof DOE.requestPermission === 'function'
   }, [])
 
-  // ── Cámara ──────────────────────────────────────────────────────
   const startCamera = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
       setCamState('unsupported')
@@ -162,7 +159,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       streamRef.current = stream
       if (videoRef.current) {
         videoRef.current.srcObject = stream
-        try { await videoRef.current.play() } catch { /* autoplay bloqueado */ }
+        try { await videoRef.current.play() } catch {  }
       }
       setCamState('on')
     } catch {
@@ -178,7 +175,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }, [startCamera])
 
-  // ── Brújula ─────────────────────────────────────────────────────
   const startOrientation = useCallback(() => {
     const onOrient = (e: DeviceOrientationEvent) => {
       const anyE = e as DeviceOrientationEvent & { webkitCompassHeading?: number }
@@ -191,8 +187,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         h = (360 - e.alpha) % 360
         absolute = true
       } else if (typeof e.alpha === 'number') {
-        // Android Chrome suele reportar alpha con absolute=false; usarlo como
-        // fallback (rumbo relativo) es mejor que no mostrar ningún POI.
+
         const orient = (screen.orientation?.angle ?? (window as any).orientation ?? 0) as number
         const comp = orient === 90 ? 90 : orient === -90 || orient === 270 ? -90 : orient === 180 ? 180 : 0
         h = (((360 - e.alpha + comp) % 360) + 360) % 360
@@ -235,7 +230,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }, [iosNeedsPermission, orientGranted, startOrientation])
 
-  // ── Visión artificial (coco-ssd, carga perezosa, escaneo bajo demanda) ──
   const detectingRef = useRef(false)
 
   const runDetection = useCallback(async () => {
@@ -264,12 +258,12 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         setSpotlight(spot)
         speakSpotlight(spot)
       }
-      // Las cajas se limpian solas a los 5s para no mostrar detecciones viejas
+
       window.setTimeout(() => {
         setDetections((prev) => prev.filter((d) => !mapped.some((m) => m.bbox.join() === d.bbox.join())))
       }, 5000)
     } catch {
-      /* frame no listo */
+
     } finally {
       detectingRef.current = false
     }
@@ -287,13 +281,12 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     detectTimerRef.current = window.setInterval(() => { void runDetection() }, 1600)
   }, [runDetection, stopScanning])
 
-  // Espejo del estado CV para el handler de visibilidad (efecto sin deps)
   const cvStateRef = useRef<CvState>('off')
   useEffect(() => { cvStateRef.current = cvState }, [cvState])
 
   const toggleCV = async () => {
     if (cvState === 'loading') return
-    // Escaneo activo: un toque lo detiene (el modelo queda cargado para reactivar rápido)
+
     if (cvState === 'on') {
       stopScanning()
       setDetections([])
@@ -316,7 +309,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }
 
-  // Cleanup del modelo y timers al desmontar
   useEffect(() => {
     return () => {
       if (detectTimerRef.current) window.clearInterval(detectTimerRef.current)
@@ -326,7 +318,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }, [])
 
-  // Posición de caja teniendo en cuenta object-fit: cover del video
   const cvBoxStyle = (d: CvDetection) => {
     const vw = videoSize.w
     const vh = videoSize.h
@@ -357,13 +348,12 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     }
   }
 
-  // ── Pausar cámara, escaneo CV y TTS al ocultar la pestaña (batería) ──
   useEffect(() => {
     const onVis = () => {
       const hidden = document.hidden
       if (hidden) {
         streamRef.current?.getTracks().forEach((t) => { t.enabled = false })
-        try { videoRef.current?.pause() } catch { /* noop */ }
+        try { videoRef.current?.pause() } catch {  }
         if (detectTimerRef.current) {
           window.clearInterval(detectTimerRef.current)
           detectTimerRef.current = null
@@ -372,7 +362,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         setSpeaking(false)
       } else {
         streamRef.current?.getTracks().forEach((t) => { t.enabled = true })
-        try { void videoRef.current?.play().catch(() => {}) } catch { /* noop */ }
+        try { void videoRef.current?.play().catch(() => {}) } catch {  }
         if (cvStateRef.current === 'on' && modelRef.current) {
           detectTimerRef.current = window.setInterval(() => { void runDetection() }, 1600)
         }
@@ -388,8 +378,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     setHeadingOffset((((brg - heading) % 360) + 360) % 360)
   }
 
-  // Centra en pantalla el lugar con historia más cercano al centro del
-  // encuadre: ajusta el offset para que su delta sea 0 sin tocar el slider.
   const alignNearestStory = () => {
     if (heading == null) return
     let best: (typeof tracked)[number] | null = null
@@ -401,7 +389,6 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
     setHeadingOffset(norm180(headingOffset + best.delta))
   }
 
-  // ── Scroll bloqueado + TTS cleanup ──────────────────────────────
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -442,11 +429,10 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
 
   const select = (place: Place) => {
     setSelected(place)
-    try { navigator.vibrate?.(40) } catch { /* vibración no soportada */ }
+    try { navigator.vibrate?.(40) } catch {  }
     speak(place)
   }
 
-  // ── Cálculo de lugares ──────────────────────────────────────────
   const effectiveLoc = previewLoc ?? userLocation
   const isPreview = previewLoc != null
   const distToSalento = userLocation

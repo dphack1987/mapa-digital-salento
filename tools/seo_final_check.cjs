@@ -1,6 +1,5 @@
 const fs = require('fs');
 
-// Revert google verification file to plain token (required by Google)
 const g = 'public/googleac76b27847921d06.html';
 const plain = 'google-site-verification: googleac76b27847921d06.html\n';
 if (fs.existsSync(g)) {
@@ -13,7 +12,6 @@ if (fs.existsSync(g)) {
   }
 }
 
-// Final checks
 const root = fs.readFileSync('index.html', 'utf8');
 const dm = root.match(/name="description" content="([^"]+)"/);
 console.log('home desc len:', dm ? dm[1].length : 'NONE');
@@ -31,7 +29,6 @@ console.log('dist h1:', (dist.match(/<h1/gi) || []).length);
 console.log('dist naver:', dist.includes('932c1bd7459fb55347b5f347de3831588dfc7c4c'));
 console.log('dist placeholder phone:', /573001234567|57 300 1234567/.test(dist));
 
-// Count remaining real missing titles (exclude google verification token files)
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = dir + '/' + e.name;
@@ -43,7 +40,7 @@ function walk(dir, out = []) {
 let miss = 0;
 for (const f of walk('public')) {
   const base = f.split('/').pop();
-  if (base.startsWith('google') && base.endsWith('.html')) continue; // verification token
+  if (base.startsWith('google') && base.endsWith('.html')) continue;
   const t = fs.readFileSync(f, 'utf8');
   if (!/<title[^>]*>[^<]+<\/title>/i.test(t)) {
     console.log('no title:', f);
@@ -52,7 +49,6 @@ for (const f of walk('public')) {
 }
 console.log('missing titles (excl google token):', miss);
 
-// noindex content pages excluding 404 and naver and google
 let contentNoindex = 0;
 for (const f of walk('public')) {
   const t = fs.readFileSync(f, 'utf8');

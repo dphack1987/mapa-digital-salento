@@ -72,7 +72,7 @@ class SEOMonitoringService {
   }
 
   private generateSampleData() {
-    // Keywords principales para Salento
+
     const sampleKeywords: KeywordData[] = [
       {
         keyword: 'estado vías salento',
@@ -152,7 +152,6 @@ class SEOMonitoringService {
       this.keywords.set(kw.keyword, kw)
     })
 
-    // Historial de SERP
     const sampleSERP: SERPTracking[] = [
       {
         keyword: 'estado vías salento',
@@ -194,7 +193,6 @@ class SEOMonitoringService {
 
     this.serpHistory = sampleSERP
 
-    // Performance de contenido
     const sampleContent: ContentPerformance[] = [
       {
         url: 'estado-vias-salento-hoy',
@@ -232,7 +230,6 @@ class SEOMonitoringService {
       this.contentPerformance.set(content.url, content)
     })
 
-    // Métricas de backlinks
     this.backlinkMetrics = {
       totalBacklinks: 145,
       uniqueDomains: 38,
@@ -242,7 +239,6 @@ class SEOMonitoringService {
       lastUpdated: new Date()
     }
 
-    // Alertas iniciales
     this.alerts = [
       {
         type: 'opportunity',
@@ -328,7 +324,6 @@ class SEOMonitoringService {
     let score = 0
     let factors = 0
 
-    // Puntuación de keywords (posición promedio)
     if (this.keywords.size > 0) {
       const avgPosition = Array.from(this.keywords.values())
         .reduce((sum, kw) => sum + kw.position, 0) / this.keywords.size
@@ -336,7 +331,6 @@ class SEOMonitoringService {
       factors++
     }
 
-    // Tendencia de keywords
     if (this.keywords.size > 0) {
       const trendingUp = this.getKeywordsByTrend('up').length
       const trendingDown = this.getKeywordsByTrend('down').length
@@ -345,21 +339,18 @@ class SEOMonitoringService {
       factors++
     }
 
-    // Performance de contenido
     if (this.serpHistory.length > 0) {
       const avgCTR = this.serpHistory.reduce((sum, tracking) => sum + tracking.ctr, 0) / this.serpHistory.length
       score += avgCTR * 100
       factors++
     }
 
-    // Backlinks
     if (this.backlinkMetrics) {
       const backlinkScore = Math.min(100, this.backlinkMetrics.totalBacklinks / 2)
       score += backlinkScore
       factors++
     }
 
-    // Alertas críticas restan puntos
     const criticalAlerts = this.getAlertsBySeverity('critical').length
     score -= criticalAlerts * 15
     factors++
@@ -393,7 +384,6 @@ class SEOMonitoringService {
   private generateRecommendations(): string[] {
     const recommendations: string[] = []
 
-    // Análisis de keywords
     const lowPositionKeywords = this.getKeywordsByPosition({ min: 5, max: 10 })
     if (lowPositionKeywords.length > 0) {
       recommendations.push(
@@ -408,22 +398,19 @@ class SEOMonitoringService {
       )
     }
 
-    // Análisis de contenido
     const highBounceRate = Array.from(this.contentPerformance.values())
       .filter(content => content.bounceRate > 0.5)
-    
+
     if (highBounceRate.length > 0) {
       recommendations.push(
         `Reducir tasa de rebote en ${highBounceRate.length} páginas de contenido`
       )
     }
 
-    // Análisis de backlinks
     if (this.backlinkMetrics && this.backlinkMetrics.newBacklinks < 5) {
       recommendations.push('Aumentar campaña de backlinks con aliados locales')
     }
 
-    // Alertas específicas
     const criticalAlerts = this.getAlertsBySeverity('critical')
     if (criticalAlerts.length > 0) {
       recommendations.push('Atender alertas críticas de SEO inmediatamente')
@@ -439,14 +426,12 @@ class SEOMonitoringService {
       existingKeyword.position = newPosition
       existingKeyword.lastUpdated = new Date()
 
-      // Determinar tendencia
       if (newPosition < oldPosition) {
         existingKeyword.trend = 'up'
       } else if (newPosition > oldPosition) {
         existingKeyword.trend = 'down'
       }
 
-      // Alerta si cae significativamente
       if (newPosition > oldPosition + 2) {
         this.addAlert({
           type: 'position_drop',

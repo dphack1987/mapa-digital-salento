@@ -2,7 +2,6 @@ import type { Language } from '../types'
 
 type TranslationDict = Record<string, string>
 
-
 const ja: TranslationDict = {
   'christmas.eyebrow': 'ホリデーシーズン',
   'christmas.title': 'サレントのクリスマス',
@@ -262,7 +261,6 @@ const zhExtras: TranslationDict = {
   'donChucho.whatsapp': 'WhatsApp 直达',
   'donChucho.you': '你'
 }
-
 
 const th: TranslationDict = {
   'christmas.eyebrow': 'เทศกาลวันหยุด',

@@ -38,7 +38,7 @@ for (const issue of missingTitle) {
   }
   const canon = getCanon(t);
   const title = `${slugTitle(file, canon)} | Salento a la Mano`;
-  // insert after charset/viewport or after <head>
+
   if (/<\/head>/i.test(t)) {
     t = t.replace(/<\/head>/i, `  <title>${title}</title>\n  </head>`);
     fs.writeFileSync(file, t, 'utf8');
@@ -50,7 +50,6 @@ for (const issue of missingTitle) {
 }
 console.log('total fixed', fixed);
 
-// 404 canonical
 const f404 = 'public/404.html';
 let t404 = fs.readFileSync(f404, 'utf8');
 if (!/rel=["']canonical["']/i.test(t404)) {

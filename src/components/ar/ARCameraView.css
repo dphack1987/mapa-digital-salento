@@ -1,4 +1,4 @@
-/* Salento AR — cámara + brújula (realidad aumentada geoespacial) */
+
 .arv-overlay {
   position: fixed;
   inset: 0;
@@ -96,7 +96,6 @@
   border-color: rgba(255, 210, 125, 0.5);
 }
 
-/* Cinta de brújula */
 .arv-tape {
   position: absolute;
   top: calc(64px + env(safe-area-inset-top, 0px));
@@ -137,7 +136,6 @@
   color: #ffd27d;
 }
 
-/* Escenario de POIs */
 .arv-stage {
   position: absolute;
   inset: 0;
@@ -283,7 +281,6 @@
   right: 8px;
 }
 
-/* Avisos */
 .arv-toast {
   position: absolute;
   top: calc(112px + env(safe-area-inset-top, 0px));
@@ -351,7 +348,6 @@
   text-overflow: ellipsis;
 }
 
-/* Calibración de rumbo relativo */
 .arv-calibrate {
   position: absolute;
   top: calc(64px + env(safe-area-inset-top, 0px));
@@ -388,7 +384,6 @@
   white-space: nowrap;
 }
 
-/* Filtros de categoría AR */
 .arv-filters {
   position: absolute;
   top: calc(112px + env(safe-area-inset-top, 0px));
@@ -434,7 +429,6 @@
   white-space: nowrap;
 }
 
-/* Chips cercanos */
 .arv-chips {
   position: absolute;
   left: 0;
@@ -487,7 +481,6 @@
   text-overflow: ellipsis;
 }
 
-/* Ficha inferior */
 .arv-sheet {
   position: absolute;
   left: 0;

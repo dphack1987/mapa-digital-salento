@@ -23,7 +23,7 @@ const QUERIES = process.argv[3] ? JSON.parse(process.argv[3]) : [
   console.log('chat abierto:', hasChat)
   if (!hasChat) { console.log('ERRORS:', JSON.stringify(errs.slice(0, 6))); await b.close(); return }
 
-  // apagar voz para no frenar por TTS
+
   await p.evaluate(() => { const v = document.querySelector('.voice-toggle'); if (v) v.click() })
 
   const countAssistant = () => p.evaluate(() => document.querySelectorAll('.chat-message.assistant .chat-bubble').length)

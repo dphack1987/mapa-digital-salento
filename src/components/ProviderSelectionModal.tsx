@@ -1,15 +1,15 @@
 
 import { useState } from 'react'
-import { 
-  X, 
-  Phone, 
-  MessageSquare, 
-  Star, 
-  MapPin, 
-  Clock, 
-  Utensils, 
-  Bed, 
-  Store, 
+import {
+  X,
+  Phone,
+  MessageSquare,
+  Star,
+  MapPin,
+  Clock,
+  Utensils,
+  Bed,
+  Store,
   Compass,
   ShoppingCart,
   Calendar,
@@ -105,7 +105,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
   const relevantTypes = categoryToTypes[category] || []
   const categoryProviders = places.filter(place => {
     if (place.type === category) return true
-    
+
     return relevantTypes.some(type => place.type.toLowerCase().includes(type.toLowerCase()))
   })
 
@@ -126,7 +126,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
 
   const getProviderServices = (provider: Place) => {
     const services: string[] = []
-    
+
     if (provider.accommodationDetails) {
       services.push(...(provider.accommodationDetails.services ?? []))
     }
@@ -139,7 +139,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
     if (provider.commerceDetails) {
       services.push(...(provider.commerceDetails.mainProducts ?? []).slice(0, 2), ...(provider.commerceDetails.productTypes ?? []).slice(0, 2))
     }
-    
+
     return services.slice(0, 4)
   }
 
@@ -173,10 +173,10 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
             <span>{provider.rating}</span>
           </div>
         </div>
-        
+
         <h3 className="provider-name">{provider.name}</h3>
         <p className="provider-description">{provider.description || (language === 'es' ? 'Sin descripción' : 'No description')}</p>
-        
+
         <div className="provider-location">
           <MapPin size={14} />
           <span>{provider.location?.address || (language === 'es' ? 'Ubicación no disponible' : 'Location not available')}</span>
@@ -202,7 +202,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
         </div>
 
         <div className="provider-actions">
-          <button 
+          <button
             className="action-button primary"
             onClick={(e) => {
               e.stopPropagation()
@@ -212,7 +212,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
             <MessageSquare size={16} />
             {actionLabel}
           </button>
-          <button 
+          <button
             className="action-button secondary"
             onClick={(e) => {
               e.stopPropagation()
@@ -405,14 +405,14 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
         )}
 
         <div className="detail-actions">
-          <button 
+          <button
             className="detail-action-button primary"
             onClick={() => handleProviderAction(provider, action)}
           >
             {action === 'reserve' ? <Calendar size={20} /> : action === 'order' ? <ShoppingCart size={20} /> : <Phone size={20} />}
             {actionLabel}
           </button>
-          <button 
+          <button
             className="detail-action-button secondary"
             onClick={() => {
               onProviderSelect(provider.id)
@@ -423,7 +423,7 @@ function ProviderSelectionModal({ isOpen, onClose, category, places, onDirectOrd
             {language === 'es' ? 'Ver en Mapa' : 'View on Map'}
           </button>
           {contact.whatsapp && (
-            <button 
+            <button
               className="detail-action-button whatsapp"
               onClick={() => handleProviderAction(provider, 'contact')}
             >

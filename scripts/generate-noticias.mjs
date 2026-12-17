@@ -1,14 +1,5 @@
 #!/usr/bin/env node
-/**
- * Genera la sección de Noticias de Salento a la Mano:
- *  - public/noticias/index.html        (listado con ItemList schema)
- *  - public/noticias/<slug>/index.html (artículo con Article + BreadcrumbList)
- *  - public/noticias.xml               (feed RSS 2.0)
- *  - upsert de URLs en public/sitemap.xml (lastmod = fecha del artículo)
- *
- * Fuente de contenido: content/noticias.json
- * Uso: node scripts/generate-noticias.mjs   (se ejecuta en prebuild)
- */
+
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,7 +34,7 @@ const catOf = (c) => CAT_STYLE[c] || CAT_STYLE['Turismo']
 const articles = [...CONTENT].sort((a, b) => b.date.localeCompare(a.date))
 const [featured, ...rest] = articles
 
-// ── CSS compartido (diseño moderno) ───────────────────────────────
+
 const sharedCss = `<style>
 :root{
   --ink:#1c1a16; --ink2:#3d3830; --muted:#8a8578; --line:#e8e2d4;
@@ -266,7 +257,7 @@ const shareLinks = (url, title) => `
   <a class="share-btn" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}" target="_blank" rel="noreferrer">𝕏 Twitter</a>
 </div>`
 
-// ── 1. Artículos ──────────────────────────────────────────────────
+
 mkdirSync(OUT_DIR, { recursive: true })
 
 for (const a of articles) {
@@ -350,7 +341,7 @@ ${footer}`
   writeFileSync(join(dir, 'index.html'), html)
 }
 
-// ── 2. Índice ─────────────────────────────────────────────────────
+
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList',
   name: 'Noticias de Salento', url: `${BASE}/noticias/`,
@@ -445,7 +436,7 @@ ${cards}
 ${footer}`
 writeFileSync(join(OUT_DIR, 'index.html'), indexHtml)
 
-// ── 3. RSS ────────────────────────────────────────────────────────
+
 const rssItems = articles.map((a) => `  <item>
     <title>${esc(a.title)}</title>
     <link>${BASE}/noticias/${a.slug}/</link>
@@ -470,7 +461,7 @@ ${rssItems}
 `
 writeFileSync(join(ROOT, 'public/noticias.xml'), rss)
 
-// ── 4. Sitemap upsert ─────────────────────────────────────────────
+
 if (existsSync(SITEMAP)) {
   let sm = readFileSync(SITEMAP, 'utf8')
   const urls = [{ loc: indexUrl, lastmod: articles[0].date, freq: 'weekly', pri: '0.8' },

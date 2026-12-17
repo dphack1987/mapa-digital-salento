@@ -1,5 +1,4 @@
-// Componente Dashboard Personalizado para Aliados
-// Panel de control individual para cada negocio aliado
+
 
 import { useState, useEffect } from 'react'
 import { Building2, Users, TrendingUp, Shield, Code, FileText, Settings, Bell, BarChart3, Download, Edit, Trash2, CheckCircle, AlertCircle, Clock, Link2, Share2 } from 'lucide-react'
@@ -30,7 +29,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
     try {
       const allyData = allyRegistrationService.getRegistrationById(allyId)
       const stats = localBacklinksService.getBacklinkStats(allyId)
-      
+
       setAlly(allyData)
       setBacklinkStats(stats)
       setEditData(allyData || {})
@@ -43,7 +42,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
 
   const handleSaveProfile = () => {
     if (ally) {
-      // Usar los métodos específicos del servicio para actualizar información
+
       allyRegistrationService.updateAlly(allyId, {
         businessName: editData.businessName,
         description: editData.description,
@@ -53,8 +52,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
         website: editData.website,
         socialMedia: editData.socialMedia
       })
-      
-      // Recargar datos actualizados
+
       const updatedAlly = allyRegistrationService.getRegistrationById(allyId)
       setAlly(updatedAlly)
       setEditData(updatedAlly || {})
@@ -105,7 +103,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
 
   const getVerificationStatus = () => {
     if (!ally) return { status: 'unknown', color: 'gray', icon: AlertCircle }
-    
+
     switch (ally.verificationStatus) {
       case 'verified':
         return { status: 'Verificado', color: 'green', icon: CheckCircle }
@@ -181,35 +179,35 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
       </div>
 
       <div className="dashboard-tabs">
-        <button 
+        <button
           className={`tab-button ${activeTab === 'overview' ? 'active' : ''}`}
           onClick={() => setActiveTab('overview')}
         >
           <BarChart3 size={16} />
           Resumen
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'backlinks' ? 'active' : ''}`}
           onClick={() => setActiveTab('backlinks')}
         >
           <Link2 size={16} />
           Backlinks
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'profile' ? 'active' : ''}`}
           onClick={() => setActiveTab('profile')}
         >
           <FileText size={16} />
           Perfil
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'analytics' ? 'active' : ''}`}
           onClick={() => setActiveTab('analytics')}
         >
           <TrendingUp size={16} />
           Analytics
         </button>
-        <button 
+        <button
           className={`tab-button ${activeTab === 'settings' ? 'active' : ''}`}
           onClick={() => setActiveTab('settings')}
         >
@@ -323,7 +321,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
                     if (navigator.share) await navigator.share(shareData)
                     else await navigator.clipboard.writeText(shareData.url)
                   } catch {
-                    // cancelado por el usuario
+
                   }
                 }}
               >
@@ -351,7 +349,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
           <div className="profile-section">
             <div className="profile-header">
               <h3>📋 Información del Negocio</h3>
-              <button 
+              <button
                 className="edit-button"
                 onClick={() => setEditing(!editing)}
               >
@@ -421,9 +419,9 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
                   <input
                     type="url"
                     value={editData.socialMedia?.facebook || ''}
-                    onChange={(e) => setEditData({ 
-                      ...editData, 
-                      socialMedia: { ...editData.socialMedia, facebook: e.target.value } 
+                    onChange={(e) => setEditData({
+                      ...editData,
+                      socialMedia: { ...editData.socialMedia, facebook: e.target.value }
                     })}
                   />
                 </div>
@@ -433,9 +431,9 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
                   <input
                     type="url"
                     value={editData.socialMedia?.instagram || ''}
-                    onChange={(e) => setEditData({ 
-                      ...editData, 
-                      socialMedia: { ...editData.socialMedia, instagram: e.target.value } 
+                    onChange={(e) => setEditData({
+                      ...editData,
+                      socialMedia: { ...editData.socialMedia, instagram: e.target.value }
                     })}
                   />
                 </div>
@@ -489,7 +487,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
                     {ally.services?.map((service: string, index: number) => (
                       <span key={index} className="service-tag">
                         {service}
-                        <button 
+                        <button
                           className="remove-service-button"
                           onClick={() => handleRemoveService(service)}
                           aria-label="Eliminar servicio"
@@ -507,7 +505,7 @@ const AllyPersonalDashboard: React.FC<AllyPersonalDashboardProps> = ({ allyId, o
                       placeholder="Nuevo servicio..."
                       onKeyPress={(e) => e.key === 'Enter' && handleAddService()}
                     />
-                    <button 
+                    <button
                       className="add-service-button"
                       onClick={handleAddService}
                       disabled={!newService.trim()}

@@ -1,9 +1,4 @@
-/**
- * Convierte imágenes no-webp de carpetas de pautantes a webp comprimido,
- * actualiza todas las referencias (HTML, JSON, TSX, MD) y elimina el original
- * solo si quedan 0 referencias al nombre antiguo.
- * Uso: node tools/optimize-pautas.cjs [carpeta1 carpeta2 ...]
- */
+
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
@@ -55,7 +50,7 @@ async function convert(dirName) {
     const newPath = path.join(path.dirname(oldPath), newName);
     const oldKB = fs.statSync(oldPath).size / 1024;
     if (fs.existsSync(newPath)) {
-      // ya convertido antes: solo refrescar referencias y borrar original
+
     } else {
       const isLogo = /logo/i.test(oldName);
       const isArt = /arte|publicitari/i.test(oldName);
@@ -70,7 +65,6 @@ async function convert(dirName) {
     }
     const newKB = fs.statSync(newPath).size / 1024;
 
-    // actualizar referencias: cruda y URL-encoded
     const pairs = [
       [oldName, newName],
       [encodeURIComponent(oldName), encodeURIComponent(newName)],
@@ -87,7 +81,6 @@ async function convert(dirName) {
       if (n !== c) { fs.writeFileSync(f, n); changedFiles++; }
     }
 
-    // verificar que NO queden referencias al nombre viejo
     let leftover = 0;
     for (const f of refFiles) {
       let c;

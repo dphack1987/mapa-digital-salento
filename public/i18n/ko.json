@@ -1127,5 +1127,16 @@
   "arv.narrating": "Don Chucho 내레이션…",
   "arv.viewFile": "파일 보기",
   "arv.planeDetected": "✓ 비행기가 감지되었습니다",
-  "arv.palmAlt": "증강현실로 왁스팜을 만나보세요"
+  "arv.palmAlt": "증강현실로 왁스팜을 만나보세요",
+  "donChucho.homeStatus": "귀하의 언어로 응답하세요 · 14개 언어",
+  "donChucho.homePlaceholder": "송어, 호텔, 코코라, 지프 등 무엇이든 물어보세요.",
+  "donChucho.homeAsk": "묻다",
+  "donChucho.topicFood": "음식과 커피",
+  "donChucho.topicStay": "숙박 시설",
+  "donChucho.topicCocora": "Cocora 및 경로",
+  "donChucho.topicTransport": "수송",
+  "donChucho.topicWeather": "기후",
+  "donChucho.topicEmergency": "긴급 상황",
+  "donChucho.homeLead": "음식, 카페, 숙박, 투어, 경로, 교통, 날씨 및 조언 등 Salento에서 필요한 모든 답변을 한 곳에서 귀하의 언어로 제공합니다.",
+  "donChucho.homeNote": "중개자나 커미션 없음 · 오프라인에서도 작동"
 }

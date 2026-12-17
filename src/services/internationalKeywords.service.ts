@@ -1,7 +1,4 @@
-/**
- * Servicio de Palabras Clave Internacionales
- * Optimizado para SEO internacional en múltiples idiomas y mercados
- */
+
 
 interface InternationalKeyword {
   keyword: string
@@ -28,12 +25,9 @@ class InternationalKeywordsService {
   private brandName: string = 'Salento a la Mano'
   private primaryLocation: string = 'Salento, Quindío, Colombia'
 
-  /**
-   * Obtener palabras clave internacionales por mercado
-   */
   getInternationalKeywords(): InternationalKeyword[] {
     return [
-      // Keywords para mercado chino (Baidu)
+
       {
         keyword: '哥伦比亚 萨伦托 旅游',
         language: 'zh-CN',
@@ -68,7 +62,6 @@ class InternationalKeywordsService {
         localTranslation: '哥伦比亚 旅游 攻略 (Colombia Travel Guide)'
       },
 
-      // Keywords para mercado ruso (Yandex)
       {
         keyword: 'Саленто Колумбия туризм',
         language: 'ru-RU',
@@ -103,7 +96,6 @@ class InternationalKeywordsService {
         localTranslation: 'отдых в Колумбии (Vacation in Colombia)'
       },
 
-      // Keywords para mercado japonés (Yahoo Japan)
       {
         keyword: 'コロンビア サレント 観光',
         language: 'ja-JP',
@@ -127,7 +119,6 @@ class InternationalKeywordsService {
         localTranslation: 'コロンビア コーヒー 旅行 (Colombia Coffee Travel)'
       },
 
-      // Keywords para mercado coreano (Naver)
       {
         keyword: '콜롬비아 살렌토 여행',
         language: 'ko-KR',
@@ -151,7 +142,6 @@ class InternationalKeywordsService {
         localTranslation: '콜롬비아 커피 트라이앵글 (Colombia Coffee Triangle)'
       },
 
-      // Keywords para mercado alemán (Google)
       {
         keyword: 'Kolumbien Salento Tourismus',
         language: 'de-DE',
@@ -175,7 +165,6 @@ class InternationalKeywordsService {
         localTranslation: 'Kolumbien Kaffee Reise (Colombia Coffee Travel)'
       },
 
-      // Keywords para mercado francés (Google)
       {
         keyword: 'Colombie Salento tourisme',
         language: 'fr-FR',
@@ -199,7 +188,6 @@ class InternationalKeywordsService {
         localTranslation: 'Voyage Colombie café (Colombia coffee travel)'
       },
 
-      // Keywords para mercado británico (Google)
       {
         keyword: 'Colombia Salento travel',
         language: 'en-GB',
@@ -223,7 +211,6 @@ class InternationalKeywordsService {
         localTranslation: 'Colombia coffee triangle tourism'
       },
 
-      // Keywords para mercado estadounidense (Google)
       {
         keyword: 'Colombia Salento vacation',
         language: 'en-US',
@@ -247,7 +234,6 @@ class InternationalKeywordsService {
         localTranslation: 'Colombia travel guide'
       },
 
-      // Keywords para mercado brasileño (Google)
       {
         keyword: 'Colômbia Salento turismo',
         language: 'pt-BR',
@@ -271,7 +257,6 @@ class InternationalKeywordsService {
         localTranslation: 'Viagem Colômbia café (Colombia coffee travel)'
       },
 
-      // Keywords para mercado taiwanés (Google - Chino Tradicional)
       {
         keyword: '台灣 哥倫比亞 薩倫托 旅游',
         language: 'zh-TW',
@@ -295,7 +280,6 @@ class InternationalKeywordsService {
         localTranslation: '哥倫比亞 咖啡 三角洲 (Colombia Coffee Triangle)'
       },
 
-      // Keywords para mercado hongkonés (Google - Chino Tradicional)
       {
         keyword: '香港 哥倫比亞 薩倫托 旅游',
         language: 'zh-HK',
@@ -308,7 +292,6 @@ class InternationalKeywordsService {
         localTranslation: '香港 哥倫比亞 薩倫托 旅游 (Hong Kong Colombia Salento Tourism)'
       },
 
-      // Keywords para mercado tailandés (Google)
       {
         keyword: 'โคลอมเบีย ซาเลนโต ท่องเที่ยว',
         language: 'th-TH',
@@ -332,7 +315,6 @@ class InternationalKeywordsService {
         localTranslation: 'โคลอมเบีย กาแฟ ท่องเที่ยว (Colombia Coffee Travel)'
       },
 
-      // Keywords para mercado vietnamita (Google)
       {
         keyword: 'Colombia Salento du lịch',
         language: 'vi-VN',
@@ -356,7 +338,6 @@ class InternationalKeywordsService {
         localTranslation: 'Colombia cà phê du lịch (Colombia Coffee Travel)'
       },
 
-      // Keywords para mercado indonesio (Google)
       {
         keyword: 'Kolombia Salento wisata',
         language: 'id-ID',
@@ -380,7 +361,6 @@ class InternationalKeywordsService {
         localTranslation: 'Kolombia kopi wisata (Colombia Coffee Travel)'
       },
 
-      // Keywords para mercado malayo (Google)
       {
         keyword: 'Colombia Salento pelancongan',
         language: 'ms-MY',
@@ -395,9 +375,6 @@ class InternationalKeywordsService {
     ]
   }
 
-  /**
-   * Obtener recomendaciones de contenido por mercado
-   */
   getMarketContentRecommendations(): MarketContent[] {
     return [
       {
@@ -517,9 +494,6 @@ class InternationalKeywordsService {
     ]
   }
 
-  /**
-   * Generar meta descriptions optimizadas por mercado
-   */
   generateInternationalMetaDescriptions(): { [key: string]: string } {
     return {
       'zh-CN': '探索哥伦比亚萨伦托的咖啡文化和自然美景。免费互动地图，酒店信息，当地美食和真实体验。零佣金预订，直接联系当地商家。',
@@ -542,9 +516,6 @@ class InternationalKeywordsService {
     }
   }
 
-  /**
-   * Generar títulos optimizados por mercado
-   */
   generateInternationalTitles(): { [key: string]: string } {
     return {
       'zh-CN': '萨伦托哥伦比亚旅游指南 - 免费互动地图与零佣金预订',
@@ -567,9 +538,6 @@ class InternationalKeywordsService {
     }
   }
 
-  /**
-   * Obtener estadísticas de palabras clave internacionales
-   */
   getInternationalKeywordStats(): {
     totalKeywords: number
     highPriorityKeywords: number

@@ -53,7 +53,7 @@ for (const f of walk('public')) {
   if (!desc) {
     noDesc++;
     console.log('NODESC', norm, '| title:', title);
-    // add description from title if missing
+
     const base = title.split('|')[0].trim() || path.basename(f);
     const d = `${base} en Salento, Quindío. Información verificada y contacto directo.`.slice(0, 160);
     let nt = t;
@@ -68,7 +68,6 @@ for (const f of walk('public')) {
 }
 console.log('after: long', longT, 'nodesc', noDesc);
 
-// also check pautantes redirects titles (should have titles but can be long - optional)
 for (const f of walk('public/pautantes')) {
   const t = fs.readFileSync(f, 'utf8');
   const title = getTitle(t);

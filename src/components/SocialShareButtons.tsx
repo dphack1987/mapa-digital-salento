@@ -1,5 +1,4 @@
-// Componente de botones de compartición social específicos por plataforma
-// Facilita la compartición directa en Facebook, Twitter, WhatsApp, LinkedIn
+
 
 import { Facebook, Twitter, MessageCircle, Linkedin, Mail } from 'lucide-react'
 import ga4Service from '../services/ga4Service'
@@ -36,7 +35,7 @@ const SocialShareButtons: React.FC<SocialShareButtonsProps> = ({
     const link = shareLinks[platform as keyof typeof shareLinks]
     if (link) {
       window.open(link, '_blank', 'width=600,height=400')
-      // Track en GA4
+
       ga4Service.trackSocialShare(platform)
     }
   }

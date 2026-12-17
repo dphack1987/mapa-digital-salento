@@ -1,13 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-// Pages whose hero is a logo (white box) -> replace with a real photo
 const heroLogoFixes = {
   'parque-mirador-la-vida-es-bella': '/pautas/parque-mirador-la-vida-bella/imagenes/IMG_0769.webp',
 };
 
-// Extra gallery photos per page dir (from pautas imagenes/ or imagenes-salento)
-// Goal: at least 4 imgs (prefer 6 when available)
 const galleryPicks = {
   'cabalgatas-cocora-magica': [
     '/pautas/cabalgatas_cocora_magica/imagenes/cabalgata-rio.webp',
@@ -266,7 +263,6 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
   const nameMatch = t.match(/<h1>([^<]+)<\/h1>/);
   const name = nameMatch ? nameMatch[1] : dir;
 
-  // Filter picks that exist on disk and are unique
   const validPicks = [];
   const seen = new Set();
   for (const p of picks) {
@@ -280,7 +276,6 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
     }
   }
 
-  // Hero fix: replace logo url in .hero-image background
   const heroFix = heroLogoFixes[dir];
   if (heroFix) {
     const d = diskPath(heroFix);
@@ -299,9 +294,6 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
     }
   }
 
-  // Also fix reserva relative hero if needed - leave as is if exists
-
-  // Rebuild gallery with up to 6 unique images (prefer existing gallery first, then picks)
   const galRe = /(<div class="gallery">)([\s\S]*?)(<\/div>)/;
   const galMatch = t.match(galRe);
   if (!galMatch) {
@@ -321,7 +313,7 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
   const finalSeen = new Set();
   for (const u of existing.concat(validPicks)) {
     if (finalSeen.has(u)) continue;
-    // verify exists
+
     const d = diskPath(u);
     if (!d || !fs.existsSync(d)) continue;
     finalSeen.add(u);
@@ -329,9 +321,8 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
     if (final.length >= 6) break;
   }
 
-  // ensure at least 4 if possible
   if (final.length < 4) {
-    // dump more from same folder as first pick
+
     const first = validPicks[0] || existing[0];
     if (first) {
       const folder = path.dirname(diskPath(first));
@@ -339,7 +330,7 @@ for (const [dir, picks] of Object.entries(galleryPicks)) {
         for (const f of fs.readdirSync(folder).sort()) {
           if (!/\.(webp|jpg|jpeg|png)$/i.test(f)) continue;
           const u = path.posix.join(path.posix.dirname(decodeURI(first).replace(/\\/g, '/')), f).replace(/ /g, '%20');
-          // better construct from known root
+
           const rootUrl = decodeURI(first).replace(/\/[^/]+$/, '/');
           const enc = rootUrl + f.replace(/ /g, '%20');
           if (finalSeen.has(enc)) continue;
@@ -372,7 +363,6 @@ console.log('GALLERIES_EXPANDED', galleriesExpanded);
 console.log('MISSING_PICKS', missingRefs.length);
 for (const x of missingRefs) console.log('  MISS', x);
 
-// Final audit
 const dirs = fs.readdirSync('public/paginas-pautantes', { withFileTypes: true }).filter(e => e.isDirectory());
 let stillThin = 0;
 let brokenHero = 0;

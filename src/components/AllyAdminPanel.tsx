@@ -111,7 +111,7 @@ const AllyAdminPanel: React.FC<AllyAdminPanelProps> = ({ onClose }) => {
         </button>
       </div>
 
-      {/* Estadísticas */}
+      { }
       {stats && (
         <div className="admin-stats">
           <div className="stat-card">
@@ -145,7 +145,7 @@ const AllyAdminPanel: React.FC<AllyAdminPanelProps> = ({ onClose }) => {
         </div>
       )}
 
-      {/* Filtros y búsqueda */}
+      { }
       <div className="admin-filters">
         <div className="filter-buttons">
           <button
@@ -187,7 +187,7 @@ const AllyAdminPanel: React.FC<AllyAdminPanelProps> = ({ onClose }) => {
         </button>
       </div>
 
-      {/* Lista de registros */}
+      { }
       <div className="admin-list">
         {loading ? (
           <div className="loading-state">Cargando registros...</div>
