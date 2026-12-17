@@ -33,7 +33,7 @@ class TranslationService {
 
     try {
 
-      const response = await fetch(`/i18n/${file}.json?v=3`)
+      const response = await fetch(`/i18n/${file}.json?v=4`)
       if (!response.ok) throw new Error(`Failed to load ${file}`)
       const dict = await response.json()
       this.translations[file] = dict

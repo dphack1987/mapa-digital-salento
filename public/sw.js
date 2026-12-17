@@ -13,8 +13,8 @@ const DATA_SHELL = [
   '/data/products.json',
   '/data/safety-data.json',
 
-  '/i18n/es.json?v=3',
-  '/i18n/en.json?v=3',
+  '/i18n/es.json?v=4',
+  '/i18n/en.json?v=4',
 ]
 
 const APP_SHELL = [
