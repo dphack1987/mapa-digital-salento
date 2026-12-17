@@ -1665,13 +1665,17 @@ function App() {
         <LazyMount minHeight={220}>
         <section className="chucho-home" aria-label={t('donChucho.homeAria', 'Don Chucho, tu asistente')}>
           <div className="chucho-home-media">
-            <img src="/avatar-don-chucho.webp" alt="Don Chucho" width={120} height={120} className="chucho-home-img" loading="lazy" />
+            <img src="/avatar-don-chucho.webp" srcSet="/avatar-don-chucho-400.webp 400w, /avatar-don-chucho.webp 1408w" sizes="(max-width: 800px) 220px, 380px" alt="Don Chucho" width={400} height={218} className="chucho-home-img" loading="lazy" />
             <span className="chucho-home-status">{t('donChucho.homeStatus', 'Responde en tu idioma · 14 idiomas')}</span>
+            <div className="chucho-home-demo" aria-hidden="true">
+              <div className="chucho-demo-row chucho-demo-user">{t('donChucho.demoQ', '¿Dónde comer trucha?')}</div>
+              <div className="chucho-demo-row chucho-demo-bot">{t('donChucho.demoA', 'En La Casona del centro, o en Fonda Boquía junto al río. ¿Te paso el WhatsApp?')}</div>
+            </div>
           </div>
           <div className="chucho-home-copy">
             <p className="eyebrow">{t('donChucho.homeEyebrow', 'Asistente local')}</p>
             <h2>{t('donChucho.homeTitle', 'Don Chucho')}</h2>
-            <p className="chucho-home-lead">{t('donChucho.homeLead', 'Todas las respuestas que necesitas de Salento, en un solo lugar y a la mano: comida, cafés, alojamientos, tours, rutas, transporte, clima y consejos.')}</p>
+            <p className="chucho-home-lead">{t('donChucho.homeLead', 'Todas las respuestas que necesitas de Salento, en un solo lugar, a la mano y en tu idioma: comida, cafés, alojamientos, tours, rutas, transporte, clima y consejos.')}</p>
             <form className="chucho-home-chat" onSubmit={(e) => { e.preventDefault(); setChuchoInitialQuestion(chuchoHomeQuery.trim()); setShowDonChuchoAI(true); setChuchoHomeQuery('') }}>
               <input
                 value={chuchoHomeQuery}
@@ -1691,7 +1695,7 @@ function App() {
             </ul>
             <div className="chucho-home-actions">
               <button type="button" className="text-button" onClick={() => setShowDonChuchoAI(true)}>{t('donChucho.homeCta', 'Abrir Don Chucho')}</button>
-              <small>{t('donChucho.homeNote', 'Respuesta directa, sin intermediarios · También funciona sin conexión')}</small>
+              <small>{t('donChucho.homeNote', 'Sin intermediarios ni comisiones · También funciona sin conexión')}</small>
             </div>
           </div>
         </section>
