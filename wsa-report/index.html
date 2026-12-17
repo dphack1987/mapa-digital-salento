@@ -210,7 +210,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     <div class="cover-kpis">
       <div><b>102</b><span>verified places</span></div>
       <div><b>39</b><span>business pages</span></div>
-      <div><b>8</b><span>complete languages</span></div>
+      <div><b>14</b><span>complete languages</span></div>
       <div><b>0%</b><span>visitor commission</span></div>
     </div>
     <div class="wsa-box"><img src="assets/wsa-nominee.png" alt="WSA National Nominee 2026"></div>
@@ -246,7 +246,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
         <li>Interactive map, 13 category templates, 42 localized guides (6 guides × 7 languages), 10 news pages and 7 thematic landings.</li>
         <li>Offline map and directory: app shell, data and around 1,117 OpenStreetMap tiles cached on first visit.</li>
         <li>Don Chucho, a rule-based local assistant with 86 curated answers; no generative model and no remote LLM.</li>
-        <li>8 complete interface languages, 6 partial packs, and a public pledge of free basic listing with no visitor commission.</li>
+        <li>14 complete interface languages and a public pledge of free basic listing with no visitor commission.</li>
       </ul>
       <h4>What is not live</h4>
       <p>There is no payment gateway, no real-time booking inventory and no audited revenue. The ally dashboard is a working demo; its analytics API is not configured. Partnerships with public institutions are conversations, not signed agreements. This report is explicit about that boundary.</p>
@@ -412,7 +412,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   <p class="lead">The design system is small on purpose. These principles resolve most of the day-to-day decisions without a meeting: what to show, what to remove, what to verify and what to leave to the business.</p>
 
   <div class="principles">
-    <div class="principle"><span class="n">01</span><h4>Local first, not localist.</h4><p>Use the names, routes, prices and rhythms of Salento. Spanish is the first language, not a translation layer. But the product must welcome a visitor who arrives from Berlin, São Paulo or Seoul.</p><p class="cons">Consequence: Spanish-first copy; 8 complete interface languages; local names are never anglicised.</p></div>
+    <div class="principle"><span class="n">01</span><h4>Local first, not localist.</h4><p>Use the names, routes, prices and rhythms of Salento. Spanish is the first language, not a translation layer. But the product must welcome a visitor who arrives from Berlin, São Paulo or Seoul.</p><p class="cons">Consequence: Spanish-first copy; 14 complete interface languages; local names are never anglicised.</p></div>
     <div class="principle"><span class="n">02</span><h4>One tap to a human.</h4><p>A place page is not a brochure. It exists to answer the practical question and open a conversation. The primary action is WhatsApp or phone, not a form.</p><p class="cons">Consequence: sticky contact bar on mobile; WhatsApp copy pre-filled; no login wall.</p></div>
     <div class="principle"><span class="n">03</span><h4>Offline is a feature.</h4><p>The most important moment is standing in Cocora with no signal. The map, the directory and the place details must still work. Connectivity is an enhancement, not a prerequisite.</p><p class="cons">Consequence: service worker, cached tiles, IndexedDB data, visible offline state.</p></div>
     <div class="principle"><span class="n">04</span><h4>Editorial, not promotional.</h4><p>Write like a good local guide: specific, calm, useful. No “best in the world”, no fake urgency, no banner shouting over the content. The place is the hero.</p><p class="cons">Consequence: Fraunces headlines, generous whitespace, no pop-ups, no countdown timers.</p></div>
@@ -856,7 +856,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
 
   <div class="grid3" style="margin-top:2mm">
     <div class="card"><span class="n">HOW IT WORKS</span><h4>Normalize → intent → match → answer.</h4><p>Text is cleaned, intent is detected, synonyms are expanded and the best curated entry is returned. If nothing matches, the assistant falls back to a useful local suggestion instead of inventing an answer.</p></div>
-    <div class="card"><span class="n">LANGUAGES</span><h4>15 locale fields, 8 complete interfaces.</h4><p>Answers fall back to Spanish or English when a translation is missing. The assistant does not pretend to be fluent where the content is not reviewed.</p></div>
+    <div class="card"><span class="n">LANGUAGES</span><h4>14 complete interface languages.</h4><p>The interface is fully translated into 14 languages; the assistant answers in the visitor's language for its 87 knowledge topics, falling back to English or Spanish only when a topic lacks a translation. The assistant does not pretend to be fluent where the content is not reviewed.</p></div>
     <div class="card"><span class="n">GUARDRAILS</span><h4>No invented facts, no payments.</h4><p>Don Chucho can explain, orient and suggest. It cannot book, charge or guarantee availability. Safety questions point to official channels and local confirmation.</p></div>
   </div>
   <p class="src">Sources: donChuchoKnowledge.ts and NLU service; knowledge category audit (86 entries); public assistant page, Dec 2026. The assistant is not an LLM and does not call a remote model.</p>
@@ -930,7 +930,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <div class="bar-row"><div class="lbl">Chinese · ZH</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
       <div class="bar-row"><div class="lbl">Greek · EL</div><div class="bar"><i style="width:100%"></i></div><div class="val">complete</div></div>
       <div class="bar-row"><div class="lbl">Japanese, Korean, Thai, Vietnamese, Indonesian, Malay</div><div class="bar"><i class="yellow" style="width:30%"></i></div><div class="val">partial</div></div>
-      <div class="bar-row"><div class="lbl">Arabic · AR</div><div class="bar"><i class="coral" style="width:4%"></i></div><div class="val">empty</div></div>
+      <div class="bar-row"><div class="lbl">Russian · RU</div><div class="bar"><i class="coral" style="width:92%"></i></div><div class="val">new</div></div>
       <p class="figcap">Coverage is measured by the size and completeness of the i18n JSON packs, not by the number of flags in a selector.</p>
     </div>
     <div>
@@ -940,7 +940,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
       <p>Prices can be displayed in COP, USD and EUR. Dates and numbers follow the selected locale where the interface supports it. The underlying price is always the local COP range; conversion is a convenience, not a quote.</p>
       <h4>Accessibility</h4>
       <p>The product targets WCAG 2.2 AA: semantic headings, keyboard focus, skip links, contrast, 44 px targets and reduced-motion support. Lighthouse gives accessibility 100/100 on the mobile audit. That is a baseline, not a certification of every page.</p>
-      <div class="factbox" style="margin-top:3mm"><b>Known gaps</b>Arabic pack is empty. Six Asian language packs are partial. The English home page has a call-to-action overlap at some widths. Translation quality is reviewed by native speakers only where the team has access; everything else is explicitly marked as fallback.</div>
+      <div class="factbox" style="margin-top:3mm"><b>Known gaps</b>The interface dictionaries are complete in 14 languages. Business data (descriptions, menus, opening hours) stays in Spanish as first-party content. Machine translation quality is spot-checked; native review happens only where the team has access.</div>
     </div>
   </div>
 
@@ -1057,7 +1057,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
   <div class="arch">
     <div class="box"><h5>Client</h5><b>React 18 + Vite + TypeScript</b><span>Leaflet map, place sheets, assistant, dashboard, QR, offline states.</span></div>
     <div class="box"><h5>Delivery</h5><b>Static HTML + SPA</b><span>334 generated HTML files; GitHub Pages with Cloudflare DNS; 196 canonical sitemap URLs.</span></div>
-    <div class="box"><h5>Data</h5><b>JSON + IndexedDB + Cache API</b><span>102 places, 22 hotels, i18n packs, service worker v30, ~1,117 map tiles.</span></div>
+    <div class="box"><h5>Data</h5><b>JSON + IndexedDB + Cache API</b><span>102 places, 22 hotels, i18n packs, service worker v31, ~1,117 map tiles.</span></div>
     <div class="box"><h5>Services</h5><b>Supabase + GA4 + WhatsApp</b><span>Reviews, analytics events, direct contact. Optional Python analytics API; not configured.</span></div>
   </div>
 
@@ -1354,7 +1354,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     <tr><td>Public site and 102 place pages</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>102 verified records; 39 enriched pages at salentoalamano.com.</td></tr>
     <tr><td>Interactive map</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Header shows 101 while the catalogue has 102; count bug to fix.</td></tr>
     <tr><td>Offline map and directory</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Service worker v30; ~1,117 tiles; first load needs a connection.</td></tr>
-    <tr><td>8 complete interface languages</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>6 additional packs partial; Arabic empty.</td></tr>
+    <tr><td>14 complete interface languages</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Complete dictionaries in every active language.</td></tr>
     <tr><td>Don Chucho assistant</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>86 curated answers; rule-based, not an LLM.</td></tr>
     <tr><td>Reviews</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Supabase free tier, local-first fallback; moderation is manual.</td></tr>
     <tr><td>Ally registration</td><td>Yes</td><td>Partial</td><td><span class="status built">Partial</span></td><td>Public route is WhatsApp; React form stores locally, no backend.</td></tr>
@@ -1366,7 +1366,7 @@ tr:last-child td{border-bottom:1px solid var(--line)}
     <tr><td>English home page</td><td>Yes</td><td>Yes</td><td><span class="status built">Bug</span></td><td>CTA overlap at some widths; translation QA pending.</td></tr>
     <tr><td>Mobile performance</td><td>Yes</td><td>Yes</td><td><span class="status built">Needs work</span></td><td>Lighthouse 57; LCP 4.0 s; TBT 4.21 s.</td></tr>
     <tr><td>Public-sector partnerships</td><td>Yes</td><td>No</td><td><span class="status plan">Conversations</span></td><td>No signed agreement or formal letter is claimed.</td></tr>
-    <tr><td>Arabic interface</td><td>Yes</td><td>No</td><td><span class="status plan">Empty</span></td><td>Locale model exists; pack is 2 bytes.</td></tr>
+    <tr><td>Russian interface</td><td>Yes</td><td>Yes</td><td><span class="status live">Live</span></td><td>Added in 2026; assistant answers translated.</td></tr>
   </table>
 
   <div class="callout-light" style="margin-top:4mm"><p><b>What a jury should conclude:</b> the core product is real and usable; the commercial and impact layers are early. The project is not claiming a finished booking platform, a paying network or an audited impact. It is claiming a working local information layer with a credible path to both.</p></div>

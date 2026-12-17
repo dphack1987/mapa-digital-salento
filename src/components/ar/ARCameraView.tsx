@@ -247,7 +247,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
       const preds = await model.detect(video, 4, 0.45)
       const mapped: CvDetection[] = (preds || [])
         .map((p: any) => ({
-          label: CV_LABELS[p.class] || p.class,
+          label: tr(`arv.coco.${p.class}`, CV_LABELS[p.class] || p.class),
           score: p.score,
           bbox: p.bbox as [number, number, number, number]
         }))
@@ -709,7 +709,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
         <div className="arv-sheet">
           <button
             className="arv-sheet-close"
-            aria-label="Cerrar ficha"
+            aria-label={tr('arv.closeSheet', 'Cerrar ficha')}
             onClick={() => {
               setSelected(null)
               if ('speechSynthesis' in window) window.speechSynthesis.cancel()
@@ -731,7 +731,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
                   <h3>{selected.name}</h3>
                   <div className="arv-sheet-meta">
                     ⭐ {selected.rating}
-                    {speaking && <span className="arv-speaking"> 🔊 Don Chucho hablando…</span>}
+                    {speaking && <span className="arv-speaking"> 🔊 {tr('arv.speaking', 'Don Chucho hablando…')}</span>}
                   </div>
                   <p>{selected.description}</p>
                 </>
@@ -747,7 +747,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
                   </p>
                 )}
                 <div className="arv-sheet-meta">
-                  {speaking && <span className="arv-speaking"> 🔊 Don Chucho narrando…</span>}
+                  {speaking && <span className="arv-speaking"> 🔊 {tr('arv.narrating', 'Don Chucho narrando…')}</span>}
                 </div>
                 <p>{landmark.story}</p>
                 <ul className="arv-sheet-facts">
@@ -772,7 +772,7 @@ function ARCameraView({ places, userLocation, locationError, onRequestLocation, 
                   onClose()
                 }}
               >
-                Ver ficha
+                {tr('arv.viewFile', 'Ver ficha')}
               </button>
             )}
           </div>

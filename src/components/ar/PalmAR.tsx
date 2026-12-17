@@ -1,6 +1,9 @@
 import { useEffect, useState, useRef } from 'react'
 import { AR_PALM_GLB_URL, AR_PALM_MODEL_URL } from '../../utils/platform'
+import translationService from '../../services/translationService'
 import './PalmAR.css'
+
+const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
 /**
  * Visor 3D + AR anclado de la palma de cera.
@@ -38,13 +41,13 @@ function PalmAR({ height = 170, label = 'Ver la palma de cera en realidad aument
 
   return (
     <div className="palm-ar-wrapper" style={{ height }}>
-      {planeDetected && <div className="palm-ar-status">✓ Plano detectado</div>}
+      {planeDetected && <div className="palm-ar-status">{tr('arv.planeDetected', '✓ Plano detectado')}</div>}
       <model-viewer
         ref={mvRef}
         className="palm-ar-mv"
         src={AR_PALM_GLB_URL}
         ios-src={AR_PALM_MODEL_URL}
-        alt={label}
+        alt={tr('arv.palmAlt', label)}
         ar
         ar-modes="webxr scene-viewer quick-look"
         ar-placement="floor"
