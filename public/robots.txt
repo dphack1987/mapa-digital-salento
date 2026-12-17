@@ -16,6 +16,7 @@ Allow: /fr/
 Allow: /pt/
 Allow: /it/
 Allow: /zh/
+Allow: /ru/
 Allow: /landing/
 
 # Disallow: pages with query parameters (to prevent duplicate content)

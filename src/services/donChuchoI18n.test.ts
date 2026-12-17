@@ -15,6 +15,12 @@ describe('Don Chucho i18n', () => {
     expect(missing.map(i => i.keywords[0])).toEqual([])
   })
 
+  it('cubre los items con traducción ru vía extraAnswerFor', async () => {
+    const { extraAnswerFor } = await import('./donChuchoKnowledgeI18n')
+    const missing = donChuchoKnowledge.getAllItems().filter(item => !extraAnswerFor(item, 'ru'))
+    expect(missing.map(i => i.keywords[0])).toEqual([])
+  })
+
   it('mantiene fallback en/es para idiomas sin traducción (ja)', () => {
     const reply = answerDonChucho('trucha', 'ja')
     expect(reply.text.length).toBeGreaterThan(10)

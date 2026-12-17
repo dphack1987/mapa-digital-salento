@@ -1188,7 +1188,6 @@ const QUERY_SCRIPT_LANGS: Array<[RegExp, Language]> = [
   [/[぀-ヿ]/, 'ja'],
   [/[가-힯ᄀ-ᇿ]/, 'ko'],
   [/[一-鿿]/, 'zh'],
-  [/[؀-ۿݐ-ݿ]/, 'ar'],
   [/[฀-๿]/, 'th']
 ]
 

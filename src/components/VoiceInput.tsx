@@ -9,7 +9,7 @@ import type { Language } from '../types'
 // uno por cada idioma soportado por la aplicación.
 export const SPEECH_LOCALES: Record<Language, string> = {
   es: 'es-CO', en: 'en-US', fr: 'fr-FR', de: 'de-DE', pt: 'pt-BR', it: 'it-IT', zh: 'zh-CN',
-  ja: 'ja-JP', ko: 'ko-KR', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', 'en-gb': 'en-GB', ar: 'ar-SA'
+  ja: 'ja-JP', ko: 'ko-KR', th: 'th-TH', vi: 'vi-VN', id: 'id-ID', ms: 'ms-MY', 'en-gb': 'en-GB', ru: 'ru-RU'
 }
 
 // Don Chucho es arriero varón: se prefiere una voz masculina del idioma.
@@ -138,7 +138,7 @@ const SPOKEN_CURRENCIES: Record<string, { cop: string; usd: string; eur: string 
   zh: { cop: '哥伦比亚比索', usd: '美元', eur: '欧元' },
   ja: { cop: 'コロンビアペソ', usd: '米ドル', eur: 'ユーロ' },
   ko: { cop: '콜롬비아 페소', usd: '미국 달러', eur: '유로' },
-  ar: { cop: 'بيزو كولومبي', usd: 'دولار أمريكي', eur: 'يورو' },
+  ru: { cop: 'колумбийские песо', usd: 'доллары США', eur: 'евро' },
   th: { cop: 'เปโซโคลอมเบีย', usd: 'ดอลลาร์สหรัฐ', eur: 'ยูโร' },
   vi: { cop: 'peso Colombia', usd: 'đô la Mỹ', eur: 'euro' },
   id: { cop: 'peso Kolombia', usd: 'dolar AS', eur: 'euro' },

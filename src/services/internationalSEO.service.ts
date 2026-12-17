@@ -368,6 +368,8 @@ class InternationalSEOService {
 <link rel="alternate" hreflang="fr-FR" href="${this.domain}/fr/" />
 <link rel="alternate" hreflang="pt-BR" href="${this.domain}/pt/" />
 <link rel="alternate" hreflang="it" href="${this.domain}/it/" />
+<link rel="alternate" hreflang="zh-CN" href="${this.domain}/zh/" />
+<link rel="alternate" hreflang="ru" href="${this.domain}/ru/" />
 <link rel="alternate" hreflang="x-default" href="${this.domain}/" />
 `
   }
@@ -510,6 +512,8 @@ Host: salentoalamano.com
 <link rel="alternate" hreflang="fr-FR" href="${this.domain}/fr/" />
 <link rel="alternate" hreflang="pt-BR" href="${this.domain}/pt/" />
 <link rel="alternate" hreflang="it" href="${this.domain}/it/" />
+<link rel="alternate" hreflang="zh-CN" href="${this.domain}/zh/" />
+<link rel="alternate" hreflang="ru" href="${this.domain}/ru/" />
 <link rel="alternate" hreflang="x-default" href="${this.domain}/" />
 \`\`\`
 

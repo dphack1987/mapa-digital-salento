@@ -6,7 +6,7 @@ import { EXTRA_ANSWERS_TH } from './donChuchoKnowledgeI18nTh'
 import { EXTRA_ANSWERS_VI } from './donChuchoKnowledgeI18nVi'
 import { EXTRA_ANSWERS_ID } from './donChuchoKnowledgeI18nId'
 import { EXTRA_ANSWERS_MS } from './donChuchoKnowledgeI18nMs'
-import { EXTRA_ANSWERS_AR } from './donChuchoKnowledgeI18nAr'
+import { EXTRA_ANSWERS_RU } from './donChuchoKnowledgeI18nRu'
 
 // Traducciones suplementarias para idiomas sin campo propio en KnowledgeItem.answer.
 // Clave: keyword normalizado (sin acentos, minúsculas) del item.
@@ -108,8 +108,7 @@ export const EXTRA_ANSWERS: Partial<Record<Language, Record<string, string>>> = 
   vi: EXTRA_ANSWERS_VI,
   id: EXTRA_ANSWERS_ID,
   ms: EXTRA_ANSWERS_MS,
-  ar: EXTRA_ANSWERS_AR
-}
+  ru: EXTRA_ANSWERS_RU,}
 
 // Devuelve la traducción suplementaria para un item, si existe.
 export function extraAnswerFor(item: KnowledgeItem, language: Language): string | undefined {

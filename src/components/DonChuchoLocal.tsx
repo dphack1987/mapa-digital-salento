@@ -62,7 +62,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
   const { speak, stop: stopSpeaking, isSpeaking } = useSpeechSynthesis()
   const [detailLevel] = useDetailLevel()
   const [showGenerativeUI, setShowGenerativeUI] = useState(false)
-  const [speechOn, setSpeechOn] = useState(true)
+  const [speechOn, setSpeechOn] = useState(false)
   const messagesRef = useRef<HTMLDivElement | null>(null)
 
   const quickActionsLabels: Record<string, { label: string; emoji: string; category: string }[]> = {
@@ -130,14 +130,6 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
       { label: '여행 팁', emoji: '💡', category: 'consejos' },
       { label: '축제', emoji: '🎉', category: 'festivales' }
     ],
-    ar: [
-      { label: 'المأكولات', emoji: '🍽️', category: 'gastronomia' },
-      { label: 'التاريخ', emoji: '📜', category: 'historia' },
-      { label: 'البلديات', emoji: '🏘️', category: 'municipios' },
-      { label: 'التجارب', emoji: '🌄', category: 'Atractivos Turísticos' },
-      { label: 'نصائح السفر', emoji: '💡', category: 'consejos' },
-      { label: 'المهرجانات', emoji: '🎉', category: 'festivales' }
-    ],
     th: [
       { label: 'อาหาร', emoji: '🍽️', category: 'gastronomia' },
       { label: 'ประวัติศาสตร์', emoji: '📜', category: 'historia' },
@@ -169,6 +161,22 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
       { label: 'Pengalaman', emoji: '🌄', category: 'Atractivos Turísticos' },
       { label: 'Tip perjalanan', emoji: '💡', category: 'consejos' },
       { label: 'Festival', emoji: '🎉', category: 'festivales' }
+    ],
+    ru: [
+      { label: 'Гастрономия', emoji: '🍽️', category: 'gastronomia' },
+      { label: 'История', emoji: '📜', category: 'historia' },
+      { label: 'Города', emoji: '🏘️', category: 'municipios' },
+      { label: 'Впечатления', emoji: '🌄', category: 'Atractivos Turísticos' },
+      { label: 'Советы', emoji: '💡', category: 'consejos' },
+      { label: 'Фестивали', emoji: '🎉', category: 'festivales' }
+    ],
+    zh: [
+      { label: '美食', emoji: '🍽️', category: 'gastronomia' },
+      { label: '历史', emoji: '📜', category: 'historia' },
+      { label: '城镇', emoji: '🏘️', category: 'municipios' },
+      { label: '体验', emoji: '🌄', category: 'Atractivos Turísticos' },
+      { label: '实用建议', emoji: '💡', category: 'consejos' },
+      { label: '节庆', emoji: '🎉', category: 'festivales' }
     ]
   }
   const quickActions = quickActionsLabels[language] || quickActionsLabels.es
@@ -186,14 +194,14 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
   // al contenido (p. ej. cuando el navegador termina de cargar las voces).
   const spokenCountRef = useRef(0)
   useEffect(() => {
-    if (!speechOn) return
+    if (!speechOn || !open) return
     if (conversationHistory.length <= spokenCountRef.current) return
     const last = conversationHistory[conversationHistory.length - 1]
     spokenCountRef.current = conversationHistory.length
     if (last && last.role === 'assistant' && last.text.trim()) {
       speak(last.text, SPEECH_LOCALES[language])
     }
-  }, [conversationHistory, speechOn, language, speak])
+  }, [conversationHistory, speechOn, open, language, speak])
 
   function decorateDonChuchoReply(text: string, baseReply: string): string {
     // Las respuestas de la KB ya vienen redactadas con voz de Don Chucho.
@@ -208,36 +216,20 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
     if (isDefensive) {
       return [t('donChucho.sugSafeRoute', '¿Te ayudo con la ruta segura?'), t('donChucho.sugHotelOptions', '¿Quieres ver opciones de hoteles?'), t('donChucho.sugRelaxed', '¿Prefieres plan tranquilo?')]
     }
-    const spanishSuggestions = {
-      hotel: ['¿Te sirve algo más cerca del centro?', '¿Quieres opción con desayuno?', '¿Prefieres algo más tranquilo?'],
-      comida: ['¿Te gusta trucha o cocina local?', '¿Quieres algo para almuerzo?', '¿Te conviene algo tipo típico?'],
-      mirador: ['¿Te interesa ir al atardecer?', '¿Te lo combino con Cocora?', '¿Quieres ruta corta o más caminata?'],
-      cascada: ['¿Quieres la ruta más fácil?', '¿Te interesa ir desde Boquía?', '¿Te sirve algo para ir temprano?'],
-      finca: ['¿Te interesa el tour del café?', '¿Quieres reserva o sugerencia?', '¿Te sirve algo más educativo?'],
-      default: ['¿Te ayudo con la ruta?', '¿Quieres plan del día?', '¿Quieres algo más tranquilo?']
+    const suggestions = {
+      hotel: [t('donChucho.sugHotel1', '¿Te sirve algo más cerca del centro?'), t('donChucho.sugHotel2', '¿Quieres opción con desayuno?'), t('donChucho.sugHotel3', '¿Prefieres algo más tranquilo?')],
+      food: [t('donChucho.sugFood1', '¿Te gusta trucha o cocina local?'), t('donChucho.sugFood2', '¿Quieres algo para almuerzo?'), t('donChucho.sugFood3', '¿Te conviene algo tipo típico?')],
+      viewpoint: [t('donChucho.sugView1', '¿Te interesa ir al atardecer?'), t('donChucho.sugView2', '¿Te lo combino con Cocora?'), t('donChucho.sugView3', '¿Quieres ruta corta o más caminata?')],
+      waterfall: [t('donChucho.sugWater1', '¿Quieres la ruta más fácil?'), t('donChucho.sugWater2', '¿Te interesa ir desde Boquía?'), t('donChucho.sugWater3', '¿Te sirve algo para ir temprano?')],
+      farm: [t('donChucho.sugFarm1', '¿Te interesa el tour del café?'), t('donChucho.sugFarm2', '¿Quieres reserva o sugerencia?'), t('donChucho.sugFarm3', '¿Te sirve algo más educativo?')],
+      default: [t('donChucho.sugDefault1', '¿Te ayudo con la ruta?'), t('donChucho.sugDefault2', '¿Quieres plan del día?'), t('donChucho.sugDefault3', '¿Quieres algo más tranquilo?')]
     }
-    const englishSuggestions = {
-      hotel: ['Need something closer to town?', 'Would you like breakfast included?', 'Prefer a quieter stay?'],
-      food: ['Do you want trout or local dishes?', 'Planning lunch?', 'Interested in something traditional?'],
-      viewpoint: ['Do you want sunset?', 'Shall I combine it with Cocora?', 'Short route or a longer walk?'],
-      waterfall: ['Want the easiest trail?', 'Do you want a Boquía route?', 'Would you like an early departure?'],
-      farm: ['Interested in a coffee tour?', 'Need a reservation tip?', 'Want something more educational?'],
-      default: ['Need help with the route?', 'Want a day plan?', 'Prefer a quieter option?']
-    }
-    if (isEnglish) {
-      if (query.includes('hotel') || query.includes('stay')) return englishSuggestions.hotel
-      if (query.includes('eat') || query.includes('restaurant') || query.includes('trout')) return englishSuggestions.food
-      if (query.includes('mirador') || query.includes('photo') || query.includes('view')) return englishSuggestions.viewpoint
-      if (query.includes('waterfall') || query.includes('trail') || query.includes('boquia')) return englishSuggestions.waterfall
-      if (query.includes('farm') || query.includes('coffee')) return englishSuggestions.farm
-      return englishSuggestions.default
-    }
-    if (query.includes('hotel') || query.includes('hospedaje')) return spanishSuggestions.hotel
-    if (query.includes('comer') || query.includes('restaurante') || query.includes('trucha')) return spanishSuggestions.comida
-    if (query.includes('mirador') || query.includes('fotos') || query.includes('vista')) return spanishSuggestions.mirador
-    if (query.includes('cascada') || query.includes('sendero') || query.includes('boquía')) return spanishSuggestions.cascada
-    if (query.includes('finca') || query.includes('cafe') || query.includes('café')) return spanishSuggestions.finca
-    return spanishSuggestions.default
+    if (query.includes('hotel') || query.includes('hospedaje') || query.includes('stay')) return suggestions.hotel
+    if (query.includes('comer') || query.includes('restaurante') || query.includes('trucha') || query.includes('eat') || query.includes('trout')) return suggestions.food
+    if (query.includes('mirador') || query.includes('fotos') || query.includes('vista') || query.includes('photo') || query.includes('view')) return suggestions.viewpoint
+    if (query.includes('cascada') || query.includes('sendero') || query.includes('boquía') || query.includes('waterfall') || query.includes('trail') || query.includes('boquia')) return suggestions.waterfall
+    if (query.includes('finca') || query.includes('cafe') || query.includes('café') || query.includes('farm') || query.includes('coffee')) return suggestions.farm
+    return suggestions.default
   }
 
   function ask(text: string, userMessageAlreadyAdded = false) {
@@ -362,10 +354,9 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         setConversationHistory(prev => [...prev, { role: 'assistant', text: finalAnswer }])
 
         if (isDefensive) {
-          const actionSuggestions = defensiveActions.includes('redirect_routes_landing')
-            ? ['Estado de vías', 'Hoteles disponibles', 'Valle del Cocora']
-            : ['Ver servicios', 'Contactar comercios', 'Planear visita']
-          setSuggestions(isEnglish ? ['Official info', 'Available services', 'Plan visit'] : actionSuggestions)
+          setSuggestions(defensiveActions.includes('redirect_routes_landing')
+            ? [t('donChucho.actRoutes', 'Estado de vías'), t('donChucho.actHotels', 'Hoteles disponibles'), t('donChucho.actCocora', 'Valle del Cocora')]
+            : [t('donChucho.actServices', 'Ver servicios'), t('donChucho.actContact', 'Contactar comercios'), t('donChucho.actPlan', 'Planear visita')])
         } else {
           const followUpSuggestions = _donChuchoKnowledge?.getFollowUpSuggestions(text, kbLang) || []
           setSuggestions(followUpSuggestions.length > 0 ? followUpSuggestions : buildNaturalSuggestions(text, false))
@@ -377,11 +368,9 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
       }
 
       // Fallback si no hay respuesta en base de conocimiento
-      const fallbackAnswer = isEnglish 
-        ? "I'm your local guide. Ask me about food, hotels, tours, or anything about Salento!"
-        : "Soy tu guía local de Salento. Pregúntame sobre comida, hoteles, tours o cualquier cosa sobre Salento!"
+      const fallbackAnswer = t('donChucho.fallbackAnswer', 'Soy tu guía local de Salento. Pregúntame sobre comida, hoteles, tours o cualquier cosa sobre Salento!')
       setAnswer(fallbackAnswer)
-      setSuggestions(['Gastronomía', 'Hoteles', 'Coffee tours', 'Transporte'])
+      setSuggestions([t('categories.Restaurantes', 'Restaurantes'), t('categories.Alojamientos', 'Alojamientos'), t('categories.Coffee Tours', 'Coffee Tours'), t('categories.Servicios', 'Servicios')])
       setIsTyping(false)
       setQuestion('')
       setConversationHistory(prev => [...prev, { role: 'assistant', text: fallbackAnswer }])
@@ -435,7 +424,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
 
             {conversationHistory.length === 0 && showQuickActions && (
               <div className="chucho-quick-actions">
-                <p className="chucho-quick-title">{isEnglish ? 'What interests you?' : '¿Qué te interesa?'}</p>
+                <p className="chucho-quick-title">{t('donChucho.quickTitle', '¿Qué te interesa?')}</p>
                 <div className="chucho-quick-grid">
                   {quickActions.map((action, i) => (
                     <button key={i} className="chucho-quick-btn" onClick={() => ask(action.label)}>
@@ -476,11 +465,11 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
                 {pendingActions.map((action, i) => (
                   <button key={i} className="chucho-action-btn" onClick={() => executeAction(action)}>
                     {action.type === 'whatsapp' && <><Phone size={14} /> WhatsApp</>}
-                    {action.type === 'call' && <><Phone size={14} /> Llamar</>}
+                    {action.type === 'call' && <><Phone size={14} /> {t('donChucho.call', 'Llamar')}</>}
                     {action.type === 'open-map' && <><MapPin size={14} /> {t('donChucho.directions', 'Cómo llegar')}</>}
-                    {action.type === 'navigate' && <><Compass size={14} /> Navegar</>}
-                    {action.type === 'share' && <><Share2 size={14} /> Compartir</>}
-                    {action.type === 'save-favorite' && <><Heart size={14} /> Guardar</>}
+                    {action.type === 'navigate' && <><Compass size={14} /> {t('donChucho.navigate', 'Navegar')}</>}
+                    {action.type === 'share' && <><Share2 size={14} /> {t('qr.share', 'Compartir')}</>}
+                    {action.type === 'save-favorite' && <><Heart size={14} /> {t('donChucho.save', 'Guardar')}</>}
                   </button>
                 ))}
               </div>

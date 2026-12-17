@@ -18,6 +18,32 @@ async def create_review(review: ReviewCreate):
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.get("/search-results")
+async def search_reviews(
+    query: str = Query(..., min_length=2),
+    language: Optional[str] = Query(None, pattern="^(es|en)$")
+):
+    """
+    Busca reseñas por texto en título, comentario o nombre del lugar
+    """
+    all_reviews = db.get_all_reviews(limit=500)
+    query_lower = query.lower()
+
+    filtered = [
+        r for r in all_reviews
+        if (
+            (not language or r.language == language) and
+            (
+                query_lower in r.title.lower() or
+                query_lower in r.comment.lower() or
+                query_lower in r.place_name.lower()
+            )
+        )
+    ]
+
+    return filtered[:50]
+
+
 @router.get("/{review_id}", response_model=ReviewResponse)
 async def get_review(review_id: str):
     """
@@ -82,32 +108,6 @@ async def mark_review_helpful(review_id: str):
     if not success:
         raise HTTPException(status_code=404, detail="Reseña no encontrada")
     return {"success": True, "message": "Reseña marcada como útil"}
-
-
-@router.get("/search-results")
-async def search_reviews(
-    query: str = Query(..., min_length=2),
-    language: Optional[str] = Query(None, pattern="^(es|en)$")
-):
-    """
-    Busca reseñas por texto en título, comentario o nombre del lugar
-    """
-    all_reviews = db.get_all_reviews(limit=500)
-    query_lower = query.lower()
-
-    filtered = [
-        r for r in all_reviews
-        if (
-            (not language or r.language == language) and
-            (
-                query_lower in r.title.lower() or
-                query_lower in r.comment.lower() or
-                query_lower in r.place_name.lower()
-            )
-        )
-    ]
-
-    return filtered[:50]
 
 
 @router.get("/stats/{place_id}", response_model=ReviewStats)

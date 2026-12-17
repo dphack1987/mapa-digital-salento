@@ -32,22 +32,24 @@ class TranslationService {
    * Cargar traducciones para un idioma específico desde public/i18n/
    */
   private async loadLanguage(lang: Language): Promise<TranslationDict> {
-    if (this.loadedLanguages.has(lang)) {
-      return this.translations[lang] || {}
+    // en-gb usa el mismo diccionario que en (evita un 404 innecesario)
+    const file: Language = lang === 'en-gb' ? 'en' : lang
+    if (this.loadedLanguages.has(file)) {
+      return this.translations[file] || {}
     }
 
     try {
       // El query evita 404 antiguos cacheados en el CDN (Cloudflare) desde antes
       // de que existieran los JSON por idioma. Subir la versión si cambian las traducciones.
-      const response = await fetch(`/i18n/${lang}.json?v=2`)
-      if (!response.ok) throw new Error(`Failed to load ${lang}`)
+      const response = await fetch(`/i18n/${file}.json?v=3`)
+      if (!response.ok) throw new Error(`Failed to load ${file}`)
       const dict = await response.json()
-      this.translations[lang] = dict
-      this.loadedLanguages.add(lang)
+      this.translations[file] = dict
+      this.loadedLanguages.add(file)
       this.emitChange()
       return dict
     } catch (e) {
-      console.warn(`No se pudo cargar traducciones para ${lang}, usando fallback`)
+      console.warn(`No se pudo cargar traducciones para ${file}, usando fallback`)
       return {}
     }
   }
@@ -68,6 +70,7 @@ class TranslationService {
       'de': 'de', 'de-de': 'de',
       'pt': 'pt', 'pt-br': 'pt', 'pt-pt': 'pt',
       'it': 'it', 'it-it': 'it',
+      'ru': 'ru', 'ru-ru': 'ru',
       'zh': 'zh', 'zh-cn': 'zh', 'zh-tw': 'zh',
       'ja': 'ja', 'ja-jp': 'ja',
       'ko': 'ko', 'ko-kr': 'ko',
@@ -75,7 +78,6 @@ class TranslationService {
       'vi': 'vi', 'vi-vn': 'vi',
       'id': 'id', 'id-id': 'id',
       'ms': 'ms', 'ms-my': 'ms',
-      'ar': 'ar', 'ar-sa': 'ar',
     }
 
     for (const [key, val] of Object.entries(langMap)) {

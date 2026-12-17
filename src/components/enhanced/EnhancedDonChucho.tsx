@@ -119,7 +119,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
   const [isDeviceOffline, setIsDeviceOffline] = useState(!navigator.onLine)
   const [offlineNoticeDismissed, setOfflineNoticeDismissed] = useState(false)
   const [isSpeaking, setIsSpeaking] = useState(false)
-  const [voiceEnabled, setVoiceEnabled] = useState(true)
+  const [voiceEnabled, setVoiceEnabled] = useState(false)
   const [selectedVoice, setSelectedVoice] = useState<SpeechSynthesisVoice | null>(null)
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([])
   const [voiceNotice, setVoiceNotice] = useState('')

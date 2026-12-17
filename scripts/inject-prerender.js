@@ -141,3 +141,28 @@ if (!/hreflang="zh-CN"/i.test(html) && !/hrefLang="zh-CN"/.test(html)) {
 
 fs.writeFileSync(distPath, html, 'utf8');
 console.log('Prerender + meta tags injected into dist/index.html');
+
+const LOCALE_HOMES = [
+  { dir: 'es', lang: 'es-CO', canonical: 'https://www.salentoalamano.com/' },
+  { dir: 'en', lang: 'en', canonical: 'https://www.salentoalamano.com/en/' },
+  { dir: 'de', lang: 'de', canonical: 'https://www.salentoalamano.com/de/' },
+  { dir: 'fr', lang: 'fr', canonical: 'https://www.salentoalamano.com/fr/' },
+  { dir: 'pt', lang: 'pt-BR', canonical: 'https://www.salentoalamano.com/pt/' },
+  { dir: 'it', lang: 'it', canonical: 'https://www.salentoalamano.com/it/' },
+  { dir: 'zh', lang: 'zh-CN', canonical: 'https://www.salentoalamano.com/zh/' },
+  { dir: 'ru', lang: 'ru', canonical: 'https://www.salentoalamano.com/ru/' },
+];
+
+for (const locale of LOCALE_HOMES) {
+  const target = path.join(__dirname, '..', 'dist', locale.dir, 'index.html');
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  let localized = html
+    .replace(/<html lang="[^"]*"/, `<html lang="${locale.lang}"`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${locale.canonical}" />`);
+  localized = localized.replace(
+    '<title>',
+    `<link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/" /><title>`
+  );
+  fs.writeFileSync(target, localized, 'utf8');
+}
+console.log(`Locale homes generated: ${LOCALE_HOMES.map((l) => l.dir).join(', ')}`);

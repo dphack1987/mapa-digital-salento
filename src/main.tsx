@@ -51,7 +51,7 @@ if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     const registerSW = () => {
     // El query evita el /sw.js viejo cacheado 31 dias en Cloudflare.
     // Subir la version si cambia sw.js (mismo query que DATA_SHELL en sw.js).
-    navigator.serviceWorker.register('/sw.js?v=2')
+    navigator.serviceWorker.register('/sw.js?v=3')
       .then((registration) => {
         console.log('SW registered: ', registration)
       })

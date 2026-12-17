@@ -178,7 +178,7 @@ export function answerDonChucho(
     const prefixes: Partial<Record<Language, string>> = {
       es: `Sobre ${topic}:`, en: `About ${topic}:`, de: `Zu ${topic}:`,
       fr: `À propos de ${topic} :`, pt: `Sobre ${topic}:`, it: `Su ${topic}:`,
-      zh: `关于${topic}：`
+      zh: `关于${topic}：`, ru: `Про ${topic}:`, ja: `${topic}について：`, ko: `${topic}에 대해:`, th: `เกี่ยวกับ ${topic}:`, vi: `Về ${topic}:`, id: `Tentang ${topic}:`, ms: `Tentang ${topic}:`
     }
     const prefix = prefixes[replyLanguage] || prefixes.en!
     const noData: Partial<Record<Language, string>> = {
@@ -188,7 +188,7 @@ export function answerDonChucho(
       fr: `Je n'ai pas ce détail précis sur ${topic}, mais voici ce que je sais :`,
       pt: `Não tenho esse dado exato sobre ${topic}, mas eis o que sei:`,
       it: `Non ho quel dato preciso su ${topic}, ma ecco cosa so:`,
-      zh: `关于${topic}我没有这个具体数据，但我知道的是：`
+      zh: `关于${topic}我没有这个具体数据，但我知道的是：`, ru: `У меня нет точных данных о ${topic}, но вот что я знаю:`, ja: `${topic}について正確な情報はありませんが、わかっていることはこちらです：`, ko: `${topic}에 대한 정확한 정보는 없지만, 제가 아는 것은 이렇습니다:`, th: `ฉันไม่มีข้อมูลเฉพาะเรื่อง ${topic} แต่มีสิ่งนี้ที่ฉันรู้:`, vi: `Tôi không có thông tin cụ thể về ${topic}, nhưng đây là những gì tôi biết:`, id: `Saya tidak punya detail spesifik tentang ${topic}, tapi ini yang saya tahu:`, ms: `Saya tiada butiran khusus tentang ${topic}, tetapi ini yang saya tahu:`
     }
     const done: Partial<Record<Language, string>> = {
       es: `Con eso te doy lo esencial de ${topic}. Si quieres profundizar en algo o pasamos a otro tema, dime.`,
@@ -197,7 +197,7 @@ export function answerDonChucho(
       fr: `Voilà l'essentiel sur ${topic}. Dites-moi si vous voulez approfondir ou changer de sujet.`,
       pt: `Isso é o essencial sobre ${topic}. Me diga se quer aprofundar ou mudar de assunto.`,
       it: `Ecco l'essenziale su ${topic}. Dimmi se vuoi approfondire o cambiare argomento.`,
-      zh: `以上是关于${topic}的要点。想深入了解或换个话题，告诉我。`
+      zh: `以上是关于${topic}的要点。想深入了解或换个话题，告诉我。`, ru: `Это главное о ${topic}. Скажите, если хотите углубиться или сменить тему.`, ja: `${topic}の要点は以上です。詳しく知りたい場合や別の話題に変えたい場合は教えてください。`, ko: `${topic}에 대한 핵심은 이것입니다. 더 깊이 알고 싶거나 다른 주제로 넘어가고 싶으면 말해 주세요.`, th: `นี่คือสาระสำคัญเกี่ยวกับ ${topic} หากต้องการรายละเอียดเพิ่มเติมหรือเปลี่ยนหัวข้อ บอกได้เลย`, vi: `Đó là những điều cốt yếu về ${topic}. Cho tôi biết nếu bạn muốn tìm hiểu sâu hơn hoặc chuyển chủ đề.`, id: `Itu inti tentang ${topic}. Beri tahu saya jika ingin lebih dalam atau ganti topik.`, ms: `Itu inti tentang ${topic}. Beritahu saya jika ingin lebih mendalam atau tukar topik.`
     }
     const text = extracted
       ? `${prefix} ${extracted}`

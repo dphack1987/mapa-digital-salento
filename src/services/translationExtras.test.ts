@@ -11,7 +11,7 @@ import {
 } from './donChuchoNlu'
 import type { Language } from '../types'
 
-const LOCALIZED: Language[] = ['ar', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'zh']
+const LOCALIZED: Language[] = ['ja', 'ko', 'th', 'vi', 'id', 'ms', 'zh']
 const CORE_KEYS = [
   'hero.title',
   'nav.home',
@@ -66,7 +66,7 @@ describe('traducciones adicionales', () => {
   })
 
   it('Don Chucho responde en los idiomas localizados', () => {
-    for (const language of ['ar', 'ja', 'ko', 'th', 'vi', 'id', 'ms'] as Language[]) {
+    for (const language of ['ja', 'ko', 'th', 'vi', 'id', 'ms'] as Language[]) {
       expect(smallTalkReply('greeting', language)).not.toBe(smallTalkReply('greeting', 'en'))
       expect(fallbackReply(language)).not.toBe(fallbackReply('en'))
       expect(localizedSuggestions('general', language).length).toBeGreaterThan(0)

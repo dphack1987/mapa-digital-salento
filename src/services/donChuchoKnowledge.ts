@@ -35,7 +35,7 @@ export interface KnowledgeItem {
     id?: string
     ms?: string
     'en-gb'?: string
-    ar?: string
+    ru?: string
   }
   followUp?: string[]
   relatedPlaces?: number[]

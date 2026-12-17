@@ -25,7 +25,7 @@ async function main() {
   console.log('select encontrado:', hasSelect);
 
   const results = {};
-  for (const lang of ['en', 'fr', 'de', 'pt', 'it', 'zh', 'ja', 'ko', 'ar', 'th']) {
+  for (const lang of ['en', 'fr', 'de', 'pt', 'it', 'ru', 'zh', 'ja', 'ko', 'th', 'vi', 'id', 'ms']) {
     await page.select('select', lang).catch(async () => {
       // quizas el value es el code tipo 'EN'
       await page.evaluate((l) => {

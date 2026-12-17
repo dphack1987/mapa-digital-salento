@@ -220,7 +220,7 @@ const DonChucho = lazy(() => import('./components/DonChuchoLocal'))
 function LoadingFallback() {
   return (
     <div className="loading-fallback">
-      <div className="loading-spinner">Cargando...</div>
+      <div className="loading-spinner">{trStatic('loading', 'Cargando...')}</div>
     </div>
   )
 }
@@ -601,16 +601,17 @@ function App() {
   const [language, setLanguage] = useState<Language>(() => {
     try {
       if (typeof window !== 'undefined') {
-        const queryLang = new URLSearchParams(window.location.search).get('lang')
-        if (queryLang && (Object.values(LanguageConst) as string[]).includes(queryLang)) {
-          return queryLang as Language
-        }
-        const path = window.location.pathname
-        const localeMatch = path.match(/^\/(en|de|fr|pt|it|zh|ja|ko|th|vi|id|ms|ar)\//)
-        if (localeMatch) {
-          // Las claves de Language son minúsculas ('fr'), no 'FR'.
-          return localeMatch[1] as Language
-        }
+      const queryLang = new URLSearchParams(window.location.search).get('lang')
+      if (queryLang && (Object.values(LanguageConst) as string[]).includes(queryLang)) {
+        translationService.setLanguage(queryLang as Language)
+        return queryLang as Language
+      }
+      const path = window.location.pathname
+      const localeMatch = path.match(/^\/(en|de|fr|pt|it|zh|ja|ko|th|vi|id|ms|ru)\//)
+      if (localeMatch) {
+        translationService.setLanguage(localeMatch[1] as Language)
+        return localeMatch[1] as Language
+      }
       }
       return translationService.initialize()
     } catch (e) { console.warn('[init] translation lazy fallback es:', e); return 'es' as Language }
@@ -619,13 +620,13 @@ function App() {
 
   // Re-render cuando terminan de cargar las traducciones de un idioma:
   // sin esto, cambiar de idioma no actualizaba la página (carga async).
-  const [, setI18nTick] = useState(0)
+  const [i18nTick, setI18nTick] = useState(0)
   useEffect(() => translationService.subscribe(() => setI18nTick(v => v + 1)), [])
 
   useEffect(() => {
     if (typeof document === 'undefined') return
     document.documentElement.lang = language
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.dir = 'ltr'
   }, [language])
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null)
   const [places, setPlaces] = useState<Place[]>([])
@@ -755,7 +756,7 @@ function App() {
     vi: 'vi_VN',
     id: 'id_ID',
     ms: 'ms_MY',
-    ar: 'ar_AR',
+    ru: 'ru_RU',
     'en-gb': 'en_GB'
   }
   const currentLocale = localeMap[language] || 'es_CO'
@@ -787,7 +788,7 @@ function App() {
       if (effectiveCategory && effectiveCategory !== 'Todo') {
         return t('meta.categoryDesc', `Encuentra y reserva los mejores ${effectiveCategory.toLowerCase()} en Salento, Quindío 2026. Aliados locales verificados, contacto directo, Valle del Cocora, tours de café, cabalgatas y jeeps Willys.`).replace('{cat}', effectiveCategory.toLowerCase())
       }
-      return translationService.translate('meta.homeDesc')
+      return translationService.translate('meta.homeDesc', 'Mapa turístico interactivo de Salento, Quindío. Alojamientos, gastronomía, experiencias y comercio local verificados.')
     } catch (e) {
       return 'Mapa turístico interactivo de Salento, Quindío. Alojamientos, gastronomía, experiencias y comercio local verificados.'
     }
@@ -859,6 +860,7 @@ function App() {
   }, [places])
   
   const t = (key: string, fallback?: string) => translationService.translate(key, fallback)
+  const rich = (text: string) => ({ __html: text.replace(/\n/g, '<br/>') })
 
   const handleProviderAction = useCallback((providerId: number, action: 'reserve' | 'order' | 'contact') => {
     const provider = places.find(p => p.id === providerId)
@@ -1274,7 +1276,7 @@ function App() {
     }
     const lead = document.getElementById('hero-lead')
     if (lead) lead.textContent = t('hero.lead', 'Mapa, directorio local y WhatsApp directo con negocios verificados. Sin comisiones, sin intermediarios.')
-  }, [language, isChristmas, currency])
+  }, [language, isChristmas, currency, i18nTick])
 
   const topSlot = document.getElementById('top-slot')
   const heroSlot = document.getElementById('hero-app')
@@ -1312,16 +1314,9 @@ function App() {
           <link rel="alternate" hrefLang="fr" href="https://www.salentoalamano.com/fr/" />
           <link rel="alternate" hrefLang="pt-BR" href="https://www.salentoalamano.com/pt/" />
           <link rel="alternate" hrefLang="it" href="https://www.salentoalamano.com/it/" />
-          <link rel="alternate" hrefLang="zh-CN" href="https://www.salentoalamano.com/zh/" />
-          <link rel="alternate" hrefLang="ja" href="https://www.salentoalamano.com/?lang=ja" />
-          <link rel="alternate" hrefLang="ko" href="https://www.salentoalamano.com/?lang=ko" />
-          <link rel="alternate" hrefLang="th" href="https://www.salentoalamano.com/?lang=th" />
-          <link rel="alternate" hrefLang="vi" href="https://www.salentoalamano.com/?lang=vi" />
-          <link rel="alternate" hrefLang="id" href="https://www.salentoalamano.com/?lang=id" />
-          <link rel="alternate" hrefLang="ms" href="https://www.salentoalamano.com/?lang=ms" />
-          <link rel="alternate" hrefLang="ar" href="https://www.salentoalamano.com/?lang=ar" />
-          <link rel="alternate" hrefLang="en-GB" href="https://www.salentoalamano.com/?lang=en-gb" />
-          <link rel="alternate" hrefLang="x-default" href="https://www.salentoalamano.com/" />
+            <link rel="alternate" hrefLang="zh-CN" href="https://www.salentoalamano.com/zh/" />
+            <link rel="alternate" hrefLang="ru" href="https://www.salentoalamano.com/ru/" />
+            <link rel="alternate" hrefLang="x-default" href="https://www.salentoalamano.com/" />
         </>)}
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
@@ -1401,7 +1396,7 @@ function App() {
               <option value={LanguageConst.vi}>Tiếng Việt</option>
               <option value={LanguageConst.id}>Indonesia</option>
               <option value={LanguageConst.ms}>Melayu</option>
-              <option value={LanguageConst.ar}>العربية</option>
+              <option value={LanguageConst.ru}>Русский</option>
               <option value={LanguageConst['en-gb']}>EN-GB</option>
             </select>
             <select aria-label={t('aria.changeCurrency', 'Cambiar moneda')} value={currency} onChange={(event) => setCurrency(event.target.value as Currency)}><option value="COP">COP</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
@@ -1877,8 +1872,8 @@ function App() {
                   <ul className="hoy-plan-list">
                     {plan.items.map((item) => (
                       <li key={item.id}>
-                        <span className="hoy-plan-name">{item.name}</span>
-                        <small>{item.type}</small>
+                    <span className="hoy-plan-name">{item.name}</span>
+                    <small>{t(`categories.${item.type}`, item.type)}</small>
                       </li>
                     ))}
                     {plan.items.length === 0 && <li className="hoy-plan-empty">{t('hoy.emptyPlan', 'Pronto sumaremos más planes aquí.')}</li>}
@@ -2144,7 +2139,7 @@ function App() {
                     <div className={`hoy-pautante-media ${photo ? 'has-photo' : place.color || 'sage'}`}>
                       {photo && <img src={thumbSrc(photo)} alt={place.name} width={400} height={260} loading="lazy" />}
                       {!photo && <span className="hoy-pautante-icon" aria-hidden="true">{place.type === 'Alojamientos' ? '🏨' : place.type === 'Coffee Tours' ? '☕' : place.type === 'Camping' ? '⛺' : place.type === 'Restaurantes' || place.type === 'Restaurante Bar' ? '🍽️' : '📍'}</span>}
-                      <span className="hoy-pautante-tag">{place.type}</span>
+                      <span className="hoy-pautante-tag">{t(`categories.${place.type}`, place.type)}</span>
                       {place.parentBrand && <span className="hoy-pautante-parent">{place.parentBrand}</span>}
                     </div>
                     <div className="hoy-pautante-body">
@@ -2371,7 +2366,7 @@ function App() {
 
         <LazyMount minHeight={500} watchId="guia-offline">
         <section className="offline-guide" id="guia-offline">
-          <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2>{t('offline.title', 'Salento también\n<i>se lleva guardado.</i>')}</h2><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
+          <div className="offline-guide-intro"><p className="eyebrow">{t('offline.signal', 'Cuando baja la señal')}</p><h2 dangerouslySetInnerHTML={rich(t('offline.title', 'Salento también\n<i>se lleva guardado.</i>'))} /><p>{t('offline.desc', 'Consulta estas recomendaciones aunque estés camino al valle y la conexión sea intermitente.')}</p></div>
           <div className="offline-guide-grid"><article><span className="offline-number">01</span><strong>{t('offline.place1Title', 'Valle del Cocora')}</strong><p>{t('offline.place1Desc', 'Sal temprano, lleva agua y confirma el transporte antes de salir.')}</p></article><article><span className="offline-number">02</span><strong>{t('offline.place2Title', 'Cascada Santa Rita')}</strong><p>{t('offline.place2Desc', 'Está a unos minutos a pie desde el pueblo. Usa calzado cómodo.')}</p></article><article><span className="offline-number">03</span><strong>{t('offline.place3Title', 'Ayuda local')}</strong><p><a href="tel:123">{t('offline.emergency1', 'Emergencias 123')}</a><br /><a href="tel:132">{t('offline.emergency2', 'Cruz Roja 132')}</a></p></article></div>
         </section>
         </LazyMount>
@@ -2380,7 +2375,7 @@ function App() {
         <section className="salento-photo-strip" aria-label={t('photos.aria', 'Paisajes de Salento')}>
           <div className="photo-strip-intro">
             <p className="eyebrow">{t('photos.eyebrow', 'Postales del territorio')}</p>
-            <h2>{t('photos.title', 'Salento se\n<i>camina despacio.</i>')}</h2>
+            <h2 dangerouslySetInnerHTML={rich(t('photos.title', 'Salento se\n<i>camina despacio.</i>'))} />
             <div className="photo-strip-aside">
               <p className="photo-strip-lead">{t('photos.lead', 'Esto no es una galería: es un día real en Salento. La niebla de las seis, el café antes de abrir el mapa, la plaza que suena a mediodía y el oro cayendo sobre los tejados. Desliza y recórrelo como si estuvieras aquí.')}</p>
               <small className="photo-strip-hint">{t('photos.hint', 'Desliza para recorrer')} →</small>
@@ -2406,7 +2401,7 @@ function App() {
 
         <LazyMount minHeight={560}>
         <section className="image-inventory-section" aria-label={t('gallery.aria', 'Galería de imágenes de Salento')}>
-          <div className="section-heading"><div><p className="eyebrow">{t('gallery.eyebrow', 'Imágenes del territorio')}</p><h2>{t('gallery.title', 'Salento en\ncada detalle.')}</h2></div><small>{t('gallery.subtitle', 'Destino, cultura y sabores locales')}</small></div>
+          <div className="section-heading"><div><p className="eyebrow">{t('gallery.eyebrow', 'Imágenes del territorio')}</p><h2 dangerouslySetInnerHTML={rich(t('gallery.title', 'Salento en\ncada detalle.'))} /></div><small>{t('gallery.subtitle', 'Destino, cultura y sabores locales')}</small></div>
           <Suspense fallback={<LoadingFallback />}>
             <PhotoGallery
               label="Galería de imágenes de Salento"
@@ -2417,11 +2412,11 @@ function App() {
         </section>
         </LazyMount>
 
-            <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2>{t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>')}</h2><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => window.open('https://wa.me/573174426044?text=' + encodeURIComponent('Hola Salento a la Mano, quiero registrar mi negocio en el directorio y mapa turístico.'), '_blank')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>
+            <section className="advertising-section" id="pautas"><div><p className="eyebrow">{t('ads.eyebrow', 'Hazte visible en Salento')}</p><h2 dangerouslySetInnerHTML={rich(t('ads.title', 'Pautas que llegan\n<i>al lugar correcto.</i>'))} /><p>{t('ads.desc', 'Tu negocio aparece en el mapa digital, en las búsquedas y frente a turistas listos para comprar o reservar.')}</p></div><div className="advertising-cards"><article><span className="ad-tag">{t('ads.tag1', 'Gastronomía')}</span><strong>{t('ads.card1Title', 'Tu sabor, en el mapa.')}</strong><small>{t('ads.card1Desc', 'Ficha + ubicación + pedidos')}</small></article><article><span className="ad-tag green-tag">{t('ads.tag2', 'Comercio local')}</span><strong>{t('ads.card2Title', 'Lo local se encuentra.')}</strong><small>{t('ads.card2Desc', 'Ficha + ubicación + contacto')}</small></article><article><span className="ad-tag yellow-tag">{t('ads.tag3', 'Experiencias')}</span><strong>{t('ads.card3Title', 'El plan empieza aquí.')}</strong><small>{t('ads.card3Desc', 'Ficha + reservas + rutas')}</small></article></div><button className="dark-button ad-button" onClick={() => window.open('https://wa.me/573174426044?text=' + encodeURIComponent('Hola Salento a la Mano, quiero registrar mi negocio en el directorio y mapa turístico.'), '_blank')}>{t('ads.register', 'Registra tu negocio')} <ArrowRight size={17} /></button></section>
 
         <LazyMount minHeight={220}>
         <section className="partner-sites-section" aria-label={t('partners.aria', 'Sitios aliados')}>
-          <div className="section-heading"><div><p className="eyebrow">{t('partners.eyebrow', 'Red turística del Quindío')}</p><h2>{t('partners.title', 'Sitios aliados\n<i>que complementan tu viaje.</i>')}</h2></div></div>
+          <div className="section-heading"><div><p className="eyebrow">{t('partners.eyebrow', 'Red turística del Quindío')}</p><h2 dangerouslySetInnerHTML={rich(t('partners.title', 'Sitios aliados\n<i>que complementan tu viaje.</i>'))} /></div></div>
           <div className="partner-cards">
             <a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="partner-card">
               <span className="partner-icon">🗺️</span>
@@ -2440,12 +2435,12 @@ function App() {
         </LazyMount>
 
         <LazyMount minHeight={140}>
-        <section className="stay-banner" id="experiencias"><div><p className="eyebrow">{t('stay.eyebrow', 'Para tu estadía')}</p><h2>{t('stay.title', 'Que no te cuenten\n<i>el plan completo.</i>')}</h2></div><div className="stay-actions"><p>{t('stay.desc', 'Recibe recomendaciones según tu hospedaje, tus gustos y el tiempo que tienes.')}</p><button className="outline-button" onClick={() => { setActiveCategory('Todo'); scrollToSection('pedidos') }}>{t('stay.cta', 'Personalizar mi visita')} <ArrowRight size={16} /></button></div></section>
+        <section className="stay-banner" id="experiencias"><div><p className="eyebrow">{t('stay.eyebrow', 'Para tu estadía')}</p><h2 dangerouslySetInnerHTML={rich(t('stay.title', 'Que no te cuenten\n<i>el plan completo.</i>'))} /></div><div className="stay-actions"><p>{t('stay.desc', 'Recibe recomendaciones según tu hospedaje, tus gustos y el tiempo que tienes.')}</p><button className="outline-button" onClick={() => { setActiveCategory('Todo'); scrollToSection('pedidos') }}>{t('stay.cta', 'Personalizar mi visita')} <ArrowRight size={16} /></button></div></section>
 
         <section className="conservation-section" id="conservacion" style={{background:'linear-gradient(135deg, #f0f7f0 0%, #e8f5e9 100%)',borderRadius:'16px',padding:'40px 28px',margin:'32px 0'}}>
           <div style={{maxWidth:'800px',margin:'0 auto',textAlign:'center'}}>
             <p className="eyebrow" style={{color:'var(--green,#56755b)'}}>🌿 {t('conservation.eyebrow', 'Tu turismo conserva Salento')}</p>
-            <h2 style={{fontSize:'clamp(1.5rem,4vw,2.2rem)',margin:'12px 0 8px'}}>{t('conservation.title', 'Cada visita ayuda a proteger\n<i>el Valle del Cocora y nuestros monumentos.</i>')}</h2>
+            <h2 style={{fontSize:'clamp(1.5rem,4vw,2.2rem)',margin:'12px 0 8px'}} dangerouslySetInnerHTML={rich(t('conservation.title', 'Cada visita ayuda a proteger\n<i>el Valle del Cocora y nuestros monumentos.</i>'))} />
             <p style={{color:'#697568',lineHeight:'1.7',marginBottom:'24px'}}>{t('conservation.desc', 'Salento es un territorio que depende del turismo responsable. Tu contribución directa financia la conservación del Valle del Cocora, el mantenimiento de la plaza principal y la preservación de la iglesia colonial. Sin intermediarios, sin comisiones.')}</p>
             <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(200px, 1fr))',gap:'16px',marginBottom:'28px'}}>
               <div style={{background:'#fff',borderRadius:'12px',padding:'20px',border:'1px solid #e0e0e0'}}>
@@ -2641,8 +2636,8 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
         <span className="place-badge">{place.badge}</span>
         <div className="place-card-flags">
           {place.parentBrand && <span className="place-flag brand-family">{place.parentBrand}</span>}
-          {place.isPautante && <span className="place-flag pautante">Pautante</span>}
-          {place.verified && !place.isPautante && <span className="place-flag verified">✓ Verificado</span>}
+          {place.isPautante && <span className="place-flag pautante">{trStatic('card.pautante', 'Pautante')}</span>}
+          {place.verified && !place.isPautante && <span className="place-flag verified">✓ {trStatic('donChucho.verified', 'Verificado')}</span>}
         </div>
         <button className={`heart-button${isFavorite ? ' is-favorite' : ''}`} aria-label={`${isFavorite ? 'Quitar de favoritos' : 'Guardar'} ${place.name}`} aria-pressed={isFavorite} onClick={toggleFavorite}>
           <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
@@ -2650,7 +2645,7 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
       </div>
       <div className="place-info">
         <div className="place-topline">
-          <span>{place.type}</span>
+          <span>{trStatic(`categories.${place.type}`, place.type)}</span>
           <span className="rating">
             <Star size={12} fill="currentColor" /> {stats.averageRating || place.rating}
           </span>
@@ -2708,8 +2703,8 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
   return (
     <section className="place-detail" id={`pautante-${place.id}`}>
       <div className="detail-topbar">
-        <button className="back-button detail-back" onClick={() => { window.history.pushState({}, '', '#pedidos'); onBack() }}><ArrowRight size={16} /> {t('detail.back')}</button>
-        <span>{place.type}</span>
+          <button className="back-button detail-back" onClick={() => { window.history.pushState({}, '', '#pedidos'); onBack() }}><ArrowRight size={16} /> {t('detail.back')}</button>
+          <span>{t(`categories.${place.type}`, place.type)}</span>
       </div>
       <div className="detail-heading">
         <div><p className="eyebrow"><span /> {place.verified ? t('detail.verifiedFile') : t('detail.file', 'Ficha del lugar')}</p><h1>{place.name}</h1><p>{place.accommodationDetails?.categoryLabel ?? place.foodServiceDetails?.cuisineType?.join(', ') ?? place.type}</p></div>
