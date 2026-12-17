@@ -1671,6 +1671,7 @@ function App() {
             <div className="chucho-home-demo" aria-hidden="true">
               <div className="chucho-demo-row chucho-demo-user">{t('donChucho.demoQ', '¿Dónde comer trucha?')}</div>
               <div className="chucho-demo-row chucho-demo-bot">{t('donChucho.demoA', 'En La Casona del centro, o en Fonda Boquía junto al río. ¿Te paso el WhatsApp?')}</div>
+              <div className="chucho-demo-row chucho-demo-typing"><span></span><span></span><span></span></div>
             </div>
           </div>
           <div className="chucho-home-copy">
@@ -1684,7 +1685,7 @@ function App() {
                 placeholder={t('donChucho.homePlaceholder', 'Pregúntale lo que sea: trucha, hoteles, Cocora, jeeps…')}
                 aria-label={t('donChucho.homePlaceholder', 'Pregúntale lo que sea: trucha, hoteles, Cocora, jeeps…')}
               />
-              <button type="submit" className="dark-button">{t('donChucho.homeAsk', 'Preguntar')}</button>
+              <button type="submit" className="dark-button">{t('donChucho.homeAsk', 'Preguntar')} <ArrowRight size={15} aria-hidden="true" /></button>
             </form>
             <ul className="chucho-home-topics">
               <li>🍽️ {t('donChucho.topicFood', 'Comida y cafés')}</li>
