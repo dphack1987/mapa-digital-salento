@@ -126,7 +126,16 @@ const SupportCenter: React.FC<SupportCenterProps> = ({ onClose, language }) => {
     }
   }
 
-  const t = texts[language]
+  const translateTree = <T,>(obj: T, prefix: string): T => {
+    if (typeof obj === 'string') return translationService.translate(prefix, obj) as unknown as T
+    if (obj && typeof obj === 'object') {
+      const out: Record<string, unknown> = {}
+      for (const [k, v] of Object.entries(obj)) out[k] = translateTree(v, `${prefix}.${k}`)
+      return out as T
+    }
+    return obj
+  }
+  const t = language === 'es' || language === 'en' ? texts[language] : translateTree(texts.es, 'support')
 
   useEffect(() => {
     supportService.initialize()

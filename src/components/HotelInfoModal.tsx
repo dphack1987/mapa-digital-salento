@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { X, MapPin, Phone, Check } from 'lucide-react'
+import translationService from '../services/translationService'
 
 interface HotelInfoModalProps {
   isOpen: boolean
@@ -64,7 +65,16 @@ const HotelInfoModal: React.FC<HotelInfoModalProps> = ({
     }
   }
 
-  const t = texts[language]
+  const translateTree = <T,>(obj: T, prefix: string): T => {
+    if (typeof obj === 'string') return translationService.translate(prefix, obj) as unknown as T
+    if (obj && typeof obj === 'object') {
+      const out: Record<string, unknown> = {}
+      for (const [k, v] of Object.entries(obj)) out[k] = translateTree(v, `${prefix}.${k}`)
+      return out as T
+    }
+    return obj
+  }
+  const t = language === 'es' || language === 'en' ? texts[language] : translateTree(texts.es, 'hotelInfo')
 
   return (
     <div className="hotel-info-modal-overlay" onClick={onClose}>
