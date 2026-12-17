@@ -335,14 +335,14 @@ function BannerCard({ banner, size }: { banner: HomeBanner; size: 'hero' | 'card
     <a
       className={`home-banner home-banner--${size} home-banner--${banner.tone || 'ink'}`}
       href={banner.href}
-      aria-label={`${banner.title} — ${banner.cta}`}
+      aria-label={`${banner.title} — ${tr(`banners.${banner.id}.cta`, banner.cta)}`}
     >
       <img
         className="home-banner-media"
         src={encodeURI(banner.image)}
         srcSet={bannerSrcSet(banner.image)}
         sizes={isHero ? '(max-width: 640px) 92vw, 360px' : '(max-width: 640px) 45vw, 190px'}
-        alt={banner.imageAlt}
+        alt={tr(`banners.${banner.id}.imgAlt`, banner.imageAlt)}
         loading={isHero ? 'eager' : 'lazy'}
         decoding="async"
         width={isHero ? 1200 : 640}
@@ -350,11 +350,11 @@ function BannerCard({ banner, size }: { banner: HomeBanner; size: 'hero' | 'card
       />
       <div className="home-banner-scrim" aria-hidden="true" />
       <div className="home-banner-body">
-        <p className="home-banner-eyebrow">{banner.eyebrow}</p>
+        <p className="home-banner-eyebrow">{tr(`banners.${banner.id}.eyebrow`, banner.eyebrow)}</p>
         <p className={isHero ? 'home-banner-title home-banner-title--hero' : 'home-banner-title'}>{banner.title}</p>
-        {banner.desc && <p className="home-banner-desc">{banner.desc}</p>}
+        {banner.desc && <p className="home-banner-desc">{tr(`banners.${banner.id}.desc`, banner.desc)}</p>}
         <span className="home-banner-cta">
-          {banner.cta} <ArrowRight size={15} aria-hidden="true" />
+          {tr(`banners.${banner.id}.cta`, banner.cta)} <ArrowRight size={15} aria-hidden="true" />
         </span>
       </div>
     </a>

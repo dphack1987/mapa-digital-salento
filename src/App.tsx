@@ -1660,7 +1660,7 @@ function App() {
             {(['Todo', 'Alojamientos', 'Restaurantes', 'Restaurante Bar', 'Cafés', 'Coffee Tours', 'Artesanías', 'Tiendas', 'Eventos', 'Atractivos Turísticos', 'Servicios', 'Camping'] as Category[]).map((category) => (
               <button key={category} className={activeCategory === category ? 'category active' : 'category'} onClick={() => handleCategoryChange(category)}>
                 {category === 'Todo' && <Sparkles size={17} />}{category === 'Alojamientos' && <Hotel size={17} />}{category === 'Restaurantes' && <Utensils size={17} />}{category === 'Restaurante Bar' && <MessageSquare size={17} />}{category === 'Cafés' && <Coffee size={17} />}{category === 'Coffee Tours' && <Coffee size={17} />}{category === 'Artesanías' && <ShoppingBasket size={17} />}{category === 'Tiendas' && <Store size={17} />}{category === 'Eventos' && <Bell size={17} />}{category === 'Atractivos Turísticos' && <Mountain size={17} />}{category === 'Servicios' && <Bike size={17} />}{category === 'Camping' && <Flame size={17} />}
-                {t(`categories.${category}`)}
+                {t(`categories.${category}`, category)}
               </button>
             ))}
           </div>
@@ -1678,10 +1678,10 @@ function App() {
           {filteredPlaces.length > directoryLimit && (
             <div className="directory-load-more">
               <button type="button" className="load-more-button" onClick={() => setDirectoryLimit((limit) => limit + 12)}>
-                Ver más lugares ({filteredPlaces.length - directoryLimit} restantes) <ArrowRight size={16} />
+                {t('directory.loadMore', 'Ver más lugares ({n} restantes)').replace('{n}', String(filteredPlaces.length - directoryLimit))} <ArrowRight size={16} />
               </button>
               <button type="button" className="load-more-button ghost" onClick={() => setDirectoryLimit(filteredPlaces.length)}>
-                Ver los {filteredPlaces.length} lugares
+                {t('directory.viewAllPlaces', 'Ver los {n} lugares').replace('{n}', String(filteredPlaces.length))}
               </button>
             </div>
           )}
@@ -2383,16 +2383,16 @@ function App() {
           </div>
           <Suspense fallback={<LoadingFallback />}>
             <PhotoGallery
-              label="Un día en Salento"
+              label={t('gallery.dayLabel', 'Un día en Salento')}
               photos={[
-                { src: '/imagenes-salento/colombia-palms.webp', alt: 'El valle despierta', time: '5:48 a.m.', note: 'Niebla entre palmas de cera' },
-                { src: '/imagenes-salento/valle-cocora-palmas-2.webp', alt: 'Camino a Cocora', time: '6:30 a.m.', note: 'Frío de montaña y primer café' },
-                { src: '/imagenes-salento/631032744.webp', alt: 'La plaza suena', time: '9:10 a.m.', note: 'Iglesia, mercado y saludos' },
-                { src: '/imagenes-salento/calle.webp', alt: 'Calle Real, a la sombra', time: '12:00 m.', note: 'Balcones llenos de color' },
-                { src: '/imagenes-salento/destinos-75.webp', alt: 'El valle en todo su esplendor', time: '2:40 p.m.', note: 'Palmas que tocan el cielo' },
-                { src: '/imagenes-salento/631026720.webp', alt: 'La tarde se alarga', time: '4:15 p.m.', note: 'Café recién tostado' },
-                { src: '/imagenes-salento/1326163558.webp', alt: 'El oro sobre los tejados', time: '5:50 p.m.', note: 'Atardecer desde el alto' },
-                { src: '/imagenes-salento/pueblo.webp', alt: 'Salento enciende sus luces', time: '7:00 p.m.', note: 'Fogata, historia y guitarra' },
+                { src: '/imagenes-salento/colombia-palms.webp', alt: t('gallery.day1Alt', 'El valle despierta'), time: '5:48 a.m.', note: t('gallery.day1Note', 'Niebla entre palmas de cera') },
+                { src: '/imagenes-salento/valle-cocora-palmas-2.webp', alt: t('gallery.day2Alt', 'Camino a Cocora'), time: '6:30 a.m.', note: t('gallery.day2Note', 'Frío de montaña y primer café') },
+                { src: '/imagenes-salento/631032744.webp', alt: t('gallery.day3Alt', 'La plaza suena'), time: '9:10 a.m.', note: t('gallery.day3Note', 'Iglesia, mercado y saludos') },
+                { src: '/imagenes-salento/calle.webp', alt: t('gallery.day4Alt', 'Calle Real, a la sombra'), time: '12:00 m.', note: t('gallery.day4Note', 'Balcones llenos de color') },
+                { src: '/imagenes-salento/destinos-75.webp', alt: t('gallery.day5Alt', 'El valle en todo su esplendor'), time: '2:40 p.m.', note: t('gallery.day5Note', 'Palmas que tocan el cielo') },
+                { src: '/imagenes-salento/631026720.webp', alt: t('gallery.day6Alt', 'La tarde se alarga'), time: '4:15 p.m.', note: t('gallery.day6Note', 'Café recién tostado') },
+                { src: '/imagenes-salento/1326163558.webp', alt: t('gallery.day7Alt', 'El oro sobre los tejados'), time: '5:50 p.m.', note: t('gallery.day7Note', 'Atardecer desde el alto') },
+                { src: '/imagenes-salento/pueblo.webp', alt: t('gallery.day8Alt', 'Salento enciende sus luces'), time: '7:00 p.m.', note: t('gallery.day8Note', 'Fogata, historia y guitarra') },
               ]}
             />
           </Suspense>
@@ -2404,9 +2404,9 @@ function App() {
           <div className="section-heading"><div><p className="eyebrow">{t('gallery.eyebrow', 'Imágenes del territorio')}</p><h2 dangerouslySetInnerHTML={rich(t('gallery.title', 'Salento en\ncada detalle.'))} /></div><small>{t('gallery.subtitle', 'Destino, cultura y sabores locales')}</small></div>
           <Suspense fallback={<LoadingFallback />}>
             <PhotoGallery
-              label="Galería de imágenes de Salento"
+              label={t('gallery.aria', 'Galería de imágenes de Salento')}
               initialLimit={12}
-              photos={salentoImageGallery.map(([file, alt]) => ({ src: `/imagenes-salento/${encodeURIComponent(file)}`, alt }))}
+              photos={salentoImageGallery.map(([file, alt], i) => ({ src: `/imagenes-salento/${encodeURIComponent(file)}`, alt: t(`gallery.img${i + 1}Alt`, alt) }))}
             />
           </Suspense>
         </section>
@@ -2482,7 +2482,7 @@ function App() {
         </div>
         <div className="footer-brand">
           <span>{t('footer.brand', 'Salento a la mano · Guía comercial y gastronómica')}</span>
-          <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="footer-link">Mapa Turístico del Quindío</a></span>
+          <span>{t('footer.ally', 'Página aliada: ')}<a href="https://www.mapaturisticodelquindio.com" target="_blank" rel="noopener noreferrer" className="footer-link">{t('partners.mapaTitle', 'Mapa Turístico del Quindío')}</a></span>
           <span>{t('footer.made', 'Hecho con cariño en el Quindío')}</span>
           <span><a href="/noticias/" className="footer-link">📰 Noticias</a></span>
           <span><a href="/agenda-eventos-salento.html" className="footer-link">{t('events.agenda', 'Agenda de eventos')}</a></span>
