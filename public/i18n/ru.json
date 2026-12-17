@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "Выберите отель",
   "hotelInfo.placeholderRoom": "Пример: 204, Каюта 3, Приемная.",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "Компания подтвердит заказ перед отъездом."
+  "hotelInfo.note": "Компания подтвердит заказ перед отъездом.",
+  "svcStrip.night": "ночной"
 }

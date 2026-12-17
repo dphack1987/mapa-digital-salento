@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "选择您的酒店",
   "hotelInfo.placeholderRoom": "例如：204，3 号小屋，接待处",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "商家在离开前会确认订单"
+  "hotelInfo.note": "商家在离开前会确认订单",
+  "svcStrip.night": "夜"
 }

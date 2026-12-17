@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "호텔을 선택하세요",
   "hotelInfo.placeholderRoom": "예: 204, 캐빈 3, 리셉션",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "업체는 떠나기 전에 주문을 확인합니다."
+  "hotelInfo.note": "업체는 떠나기 전에 주문을 확인합니다.",
+  "svcStrip.night": "야행성"
 }

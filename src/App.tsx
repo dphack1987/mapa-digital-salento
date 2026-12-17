@@ -1441,6 +1441,7 @@ function App() {
           <p className="services-strip-label">{t('svcStrip.label', 'Servicios')}</p>
           <div className="services-strip-items" role="group">
             <a href="/servicios/pedidos-domicilio.html"><span>🛵</span> {t('svcStrip.delivery', 'Domicilios')}</a>
+            <a href="/categorias/salento-nocturna.html"><span>🌙</span> {t('svcStrip.night', 'Nocturna')}</a>
             <a href="/servicios/transporte-salento.html"><span>🚐</span> {t('svcStrip.transport', 'Transporte')}</a>
             <a href="/servicios/reservas-hoteles.html"><span>🛏️</span> {t('svcStrip.booking', 'Reservas')}</a>
             <button type="button" onClick={() => scrollToSection('cafe-premium')}><span>☕</span> {t('svcStrip.coffee', 'Café premium')}</button>

@@ -430,7 +430,7 @@ const knowledgeBase: KnowledgeItem[] = [
     followUp: ['¿Dónde se ve?', '¿Cómo participar?', '¿Qué llevan los jeeps?']
   },
   {
-    keywords: ['navidad', 'navideño', 'navideña', 'navideños', 'nochebuena', 'posada', 'posadas', 'villancico', 'villancicos', 'mercado navideño', 'diciembre', 'christmas', 'christmas market'],
+    keywords: ['navidad', 'navideño', 'navideña', 'navideños', 'nochebuena', 'posada', 'posadas', 'villancico', 'villancicos', 'mercado navideño', 'diciembre', 'christmas', 'christmas market', 'christmas eve', 'christmas day', 'dec 24', 'dec 25', 'december 24', 'december 25', '24 december', '25 december', '24 de diciembre', '25 de diciembre', '24 decembre', '25 decembre', '24 dezember', '25 dezember', '24 dicembre', '24 dezembro', '24 de dezembro', '24 декабря', '25 декабря', '12月24日', '12月25日', 'horario navideño', 'horarios navideños', 'horaires de noel', 'öffnungszeiten weihnachten', 'horario 24 25'],
     category: 'festivales',
     answer: {
       es: '¡La Navidad en Salento es de lo mejor! En diciembre la Plaza de Bolívar se llena de luces y suenan los villancicos. No te pierdas el Mercado Navideño Artesanal en el Parque Municipal, los buñuelos con natilla y el chocolate caliente en los cafés de la Calle Real. El 24 y 25 muchos negocios cierran temprano: confirma horarios antes de salir. ¿Te armo el plan?',

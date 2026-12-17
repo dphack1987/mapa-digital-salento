@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "เลือกโรงแรมของคุณ",
   "hotelInfo.placeholderRoom": "เช่น 204 ห้องโดยสาร 3 แผนกต้อนรับ",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "ทางร้านจะยืนยันการสั่งซื้อก่อนออกเดินทาง"
+  "hotelInfo.note": "ทางร้านจะยืนยันการสั่งซื้อก่อนออกเดินทาง",
+  "svcStrip.night": "ออกหากินเวลากลางคืน"
 }

@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "Pilih hotel Anda",
   "hotelInfo.placeholderRoom": "Contoh: 204, Kabin 3, Resepsionis",
   "hotelInfo.placeholderPhone": "300.000.0000",
-  "hotelInfo.note": "Bisnis akan mengkonfirmasi pesanan sebelum berangkat"
+  "hotelInfo.note": "Bisnis akan mengkonfirmasi pesanan sebelum berangkat",
+  "svcStrip.night": "aktif di malam hari"
 }

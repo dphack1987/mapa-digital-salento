@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "Pilih hotel anda",
   "hotelInfo.placeholderRoom": "Cth: 204, Kabin 3, Penerimaan",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "Perniagaan akan mengesahkan pesanan sebelum keluar"
+  "hotelInfo.note": "Perniagaan akan mengesahkan pesanan sebelum keluar",
+  "svcStrip.night": "waktu malam"
 }

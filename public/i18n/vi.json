@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "Chọn khách sạn của bạn",
   "hotelInfo.placeholderRoom": "Ví dụ: 204, Cabin 3, Lễ tân",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "Doanh nghiệp sẽ xác nhận đơn hàng trước khi rời đi"
+  "hotelInfo.note": "Doanh nghiệp sẽ xác nhận đơn hàng trước khi rời đi",
+  "svcStrip.night": "về đêm"
 }

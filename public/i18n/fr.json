@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "Sélectionnez votre hôtel",
   "hotelInfo.placeholderRoom": "Ex : 204, Cabine 3, Réception",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "L'entreprise confirmera la commande avant de partir"
+  "hotelInfo.note": "L'entreprise confirmera la commande avant de partir",
+  "svcStrip.night": "nocturne"
 }

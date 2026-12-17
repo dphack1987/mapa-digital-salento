@@ -1189,5 +1189,6 @@
   "hotelInfo.selectHotel": "ホテルを選択してください",
   "hotelInfo.placeholderRoom": "例: 204、キャビン 3、フロント",
   "hotelInfo.placeholderPhone": "300 000 0000",
-  "hotelInfo.note": "お店は出発前に注文を確認します"
+  "hotelInfo.note": "お店は出発前に注文を確認します",
+  "svcStrip.night": "夜行性"
 }

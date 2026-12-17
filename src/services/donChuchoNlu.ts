@@ -620,6 +620,7 @@ const WORD_MAP: Record<string, string> = {
   'сувенир': 'artesanias', 'подарок': 'artesanias', 'ребенок': 'ninos', 'семья': 'familia',
   'пара': 'pareja', 'безопасность': 'seguridad', 'боукия': 'boquia',
   '鳟鱼': 'trucha', '科科拉': 'cocora', '吉普': 'jeep', '威利斯': 'willys',
+  '12月24日': 'navidad', '12月25日': 'navidad', '营业时间': 'horario', '开门': 'horario', '营业': 'abierto',
   'willys': 'willys', 'jeeps': 'jeep', 'waterfall': 'cascada', 'wasserfall': 'cascada',
   'cachoeira': 'cascada', 'cascata': 'cascada'
 }
