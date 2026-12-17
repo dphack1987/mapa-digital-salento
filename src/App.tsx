@@ -1665,7 +1665,7 @@ function App() {
         <LazyMount minHeight={220}>
         <section className="chucho-home" aria-label={t('donChucho.homeAria', 'Don Chucho, tu asistente')}>
           <div className="chucho-home-media">
-            <img src="/avatar-don-chucho.webp" srcSet="/avatar-don-chucho-400.webp 400w, /avatar-don-chucho.webp 1408w" sizes="(max-width: 800px) 220px, 380px" alt="Don Chucho" width={400} height={218} className="chucho-home-img" loading="lazy" />
+            <img src="/avatar-don-chucho-banner.webp" srcSet="/avatar-don-chucho-banner-400.webp 400w, /avatar-don-chucho-banner.webp 679w" sizes="(max-width: 800px) 220px, 380px" alt="Don Chucho" width={679} height={388} className="chucho-home-img" loading="lazy" />
             <span className="chucho-home-status">{t('donChucho.homeStatus', 'Responde en tu idioma · 14 idiomas')}</span>
             <div className="chucho-home-demo" aria-hidden="true">
               <div className="chucho-demo-row chucho-demo-user">{t('donChucho.demoQ', '¿Dónde comer trucha?')}</div>

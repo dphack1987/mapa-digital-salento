@@ -7386,7 +7386,7 @@ footer {
 
 .chucho-home { max-width: 1184px; margin: 0 auto 92px; padding: 48px 44px; background: linear-gradient(135deg, #fdfaf3 0%, #f3efe4 60%, #eef2e9 100%); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 24px 60px rgba(39,54,43,.12); display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: center; }
 .chucho-home-media { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.chucho-home-img { width: 100%; max-width: 320px; height: auto; aspect-ratio: 1408 / 768; object-fit: cover; border: 6px solid #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(39,54,43,.18); }
+.chucho-home-img { width: 100%; max-width: 320px; height: auto; aspect-ratio: 679 / 388; object-fit: cover; border: 6px solid #fff; border-radius: 18px; box-shadow: 0 14px 34px rgba(39,54,43,.18); }
 .chucho-home-status { font: 600 11px 'DM Mono'; color: #1b6e46; background: #e8f3ec; border: 1px solid #bfdcc9; border-radius: 999px; padding: 5px 12px; text-align: center; }
 .chucho-home-demo { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .chucho-demo-row { font-size: 12.5px; line-height: 1.45; padding: 9px 13px; border-radius: 14px; max-width: 92%; }
