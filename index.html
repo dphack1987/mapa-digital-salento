@@ -27,9 +27,9 @@
     
     <script>try{var m=new Date().getMonth();if(m===10||m===11||m===0)document.documentElement.classList.add('xmas')}catch(e){}</script>
     <style>
-      html.xmas #root::before { content: ''; display: block; height: 39px; }
-      html.xmas #root:has(.christmas-alert)::before { display: none; }
-      @media (max-width: 640px) { html.xmas #root::before { height: 75px; } }
+      html.xmas body { padding-top: 39px; }
+      @media (max-width: 640px) { html.xmas body { padding-top: 75px; } }
+      html.xmas .christmas-alert { position: absolute; top: 0; left: 0; right: 0; z-index: 55; }
       #hero-app { min-height: 650px; }
       @media (min-width: 721px) { #hero-app { min-height: 461px; } }
     </style>
