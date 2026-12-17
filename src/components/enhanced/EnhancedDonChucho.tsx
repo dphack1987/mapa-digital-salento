@@ -5,6 +5,7 @@ import { answerDonChucho } from '../../services/donChuchoBrain'
 import { localizedSuggestions, weatherSuggestions, christmasSuggestions } from '../../services/donChuchoNlu'
 import { isChristmasSeason } from '../../utils/season'
 import type { KnowledgeItem } from '../../services/donChuchoKnowledge'
+import { learnFromInteraction } from '../../services/donChuchoLearning'
 import { SPEECH_LOCALES, pickVoiceForLang, sanitizeSpeechText, isLikelyMaleVoice } from '../VoiceInput'
 import type { Language, Place } from '../../types'
 
@@ -445,6 +446,7 @@ function EnhancedDonChucho({ language, t, places, onFallback, onClose, existingC
 
       const reply = answerDonChucho(userMessage, language, { lastItem: lastItemRef.current }, places ?? [])
       if (reply.item) lastItemRef.current = reply.item
+      if (reply.item) learnFromInteraction(userMessage, reply.item)
       const relatedPlaces = findRelatedPlaces(reply.relatedPlaceIds)
 
       if (reply.confident || reply.source === 'knowledge') {

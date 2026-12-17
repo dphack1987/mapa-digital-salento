@@ -19,6 +19,7 @@ import { useDetailLevel, adaptDetail } from './LODControl'
 import { generateAgenticResponse, executeAction, AgentAction } from '../services/agenticDonChucho'
 import { isChristmasSeason } from '../utils/season'
 import { buildPlaceAnswer, matchPlaceByQuery, placeFollowUpSuggestions } from '../services/donChuchoPlaceAnswer'
+import { learnFromInteraction } from '../services/donChuchoLearning'
 
 
 let _donChuchoKnowledge: any = null
@@ -329,6 +330,8 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
         enrichedQuery = text + ' hospedaje'
       }
 
+      const matchedKnowledge = _donChuchoKnowledge?.findAnswer(enrichedQuery, kbLang)
+      if (matchedKnowledge) learnFromInteraction(text, matchedKnowledge)
       const knowledgeAnswer = _donChuchoKnowledge?.getAnswer(enrichedQuery, kbLang)
       if (knowledgeAnswer) {
         const naturalAnswer = decorateDonChuchoReply(text, knowledgeAnswer)

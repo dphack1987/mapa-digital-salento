@@ -5,6 +5,7 @@ import {
   SMALL_TALK_OVERRIDES,
   WEATHER_SUGGESTIONS_OVERRIDES
 } from './donChuchoOverrides'
+import { learnedExpansions } from './donChuchoLearning'
 
 export type BaseLanguage = 'es' | 'en' | 'de' | 'fr' | 'pt' | 'it'
 
@@ -213,7 +214,12 @@ const PHRASE_MAP: Array<[string, string]> = [
   ['donde esta la farmacia', 'farmacia emergencia'],
   ['donde hay una farmacia', 'farmacia emergencia'],
   ['farmacia mas cercana', 'farmacia emergencia'],
-  ['hay farmacia en salento', 'farmacia emergencia']
+  ['hay farmacia en salento', 'farmacia emergencia'],
+  ['3 dias', 'itinerario'], ['tres dias', 'itinerario'], ['3 days', 'itinerario'], ['three days', 'itinerario'],
+  ['3 jours', 'itinerario'], ['3 tage', 'itinerario'], ['3 дня', 'itinerario'], ['三天', 'itinerario'],
+  ['где поесть', 'donde comer'], ['где поесть форель', 'donde comer trucha'], ['где переночевать', 'donde dormir hospedaje'],
+  ['哪里吃', 'donde comer'], ['哪里可以吃', 'donde comer'], ['怎么去科科拉', 'como llegar valle cocora'],
+  ['que hago', 'que hacer itinerario'], ['que puedo hacer', 'que hacer itinerario']
 ]
 
 const WORD_MAP: Record<string, string> = {
@@ -601,7 +607,21 @@ const WORD_MAP: Record<string, string> = {
   '火车': 'tren', '火车站': 'tren', '火车站在哪里': 'tren', '汽车站': 'terminal',
   '大巴': 'bus', '怎么走': 'como llegar', '怎么去': 'como llegar', '怎么到': 'como llegar',
   '在哪里': 'donde', '哪里': 'donde', '远吗': 'lejos', '多远': 'lejos',
-  '几点': 'hora', '什么时候': 'cuando', '便宜': 'barato', '贵': 'caro'
+  '几点': 'hora', '什么时候': 'cuando', '便宜': 'barato', '贵': 'caro',
+  'где': 'donde', 'куда': 'donde', 'как': 'como', 'что': 'que', 'сколько': 'cuanto', 'когда': 'cuando',
+  'есть': 'comer', 'поесть': 'comer', 'кушать': 'comer', 'еда': 'comida', 'ресторан': 'restaurante',
+  'форель': 'trucha', 'рыба': 'pescado', 'отель': 'hotel', 'гостиница': 'hotel', 'хостел': 'hostal',
+  'жилье': 'hospedaje', 'спать': 'dormir', 'ночевать': 'dormir', 'погода': 'clima', 'дождь': 'lluvia',
+  'цена': 'precio', 'стоимость': 'precio', 'стоит': 'cuesta', 'кофе': 'cafe', 'кафе': 'cafe',
+  'водопад': 'cascada', 'аптека': 'farmacia', 'больница': 'hospital', 'врач': 'medico',
+  'помощь': 'emergencia', 'транспорт': 'transporte', 'автобус': 'bus', 'такси': 'taxi',
+  'джип': 'jeep', 'виллис': 'willys', 'кокора': 'cocora', 'кокоры': 'cocora', 'кокору': 'cocora', 'добраться': 'llegar', 'долина': 'valle', 'музей': 'museo',
+  'история': 'historia', 'площадь': 'plaza', 'церковь': 'iglesia', 'рынок': 'mercado',
+  'сувенир': 'artesanias', 'подарок': 'artesanias', 'ребенок': 'ninos', 'семья': 'familia',
+  'пара': 'pareja', 'безопасность': 'seguridad', 'боукия': 'boquia',
+  '鳟鱼': 'trucha', '科科拉': 'cocora', '吉普': 'jeep', '威利斯': 'willys',
+  'willys': 'willys', 'jeeps': 'jeep', 'waterfall': 'cascada', 'wasserfall': 'cascada',
+  'cachoeira': 'cascada', 'cascata': 'cascada'
 }
 
 const SPANISH_SYNONYMS: Record<string, string[]> = {
@@ -680,7 +700,12 @@ const SPANISH_SYNONYMS: Record<string, string[]> = {
   hospital: ['hospital', 'medico'],
   cafe: ['cafe', 'cafetero'],
   cafetero: ['cafe', 'cafetero'],
-  cafeteria: ['cafe', 'cafeteria']
+  cafeteria: ['cafe', 'cafeteria'],
+  hacer: ['hacer', 'itinerario'],
+  hago: ['hacer', 'itinerario'],
+  dias: ['dias', 'itinerario'],
+  plan: ['plan', 'itinerario'],
+  planear: ['plan', 'itinerario']
 }
 
 const INTENT_WORDS: Record<Exclude<KnowledgeIntent, null>, string[]> = {
@@ -756,6 +781,8 @@ export function expandQuery(query: string): string {
     if (mapped) extras.push(mapped)
     const synonyms = SPANISH_SYNONYMS[token]
     if (synonyms) extras.push(...synonyms)
+    const learned = learnedExpansions(token)
+    if (learned) extras.push(learned)
 
     if (CJK_OR_THAI.test(token)) {
       for (const [key, value] of Object.entries(WORD_MAP)) {

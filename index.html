@@ -22,6 +22,7 @@
     
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-var.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-var.woff2" crossorigin />
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin />
     
     
     <script>try{var m=new Date().getMonth();if(m===10||m===11||m===0)document.documentElement.classList.add('xmas')}catch(e){}</script>
@@ -29,6 +30,8 @@
       html.xmas #root::before { content: ''; display: block; height: 39px; }
       html.xmas #root:has(.christmas-alert)::before { display: none; }
       @media (max-width: 640px) { html.xmas #root::before { height: 75px; } }
+      #hero-app { min-height: 650px; }
+      @media (min-width: 721px) { #hero-app { min-height: 461px; } }
     </style>
     <style>
 @font-face {
