@@ -7501,3 +7501,16 @@ footer {
   .floating-nav-toolbar { display: none; }
   .offline-status { bottom: 72px; }
 }
+
+@media (max-width: 800px) {
+  .tourist-nav.sticky-nav .tn-item { font-size: 11px; }
+}
+.home-hero-chips button, .directory-quick-chips button, .services-strip-items a, .services-strip-items button { min-height: 40px; }
+.place-topline { font-size: 11px; }
+.place-badge { font-size: 9px; }
+.place-info p { font-size: 12px; }
+.place-bottom { font-size: 11px; }
+.hoy-plan-list small { font-size: 10px; }
+.itinerary-step-time small { font-size: 10px; }
+.mobile-nav-panel button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }

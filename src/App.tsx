@@ -586,6 +586,7 @@ function App() {
 
   const [search, setSearch] = useState('')
   const [quickFilter, setQuickFilter] = useState<'all' | 'whatsapp' | 'pautante'>('all')
+  const [nearMe, setNearMe] = useState(false)
   const [directoryLimit, setDirectoryLimit] = useState(12)
   const [mobileNav, setMobileNav] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
@@ -1025,17 +1026,22 @@ function App() {
     const matchesSearch = (place: Place) => placeMatchesSearch(place, normalizedSearch)
 
     const filtered = places.filter((place) => matchesCategory(place) && matchesSearch(place) && matchesQuick(place))
-    if (filtered.length === 0 && normalizedSearch && activeCategory !== 'Todo') {
-      return places
-        .filter((place) => matchesSearch(place) && matchesQuick(place))
-        .sort((a, b) => placePriority(b) - placePriority(a))
+    const result = filtered.length === 0 && normalizedSearch && activeCategory !== 'Todo'
+      ? places.filter((place) => matchesSearch(place) && matchesQuick(place))
+      : filtered
+    if (nearMe) {
+      const origin = userLocation ?? SALENTO_PLAZA
+      const distance = (place: Place) => place.location
+        ? haversineM(origin.lat, origin.lng, place.location.lat, place.location.lng)
+        : Number.POSITIVE_INFINITY
+      return result.sort((a, b) => distance(a) - distance(b))
     }
-    return filtered.sort((a, b) => placePriority(b) - placePriority(a))
-  }, [activeCategory, search, places, quickFilter])
+    return result.sort((a, b) => placePriority(b) - placePriority(a))
+  }, [activeCategory, search, places, quickFilter, nearMe, userLocation])
 
   useEffect(() => {
     setDirectoryLimit(12)
-  }, [activeCategory, search, quickFilter])
+  }, [activeCategory, search, quickFilter, nearMe])
 
   const internationalMarketsPreview = useMemo(() => {
     return internationalSEOService.getInternationalMarkets().slice(0, 8)
@@ -1241,6 +1247,11 @@ function App() {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
   }
 
+  function toggleNearMe() {
+    if (!nearMe && !userLocation) requestUserLocation()
+    setNearMe(!nearMe)
+  }
+
   useEffect(() => {
     const hero = document.getElementById('inicio')
     hero?.classList.toggle('home-hero--christmas', isChristmas)
@@ -1427,6 +1438,25 @@ function App() {
         <button type="button" className="tn-item tn-book" onClick={() => goToCategory('Alojamientos')}><Star size={16} aria-hidden="true" /><span>{t('nav.book', 'Reservar')}</span></button>
       </nav>
 
+      {showWeatherBanner && weather && (
+        <div className={`weather-events-banner ${weather.color}`}>
+
+          <div className="weather-info">
+            <span className="weather-icon">{weather.icon}</span>
+            <div className="weather-details">
+              <span className="weather-temp">Salento: {formatTemp(weather.salento.temperature)} | Valle: {formatTemp(weather.valleCocora.temperature)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</span>
+              <span className="weather-recommendation">{weatherCodeLabel(weather.code, language)}{weather.salento.max != null && weather.salento.min != null ? ` · ↑${formatTemp(weather.salento.max)} ↓${formatTemp(weather.salento.min)}` : ''}</span>
+            </div>
+          </div>
+          <div className="events-info">
+            {todayEvents.length > 0 && (
+              <span className="events-count">🎭 {todayEvents.length} {t('events.available', 'eventos disponibles')}</span>
+            )}
+            <button className="close-banner" onClick={() => setShowWeatherBanner(false)}><X size={16} /></button>
+          </div>
+        </div>
+      )}
+
       {isChristmas && <ChristmasSnow />}
 
       <div className="international-presence-banner" aria-label={t('intl.aria', 'Mercados internacionales')}>
@@ -1520,25 +1550,6 @@ function App() {
 
         {!notFound && (<>
         {isChristmas && <ChristmasBanner onExploreMap={() => scrollToSection('mapa')} />}
-
-        {showWeatherBanner && weather && (
-        <div className={`weather-events-banner ${weather.color}`}>
-
-          <div className="weather-info">
-            <span className="weather-icon">{weather.icon}</span>
-            <div className="weather-details">
-              <span className="weather-temp">Salento: {formatTemp(weather.salento.temperature)} | Valle: {formatTemp(weather.valleCocora.temperature)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</span>
-              <span className="weather-recommendation">{weatherCodeLabel(weather.code, language)}{weather.salento.max != null && weather.salento.min != null ? ` · ↑${formatTemp(weather.salento.max)} ↓${formatTemp(weather.salento.min)}` : ''}</span>
-            </div>
-          </div>
-          <div className="events-info">
-            {todayEvents.length > 0 && (
-              <span className="events-count">🎭 {todayEvents.length} {t('events.available', 'eventos disponibles')}</span>
-            )}
-            <button className="close-banner" onClick={() => setShowWeatherBanner(false)}><X size={16} /></button>
-          </div>
-        </div>
-      )}
 
       <main id="main-content" aria-busy={loading}>
         {selectedCategoryPage === 'Eventos' ? (
@@ -1652,6 +1663,7 @@ function App() {
             <button type="button" className={quickFilter === 'all' ? 'is-active' : ''} onClick={() => setQuickFilter('all')}>{t('hero.chipAll', 'Todo')}</button>
             <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => setQuickFilter('whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
             <button type="button" className={quickFilter === 'pautante' ? 'is-active' : ''} onClick={() => setQuickFilter('pautante')}>✓ {t('hero.chipVerified', 'Verificados')}</button>
+            <button type="button" className={nearMe ? 'is-active' : ''} aria-pressed={nearMe} onClick={toggleNearMe}>📍 {t('map.myLocation', 'Usar mi ubicación')}</button>
           </div>
           <div className="category-row">
             {(['Todo', 'Alojamientos', 'Restaurantes', 'Restaurante Bar', 'Cafés', 'Coffee Tours', 'Artesanías', 'Tiendas', 'Eventos', 'Atractivos Turísticos', 'Servicios', 'Camping'] as Category[]).map((category) => (
