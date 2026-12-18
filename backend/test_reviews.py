@@ -1,7 +1,10 @@
+import os
+
 from fastapi.testclient import TestClient
 from app.main import app
 
 client = TestClient(app)
+ADMIN_HEADERS = {"X-Admin-Key": os.environ.get("ADMIN_API_KEY", "test-admin-key")}
 
 
 def test_create_review():
@@ -116,7 +119,7 @@ def test_update_review():
         "comment": "Mejoraron mucho, ahora es excelente."
     }
 
-    response = client.put(f"/api/v1/reviews/{review_id}", json=update_data)
+    response = client.put(f"/api/v1/reviews/{review_id}", json=update_data, headers=ADMIN_HEADERS)
     assert response.status_code == 200
 
     data = response.json()
@@ -145,7 +148,7 @@ def test_delete_review():
     review_id = create_response.json()["id"]
 
     # Eliminar reseña
-    response = client.delete(f"/api/v1/reviews/{review_id}")
+    response = client.delete(f"/api/v1/reviews/{review_id}", headers=ADMIN_HEADERS)
     assert response.status_code == 200
 
     data = response.json()
@@ -283,7 +286,7 @@ def test_search_reviews():
 
 def test_export_reviews():
     """Test exportar todas las reseñas"""
-    response = client.get("/api/v1/reviews/export/all?limit=10")
+    response = client.get("/api/v1/reviews/export/all?limit=10", headers=ADMIN_HEADERS)
     assert response.status_code == 200
 
     data = response.json()

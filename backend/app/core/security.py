@@ -15,9 +15,13 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
-ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "")
+ADMIN_API_KEY_ENV = "ADMIN_API_KEY"
 LOCAL_CLIENTS = {"127.0.0.1", "::1", "localhost"}
 MAX_BODY_BYTES = 100_000
+
+
+def admin_api_key() -> str:
+    return os.environ.get(ADMIN_API_KEY_ENV, "")
 
 # (prefijo de ruta, maximo de peticiones, ventana en segundos)
 WRITE_RULES = [
@@ -42,12 +46,13 @@ def is_https(request: Request) -> bool:
 
 
 async def require_admin(request: Request) -> None:
-    if not ADMIN_API_KEY:
+    expected = admin_api_key()
+    if not expected:
         if client_ip(request) in LOCAL_CLIENTS:
             return
         raise HTTPException(status_code=503, detail="Panel administrativo deshabilitado")
     provided = request.headers.get("x-admin-key", "")
-    if not provided or not secrets.compare_digest(provided, ADMIN_API_KEY):
+    if not provided or not secrets.compare_digest(provided, expected):
         raise HTTPException(status_code=401, detail="No autorizado")
 
 
