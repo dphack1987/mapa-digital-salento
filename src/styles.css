@@ -7418,3 +7418,5 @@ footer {
 .chucho-home-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .chucho-home-actions small { color: #697568; font-size: 12px; }
 @media (max-width: 640px) { .chucho-home { display: flex; flex-direction: column; margin: 0 18px 62px; gap: 24px; } .chucho-home-media { text-align: center; } .chucho-home-img { max-width: 220px; } .chucho-home-demo { max-width: 260px; } .chucho-home-chat { flex-direction: column; border-radius: 18px; align-items: stretch; } .chucho-home-chat .dark-button { width: 100%; justify-content: center; } }
+
+#app-main .quick-section, #app-main .map-section, #app-main .hoy-salento, #app-main .mobile-dashboard, #app-main .events-showcase, #app-main .pautantes-band, #app-main .home-content-guide, #app-main .chucho-home, #app-main .offline-guide, #app-main .image-inventory-section, #app-main .advertising-section, #app-main .partner-sites-section, #app-main .stay-banner, #app-main .conservation-section { content-visibility: auto; contain-intrinsic-size: auto 480px; }
