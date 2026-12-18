@@ -39,12 +39,14 @@ export interface SafetyData {
   generatedAt: string;
   location: { name: string; lat: number; lng: number };
   weather: SafetyWeather | null;
+  weatherCocora?: SafetyWeather | null;
 }
 
 const EMPTY: SafetyData = {
   generatedAt: '',
   location: { name: 'Salento, Quindío, Colombia', lat: 4.636, lng: -75.567 },
   weather: null,
+  weatherCocora: null,
 };
 
 let cached: SafetyData | null = null;

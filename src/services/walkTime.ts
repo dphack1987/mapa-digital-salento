@@ -66,7 +66,7 @@ export function estimateDistance(dM: number): number {
 
 function keyFor(lat1: number, lng1: number, lat2: number, lng2: number): string {
   const r = (n: number) => n.toFixed(4)
-  return `${r(lat1)},${r(lng1)}|${r(lat2)},${r(lng2)}}`
+  return `${r(lat1)},${r(lng1)}|${r(lat2)},${r(lng2)}`
 }
 
 
@@ -74,7 +74,7 @@ async function getElevation(lat: number, lng: number): Promise<number | null> {
   try {
     const url = `${ELEVATION_API}&location=${lat},${lng}`
     const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 4000)
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS)
     const res = await fetch(url, { signal: ctrl.signal })
     clearTimeout(timer)
     if (!res.ok) return null

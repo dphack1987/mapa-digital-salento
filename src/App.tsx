@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Helmet } from 'react-helmet-async'
 import NotFound from './pages/NotFound'
 import { whatsappLink } from './utils/whatsappLink'
+import { searchQueryWords, searchWordMatches } from './utils/searchSynonyms'
 import './components/map/ARMapControllerApp.css'
 import {
   ArrowDown,
@@ -58,8 +59,11 @@ import {
 } from 'lucide-react'
 import { Category, Language, Place, MapMarker, Hotel as HotelType, LanguageConst, Currency } from './types'
 import dataService from './services/dataService'
+import { getHomeWeather } from './services/homeWeather'
+import { weatherCodeLabel } from './services/safetyDataService'
 import { isChristmasSeason } from './utils/season'
 import { thumbSrc } from './utils/thumb'
+import { estimateWalk, haversineM } from './services/walkTime'
 import ChristmasSnow from './components/ChristmasSnow'
 import ChristmasBanner from './components/ChristmasBanner'
 
@@ -213,6 +217,7 @@ const AllyVerification = lazy(() => import('./components/AllyVerification'))
 const ProviderSelectionModal = lazy(() => import('./components/ProviderSelectionModal'))
 const FeatureCards = lazy(() => import('./components/FeatureCards'))
 const FeaturedHomeMenus = lazy(() => import('./components/FeaturedHomeMenus'))
+const Itineraries = lazy(() => import('./components/Itineraries'))
 const HomeBanners = lazy(() => import('./components/HomeBanners'))
 const InteractiveMenu = lazy(() => import('./components/InteractiveMenu'))
 const DonChucho = lazy(() => import('./components/DonChuchoLocal'))
@@ -384,17 +389,8 @@ function placeMatchesSearch(place: Place, normalizedQuery: string): boolean {
     (place as any).foodServiceDetails?.specialties?.join(' '),
     (place as any).foodServiceDetails?.menuHighlights?.join(' '),
   ].filter(Boolean).join(' '))
-  const words = normalizedQuery.split(/\s+/).filter(Boolean)
-  return words.every((word) => {
-    if (text.includes(word)) return true
-    const singular = word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word
-    if (text.includes(singular)) return true
-    if (singular.length > 3 && word.length > 3) {
-      const stem = singular.slice(0, Math.max(4, singular.length - 2))
-      return stem.length >= 4 && text.includes(stem)
-    }
-    return false
-  })
+  const words = searchQueryWords(normalizedQuery)
+  return words.every((word) => searchWordMatches(word, text))
 }
 
 function initializeAllServicesSafely() {
@@ -939,7 +935,7 @@ function App() {
           dataService.getPlaces(),
           dataService.getMapMarkers(),
           dataService.getHotels(),
-          Promise.resolve().then(() => null),
+          Promise.resolve().then(() => getHomeWeather()).catch(() => null),
           Promise.resolve().then(() => [] as any[])
         ])
       } catch (e) { console.warn('[App] data fetch partial fail:', e) }
@@ -1044,6 +1040,22 @@ function App() {
       return new Date().toISOString().slice(0, 10)
     }
   }, [])
+
+  const weatherForChat = useMemo(() => (
+    weather ? { ...weather, recommendation: weatherCodeLabel(weather.code, language) } : weather
+  ), [weather, language])
+
+  const lastUpdateLabel = useMemo(() => {
+    const raw = weather?.updatedAt
+    if (!raw) return ''
+    try {
+      const date = new Date(raw)
+      if (Number.isNaN(date.getTime())) return ''
+      return date.toLocaleString(language === 'en-gb' ? 'en-GB' : language, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+    } catch {
+      return ''
+    }
+  }, [weather, language])
 
   const svcCount = (type: string): number | string =>
     places.length === 0 ? (dataError ? '—' : '…') : places.filter(p => p.type === type).length
@@ -1385,6 +1397,7 @@ function App() {
             <button onClick={() => scrollToSection('pedidos')}>{t('nav.directory', 'Directorio')}</button>
             <button onClick={() => scrollToSection('cafe-premium')}>{t('nav.coffeePremium', 'Café premium')}</button>
             <button onClick={() => scrollToSection('mapa')}>{t('nav.map', 'Mapa')}</button>
+            <button onClick={() => scrollToSection('itinerarios')}>{t('itineraries.eyebrow', 'Rutas sugeridas')}</button>
             <button onClick={() => scrollToSection('pautas')}>{t('nav.ads', 'Publicidad')}</button>
             <button onClick={() => scrollToSection('guia-offline')}>{t('nav.guideOffline', 'Guía offline')}</button>
             <button onClick={() => searchService('cabalgata')}>{t('nav.horseback', 'Cabalgatas')}</button>
@@ -1397,13 +1410,13 @@ function App() {
       </header>
 
       <nav className="tourist-nav sticky-nav" aria-label={t('aria.touristNav', 'Navegación para turistas')}>
-        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.lodging', 'Alojamientos')}</button>
-        <button onClick={() => goToCategory('Restaurantes')}>{t('nav.eat', 'Comer')}</button>
-        <button onClick={() => goToCategory('Atractivos Turísticos')}>{t('nav.see', 'Ver')}</button>
-        <a href="#mapa">{t('nav.map', 'Mapa')}</a>
-        <a href="#guia-salento">{t('nav.guide', 'Guía de viaje')}</a>
-        <a href="#cafe-premium">{t('nav.coffeePremium', 'Café premium')}</a>
-        <button onClick={() => goToCategory('Alojamientos')}>{t('nav.book', 'Reservar')}</button>
+        <button type="button" className="tn-item tn-eat" onClick={() => goToCategory('Restaurantes')}><Utensils size={16} aria-hidden="true" /><span>{t('nav.eat', 'Comer')}</span></button>
+        <button type="button" className="tn-item tn-stay" onClick={() => goToCategory('Alojamientos')}><Hotel size={16} aria-hidden="true" /><span>{t('nav.lodging', 'Alojamientos')}</span></button>
+        <button type="button" className="tn-item tn-see" onClick={() => goToCategory('Atractivos Turísticos')}><Mountain size={16} aria-hidden="true" /><span>{t('nav.see', 'Ver')}</span></button>
+        <a className="tn-item tn-map" href="#mapa"><MapPin size={16} aria-hidden="true" /><span>{t('nav.map', 'Mapa')}</span></a>
+        <a className="tn-item tn-guide" href="#guia-salento"><Compass size={16} aria-hidden="true" /><span>{t('nav.guide', 'Guía de viaje')}</span></a>
+        <a className="tn-item tn-coffee" href="#cafe-premium"><Coffee size={16} aria-hidden="true" /><span>{t('nav.coffeePremium', 'Café premium')}</span></a>
+        <button type="button" className="tn-item tn-book" onClick={() => goToCategory('Alojamientos')}><Star size={16} aria-hidden="true" /><span>{t('nav.book', 'Reservar')}</span></button>
       </nav>
 
       {isChristmas && <ChristmasSnow />}
@@ -1504,10 +1517,10 @@ function App() {
         <div className={`weather-events-banner ${weather.color}`}>
 
           <div className="weather-info">
-            <span className="weather-icon">{weather.valleCocora.icon}</span>
+            <span className="weather-icon">{weather.icon}</span>
             <div className="weather-details">
-              <span className="weather-temp">Salento: {formatTemp(weather.salento.temperature)} | Valle: {formatTemp(weather.valleCocora.temperature)}</span>
-              <span className="weather-recommendation">{weather.recommendation}</span>
+              <span className="weather-temp">Salento: {formatTemp(weather.salento.temperature)} | Valle: {formatTemp(weather.valleCocora.temperature)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</span>
+              <span className="weather-recommendation">{weatherCodeLabel(weather.code, language)}{weather.salento.max != null && weather.salento.min != null ? ` · ↑${formatTemp(weather.salento.max)} ↓${formatTemp(weather.salento.min)}` : ''}</span>
             </div>
           </div>
           <div className="events-info">
@@ -1585,6 +1598,7 @@ function App() {
                   key={place.id}
                   place={adaptPlaceForCompatibility(place)}
                   currency={currency}
+                  userLocation={userLocation}
                   onOpen={() => window.location.assign(placePageHref(place))}
                   onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }}
                 />
@@ -1595,7 +1609,7 @@ function App() {
               <div className="empty-state">{t('category.empty', 'Todavía no hay servicios disponibles en esta categoría. Prueba otra opción del mapa.')}</div>
             )}
           </section>
-        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} hotels={hotels} /> : (
+        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} hotels={hotels} userLocation={userLocation} /> : (
           <>
         {dataError && places.length === 0 && (
           <div className="empty-state" role="alert" style={{ margin: '16px auto', maxWidth: '560px' }}>
@@ -1641,7 +1655,7 @@ function App() {
           </div>
           <div className="directory-intro"><span><MapPin size={16} /> {t('directory.title', 'Directorio local')}</span><small>{places.length} {t('directory.places', 'lugares para descubrir')}</small></div>
           <div className="place-grid">
-            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} currency={currency} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
+            {filteredPlaces.slice(0, directoryLimit).map((place) => <PlaceCard key={place.id} place={adaptPlaceForCompatibility(place)} currency={currency} userLocation={userLocation} onOpen={() => window.location.assign(placePageHref(place))} onReviews={() => { setShowReviews(String(place.id)); setSelectedPlaceForReviews({ id: String(place.id), name: place.name, type: place.type }) }} />)}
             {filteredPlaces.length === 0 && (
               <div className="empty-state">
                 {places.length === 0 && dataError
@@ -1852,7 +1866,7 @@ function App() {
                 <p className="hoy-date">{hoyDateLabel}</p>
                 <p className="hoy-subtitle">
                   {weather?.temp != null
-                    ? `🌤️ ${Math.round(weather.temp)}°C · ${weather.description || t('hoy.weatherOk', 'Clima apto para salir')}`
+                    ? `🌤️ ${Math.round(weather.temp)}°C · ${weatherCodeLabel(weather.code, language)}${weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}`
                     : t('hoy.weatherTip', 'Llega temprano al Valle, lleva chaqueta ligera y confirma jeeps en la plaza.')}
                 </p>
               </div>
@@ -1898,6 +1912,12 @@ function App() {
             </div>
           </div>
         </section>
+        </LazyMount>
+
+        <LazyMount minHeight={560} watchId="itinerarios">
+          <Suspense fallback={<LoadingFallback />}>
+            <Itineraries places={places} origin={userLocation} onAskChucho={() => setShowDonChuchoAI(true)} />
+          </Suspense>
         </LazyMount>
 
         <LazyMount minHeight={700} watchId="servicios">
@@ -2586,7 +2606,7 @@ function App() {
         language={language}
         t={t}
         places={places}
-        weather={weather}
+        weather={weatherForChat}
         todayEvents={todayEvents}
         currency={currency}
         open={donChuchoLocalOpen}
@@ -2600,7 +2620,7 @@ function App() {
       )}
       {isOffline && <div className="offline-status" role="status">
         <span className="offline-indicator" aria-hidden="true" />
-        <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}</span>
+        <span className="offline-status-text">{t('offline.banner', 'Modo offline optimizado — mapa, directorio y Don Chucho funcionan sin señal')}{lastUpdateLabel ? ` · ${t('offline.lastUpdate', 'Datos actualizados: {time}').replace('{time}', lastUpdateLabel)}` : ''}</span>
       </div>}
       </>)}
     </>
@@ -2613,10 +2633,27 @@ function categoryToMapType(category: Category) {
   return 'Turístico'
 }
 
-function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Place; onOpen: () => void; onReviews?: () => void; currency?: Currency }) {
+const SALENTO_PLAZA = { lat: 4.6385, lng: -75.5645 }
+
+function directionsHref(place: Place): string {
+  const loc = place.location
+  const destination = loc && typeof loc.lat === 'number' && typeof loc.lng === 'number'
+    ? `${loc.lat},${loc.lng}`
+    : encodeURIComponent(loc?.address || `${place.name}, Salento, Quindío`)
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}`
+}
+
+function PlaceCard({ place, onOpen, onReviews, currency = 'COP', userLocation }: { place: Place; onOpen: () => void; onReviews?: () => void; currency?: Currency; userLocation?: { lat: number; lng: number } | null }) {
   const Icon = place.icon
   const stats = reviewsService.getPlaceStats(String(place.id))
-  const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(place.location?.address || `${place.name} Salento`)}`
+  const mapUrl = directionsHref(place)
+  const origin = userLocation ?? SALENTO_PLAZA
+  const straightM = place.location && typeof place.location.lat === 'number' && typeof place.location.lng === 'number'
+    ? haversineM(origin.lat, origin.lng, place.location.lat, place.location.lng)
+    : null
+  const walkMinutes = straightM != null ? estimateWalk(straightM) : null
+  const walkOriginLabel = userLocation ? trStatic('card.walkFromYou', 'A pie desde tu ubicación') : trStatic('card.walkFromPlaza', 'A pie desde el parque principal')
+  const walkLabel = straightM != null ? (straightM < 1000 ? `${Math.max(50, Math.round(straightM / 50) * 50)} m` : `${(straightM / 1000).toFixed(1)} km`) : ''
   const ctaLabel = placeCtaLabel(place.type)
   const priceFrom = place.priceRange && place.priceRange !== 'Gratis' ? formatPriceRange(place.priceRange, currency) : formatPriceRange(place.price, currency)
   const [isFavorite, setIsFavorite] = useState(() => {
@@ -2662,6 +2699,9 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
             <strong>{priceFrom}</strong>
             {place.time && <em> · {place.time}</em>}
           </span>
+          {straightM != null && straightM <= 1500 && walkMinutes != null && (
+            <span className="place-walk" title={walkOriginLabel} aria-label={`${walkOriginLabel}: ${walkMinutes} min, ${walkLabel}`}>🚶 {walkMinutes} min · {walkLabel}</span>
+          )}
         </div>
         <button className="detail-button" onClick={onOpen}>{ctaLabel} <ArrowRight size={16} /></button>
         <div className="card-actions-row">
@@ -2702,9 +2742,15 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP' }: { place: Plac
   )
 }
 
-function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = [] }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void; hotels?: HotelType[] }) {
+function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = [], userLocation }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void; hotels?: HotelType[]; userLocation?: { lat: number; lng: number } | null }) {
   const photos = place.photos ?? []
   const landmark = landmarkForPlace(Number(place.id))
+  const origin = userLocation ?? SALENTO_PLAZA
+  const straightM = place.location && typeof place.location.lat === 'number' && typeof place.location.lng === 'number'
+    ? haversineM(origin.lat, origin.lng, place.location.lat, place.location.lng)
+    : null
+  const walkMinutes = straightM != null ? estimateWalk(straightM) : null
+  const walkOriginLabel = userLocation ? t('card.walkFromYou', 'A pie desde tu ubicación') : t('card.walkFromPlaza', 'A pie desde el parque principal')
   return (
     <section className="place-detail" id={`pautante-${place.id}`}>
       <div className="detail-topbar">
@@ -2720,7 +2766,12 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
         <div>
           <p className="eyebrow">{t('detail.info', 'Información')}</p><h2>{t('detail.knowPlace')}</h2>
           <p className="detail-description">{place.accommodationDetails?.description ?? place.description}</p>
-          <div className="detail-meta"><span><Clock3 size={16} /> {place.timeInfo}</span><span><MapPin size={16} /> Salento, Quindío</span></div>
+          <div className="detail-meta">
+            <span><Clock3 size={16} /> {place.timeInfo}</span>
+            <span><MapPin size={16} /> Salento, Quindío</span>
+            <a href={directionsHref(place)} target="_blank" rel="noopener noreferrer" aria-label={t('detail.directionsAria', 'Cómo llegar a {name}').replace('{name}', place.name)}><Compass size={16} /> {t('detail.directions', 'Cómo llegar')}</a>
+            {walkMinutes != null && <span className="detail-walk" title={walkOriginLabel}>🚶 {walkMinutes} min</span>}
+          </div>
           {landmark && (
             <div className="detail-story">
               <p className="eyebrow">{landmark.kicker}</p>

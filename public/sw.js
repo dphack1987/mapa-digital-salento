@@ -1,4 +1,4 @@
-const CACHE_NAME = 'salento-a-la-mano-v31'
+const CACHE_NAME = 'salento-a-la-mano-v32'
 
 const CV_MODEL_CACHE = 'salento-cv-model-v1'
 const CACHE_STRATEGIES = {
@@ -13,8 +13,8 @@ const DATA_SHELL = [
   '/data/products.json',
   '/data/safety-data.json',
 
-  '/i18n/es.json?v=4',
-  '/i18n/en.json?v=4',
+  '/i18n/es.json?v=5',
+  '/i18n/en.json?v=5',
 ]
 
 const APP_SHELL = [
