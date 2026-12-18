@@ -626,7 +626,6 @@ function App() {
   const [visitorBannerDismissed, setVisitorBannerDismissed] = useState(false)
   const [weather, setWeather] = useState<any>(null)
   const [todayEvents, setTodayEvents] = useState<any[]>([])
-  const [showWeatherBanner, setShowWeatherBanner] = useState(true)
   const [showNotifications, setShowNotifications] = useState(false)
   const [showHorsebackRiding, setShowHorsebackRiding] = useState(false)
   const [showReviews, setShowReviews] = useState<string | null>(null)
@@ -1438,25 +1437,6 @@ function App() {
         <button type="button" className="tn-item tn-book" onClick={() => goToCategory('Alojamientos')}><Star size={16} aria-hidden="true" /><span>{t('nav.book', 'Reservar')}</span></button>
       </nav>
 
-      {showWeatherBanner && weather && (
-        <div className={`weather-events-banner ${weather.color}`}>
-
-          <div className="weather-info">
-            <span className="weather-icon">{weather.icon}</span>
-            <div className="weather-details">
-              <span className="weather-temp">Salento: {formatTemp(weather.salento.temperature)} | Valle: {formatTemp(weather.valleCocora.temperature)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</span>
-              <span className="weather-recommendation">{weatherCodeLabel(weather.code, language)}{weather.salento.max != null && weather.salento.min != null ? ` · ↑${formatTemp(weather.salento.max)} ↓${formatTemp(weather.salento.min)}` : ''}</span>
-            </div>
-          </div>
-          <div className="events-info">
-            {todayEvents.length > 0 && (
-              <span className="events-count">🎭 {todayEvents.length} {t('events.available', 'eventos disponibles')}</span>
-            )}
-            <button className="close-banner" onClick={() => setShowWeatherBanner(false)}><X size={16} /></button>
-          </div>
-        </div>
-      )}
-
       {isChristmas && <ChristmasSnow />}
 
       <div className="international-presence-banner" aria-label={t('intl.aria', 'Mercados internacionales')}>
@@ -1529,6 +1509,15 @@ function App() {
               />
               <button type="submit" aria-label={t('hero.searchBtn', 'Buscar')}><ArrowRight size={16} /></button>
             </form>
+            {weather && (
+              <p className={`home-hero-weather ${weather.color}`}>
+                <span className="home-hero-weather-icon" aria-hidden="true">{weather.icon}</span>
+                <span><strong>Salento</strong> {formatTemp(weather.salento.temperature)}</span>
+                <span aria-hidden="true">·</span>
+                <span><strong>Valle del Cocora</strong> {formatTemp(weather.valleCocora.temperature)}</span>
+                <small className="home-hero-weather-condition">{weatherCodeLabel(weather.code, language)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</small>
+              </p>
+            )}
             <div className="home-hero-chips" role="group" aria-label={t('hero.chipsAria', 'Filtros rápidos')}>
               <button type="button" className={quickFilter === 'all' && activeCategory === 'Todo' && !search ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'all')}>{t('hero.chipAll', 'Todo')}</button>
               <button type="button" className={quickFilter === 'whatsapp' ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'whatsapp')}>💬 {t('hero.chipWhats', 'Con WhatsApp')}</button>
