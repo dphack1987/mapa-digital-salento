@@ -11,10 +11,25 @@ Guía turística digital de Salento (Quindío, Colombia): directorio de lugares,
 
 ## Información práctica
 
-- [Cómo llegar a Salento](https://www.salentoalamano.com/como-llegar-a-salento.html): transporte desde Armenia, El Edén y Bogotá/Medellín.
+- [Cómo llegar a Salento](https://www.salentoalamano.com/landing/como-llegar-salento/): transporte desde Armenia, Pereira, Bogotá, Medellín, Cali y Manizales.
 - [Hoteles y hostales abiertos](https://www.salentoalamano.com/hoteles-hostales-abiertos-salento.html): oferta de alojamiento verificada.
 - [Agenda de eventos](https://www.salentoalamano.com/agenda-eventos-salento.html): eventos, mercados y actividades en Salento.
 - [Preguntas frecuentes](https://www.salentoalamano.com/faq-salento-preguntas-frecuentes-turistas-informacion-oficial.html): información oficial para turistas.
+
+## Guías de Salento
+
+- [Destino Salento](https://www.salentoalamano.com/landing/destino-salento/): guía completa del destino.
+- [Turismo en Salento](https://www.salentoalamano.com/landing/turismo-salento/): qué ver y hacer.
+- [Qué hacer en Salento](https://www.salentoalamano.com/landing/que-hacer-salento/): planes, gratis, con niños y de noche.
+- [Hoteles en Salento](https://www.salentoalamano.com/landing/hoteles-salento/) y [hostales en Salento](https://www.salentoalamano.com/landing/hostales-salento/): dónde dormir.
+- [Restaurantes en Salento](https://www.salentoalamano.com/landing/restaurantes-salento/) y [comidas típicas](https://www.salentoalamano.com/landing/comidas-salento/): dónde comer.
+- [Reservas en Salento](https://www.salentoalamano.com/landing/reservas-salento/): contacto directo con los negocios.
+- [Mapa de Salento](https://www.salentoalamano.com/landing/mapa-salento/): orientación y mapa interactivo.
+- [Artesanías en Salento](https://www.salentoalamano.com/landing/artesanias-salento/): dónde comprar.
+- [Clima en Salento](https://www.salentoalamano.com/landing/clima-salento/): cuándo viajar y qué llevar.
+- [Valle del Cocora](https://www.salentoalamano.com/landing/valle-de-cocora-guia/) y [coffee tours](https://www.salentoalamano.com/landing/coffee-tour-salento-precio/): naturaleza y café.
+- [Mejor trucha en Salento](https://www.salentoalamano.com/landing/mejor-trucha-salento/) y [café premium](https://www.salentoalamano.com/landing/cafe-premium-salento/): gastronomía.
+- [Fin de semana en Salento](https://www.salentoalamano.com/landing/que-hacer-salento-fin-de-semana/) y [hoteles económicos](https://www.salentoalamano.com/landing/hotel-barato-salento/): planes cortos y presupuesto.
 
 ## Datos estructurados
 

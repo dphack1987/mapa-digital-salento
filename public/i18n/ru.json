@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "Приходите за 30 минут до заката, чтобы занять хорошее место.",
   "card.walkFromPlaza": "Пешком от главной площади",
   "card.walkFromYou": "Пешком от вашего местоположения",
-  "offline.lastUpdate": "Данные обновлены: {time}"
+  "offline.lastUpdate": "Данные обновлены: {time}",
+  "itineraries.tipAlternatives": "Если в долине много людей, попробуйте Mirador del Cóndor или Cascada Santa Rita.",
+  "donChucho.aiBadge": "ИИ"
 }

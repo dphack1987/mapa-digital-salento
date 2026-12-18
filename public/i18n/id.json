@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "Tiba 30 menit sebelum matahari terbenam untuk mendapat tempat bagus.",
   "card.walkFromPlaza": "Jalan kaki dari alun-alun utama",
   "card.walkFromYou": "Jalan kaki dari lokasi Anda",
-  "offline.lastUpdate": "Data diperbarui: {time}"
+  "offline.lastUpdate": "Data diperbarui: {time}",
+  "itineraries.tipAlternatives": "Jika lembah ramai, coba Mirador del Cóndor atau Cascada Santa Rita.",
+  "donChucho.aiBadge": "AI"
 }

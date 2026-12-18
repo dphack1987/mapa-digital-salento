@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "夕日の30分前に着くと良い場所を取れます。",
   "card.walkFromPlaza": "中央広場から徒歩",
   "card.walkFromYou": "現在地から徒歩",
-  "offline.lastUpdate": "データ更新: {time}"
+  "offline.lastUpdate": "データ更新: {time}",
+  "itineraries.tipAlternatives": "渓谷が混雑していたら、コンドル展望台やサンタ・リタの滝へ。",
+  "donChucho.aiBadge": "AI"
 }

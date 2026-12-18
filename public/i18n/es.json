@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "Llega 30 minutos antes del atardecer para coger buen sitio.",
   "card.walkFromPlaza": "A pie desde el parque principal",
   "card.walkFromYou": "A pie desde tu ubicación",
-  "offline.lastUpdate": "Datos actualizados: {time}"
+  "offline.lastUpdate": "Datos actualizados: {time}",
+  "itineraries.tipAlternatives": "Si el valle está lleno, prueba el Mirador del Cóndor o la Cascada Santa Rita.",
+  "donChucho.aiBadge": "IA"
 }

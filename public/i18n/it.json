@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "Arriva 30 minuti prima del tramonto per trovare un buon posto.",
   "card.walkFromPlaza": "A piedi dalla piazza principale",
   "card.walkFromYou": "A piedi dalla tua posizione",
-  "offline.lastUpdate": "Dati aggiornati: {time}"
+  "offline.lastUpdate": "Dati aggiornati: {time}",
+  "itineraries.tipAlternatives": "Se la valle è affollata, prova il Mirador del Cóndor o la Cascada Santa Rita.",
+  "donChucho.aiBadge": "IA"
 }

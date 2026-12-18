@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "Đến trước hoàng hôn 30 phút để có chỗ đẹp.",
   "card.walkFromPlaza": "Đi bộ từ quảng trường chính",
   "card.walkFromYou": "Đi bộ từ vị trí của bạn",
-  "offline.lastUpdate": "Dữ liệu cập nhật: {time}"
+  "offline.lastUpdate": "Dữ liệu cập nhật: {time}",
+  "itineraries.tipAlternatives": "Nếu thung lũng đông, thử Mirador del Cóndor hoặc Cascada Santa Rita.",
+  "donChucho.aiBadge": "AI"
 }

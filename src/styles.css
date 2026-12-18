@@ -7425,6 +7425,10 @@ footer {
 .detail-meta a { display: flex; align-items: center; gap: 7px; color: var(--green-ink); font-weight: 700; text-decoration: none; }
 .detail-meta a:hover { color: var(--coral); }
 .detail-meta .detail-walk { color: var(--green-ink); }
+.chucho-ai-badge { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 5px; border-radius: 999px; background: var(--coral); color: #fff; font: 600 8px 'DM Mono', monospace; letter-spacing: .08em; vertical-align: middle; }
+.home-guide-search-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.home-guide-search-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--ink); font: 600 11px 'DM Sans', sans-serif; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.home-guide-search-links a:hover, .home-guide-search-links a:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 .itineraries-section { max-width: 1184px; margin: 24px auto 34px; padding: 0 28px; }
 .itineraries-inner { background: var(--white, #fff); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 14px 30px rgba(39, 54, 43, .06); }

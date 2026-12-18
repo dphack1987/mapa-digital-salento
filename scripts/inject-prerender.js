@@ -53,6 +53,18 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
       </ul>
       <h2>Guías turísticas de Salento</h2>
       <ul>
+        <li><a href="/landing/destino-salento/">Destino Salento: guía completa</a></li>
+        <li><a href="/landing/turismo-salento/">Turismo en Salento</a></li>
+        <li><a href="/landing/hoteles-salento/">Hoteles en Salento</a></li>
+        <li><a href="/landing/hostales-salento/">Hostales en Salento</a></li>
+        <li><a href="/landing/restaurantes-salento/">Restaurantes en Salento</a></li>
+        <li><a href="/landing/comidas-salento/">Comidas típicas de Salento</a></li>
+        <li><a href="/landing/reservas-salento/">Reservas en Salento</a></li>
+        <li><a href="/landing/que-hacer-salento/">Qué hacer en Salento</a></li>
+        <li><a href="/landing/como-llegar-salento/">Cómo llegar a Salento</a></li>
+        <li><a href="/landing/mapa-salento/">Mapa de Salento</a></li>
+        <li><a href="/landing/artesanias-salento/">Artesanías en Salento</a></li>
+        <li><a href="/landing/clima-salento/">Clima en Salento</a></li>
         <li><a href="/landing/mejor-trucha-salento/">Mejor trucha en Salento</a></li>
         <li><a href="/landing/hotel-barato-salento/">Hotel barato en Salento</a></li>
         <li><a href="/landing/coffee-tour-salento-precio/">Coffee tour en Salento</a></li>

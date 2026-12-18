@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "일몰 30분 전에 도착하면 좋은 자리를 잡을 수 있습니다.",
   "card.walkFromPlaza": "중앙 광장에서 도보",
   "card.walkFromYou": "현재 위치에서 도보",
-  "offline.lastUpdate": "데이터 업데이트: {time}"
+  "offline.lastUpdate": "데이터 업데이트: {time}",
+  "itineraries.tipAlternatives": "계곡이 붐비면 콘도르 전망대나 산타리타 폭포를 추천합니다.",
+  "donChucho.aiBadge": "AI"
 }

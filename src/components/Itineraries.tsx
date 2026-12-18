@@ -18,7 +18,7 @@ type Step = {
   emoji: string
   type: Place['type']
   match: string[]
-  tip?: StepTip
+  tips?: StepTip[]
 }
 
 type Plan = {
@@ -47,6 +47,7 @@ const TIP_COCORA: StepTip = { key: 'itineraries.tipCocora', fallback: 'Ve antes 
 const TIP_LUNCH: StepTip = { key: 'itineraries.tipLunch', fallback: 'Almuerza entre 12:00 y 13:30 para evitar esperas; prueba la trucha.' }
 const TIP_COFFEE: StepTip = { key: 'itineraries.tipCoffee', fallback: 'La mejor luz para el café y el pueblo es a media tarde.' }
 const TIP_SUNSET: StepTip = { key: 'itineraries.tipSunset', fallback: 'Llega 30 minutos antes del atardecer para coger buen sitio.' }
+const TIP_ALTERNATIVES: StepTip = { key: 'itineraries.tipAlternatives', fallback: 'Si el valle está lleno, prueba el Mirador del Cóndor o la Cascada Santa Rita.' }
 
 const PLANS: Plan[] = [
   {
@@ -55,10 +56,10 @@ const PLANS: Plan[] = [
     titleFallback: 'Salento en 1 día',
     descFallback: 'Lo esencial: Valle del Cocora, almuerzo local, café y atardecer.',
     steps: [
-      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tip: TIP_COCORA },
-      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'casona', 'fonda'], tip: TIP_LUNCH },
-      { phase: 'afternoon', emoji: '☕', type: 'Cafés', match: ['café', 'cafe'], tip: TIP_COFFEE },
-      { phase: 'evening', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tip: TIP_SUNSET },
+      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tips: [TIP_COCORA, TIP_ALTERNATIVES] },
+      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'casona', 'fonda'], tips: [TIP_LUNCH] },
+      { phase: 'afternoon', emoji: '☕', type: 'Cafés', match: ['café', 'cafe'], tips: [TIP_COFFEE] },
+      { phase: 'evening', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tips: [TIP_SUNSET] },
     ],
   },
   {
@@ -68,8 +69,8 @@ const PLANS: Plan[] = [
     descFallback: 'Pueblo, miradores, Cocora y cascadas sin correr.',
     steps: [
       { phase: 'morning', emoji: '🏛️', type: 'Atractivos Turísticos', match: ['plaza', 'parque principal', 'bolívar'] },
-      { phase: 'afternoon', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tip: TIP_SUNSET },
-      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tip: TIP_COCORA },
+      { phase: 'afternoon', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tips: [TIP_SUNSET] },
+      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tips: [TIP_COCORA, TIP_ALTERNATIVES] },
       { phase: 'afternoon', emoji: '💦', type: 'Atractivos Turísticos', match: ['cascada', 'santa rita'] },
     ],
   },
@@ -80,7 +81,7 @@ const PLANS: Plan[] = [
     descFallback: 'Ritmo suave, espacios abiertos y planes para todas las edades.',
     steps: [
       { phase: 'morning', emoji: '🌳', type: 'Atractivos Turísticos', match: ['vida es bella', 'parque', 'mirador'] },
-      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'fonda'], tip: TIP_LUNCH },
+      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'fonda'], tips: [TIP_LUNCH] },
       { phase: 'afternoon', emoji: '☕', type: 'Coffee Tours', match: ['café', 'coffee', 'finca'] },
       { phase: 'evening', emoji: '🍰', type: 'Cafés', match: ['café', 'postre'] },
     ],
@@ -91,9 +92,9 @@ const PLANS: Plan[] = [
     titleFallback: 'En pareja',
     descFallback: 'Cocora temprano, buena mesa y atardecer en el mirador.',
     steps: [
-      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tip: TIP_COCORA },
+      { phase: 'morning', emoji: '🌴', type: 'Atractivos Turísticos', match: ['cocora', 'sendero'], tips: [TIP_COCORA, TIP_ALTERNATIVES] },
       { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'casona'] },
-      { phase: 'evening', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tip: TIP_SUNSET },
+      { phase: 'evening', emoji: '🌄', type: 'Atractivos Turísticos', match: ['mirador', 'cruz'], tips: [TIP_SUNSET] },
       { phase: 'afternoon', emoji: '🥂', type: 'Restaurante Bar', match: ['bar', 'vino', 'cóctel'] },
     ],
   },
@@ -104,7 +105,7 @@ const PLANS: Plan[] = [
     descFallback: 'Cabalgata, cascadas y noche en la Calle Real.',
     steps: [
       { phase: 'morning', emoji: '🐴', type: 'Atractivos Turísticos', match: ['cabalgata', 'cabalgatas'] },
-      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'fonda'], tip: TIP_LUNCH },
+      { phase: 'midday', emoji: '🍽️', type: 'Restaurantes', match: ['trucha', 'típic', 'fonda'], tips: [TIP_LUNCH] },
       { phase: 'afternoon', emoji: '💦', type: 'Atractivos Turísticos', match: ['cascada', 'santa rita'] },
       { phase: 'evening', emoji: '🎶', type: 'Restaurante Bar', match: ['bar', 'música', 'cerveza'] },
     ],
@@ -211,7 +212,7 @@ export default function Itineraries({ places, onAskChucho, origin }: { places: P
                         {place.location?.address ? ` · ${place.location.address}` : ''}
                       </small>
                     )}
-                    {step.tip && <p className="itinerary-tip">💡 {tr(step.tip.key, step.tip.fallback)}</p>}
+                    {step.tips?.map((tip) => <p key={tip.key} className="itinerary-tip">💡 {tr(tip.key, tip.fallback)}</p>)}
                   </div>
                   <div className="itinerary-step-side">
                     {move && <span className="itinerary-move">{move.mode} ~{move.minutes} min</span>}

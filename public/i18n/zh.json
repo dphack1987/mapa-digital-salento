@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "日落前 30 分钟到达，占个好位置。",
   "card.walkFromPlaza": "从主广场步行",
   "card.walkFromYou": "从您的位置步行",
-  "offline.lastUpdate": "数据更新于：{time}"
+  "offline.lastUpdate": "数据更新于：{time}",
+  "itineraries.tipAlternatives": "如果山谷人多，可以试试神鹰观景台或圣丽塔瀑布。",
+  "donChucho.aiBadge": "AI"
 }

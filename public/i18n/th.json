@@ -1216,5 +1216,7 @@
   "itineraries.tipSunset": "ไปถึงก่อนพระอาทิตย์ตก 30 นาทีเพื่อจองที่ดูดี ๆ",
   "card.walkFromPlaza": "เดินจากจัตุรัสกลาง",
   "card.walkFromYou": "เดินจากตำแหน่งของคุณ",
-  "offline.lastUpdate": "อัปเดตข้อมูล: {time}"
+  "offline.lastUpdate": "อัปเดตข้อมูล: {time}",
+  "itineraries.tipAlternatives": "ถ้าหุบเขาคนเยอะ ลองจุดชมวิวคอนดอร์หรือน้ำตกซานตาริตา",
+  "donChucho.aiBadge": "AI"
 }

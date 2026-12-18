@@ -396,7 +396,7 @@ export default function DonChucho({ language, t, places, weather, todayEvents, c
           <div className="chucho-head">
             <img src="/avatar-don-chucho.webp" alt="Don Chucho" className="chucho-avatar-image" width={52} height={52} />
             <div>
-              <strong>{t('donChucho.title', 'Don Chucho')}</strong>
+              <strong>{t('donChucho.title', 'Don Chucho')}<span className="chucho-ai-badge">{t('donChucho.aiBadge', 'IA')}</span></strong>
               <span>{t('donChucho.subtitle', 'Tu guía local en Salento')}</span>
             </div>
             <button

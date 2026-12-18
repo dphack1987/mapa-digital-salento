@@ -664,6 +664,14 @@ function App() {
   const [isOffline, setIsOffline] = useState<boolean>(() => {
     try { return !navigator.onLine } catch (e) { return false }
   })
+  useEffect(() => {
+    const retryReviewSync = () => {
+      if (!navigator.onLine) return
+      reviewsService.syncWithBackend().catch(() => {})
+    }
+    window.addEventListener('online', retryReviewSync)
+    return () => window.removeEventListener('online', retryReviewSync)
+  }, [])
   const [showQRShare, setShowQRShare] = useState(false)
   const [showDefensiveSEODashboard, setShowDefensiveSEODashboard] = useState(false)
   const [showAllyBacklinksDashboard, setShowAllyBacklinksDashboard] = useState(false)
@@ -1690,7 +1698,7 @@ function App() {
           </div>
           <div className="chucho-home-copy">
             <p className="eyebrow">{t('donChucho.homeEyebrow', 'Asistente local')}</p>
-            <h2>{t('donChucho.homeTitle', 'Don Chucho')}</h2>
+            <h2>{t('donChucho.homeTitle', 'Don Chucho')}<span className="chucho-ai-badge">{t('donChucho.aiBadge', 'IA')}</span></h2>
             <p className="chucho-home-lead">{t('donChucho.homeLead', 'Todas las respuestas que necesitas de Salento, en un solo lugar, a la mano y en tu idioma: comida, cafés, alojamientos, tours, rutas, transporte, clima y consejos.')}</p>
             <form className="chucho-home-chat" onSubmit={(e) => { e.preventDefault(); setChuchoInitialQuestion(chuchoHomeQuery.trim()); setShowDonChuchoAI(true); setChuchoHomeQuery('') }}>
               <input
@@ -2256,6 +2264,28 @@ function App() {
                 {t('guide.intro', 'Cocora, el café y el ritmo del pueblo en una sola guía: cómo llegar, qué hacer y cuándo ir — con enlaces directos a operadores locales verificados y WhatsApp sin intermediarios.')}
               </p>
             </div>
+            {language === 'es' && (
+              <nav className="home-guide-search-links" aria-label="Búsquedas frecuentes de Salento">
+                <a href="/landing/destino-salento/">Destino Salento</a>
+                <a href="/landing/turismo-salento/">Turismo en Salento</a>
+                <a href="/landing/hoteles-salento/">Hoteles en Salento</a>
+                <a href="/landing/hostales-salento/">Hostales en Salento</a>
+                <a href="/landing/restaurantes-salento/">Restaurantes en Salento</a>
+                <a href="/landing/comidas-salento/">Comidas típicas</a>
+                <a href="/landing/reservas-salento/">Reservas en Salento</a>
+                <a href="/landing/que-hacer-salento/">Qué hacer en Salento</a>
+                <a href="/landing/como-llegar-salento/">Cómo llegar a Salento</a>
+                <a href="/landing/mapa-salento/">Mapa de Salento</a>
+                <a href="/landing/artesanias-salento/">Artesanías en Salento</a>
+                <a href="/landing/clima-salento/">Clima en Salento</a>
+                <a href="/landing/valle-de-cocora-guia/">Valle del Cocora</a>
+                <a href="/landing/coffee-tour-salento-precio/">Coffee tours</a>
+                <a href="/landing/mejor-trucha-salento/">Trucha en Salento</a>
+                <a href="/landing/cafe-premium-salento/">Café premium</a>
+                <a href="/landing/que-hacer-salento-fin-de-semana/">Fin de semana</a>
+                <a href="/landing/hotel-barato-salento/">Hoteles económicos</a>
+              </nav>
+            )}
             <nav className="home-guide-nav" aria-label={t('guide.navAria', 'Secciones de la guía de Salento')}>
               <a href="#como-llegar"><span>01</span> {t('guide.nav1', 'Cómo llegar')}</a>
               <a href="#que-hacer"><span>02</span> {t('guide.nav2', 'Qué hacer')}</a>
