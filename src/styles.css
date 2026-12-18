@@ -7429,13 +7429,13 @@ footer {
 .home-guide-search-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .home-guide-search-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .8); color: var(--ink); font: 600 11px 'DM Sans', sans-serif; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .home-guide-search-links a:hover, .home-guide-search-links a:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); }
-.home-hero-weather { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 6px 11px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; background: rgba(255, 255, 255, .13); color: #fff; font-size: 12px; line-height: 1.2; backdrop-filter: blur(6px); }
-.home-hero-weather strong { font-weight: 700; }
-.home-hero-weather small { font-size: 11px; opacity: .9; }
-.home-hero-weather-icon { font-size: 14px; }
+.home-hero-weather { display: inline-grid; gap: 3px; margin: 10px 0 0; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 14px; background: rgba(255, 255, 255, .13); color: #fff; font-size: 12px; line-height: 1.25; backdrop-filter: blur(6px); }
+.home-hero-weather-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.home-hero-weather-row strong { font-weight: 700; }
+.home-hero-weather-row small { font-size: 11px; opacity: .92; }
+.home-hero-weather-emoji { font-size: 14px; }
 .home-hero-weather.yellow { border-color: rgba(232, 187, 88, .75); }
 .home-hero-weather.red { border-color: rgba(231, 108, 82, .85); }
-@media (max-width: 480px) { .home-hero-weather-condition { display: none; } }
 
 .itineraries-section { max-width: 1184px; margin: 24px auto 34px; padding: 0 28px; }
 .itineraries-inner { background: var(--white, #fff); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 14px 30px rgba(39, 54, 43, .06); }

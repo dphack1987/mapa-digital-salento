@@ -283,3 +283,14 @@ button, input { font: inherit; }
 @media (max-width: 800px) {
   .guide-section > div { grid-template-columns: 1fr !important; }
 }
+
+.cat-faq { margin: 36px 0 10px; padding: 24px; background: #fff; border: 1px solid var(--line, #e1ddd0); border-radius: 18px; }
+.cat-faq h2 { margin: 0 0 14px; font-family: Fraunces, serif; font-size: clamp(20px, 3vw, 26px); color: var(--ink, #27362b); }
+.cat-faq .faq-item { border-bottom: 1px solid var(--line, #e1ddd0); padding: 10px 0; }
+.cat-faq .faq-item:last-of-type { border-bottom: 0; }
+.cat-faq .faq-item summary { cursor: pointer; font-weight: 700; color: var(--ink, #27362b); }
+.cat-faq .faq-item p { margin: 8px 0 0; color: #55604f; font-size: 14px; line-height: 1.55; }
+.cat-related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cat-related a { display: inline-flex; align-items: center; min-height: 38px; padding: 7px 12px; border: 1px solid var(--line, #e1ddd0); border-radius: 999px; background: var(--paper, #f5f1e8); color: var(--ink, #27362b); font-size: 12px; font-weight: 600; text-decoration: none; }
+.cat-related a:hover, .cat-related a:focus-visible { background: var(--ink, #27362b); border-color: var(--ink, #27362b); color: #fff; }
+@media (max-width: 760px) { .cat-faq { padding: 18px 16px; } }

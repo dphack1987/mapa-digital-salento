@@ -65,6 +65,7 @@ const prerender = `    <div id="prerender" style="font-family:sans-serif;max-wid
         <li><a href="/landing/mapa-salento/">Mapa de Salento</a></li>
         <li><a href="/landing/artesanias-salento/">Artesanías en Salento</a></li>
         <li><a href="/landing/clima-salento/">Clima en Salento</a></li>
+        <li><a href="/landing/itinerarios-salento/">Itinerarios en Salento</a></li>
         <li><a href="/landing/mejor-trucha-salento/">Mejor trucha en Salento</a></li>
         <li><a href="/landing/hotel-barato-salento/">Hotel barato en Salento</a></li>
         <li><a href="/landing/coffee-tour-salento-precio/">Coffee tour en Salento</a></li>
@@ -168,13 +169,9 @@ const LOCALE_HOMES = [
 for (const locale of LOCALE_HOMES) {
   const target = path.join(__dirname, '..', 'dist', locale.dir, 'index.html');
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  let localized = html
+  const localized = html
     .replace(/<html lang="[^"]*"/, `<html lang="${locale.lang}"`)
     .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${locale.canonical}" />`);
-  localized = localized.replace(
-    '<title>',
-    `<link rel="alternate" hreflang="x-default" href="https://www.salentoalamano.com/" /><title>`
-  );
   fs.writeFileSync(target, localized, 'utf8');
 }
 console.log(`Locale homes generated: ${LOCALE_HOMES.map((l) => l.dir).join(', ')}`);

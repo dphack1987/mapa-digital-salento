@@ -1042,6 +1042,17 @@ function App() {
     setDirectoryLimit(12)
   }, [activeCategory, search, quickFilter, nearMe])
 
+  useEffect(() => {
+    let disposed = false
+    const id = window.setInterval(() => {
+      if (!navigator.onLine) return
+      getHomeWeather(language)
+        .then((next) => { if (!disposed && next) setWeather(next) })
+        .catch(() => {})
+    }, 10 * 60 * 1000)
+    return () => { disposed = true; window.clearInterval(id) }
+  }, [language])
+
   const internationalMarketsPreview = useMemo(() => {
     return internationalSEOService.getInternationalMarkets().slice(0, 8)
   }, [])
@@ -1510,13 +1521,20 @@ function App() {
               <button type="submit" aria-label={t('hero.searchBtn', 'Buscar')}><ArrowRight size={16} /></button>
             </form>
             {weather && (
-              <p className={`home-hero-weather ${weather.color}`}>
-                <span className="home-hero-weather-icon" aria-hidden="true">{weather.icon}</span>
-                <span><strong>Salento</strong> {formatTemp(weather.salento.temperature)}</span>
-                <span aria-hidden="true">·</span>
-                <span><strong>Valle del Cocora</strong> {formatTemp(weather.valleCocora.temperature)}</span>
-                <small className="home-hero-weather-condition">{weatherCodeLabel(weather.code, language)}{weather.rainProb != null && weather.rainProb >= 30 ? ` · 💧 ${weather.rainProb}%` : ''}</small>
-              </p>
+              <div className={`home-hero-weather ${weather.color}`}>
+                <span className="home-hero-weather-row">
+                  <span className="home-hero-weather-emoji" aria-hidden="true">{weather.icon}</span>
+                  <strong>Salento</strong> {formatTemp(weather.salento.temperature)}
+                  {weather.salento.code != null && <small>· {weatherCodeLabel(weather.salento.code, language)}</small>}
+                  {weather.salento.rainProb != null && <small>· 💧 {weather.salento.rainProb}%</small>}
+                </span>
+                <span className="home-hero-weather-row">
+                  <span className="home-hero-weather-emoji" aria-hidden="true">{weather.valleCocora.icon}</span>
+                  <strong>Valle del Cocora</strong> {formatTemp(weather.valleCocora.temperature)}
+                  {weather.valleCocora.code != null && <small>· {weatherCodeLabel(weather.valleCocora.code, language)}</small>}
+                  {weather.valleCocora.rainProb != null && <small>· 💧 {weather.valleCocora.rainProb}%</small>}
+                </span>
+              </div>
             )}
             <div className="home-hero-chips" role="group" aria-label={t('hero.chipsAria', 'Filtros rápidos')}>
               <button type="button" className={quickFilter === 'all' && activeCategory === 'Todo' && !search ? 'is-active' : ''} onClick={() => applyHeroFilter('Todo', '', 'all')}>{t('hero.chipAll', 'Todo')}</button>
@@ -2279,6 +2297,7 @@ function App() {
                 <a href="/landing/mapa-salento/">Mapa de Salento</a>
                 <a href="/landing/artesanias-salento/">Artesanías en Salento</a>
                 <a href="/landing/clima-salento/">Clima en Salento</a>
+                <a href="/landing/itinerarios-salento/">Itinerarios en Salento</a>
                 <a href="/landing/valle-de-cocora-guia/">Valle del Cocora</a>
                 <a href="/landing/coffee-tour-salento-precio/">Coffee tours</a>
                 <a href="/landing/mejor-trucha-salento/">Trucha en Salento</a>

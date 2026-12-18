@@ -8,7 +8,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUT_PATH = join(__dirname, '..', 'public', 'data', 'safety-data.json')
 
 const SALENTO = { lat: 4.636, lng: -75.567, name: 'Salento, Quindío, Colombia' }
-const COCORA = { lat: 4.63, lng: -75.55, name: 'Valle del Cocora, Quindío, Colombia' }
+const COCORA = { lat: 4.629, lng: -75.593, name: 'Valle del Cocora, Quindío, Colombia' }
 
 async function fetchJson(url, label) {
   const res = await fetch(url, { headers: { 'Accept': 'application/json' }, signal: AbortSignal.timeout(20000) })

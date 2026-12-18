@@ -14,7 +14,7 @@ const CSP =
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru https://router.project-osrm.org https://api.opentopodata.org https://api.exchangerate-api.com https://*.tile.openstreetmap.org https://server.arcgisonline.com",
+    "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru https://router.project-osrm.org https://api.opentopodata.org https://api.exchangerate-api.com https://api.open-meteo.com https://*.tile.openstreetmap.org https://server.arcgisonline.com",
     "media-src 'self' blob: https:",
     "worker-src 'self' blob:",
     "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
