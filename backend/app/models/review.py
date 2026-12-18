@@ -61,5 +61,5 @@ class ReviewStats(BaseModel):
 
 class ReviewSync(BaseModel):
     """Modelo para sincronización de reseñas"""
-    reviews: List[dict]
+    reviews: List[dict] = Field(default_factory=list, max_length=100)
     last_sync: Optional[datetime] = None

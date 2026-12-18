@@ -69,3 +69,10 @@ public/i18n/
 # Datos locales de Google Search Console (no versionar)
 .gsc-connect.json
 .gsc-reports/
+
+# Backend: base de datos local, logs y secretos (PII de aliados y resenas)
+backend/logs/
+*.db
+*.sqlite
+*.sqlite3
+backend/.env

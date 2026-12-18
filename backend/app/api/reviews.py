@@ -1,5 +1,6 @@
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
+from ..core.security import require_admin
 from ..models.review import ReviewCreate, ReviewUpdate, ReviewResponse, ReviewStats, ReviewSync
 from ..services.database import db
 
@@ -15,7 +16,8 @@ async def create_review(review: ReviewCreate):
         result = db.create_review(review)
         return result
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        print(f"[reviews] error creando reseña: {e}")
+        raise HTTPException(status_code=400, detail="No se pudo crear la reseña")
 
 
 @router.get("/search-results")
@@ -78,7 +80,7 @@ async def get_reviews_by_user(
 
 
 @router.put("/{review_id}", response_model=ReviewResponse)
-async def update_review(review_id: str, review: ReviewUpdate):
+async def update_review(review_id: str, review: ReviewUpdate, _: None = Depends(require_admin)):
     """
     Actualiza una reseña existente
     """
@@ -89,7 +91,7 @@ async def update_review(review_id: str, review: ReviewUpdate):
 
 
 @router.delete("/{review_id}")
-async def delete_review(review_id: str):
+async def delete_review(review_id: str, _: None = Depends(require_admin)):
     """
     Elimina una reseña
     """
@@ -150,12 +152,14 @@ async def sync_reviews(sync_data: ReviewSync):
             "reviews": all_reviews
         }
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        print(f"[reviews] error en sync: {e}")
+        raise HTTPException(status_code=400, detail="No se pudo sincronizar")
 
 
 @router.get("/export/all", response_model=List[ReviewResponse])
 async def export_reviews(
-    limit: int = Query(100, ge=1, le=1000)
+    limit: int = Query(100, ge=1, le=1000),
+    _: None = Depends(require_admin),
 ):
     """
     Exporta todas las reseñas (para análisis/backup)

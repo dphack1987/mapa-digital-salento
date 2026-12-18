@@ -7,6 +7,54 @@ import react from '@vitejs/plugin-react'
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url))
 
+const CSP =
+  [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yandex.ru https://router.project-osrm.org https://api.opentopodata.org https://api.exchangerate-api.com https://*.tile.openstreetmap.org https://server.arcgisonline.com",
+    "media-src 'self' blob: https:",
+    "worker-src 'self' blob:",
+    "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "upgrade-insecure-requests",
+  ].join('; ')
+
+function injectSecurityMeta() {
+  return {
+    name: 'inject-security-meta',
+    apply: 'build',
+    closeBundle() {
+      const distDir = resolve(rootDir, 'dist')
+      if (!fs.existsSync(distDir)) return
+      let injected = 0
+      const walk = (dir: string) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = resolve(dir, entry.name)
+          if (entry.isDirectory()) {
+            walk(full)
+            continue
+          }
+          if (!entry.name.endsWith('.html')) continue
+          let html = fs.readFileSync(full, 'utf8')
+          if (html.includes('Content-Security-Policy')) continue
+          if (!html.includes('<head>')) continue
+          const meta = `    <meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta name="referrer" content="strict-origin-when-cross-origin" />\n`
+          html = html.replace('<head>', `<head>\n${meta}`)
+          fs.writeFileSync(full, html, 'utf8')
+          injected++
+        }
+      }
+      walk(distDir)
+      console.log(`Security meta (CSP + referrer) injected into ${injected} HTML pages`)
+    }
+  }
+}
+
 function injectChristmasStatic() {
   return {
     name: 'inject-christmas-static',
@@ -84,7 +132,7 @@ function optimizeCssLoading() {
 }
 
 export default defineConfig({
-  plugins: [react(), injectChristmasStatic(), optimizeCssLoading()],
+  plugins: [react(), injectChristmasStatic(), optimizeCssLoading(), injectSecurityMeta()],
   base: '/',
   build: {
     outDir: 'dist',
