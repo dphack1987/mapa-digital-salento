@@ -105,7 +105,7 @@ button, input { font: inherit; }
   background: rgba(255,255,255,.1);
   border: 1px solid rgba(255,255,255,.22);
   backdrop-filter: blur(6px);
-  border-radius: 14px; padding: 10px 16px;
+  border-radius: 12px; padding: 10px 16px;
   display: flex; flex-direction: column; gap: 2px;
 }
 .stat strong { font: 600 1.25rem Fraunces, serif; color: #fff; }
@@ -224,7 +224,7 @@ button, input { font: inherit; }
 .empty-category {
   display: flex; align-items: center; gap: 18px; margin-top: 24px;
   padding: 28px; border: 1px dashed var(--coral);
-  background: rgba(255,255,255,.7); border-radius: 20px;
+  background: rgba(255,255,255,.7); border-radius: 16px;
 }
 .empty-category-mark {
   display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px;
