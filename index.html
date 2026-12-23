@@ -31,7 +31,7 @@
       @media (max-width: 640px) { html.xmas body { padding-top: 75px; } }
       html.xmas .christmas-alert { position: absolute; top: 0; left: 0; right: 0; z-index: 55; }
       #hero-app { min-height: 650px; }
-      @media (min-width: 721px) { #hero-app { min-height: 461px; } }
+      @media (min-width: 721px) { #hero-app { min-height: 480px; } }
     </style>
     <style>
 @font-face {
@@ -80,22 +80,22 @@
 
     
     <style>
-      :root { font-family: 'DM Sans', sans-serif; color: #27362b; background: #f5f1e8; font-synthesis: none; --ink: #27362b; --paper: #f5f1e8; --coral: #a83226; --coral-strong: #b8462f; --green: #56755b; --green-ink: #35604a; --yellow: #e8bb58; --line: #d9d6c9; }
-      :root[data-season='christmas'] { --ink: #1e2b23; --paper: #f8f1e3; --coral: #a93222; --coral-strong: #a93222; --green: #1f4d3a; --green-ink: #1f4d3a; --yellow: #e8a33d; --line: #e6d8bd; background: var(--paper); }
+      :root { font-family: 'DM Sans', sans-serif; color: #2d3748; background: #f5f1e8; font-synthesis: none; --ink: #2d3748; --paper: #f5f1e8; --coral: #e53e3e; --coral-strong: #c53030; --green: #1a5c2e; --green-light: #2d8a4e; --green-ink: #1a5c2e; --gold: #FFD700; --yellow: #FFD700; --line: #d9d6c9; }
+      :root[data-season='christmas'] { --ink: #1e2b23; --paper: #f8f1e3; --coral: #e53e3e; --coral-strong: #c53030; --green: #1a5c2e; --green-ink: #1a5c2e; --gold: #e8a33d; --yellow: #e8a33d; --line: #e6d8bd; background: var(--paper); }
       * { box-sizing: border-box; }
       body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); overflow-x: hidden; }
-      .home-hero { position: relative; max-width: 1240px; margin: 0 auto; min-height: 460px; overflow: hidden; background: var(--ink); contain: layout; }
+      .home-hero { position: relative; max-width: 1240px; margin: 0 auto; min-height: 480px; overflow: hidden; background: var(--green); contain: layout; }
       .home-hero-media { position: absolute; inset: 0; contain: layout paint; }
       .home-hero-media picture { display: block; width: 100%; height: 100%; }
       .home-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(1.05) contrast(1.02); transform: scale(1.02); contain: layout; }
-      .home-hero-scrim { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(39,54,43,.78) 0%, rgba(39,54,43,.55) 38%, rgba(39,54,43,.18) 72%, rgba(39,54,43,.35) 100%); contain: layout; }
-      .home-hero-content { position: relative; z-index: 1; max-width: 640px; padding: 52px 28px 56px; color: #fff; contain: layout style; }
-      .home-hero-content .eyebrow { color: var(--yellow); margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .home-hero-scrim { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(26,92,46,.85) 0%, rgba(26,92,46,.60) 38%, rgba(26,92,46,.25) 72%, rgba(26,92,46,.40) 100%); contain: layout; }
+      .home-hero-content { position: relative; z-index: 1; max-width: 640px; padding: 56px 28px 60px; color: #fff; contain: layout style; }
+      .home-hero-content .eyebrow { color: var(--gold); margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
       .home-hero-content h1 { margin: 0; font: 500 clamp(40px, 6vw, 72px)/.92 Fraunces, serif; letter-spacing: -.04em; color: #fff; white-space: pre-line; contain: layout style; }
-      .home-hero-content h1 em { color: var(--yellow); font-style: italic; }
-      .home-hero-lead { margin: 16px 0 0; max-width: 460px; color: #d5ddd6; font-size: 15px; line-height: 1.55; contain: layout style; }
+      .home-hero-content h1 em { color: var(--gold); font-style: italic; }
+      .home-hero-lead { margin: 16px 0 0; max-width: 460px; color: #f0f4ed; font-size: 15px; line-height: 1.55; contain: layout style; }
       @media (max-width: 720px) {
-        .home-hero { margin: 0; min-height: 0; }
+        .home-hero { margin: 0; min-height: 380px; }
         .home-hero-content { padding: 36px 18px 40px; }
         .home-hero-content h1 { font-size: clamp(34px, 10vw, 48px); }
         .home-hero-lead { font-size: 13.5px; }
@@ -159,7 +159,7 @@
     <meta name="twitter:locale" content="es" />
 
     
-    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-800.avif" imagesrcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" imagesizes="(max-width: 800px) 100vw, 50vw" type="image/avif" fetchpriority="high" />
+    <link rel="preload" as="image" href="/imagenes-salento/destinos-75-800.webp" imagesrcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" imagesizes="(max-width: 800px) 100vw, 50vw" type="image/webp" fetchpriority="high" />
 
     
     <link rel="canonical" href="https://www.salentoalamano.com/" />
@@ -533,8 +533,8 @@
     <div id="root"><div class="app-shell"><div id="top-slot"></div><section class="home-hero" id="inicio" aria-labelledby="home-hero-title">
       <div class="home-hero-media">
         <picture>
-          <source srcset="/imagenes-salento/destinos-75-400.avif 400w, /imagenes-salento/destinos-75-800.avif 800w" sizes="(max-width: 720px) 100vw, 50vw" type="image/avif" />
-          <img src="/imagenes-salento/destinos-75.webp" srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 720px) 100vw, 50vw" width="1056" height="760" alt="Paisaje de Salento y el Valle de Cocora, Quindío" fetchpriority="high" decoding="async" loading="eager" />
+          <source srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 720px) 100vw, 50vw" type="image/webp" />
+          <img src="/imagenes-salento/destinos-75.png" srcset="/imagenes-salento/destinos-75-400.webp 400w, /imagenes-salento/destinos-75-800.webp 800w" sizes="(max-width: 720px) 100vw, 50vw" width="1056" height="760" alt="Paisaje de Salento y el Valle de Cocora, Quindío" fetchpriority="high" decoding="async" loading="eager" />
         </picture>
         <div class="home-hero-scrim" aria-hidden="true"></div>
       </div>
