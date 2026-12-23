@@ -3,17 +3,21 @@
 
 :root {
   --paper: #f5f1e8;
-  --ink: #1f2d26;
-  --ink-soft: #2c3d33;
-  --line: #ddd3c0;
-  --coral: #a83226;
-  --coral-bright: #d96a4f;
-  --green: #56755b;
-  --green-ink: #35604a;
-  --yellow: #e8bb58;
-  --gold: #f2c06a;
+  --ink: #2d3748;
+  --ink-soft: #4a5568;
+  --line: #d9d6c9;
+  --coral: #e53e3e;
+  --coral-bright: #fc8181;
+  --coral-strong: #c53030;
+  --green: #1a5c2e;
+  --green-light: #2d8a4e;
+  --green-ink: #1a5c2e;
+  --green-verification: #38a169;
+  --gold: #FFD700;
+  --yellow: #FFD700;
+  --blue-trust: #2c5282;
   --white: #fff;
-  --muted: #4c5a50;
+  --muted: #4a5568;
 }
 
 * { box-sizing: border-box; }
@@ -56,12 +60,12 @@ button, input { font: inherit; }
 .hero {
   position: relative;
   margin: 28px 0 0;
-  border-radius: 28px;
+  border-radius: 16px;
   overflow: hidden;
   min-height: 380px;
   display: flex; align-items: flex-end;
-  background: var(--ink);
-  box-shadow: 0 24px 60px rgba(39, 54, 43, .18);
+  background: var(--green);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
 }
 .hero-visual {
   position: absolute; inset: 0;
@@ -70,7 +74,7 @@ button, input { font: inherit; }
 .hero-visual::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(31,45,38,.25) 0%, rgba(31,45,38,.55) 55%, rgba(31,45,38,.92) 100%);
+  background: linear-gradient(180deg, rgba(26,92,46,.25) 0%, rgba(26,92,46,.55) 55%, rgba(26,92,46,.92) 100%);
 }
 .hero-copy {
   position: relative; z-index: 1;
@@ -151,17 +155,17 @@ button, input { font: inherit; }
 .provider-card {
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(39,54,43,.06);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   display: flex; flex-direction: column;
   cursor: pointer;
 }
 .provider-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 18px 38px rgba(39,54,43,.14);
-  border-color: var(--coral-bright);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  border-color: var(--coral);
 }
 .provider-card.is-hidden { display: none; }
 .card-image {
@@ -173,7 +177,7 @@ button, input { font: inherit; }
 .card-image::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(31,45,38,.25));
+  background: linear-gradient(180deg, transparent 60%, rgba(26,92,46,.25));
 }
 .provider-card:hover .card-image { transform: scale(1.05); }
 .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
