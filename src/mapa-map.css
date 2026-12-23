@@ -4,7 +4,7 @@
 
 .salmap-search {
   display: flex; align-items: center; gap: 10px;
-  background: #fff; border: 1px solid #e2d9c8; border-radius: 14px;
+  background: #fff; border: 1px solid #e2d9c8; border-radius: 12px;
   padding: 0 14px; height: 46px;
   box-shadow: 0 2px 10px rgba(60,45,25,.06);
   color: #8a7f68; transition: border-color .2s, box-shadow .2s;
@@ -36,7 +36,7 @@
 
 .salmap-frame {
   position: relative; height: min(68vh, 640px); min-height: 420px;
-  border-radius: 22px; overflow: hidden;
+  border-radius: 16px; overflow: hidden;
   border: 1px solid #e2d9c8;
   box-shadow: 0 18px 50px -20px rgba(60,45,25,.3);
   background: #b1c69f;
@@ -102,7 +102,7 @@
 .salmap-popup-title { display: block; font-size: 15px; line-height: 1.3; color: #2b241a; margin-bottom: 6px; }
 .salmap-popup-photo {
   display: block; width: 100%; height: 110px; object-fit: cover;
-  border-radius: 10px; margin-bottom: 8px; background: #efe8da;
+  border-radius: 12px; margin-bottom: 8px; background: #efe8da;
 }
 .salmap-popup-geo {
   font-size: 12px; font-weight: 700; color: #3e6f9e; margin: 0 0 10px;
@@ -111,7 +111,7 @@
 .salmap-popup-actions { display: flex; gap: 8px; }
 .salmap-popup-btn {
   flex: 1; text-align: center; text-decoration: none;
-  font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 9px 10px;
+  font-size: 12.5px; font-weight: 700; border-radius: 12px; padding: 9px 10px;
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .salmap-popup-btn.primary { background: #2b241a; color: #fff; }
@@ -128,7 +128,7 @@
   border-bottom: 1px solid #eee7d8; font-weight: 700;
 }
 .salmap-leaflet .leaflet-control-attribution {
-  background: rgba(255,255,255,.75); font-size: 10px; padding: 2px 8px; border-radius: 8px 0 0 0;
+  background: rgba(255,255,255,.75); font-size: 10px; padding: 2px 8px; border-radius: 12px 0 0 0;
 }
 .salmap-leaflet .leaflet-popup-close-button { color: #8a7f68; font-size: 18px; padding: 6px 10px 0 0; }
 
@@ -170,6 +170,6 @@
 .salmap-chip--trail.is-active { background: #2e7d4f; border-color: #2e7d4f; }
 
 @media (max-width: 640px) {
-  .salmap-frame { height: 56vh; min-height: 380px; border-radius: 18px; }
+  .salmap-frame { height: 56vh; min-height: 380px; border-radius: 16px; }
   .salmap-footer { flex-direction: column; gap: 2px; align-items: flex-start; }
 }
