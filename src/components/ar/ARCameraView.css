@@ -180,7 +180,7 @@
 .arv-poi-thumb {
   width: 44px;
   height: 44px;
-  border-radius: 9px;
+  border-radius: 12px;
   object-fit: cover;
   flex: 0 0 auto;
   background: #e8e2d4;
@@ -293,7 +293,7 @@
   gap: 6px;
   background: rgba(13, 21, 18, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 12px 16px;
   max-width: min(86vw, 340px);
   text-align: center;

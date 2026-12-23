@@ -1,14 +1,14 @@
 .palm-ar-mv {
   display: block;
   width: 100%;
-  border-radius: 14px;
+  border-radius: 12px;
   background: radial-gradient(120% 120% at 50% 20%, #fdf6ec 0%, #f3e4cd 60%, #e8d3b0 100%);
   --poster-color: transparent;
 }
 
 .palm-ar-wrapper {
   position: relative;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -34,7 +34,7 @@
 
 .palm-ar-loading {
   background: radial-gradient(120% 120% at 50% 20%, #fdf6ec 0%, #f3e4cd 60%, #e8d3b0 100%);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 
