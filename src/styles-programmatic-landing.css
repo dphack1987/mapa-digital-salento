@@ -47,7 +47,7 @@
   gap: 10px;
   padding: 16px 32px;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -122,7 +122,7 @@
 .subsection {
   padding: 25px;
   background: white;
-  border-radius: 8px;
+  border-radius: 12px;
   border-left: 4px solid #e7c36c;
 }
 
@@ -181,7 +181,7 @@
 .faq-item {
   padding: 25px;
   background: #f5f1e8;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #e1ddd0;
 }
 
@@ -220,7 +220,7 @@
 .related-card {
   padding: 25px;
   background: #f5f1e8;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #e1ddd0;
   text-decoration: none;
   color: inherit;
@@ -278,7 +278,7 @@
   background: #27362b;
   color: #f5f1e8;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: 600;
 }
 
