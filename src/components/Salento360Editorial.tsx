@@ -268,8 +268,25 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
   }
 
   const handleHotspotClick = (hotspot: any) => {
+    // Track hotspot click with GA4
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', '360_hotspot_click', {
+        chapter_id: chapters[activeChapter].id,
+        hotspot_id: hotspot.id,
+        hotspot_name: hotspot.name,
+        hotspot_type: hotspot.type
+      })
+    }
+
     if (hotspot.link) {
-      window.open(hotspot.link, '_blank')
+      // If link is to directory, close modal and navigate
+      if (hotspot.link.startsWith('#')) {
+        onClose?.()
+        // Navigate to the anchor
+        window.location.hash = hotspot.link
+      } else {
+        window.open(hotspot.link, '_blank')
+      }
     }
   }
 
@@ -320,6 +337,16 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
           <div className="panorama-caption">
             <p><strong>Panorama actual:</strong> {chapters[activeChapter].title}</p>
             <p className="panorama-note">⚠️ Imagen placeholder - Reemplazar con panorama 360° real siguiendo la guía en public/panoramas-360/README.md</p>
+            <button className="ask-chucho-btn" onClick={() => {
+              // Trigger Don Chucho with context about current chapter
+              const chuchoContext = `Estoy explorando el capítulo "${chapters[activeChapter].title}" de la experiencia 360° de Salento. ¿Qué más puedes contarme sobre ${chapters[activeChapter].title.toLowerCase()}?`
+              onClose?.()
+              // Dispatch event to open Don Chucho with context
+              const event = new CustomEvent('openDonChucho', { detail: chuchoContext })
+              window.dispatchEvent(event)
+            }}>
+              💬 Preguntar a Don Chucho sobre este capítulo
+            </button>
           </div>
         </section>
       )}
@@ -520,6 +547,24 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
           font-size: 12px;
           color: rgba(255, 255, 255, 0.7);
           font-style: italic;
+        }
+
+        .ask-chucho-btn {
+          margin-top: 12px;
+          padding: 10px 16px;
+          background: var(--gold, #b08c3a);
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s;
+        }
+
+        .ask-chucho-btn:hover {
+          background: #9a7a30;
+          transform: translateY(-2px);
         }
 
         .chapter-nav {

@@ -658,6 +658,21 @@ function App() {
     }
   }, [])
 
+  // Handle custom event for opening Don Chucho with context
+  useEffect(() => {
+    const handleOpenDonChucho = (event: CustomEvent<string>) => {
+      setShowDonChuchoAI(true)
+      setChuchoInitialQuestion(event.detail)
+      setDonChuchoLocalOpen(true)
+    }
+
+    window.addEventListener('openDonChucho', handleOpenDonChucho as EventListener)
+
+    return () => {
+      window.removeEventListener('openDonChucho', handleOpenDonChucho as EventListener)
+    }
+  }, [])
+
   useEffect(() => {
     if (showDonChuchoAI || donChuchoLocalOpen) {
       loadDonChuchoKnowledge().catch(() => {})
