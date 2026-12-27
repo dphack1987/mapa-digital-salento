@@ -171,6 +171,316 @@ class SEOLandingService {
         category: 'routes',
         keywords: ['jeeps salento', 'transporte salento', 'willys cocora', 'colectivos'],
         locale: 'es'
+      },
+      {
+        slug: 'como-llegar-valle-cocora-sin-tour',
+        title: 'Cómo llegar al Valle del Cocora sin tour - Guía paso a paso',
+        description: 'Instrucciones detalladas para llegar al Valle del Cocora por tu cuenta sin contratar tour. Transporte público, caminatas y rutas alternativas.',
+        content: this.generateValleCocoraDIYContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cómo llegar al Valle del Cocora sin tour?',
+            answer: 'Puedes llegar al Valle del Cocora por tu cuenta tomando un Willys Jeep desde la plaza principal de Salento. El transporte público sale cada 30 minutos desde las 6:00 AM hasta las 6:00 PM, con tarifa de $3,000 COP por persona. No necesitas contratar tour, el Jeep es transporte público compartido.',
+            category: 'routes',
+            keywords: ['valle cocora', 'sin tour', 'propio', 'transporte público']
+          },
+          {
+            question: '¿Se puede caminar al Valle del Cocora desde Salento?',
+            answer: 'Sí, es posible caminar desde Salento al Valle del Cocora. La caminata es de aproximadamente 7-8 km por una carretera con ascenso gradual. Toma entre 1.5 a 2 horas. Recomendamos iniciar temprano (antes de las 8 AM) para evitar calor y llevar suficiente agua. Es una caminata con vistas panorámicas excelentes.',
+            category: 'routes',
+            keywords: ['caminar', 'senderismo', 'caminata', 'valle cocora']
+          },
+          {
+            question: '¿Cuál es la ruta para llegar al Valle del Cocora?',
+            answer: 'La ruta principal es: desde la plaza principal de Salento toma un Willys Jeep hacia el Valle del Cocora (punto de partida de los senderos). El viaje toma 30 minutos. Desde allí puedes iniciar los senderos principales: Sendero de la Palma Cera (6-7 horas), o el circuito corto por la finca Acaime (2-3 horas). Ambos senderos son bien señalizados.',
+            category: 'routes',
+            keywords: ['ruta', 'camino', 'sendero', 'itinerario']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'routes',
+        keywords: ['como llegar valle cocora', 'valle cocora sin tour', 'camino valle cocora', 'transporte valle cocora'],
+        locale: 'es'
+      },
+      {
+        slug: 'mejor-epoca-visitar-salento',
+        title: 'Mejor época para visitar Salento - Guía de temporadas 2026',
+        description: 'Análisis completo de las mejores épocas para visitar Salento. Clima, temporadas altas y bajas, precios y recomendaciones por mes.',
+        content: this.generateBestSeasonContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuál es la mejor época para visitar Salento?',
+            answer: 'La mejor época para visitar Salento es durante los meses secos: diciembre a marzo y julio a agosto. Durante estos períodos el clima es más estable con menos lluvias, ideal para visitar el Valle del Cocora y hacer actividades al aire libre. Sin embargo, Salento es visitable todo el año con su clima de montaña templado.',
+            category: 'general',
+            keywords: ['mejor época', 'temporada', 'cuándo ir', 'clima']
+          },
+          {
+            question: '¿Cómo es el clima en Salento en diciembre?',
+            answer: 'Diciembre es uno de los mejores meses para visitar Salento. Es temporada seca con temperaturas agradables entre 18-24°C durante el día. Es temporada alta turística, por lo que hay más visitantes y precios pueden ser ligeramente más altos. Ideal para fotografías en el Valle del Cocora con cielo despejado.',
+            category: 'general',
+            keywords: ['clima diciembre', 'diciembre salento', 'temporada alta', 'navidad']
+          },
+          {
+            question: '¿Cuándo es temporada baja en Salento?',
+            answer: 'La temporada baja es durante los meses de lluvia: abril-mayo y octubre-noviembre. Ventajas: menos turistas, precios más bajos en alojamiento, paisajes más verdes. Desventajas: más probabilidad de lluvia, senderos pueden estar resbalosos. Si no te importa la lluvia, es buen momento para viajes económicos.',
+            category: 'general',
+            keywords: ['temporada baja', 'precios bajos', 'lluvia', 'economía']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['mejor época salento', 'cuándo visitar salento', 'clima salento', 'temporada salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'precio-jeep-willys-cocora',
+        title: 'Precio Jeep Willys Valle del Cocora 2026 - Tarifas oficiales',
+        description: 'Tarifas actualizadas del transporte en Willys Jeep al Valle del Cocora. Precios oficiales, rutas y consejos para evitar sobrecostos.',
+        content: this.generateJeepPriceContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuánto cuesta el Jeep al Valle del Cocora?',
+            answer: 'La tarifa oficial del Willys Jeep al Valle del Cocora es de $3,000 COP por persona (ida). El viaje toma 30 minutos desde la plaza principal de Salento. Este precio está regulado por la gremial de transportadores locales. Desconfía de transportadores que cobren más de esta tarifa oficial.',
+            category: 'routes',
+            keywords: ['precio jeep', 'tarifa', 'costo', 'valle cocora']
+          },
+          {
+            question: '¿El precio del Jeep incluye el tour?',
+            answer: 'No, el precio de $3,000 COP es solo el transporte al punto de partida del Valle del Cocora. Los tours guiados por los senderos (sendero de la palma cera, finca Acaime) son servicios adicionales que contratas directamente con guías locales en el sitio. El transporte público en Jeep no incluye guía ni tour.',
+            category: 'routes',
+            keywords: ['tour incluido', 'guía', 'servicios adicionales', 'transporte']
+          },
+          {
+            question: '¿Se puede negociar el precio del Jeep?',
+            answer: 'No, la tarifa de $3,000 COP es fija y regulada. Es transporte público compartido, no un servicio privado. Si necesitas transporte privado (todo el Jeep para tu grupo), el precio es diferente y se acuerda directamente con el transportador. Para transporte público compartido, la tarifa es la misma para todos.',
+            category: 'routes',
+            keywords: ['negociar', 'tarifa fija', 'transporte privado', 'compartido']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'routes',
+        keywords: ['precio jeep salento', 'tarifa willys', 'costo transporte cocora', 'jeep willys precio'],
+        locale: 'es'
+      },
+      {
+        slug: 'coffee-tours-recomendados-salento',
+        title: 'Mejores Coffee Tours en Salento 2026 - Reseñas y recomendaciones',
+        description: 'Guía completa de los mejores coffee tours en Salento. Fincas cafeteras recomendadas, precios, experiencias y cómo reservar directamente.',
+        content: this.generateCoffeeToursContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuáles son los mejores coffee tours en Salento?',
+            answer: 'Los coffee tours más recomendados en Salento incluyen: Finca Don Elías (experiencia tradicional con familia cafetera), Finca La Victoria (turismo educativo con maquinaria histórica), Finca El Ocaso (vista panorámica y café especial), y Finca Las Acacias (café orgánico sostenible). Todos ofrecen experiencias auténticas del proceso del café desde la semilla hasta la taza.',
+            category: 'general',
+            keywords: ['mejores coffee tours', 'fincas cafeteras', 'recomendados', 'experiencia café']
+          },
+          {
+            question: '¿Cuánto cuesta un coffee tour en Salento?',
+            answer: 'Los coffee tours en Salento oscilan entre $15,000 a $40,000 COP por persona. El precio incluye: recorrido por la plantación, explicación del proceso del café, degustación de café, y en muchos casos almuerzo tradicional. Algunas fincas ofrecen tours gratuitos con compras mínimas de café. Recomendamos contactar directamente para precios actualizados.',
+            category: 'general',
+            keywords: ['precio coffee tour', 'costo', 'tarifa', 'café']
+          },
+          {
+            question: '¿Cómo reservar un coffee tour en Salento?',
+            answer: 'Puedes reservar directamente con las fincas cafeteras sin intermediarios. La mayoría aceptan reservas por WhatsApp o teléfono. También puedes llegar directamente a la finca, aunque recomendamos reservar con anticipación en temporada alta. Salento a la Mano tiene el contacto directo de todas las fincas verificadas en nuestra guía oficial.',
+            category: 'general',
+            keywords: ['reservar', 'contacto', 'directo', 'sin intermediarios']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['coffee tours salento', 'fincas cafeteras salento', 'tour café', 'experiencia cafetera'],
+        locale: 'es'
+      },
+      {
+        slug: 'restaurantes-trucha-salento',
+        title: 'Mejores restaurantes de trucha en Salento 2026 - Guía gastronómica',
+        description: 'Directorio de los mejores restaurantes de trucha en Salento. Precios, especialidades, ubicación y contacto directo para reservas.',
+        content: this.generateTruchaRestaurantsContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Dónde comer la mejor trucha en Salento?',
+            answer: 'Los restaurantes de trucha más recomendados en Salento incluyen: La Trucha y El Patacón (trucha al ajillo especial), Brunch de Salento (trucha con vistas panorámicas), El Patio de Mi Casa (ambiente familiar), y restaurantes en la carretera al Valle del Cocora con vista al paisaje. Todos usan trucha arcoíris fresca de criaderos locales.',
+            category: 'general',
+            keywords: ['mejor trucha', 'restaurantes', 'donde comer', 'gastronomía']
+          },
+          {
+            question: '¿Cuánto cuesta un plato de trucha en Salento?',
+            answer: 'El precio de un plato de trucha en Salento oscila entre $25,000 a $45,000 COP según el restaurante y la preparación. Incluye: trucha completa, patacón o yuca, ensalada, y en algunos casos jugo. Preparaciones populares: al ajillo, al limón, a la plancha, o marinada especial. Precios son accesibles para todos los presupuestos.',
+            category: 'general',
+            keywords: ['precio trucha', 'costo plato', 'tarifa', 'restaurante']
+          },
+          {
+            question: '¿La trucha en Salento es fresca?',
+            answer: 'Sí, la trucha servida en Salento es 100% fresca de criaderos locales en Boquía y zonas cercanas. La trucha arcoíris (Oncorhynchus mykiss) se cría en aguas limpias de montaña, garantizando frescura y calidad. Muchos restaurantes tienen sus propios criaderos o reciben suministro diario. Es uno de los platos más emblemáticos y seguros de la gastronomía local.',
+            category: 'general',
+            keywords: ['trucha fresca', 'criaderos', 'calidad', 'local']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['restaurantes trucha salento', 'comer trucha', 'gastronomía salento', 'platos típicos'],
+        locale: 'es'
+      },
+      {
+        slug: 'cabalgatas-valle-cocora',
+        title: 'Cabalgatas Valle del Cocora 2026 - Guía Completa y Proveedores',
+        description: 'Información completa sobre cabalgatas en el Valle del Cocora. Proveedores verificados, precios, rutas, duración y consejos para una experiencia segura.',
+        content: this.generateCabalgatasContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Dónde hacer cabalgatas en el Valle del Cocora?',
+            answer: 'Las cabalgatas en el Valle del Cocora se realizan desde el punto de partida donde llegan los Jeeps Willys. Allí encontrarás varios proveedores de cabalgatas verificados con guías certificados. Rutas principales: sendero de la palma cera (6-7 horas) y circuito Acaime (2-3 horas).',
+            category: 'general',
+            keywords: ['cabalgatas', 'valle cocora', 'proveedores', 'rutas']
+          },
+          {
+            question: '¿Cuánto cuesta una cabalgata en el Valle del Cocora?',
+            answer: 'El precio de las cabalgatas en el Valle del Cocora oscila entre $60,000 a $120,000 COP por persona según la ruta y duración. El circuito corto Acaime es ~$60,000 COP, mientras que el sendero completo de la palma cera es ~$100,000-120,000 COP. Precios incluyen guía y caballo.',
+            category: 'general',
+            keywords: ['precio', 'tarifa', 'costo', 'cabalgata']
+          },
+          {
+            question: '¿Es seguro hacer cabalgatas en el Valle del Cocora?',
+            answer: 'Sí, las cabalgatas en el Valle del Cocora son seguras cuando contratas proveedores verificados. Todos los guías están certificados por el Ministerio de Turismo, los caballos están bien cuidados, y hay protocolos de seguridad establecidos. Recomendamos usar proveedores listados en Salento a la Mano.',
+            category: 'safety',
+            keywords: ['seguro', 'peligro', 'cabalgata', 'guías certificados']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['cabalgatas valle cocora', 'horseback riding cocora', 'caballos salento', 'rutas cabalgatas', 'proveedores cabalgatas'],
+        locale: 'es'
+      },
+      {
+        slug: 'mejor-trucha-salento',
+        title: 'Mejor Trucha en Salento 2026 - Restaurantes Recomendados',
+        description: 'Guía de los mejores restaurantes de trucha en Salento. Recomendaciones, especialidades, precios y cómo encontrar la mejor trucha arcoíris fresca.',
+        content: this.generateMejorTruchaContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Dónde comer la mejor trucha en Salento?',
+            answer: 'Los restaurantes de trucha más recomendados en Salento incluyen: La Trucha y El Patacón (especialidad al ajillo), Brunch de Salento (vistas panorámicas), El Patio de Mi Casa (ambiente familiar), y restaurantes en la carretera al Valle del Cocora con vista al paisaje. Todos usan trucha arcoíris fresca de criaderos locales.',
+            category: 'general',
+            keywords: ['mejor trucha', 'restaurantes', 'donde comer', 'gastronomía']
+          },
+          {
+            question: '¿Cuál es la especialidad de trucha más popular?',
+            answer: 'La trucha al ajillo es la preparación más popular en Salento. Se prepara con salsa de ajo y mantequilla, servida con patacón crujiente y ensalada. Otras preparaciones populares: a la plancha, al limón, y marinada especial de cada restaurante.',
+            category: 'general',
+            keywords: ['trucha al ajillo', 'especialidad', 'preparación', 'receta']
+          },
+          {
+            question: '¿La trucha en Salento es fresca?',
+            answer: 'Sí, la trucha servida en Salento es 100% fresca de criaderos locales en Boquía y zonas cercanas. La trucha arcoíris (Oncorhynchus mykiss) se cría en aguas limpias de montaña, garantizando frescura y calidad. Muchos restaurantes tienen sus propios criaderos o reciben suministro diario.',
+            category: 'general',
+            keywords: ['trucha fresca', 'criaderos', 'calidad', 'local']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['mejor trucha salento', 'restaurantes trucha', 'comer trucha', 'trucha fresca', 'gastronomía salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'que-hacer-salento-3-dias',
+        title: 'Qué Hacer en Salento en 3 Días - Itinerario Completo 2026',
+        description: 'Itinerario detallado de 3 días para visitar Salento. Día 1: Valle del Cocora, Día 2: Coffee tour y pueblo, Día 3: Calle Real y experiencias locales. Tips y recomendaciones.',
+        content: this.generateItinerario3DiasContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué hacer en Salento en 3 días?',
+            answer: 'Día 1: Valle del Cocora (senderismo o cabalgata, vistas panorámicas). Día 2: Coffee tour en finca cafetera (Don Elías, La Victoria, etc.) + tarde en Calle Real (artesanías, arquitectura). Día 3: Visitas adicionales (Cascadas Santa Rita, Boquía) o actividades extra (senderismo, descanso).',
+            category: 'general',
+            keywords: ['itinerario', '3 días', 'qué hacer', 'planes']
+          },
+          {
+            question: '¿Es suficiente 3 días para Salento?',
+            answer: 'Sí, 3 días es tiempo suficiente para conocer los principales atractivos de Salento: Valle del Cocora, coffee tour, Calle Real, y experiencias locales. Sin embargo, si quieres explorar más a fondo o visitar áreas cercanas (Filandia, Armenia), considera 4-5 días.',
+            category: 'general',
+            keywords: ['tiempo suficiente', 'duración', 'días recomendados', 'visita']
+          },
+          {
+            question: '¿Cuál es el orden ideal de actividades?',
+            answer: 'Recomendamos: Día 1 - Valle del Cocora (la mayor atracción, requiere energía). Día 2 - Coffee tour + Calle Real (relajado, cultural). Día 3 - Actividades adicionales o descanso según tu interés. Este orden maximiza la experiencia y minimiza el cansancio.',
+            category: 'general',
+            keywords: ['orden', 'secuencia', 'itinerario', 'recomendación']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['que hacer salento 3 dias', 'itinerario salento', 'planes salento', 'visita salento 3 dias'],
+        locale: 'es'
+      },
+      {
+        slug: 'clima-salento-diciembre',
+        title: 'Clima en Salento Diciembre 2026 - Temperaturas y Consejos',
+        description: 'Información detallada del clima en Salento durante diciembre. Temperaturas, lluvias, qué ropa llevar y consejos para visitar en temporada alta navideña.',
+        content: this.generateClimaDiciembreContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cómo es el clima en Salento en diciembre?',
+            answer: 'Diciembre es uno de los mejores meses para visitar Salento. Es temporada seca con temperaturas agradables entre 18-24°C durante el día y 12-16°C en la noche. Menos lluvias que otros meses, cielos despejados para fotografías. Es temporada alta turística.',
+            category: 'general',
+            keywords: ['clima diciembre', 'temperatura', 'lluvias', 'temporada alta']
+          },
+          {
+            question: '¿Qué ropa llevar a Salento en diciembre?',
+            answer: 'Para diciembre en Salento lleva: ropa ligera de día (camiseta, pantal cómodo), sweater o chaqueta ligera para la noche, zapatos cómodos para caminar, protector solar, sombrero. Para Valle del Cocora: chaqueta más abrigadora (alta altitud), botas o zapatos de senderismo, lluvia impermeable por si acaso.',
+            category: 'general',
+            keywords: ['ropa', 'qué llevar', 'equipaje', 'consejos']
+          },
+          {
+            question: '¿Llueve mucho en Salento en diciembre?',
+            answer: 'Diciembre es parte de la temporada seca en Salento, por lo que las lluvias son menos frecuentes que en otros meses. Sin embargo, el clima de montaña es variable y pueden ocurrir lluvias ocasionales. Recomendamos llevar impermeable ligero por precaución, pero es generalmente un mes seco.',
+            category: 'general',
+            keywords: ['lluvias', 'precipitación', 'clima seco', 'temporal']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['clima salento diciembre', 'temperatura salento', 'navidad salento', 'viajar diciembre salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'hoteles-economicos-salento',
+        title: 'Hoteles Económicos en Salento 2026 - Guía de Presupuesto',
+        description: 'Guía de alojamientos económicos en Salento. Hostales, hospedajes y opciones de bajo presupuesto con buena calidad. Precios, ubicaciones y cómo reservar.',
+        content: this.generateHotelesEconomicosContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuáles son los hoteles más económicos en Salento?',
+            answer: 'Las opciones económicas en Salento incluyen hostales backpacker-friendly (Hostal Ciudad de Segovia, Hostal Hill), hospedajes familiares, y opciones de Airbnb local. Precios oscilan entre $25,000 - $60,000 COP por noche en temporada normal. La calidad es buena con servicios básicos completos.',
+            category: 'hotels',
+            keywords: ['hoteles económicos', 'hostales', 'presupuesto', 'barato']
+          },
+          {
+            question: '¿Es seguro alojarse en hostales económicos en Salento?',
+            answer: 'Sí, los hostales y hospedajes económicos en Salento son seguros. Muchos están operados por familias locales con años de experiencia recibiendo turistas. Verifica en Salento a la Mano que el alojamiento esté verificado. Los alojamientos listados son verificados y confiables.',
+            category: 'safety',
+            keywords: ['seguro', 'hostal', 'verificado', 'confiable']
+          },
+          {
+            question: '¿Qué servicios incluyen los hoteles económicos?',
+            answer: 'Los alojamientos económicos en Salento generalmente incluyen: wifi, baño privado o compartido, desayuno (en muchos casos), hot water, y espacios comunes. Algunos incluyen cocina compartida, lavandería, y organizar tours. Verifica qué incluye cada lugar antes de reservar.',
+            category: 'hotels',
+            keywords: ['servicios', 'incluye', 'amenidades', 'facilidades']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'hotels',
+        keywords: ['hoteles economicos salento', 'hostales baratos', 'alojamiento presupuesto', 'donde dormir barato'],
+        locale: 'es'
       }
     ]
 
@@ -381,6 +691,383 @@ class SEOLandingService {
 
       <div class="gremial-info">
         <p><strong>Servicio regulado por:</strong> Gremial de Transportadores de Salento</p>
+      </div>
+    `
+  }
+
+  private generateValleCocoraDIYContent(): string {
+    return `
+      <h1>Cómo llegar al Valle del Cocora sin tour - Guía paso a paso</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ACCESO INDEPENDIENTE DISPONIBLE</span>
+      </div>
+
+      <h2>Opción 1: Transporte Público en Willys Jeep</h2>
+      <p>La forma más fácil y económica de llegar al Valle del Cocora es mediante el transporte público en Willys Jeep. No necesitas contratar tour:</p>
+
+      <h3>Paso a paso:</h3>
+      <ol>
+        <li><strong>Ubicación:</strong> Ve a la plaza principal de Salento (parque Bolívar)</li>
+        <li><strong>Horario:</strong> Los Jeeps salen desde las 6:00 AM hasta las 6:00 PM</li>
+        <li><strong>Frecuencia:</strong> Salidas cada 30 minutos</li>
+        <li><strong>Tarifa:</strong> $3,000 COP por persona (ida)</li>
+        <li><strong>Duración:</strong> 30 minutos de viaje</li>
+        <li><strong>Destino:</strong> Punto de partida de los senderos del Valle del Cocora</li>
+      </ol>
+
+      <h2>Opción 2: Caminata desde Salento</h2>
+      <p>Para los aventureros, es posible caminar desde Salento al Valle del Cocora:</p>
+
+      <h3>Detalles de la caminata:</h3>
+      <ul>
+        <li><strong>Distancia:</strong> Aproximadamente 7-8 km</li>
+        <li><strong>Tiempo:</strong> 1.5 a 2 horas</li>
+        <li><strong>Dificultad:</strong> Moderada (ascenso gradual)</li>
+        <li><strong>Recomendación:</strong> Iniciar antes de las 8 AM para evitar calor</li>
+        <li><strong>Esencial:</strong> Llevar suficiente agua (mínimo 1.5 litros)</li>
+      </ul>
+
+      <h2>Una vez en el Valle del Cocora</h2>
+      <p>Al llegar, tienes varias opciones de senderos:</p>
+      <ul>
+        <li><strong>Sendero de la Palma Cera:</strong> Circuito completo 6-7 horas (punto más alto 3,900m)</li>
+        <li><strong>Circuito Acaime:</strong> Sendero corto 2-3 horas con visita a finca cafetera</li>
+        <li><strong>Mirador principal:</strong> Vista panorámica 30 minutos (sin guía necesario)</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos importantes:</h3>
+        <ul>
+          <li>El Jeep es transporte público compartido, no un tour privado</li>
+          <li>Lleva efectivo (algunos servicios no aceptan tarjetas)</li>
+          <li>El último Jeep de retorno sale a las 6:00 PM - ¡no te quedes!</li>
+          <li>Para senderos largos, contrata guía local en el sitio</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateBestSeasonContent(): string {
+    return `
+      <h1>Mejor época para visitar Salento - Guía de temporadas 2026</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">SALENTO VISITABLE TODO EL AÑO</span>
+      </div>
+
+      <h2>Temporada Seca (Recomendada)</h2>
+      <p><strong>Diciembre - Marzo y Julio - Agosto</strong></p>
+      <p>Estos son los mejores meses para visitar Salento:</p>
+      <ul>
+        <li>Clima más estable con menos lluvias</li>
+        <li>Ideal para visitar el Valle del Cocora</li>
+        <li>Cielos despejados para fotografías</li>
+        <li>Condiciones perfectas para senderismo</li>
+      </ul>
+
+      <h3>Diciembre (Temporada Alta)</h3>
+      <ul>
+        <li>Temperaturas: 18-24°C durante el día</li>
+        <li>Más turistas y actividad en el pueblo</li>
+        <li>Precios ligeramente más altos en alojamiento</li>
+        <li>Ambiente festivo navideño</li>
+      </ul>
+
+      <h3>Julio - Agosto (Vacaciones)</h3>
+      <ul>
+        <li>Clima seco y fresco</li>
+        <li>Alta afluencia de turismo nacional</li>
+        <li>Excelente para actividades al aire libre</li>
+        <li>Reservas recomendadas con anticipación</li>
+      </ul>
+
+      <h2>Temporada de Lluvia (Económica)</h2>
+      <p><strong>Abril - Mayo y Octubre - Noviembre</strong></p>
+      <p>Temporada baja con ventajas específicas:</p>
+
+      <h3>Ventajas:</h3>
+      <ul>
+        <li>Menos turistas (más tranquilidad)</li>
+        <li>Precios más bajos en alojamiento</li>
+        <li>Paisajes más verdes y vibrantes</li>
+        <li>Experiencia más auténtica y local</li>
+      </ul>
+
+      <h3>Consideraciones:</h3>
+      <ul>
+        <li>Mayor probabilidad de lluvia (llevar impermeable)</li>
+        <li>Senderos pueden estar resbalosos</li>
+        <li>Visibilidad reducida en Valle del Cocora</li>
+        <li>Algunos servicios pueden tener horarios reducidos</li>
+      </ul>
+
+      <h2>Temporada Intermedia</h2>
+      <p><strong>Junio y Septiembre</strong></p>
+      <p>Buen balance entre clima y visitantes:</p>
+      <ul>
+        <li>Transición entre temporadas</li>
+        <li>Menos multitudes que temporada alta</li>
+        <li>Clima relativamente estable</li>
+        <li>Precios moderados</li>
+      </ul>
+
+      <div class="recommendation-box">
+        <h3>🎯 Nuestra recomendación:</h3>
+        <p>Si priorizas clima seco: visita en enero-febrero o julio-agosto.</p>
+        <p>Si priorizas economía y tranquilidad: visita en mayo o noviembre.</p>
+        <p>Si quieres evitar multitudes: visita en septiembre.</p>
+      </div>
+    `
+  }
+
+  private generateJeepPriceContent(): string {
+    return `
+      <h1>Precio Jeep Willys Valle del Cocora 2026 - Tarifas oficiales</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">TARIFA OFICIAL REGULADA</span>
+      </div>
+
+      <h2>Tarifa Oficial del Transporte</h2>
+      <div class="price-card">
+        <p class="main-price">$3,000 COP <span>por persona (ida)</span></p>
+        <p class="price-note">Tarifa regulada por Gremial de Transportadores de Salento</p>
+      </div>
+
+      <h2>Qué incluye la tarifa:</h2>
+      <ul>
+        <li>Transporte en Willys Jeep compartido</li>
+        <li>Viaje desde plaza de Salento al Valle del Cocora</li>
+        <li>Duración: 30 minutos de trayecto</li>
+        <li>Punto de partida de senderos</li>
+      </ul>
+
+      <h2>Qué NO incluye:</h2>
+      <ul>
+        <li>Tour guiado por senderos</li>
+        <li>Guía de turismo</li>
+        <li>Alimentos o bebidas</li>
+        <li>Entrada a reservas naturales</li>
+      </ul>
+
+      <h2>Transporte Privado vs Público</h2>
+      <h3>Transporte Público Compartido ($3,000 COP)</h3>
+      <ul>
+        <li>Compartes el Jeep con otros pasajeros</li>
+        <li>Salidas cada 30 minutos</li>
+        <li>Tarifa fija regulada</li>
+        <li>Ideal para viajeros individuales o parejas</li>
+      </ul>
+
+      <h3>Transporte Privado (Precio variable)</h3>
+      <ul>
+        <li>Jeep completo para tu grupo</li>
+        <li>Horario flexible</li>
+        <li>Precio acordado directamente con transportador</li>
+        <li>Ideal para grupos grandes (6+ personas)</li>
+      </ul>
+
+      <div class="warning-box">
+        <h3>⚠️ Importante:</h3>
+        <ul>
+          <li>La tarifa de $3,000 COP es fija para transporte público</li>
+          <li>Desconfía de transportadores que cobren más</li>
+          <li>El precio es el mismo para locales y turistas</li>
+          <li>Lleva efectivo (algunos no aceptan tarjetas)</li>
+        </ul>
+      </div>
+
+      <h2>Consejos para evitar sobrecostos:</h2>
+      <ul>
+        <li>Pregunta el precio ANTES de subir al Jeep</li>
+        <li>Confirma que es transporte público compartido</li>
+        <li>No aceptes precios "especiales para turistas"</li>
+        <li>Si hay duda, pregunta en la oficina de turismo</li>
+      </ul>
+    `
+  }
+
+  private generateCoffeeToursContent(): string {
+    return `
+      <h1>Mejores Coffee Tours en Salento 2026 - Reseñas y recomendaciones</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">FINCAS OPERATIVAS CON RESERVAS DISPONIBLES</span>
+      </div>
+
+      <h2>Fincas Cafeteras Recomendadas</h2>
+
+      <h3>1. Finca Don Elías ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Experiencia tradicional con familia cafetera</p>
+      <ul>
+        <li>Tour guiado por el dueño (Don Elías)</li>
+        <li>Explicación completa del proceso del café</li>
+        <li>Degustación de café recién tostado</li>
+        <li>Almuerzo tradicional incluido</li>
+        <li>Precio: ~$25,000 COP</li>
+      </ul>
+
+      <h3>2. Finca La Victoria ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Turismo educativo con maquinaria histórica</p>
+      <ul>
+        <li>Máquinas antiguas de procesamiento de café</li>
+        <li>Explicación técnica detallada</li>
+        <li>Ideal para grupos escolares</li>
+        <li>Visita a plantación y beneficio</li>
+        <li>Precio: ~$20,000 COP</li>
+      </ul>
+
+      <h3>3. Finca El Ocaso ⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Vista panorámica y café especial</p>
+      <ul>
+        <li>Vistas espectaculares del valle</li>
+        <li>Café de especialidad (single origin)</li>
+        <li>Ambiente relajado y panorámico</li>
+        <li>Cafetería con buena comida</li>
+        <li>Precio: ~$30,000 COP</li>
+      </ul>
+
+      <h3>4. Finca Las Acacias ⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Café orgánico sostenible</p>
+      <ul>
+        <li>Prácticas orgánicas certificadas</li>
+        <li>Enfoque en sostenibilidad ambiental</li>
+        <li>Biodiversidad en la finca</li>
+        <li>Café 100% orgánico</li>
+        <li>Precio: ~$35,000 COP</li>
+      </ul>
+
+      <h2>Qué esperar de un Coffee Tour</h2>
+      <ul>
+        <li>Recorrido por plantación de café</li>
+        <li>Explicación del proceso: semilla → cosecha → tostado → taza</li>
+        <li>Degustación de diferentes tipos de café</li>
+        <li>Oportunidad de comprar café directamente</li>
+        <li>En muchos casos: almuerzo tradicional</li>
+      </ul>
+
+      <h2>Cómo reservar sin intermediarios</h2>
+      <ol>
+        <li>Busca la finca en nuestra guía oficial de Salento a la Mano</li>
+        <li>Contacta directamente por WhatsApp o teléfono</li>
+        <li>Pregunta disponibilidad para tu fecha</li>
+        <li>Confirma precio y horario</li>
+        <li>¡Reserva directa sin comisiones!</li>
+      </ol>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Reserva con 1-2 días de anticipación en temporada alta</li>
+          <li>Lleva efectivo para compras de café</li>
+          <li>Usa ropa cómoda y zapatos para caminar</li>
+          <li>Las fincas están a 15-20 minutos del pueblo en Jeep</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateTruchaRestaurantsContent(): string {
+    return `
+      <h1>Mejores restaurantes de trucha en Salento 2026 - Guía gastronómica</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">RESTAURANTES OPERATIVOS CON TRUCHA FRESCA</span>
+      </div>
+
+      <h2>Restaurantes de Trucha Recomendados</h2>
+
+      <h3>1. La Trucha y El Patacón ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Trucha al ajillo con patacón</p>
+      <ul>
+        <li>Trucha arcoíris fresca diaria</li>
+        <li>Preparación al ajillo (especialidad de la casa)</li>
+        <li>Patacón grande crujiente</li>
+        <li>Ubicación céntrica en Salento</li>
+        <li>Precio: ~$35,000 COP</li>
+      </ul>
+
+      <h3>2. Brunch de Salento ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Trucha con vistas panorámicas</p>
+      <ul>
+        <li>Vistas espectaculares del valle</li>
+        <li>Ambiente elegante y romántico</li>
+        <li>Trucha a la plancha y marinada</li>
+        <li>Buen vino y cócteles</li>
+        <li>Precio: ~$45,000 COP</li>
+      </ul>
+
+      <h3>3. El Patio de Mi Casa ⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Ambiente familiar</p>
+      <ul>
+        <li>Ambiente acogedor y familiar</li>
+        <li>Porciones generosas</li>
+        <li>Trucha al limón y a la plancha</li>
+        <li>Atención amable</li>
+        <li>Precio: ~$30,000 COP</li>
+      </ul>
+
+      <h3>4. Restaurantes carretera Valle del Cocora</h3>
+      <p><strong>Especialidad:</strong> Vista al paisaje</p>
+      <ul>
+        <li>Vistas panorámicas del valle</li>
+        <li>Trucha recién preparada</li>
+        <li>Ambiente rústico tradicional</li>
+        <li>Ideal después de caminata</li>
+        <li>Precio: ~$25,000 - $35,000 COP</li>
+      </ul>
+
+      <h2>Preparaciones de Trucha Populares</h2>
+      <ul>
+        <li><strong>Al ajillo:</strong> Con salsa de ajo y mantequilla (favorita local)</li>
+        <li><strong>A la plancha:</strong> Simple, con limón y sal</li>
+        <li><strong>Al limón:</strong> Marinada en jugo de limón</li>
+        <li><strong>Marinada especial:</strong> Receta secreta de cada restaurante</li>
+        <li><strong>Frita:</strong> Crujiente por fuera, suave por dentro</li>
+      </ul>
+
+      <h2>Qué incluye un plato de trucha</h2>
+      <ul>
+        <li>Trucha arcoíris completa (aprox. 300-400g)</li>
+        <li>Patacón o yuca como acompañamiento</li>
+        <li>Ensalada mixta</li>
+        <li>Salsa de la preparación elegida</li>
+        <li>En algunos casos: jugo natural</li>
+      </ul>
+
+      <h2>Información sobre la Trucha de Salento</h2>
+      <ul>
+        <li><strong>Especie:</strong> Trucha arcoíris (Oncorhynchus mykiss)</li>
+        <li><strong>Origen:</strong> Criaderos locales en Boquía</li>
+        <li><strong>Frescura:</strong> Suministro diario garantizado</li>
+        <li><strong>Calidad:</strong> Aguas limpias de montaña</li>
+        <li><strong>Seguridad:</strong> 100% segura para consumo</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>La trucha al ajillo es la preparación más popular</li>
+          <li>Pregunta por la "especialidad de la casa"</li>
+          <li>Lleva efectivo (algunos no aceptan tarjetas)</li>
+          <li>Los restaurantes en la carretera al valle tienen mejores vistas</li>
+        </ul>
       </div>
     `
   }
@@ -757,7 +1444,271 @@ Disallow: /api/
 
 Sitemap: ${this.config.siteUrl}/sitemap.xml`
   }
-}
+
+  private generateCabalgatasContent(): string {
+    return `
+      <h1>Cabalgatas Valle del Cocora 2026 - Guía Completa y Proveedores</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">CABALGATAS OPERATIVAS CON GUÍAS CERTIFICADOS</span>
+      </div>
+
+      <h2>Dónde Hacer Cabalgatas</h2>
+      <p>Las cabalgatas en el Valle del Cocora se realizan desde el punto de partida donde llegan los Jeeps Willys desde Salento. Allí encontrarás varios proveedores de cabalgatas verificados con guías certificados por el Ministerio de Turismo.</p>
+
+      <h3>Rutas Principales</h3>
+      <ul>
+        <li><strong>Sendero de la Palma Cera:</strong> 6-7 horas, punto más alto 3,900m</li>
+        <li><strong>Circuito Acaime:</strong> 2-3 horas, visita a finca cafetera</li>
+        <li><strong>Mirador principal:</strong> 30 minutos, vista panorámica</li>
+      </ul>
+
+      <h2>Precios y Tarifas</h2>
+      <ul>
+        <li><strong>Circuito Acaime:</strong> ~$60,000 COP por persona</li>
+        <li><strong>Sendero Palma Cera:</strong> ~$100,000-120,000 COP por persona</li>
+        <li><strong>Incluye:</strong> Guía certificado, caballo, seguro básico</li>
+      </ul>
+
+      <h2>Seguridad</h2>
+      <p>Todas las cabalgatas son seguras cuando contratas proveedores verificados. Recomendamos:</p>
+      <ul>
+        <li>Usar proveedores listados en Salento a la Mano</li>
+        <li>Verificar que el guía esté certificado</li>
+        <li>Usar casco si está disponible</li>
+        <li>Seguir las instrucciones del guía</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Llevar ropa cómoda y zapatos cerrados</li>
+          <li>Protector solar y repelente de insectos</li>
+          <li>Agua suficiente para la ruta</li>
+          <li>Cámara para las vistas espectaculares</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateMejorTruchaContent(): string {
+    return `
+      <h1>Mejor Trucha en Salento 2026 - Restaurantes Recomendados</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">TRUCHA FRESCA DIARIA - RESTAURANTES OPERATIVOS</span>
+      </div>
+
+      <h2>Restaurantes de Trucha Recomendados</h2>
+
+      <h3>1. La Trucha y El Patacón ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Trucha al ajillo con patacón</p>
+      <ul>
+        <li>Trucha arcoíris fresca diaria</li>
+        <li>Preparación al ajillo (especialidad de la casa)</li>
+        <li>Patacón grande crujiente</li>
+        <li>Ubicación céntrica en Salento</li>
+        <li>Precio: ~$35,000 COP</li>
+      </ul>
+
+      <h3>2. Brunch de Salento ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Trucha con vistas panorámicas</p>
+      <ul>
+        <li>Vistas espectaculares del valle</li>
+        <li>Ambiente elegante y romántico</li>
+        <li>Trucha a la plancha y marinada</li>
+        <li>Buen vino y cócteles</li>
+        <li>Precio: ~$45,000 COP</li>
+      </ul>
+
+      <h2>Preparaciones Populares</h2>
+      <ul>
+        <li><strong>Al ajillo:</strong> Con salsa de ajo y mantequilla (favorita local)</li>
+        <li><strong>A la plancha:</strong> Simple, con limón y sal</li>
+        <li><strong>Al limón:</strong> Marinada en jugo de limón</li>
+        <li><strong>Marinada especial:</strong> Receta secreta de cada restaurante</li>
+      </ul>
+
+      <h2>Frescura y Calidad</h2>
+      <ul>
+        <li><strong>Especie:</strong> Trucha arcoíris (Oncorhynchus mykiss)</li>
+        <li><strong>Origen:</strong> Criaderos locales en Boquía</li>
+        <li><strong>Frescura:</strong> Suministro diario garantizado</li>
+        <li><strong>Calidad:</strong> Aguas limpias de montaña</li>
+        <li><strong>Seguridad:</strong> 100% segura para consumo</li>
+      </ul>
+    `
+  }
+
+  private generateItinerario3DiasContent(): string {
+    return `
+      <h1>Qué Hacer en Salento en 3 Días - Itinerario Completo 2026</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ITINERARIO OPTIMIZADO PARA EXPERIENCIA COMPLETA</span>
+      </div>
+
+      <h2>Día 1: Valle del Cocora</h2>
+      <ul>
+        <li><strong>Mañana:</strong> Tomar Jeep Willys desde Salento (6:00 AM)</li>
+        <li><strong>Actividad:</strong> Senderismo o cabalgata en Valle del Cocora</li>
+        <li><strong>Ruta:</strong> Sendero de la Palma Cera (6-7 horas) o Circuito Acaime (2-3 horas)</li>
+        <li><strong>Almuerzo:</strong> Comida en Valle o regreso a Salento</li>
+        <li><strong>Tarde:</strong> Descanso y exploración del pueblo</li>
+      </ul>
+
+      <h2>Día 2: Coffee Tour y Calle Real</h2>
+      <ul>
+        <li><strong>Mañana:</strong> Coffee tour en finca cafetera (Don Elías, La Victoria, etc.)</li>
+        <li><strong>Duración:</strong> 2-3 horas con degustación incluida</li>
+        <li><strong>Almuerzo:</strong> Comida en finca o regreso a Salento</li>
+        <li><strong>Tarde:</strong> Exploración de Calle Real (artesanías, arquitectura)</li>
+        <li><strong>Noche:</strong> Cena en restaurante local</li>
+      </ul>
+
+      <h2>Día 3: Experiencias Adicionales</h2>
+      <ul>
+        <li><strong>Opción A:</strong> Visitas adicionales (Cascadas Santa Rita, Boquía)</li>
+        <li><strong>Opción B:</strong> Senderismo adicional o descanso</li>
+        <li><strong>Opción C:</strong> Compras de souvenirs y café local</li>
+        <li><strong>Tarde:</strong> Preparación para salida o exploración final</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Tips para el Itinerario:</h3>
+        <ul>
+          <li>Día 1 requiere más energía - inicia temprano</li>
+          <li>Reserva coffee tour con 1 día de anticipación</li>
+          <li>Lleva efectivo para compras y comidas</li>
+          <li>Flexibiliza según tus intereses y clima</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateClimaDiciembreContent(): string {
+    return `
+      <h1>Clima en Salento Diciembre 2026 - Temperaturas y Consejos</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">TEMPORADA SECA - CLIMA IDEAL PARA VISITAR</span>
+      </div>
+
+      <h2>Condiciones Climáticas Diciembre</h2>
+      <ul>
+        <li><strong>Temperatura día:</strong> 18-24°C (agradable)</li>
+        <li><strong>Temperatura noche:</strong> 12-16°C (fresca, requiere suéter)</li>
+        <li><strong>Lluvias:</strong> Menos frecuentes (temporada seca)</li>
+        <li><strong>Cielo:</strong> Generalmente despejado, ideal para fotografías</li>
+        <li><strong>Humedad:</strong> Moderada (65-75%)</li>
+      </ul>
+
+      <h2>Ropa Recomendada</h2>
+      <h3>Para el pueblo:</h3>
+      <ul>
+        <li>Ropa ligera de día (camiseta, pantal cómodo)</li>
+        <li>Sweater o chaqueta ligera para la noche</li>
+        <li>Zapatos cómodos para caminar</li>
+        <li>Protector solar y sombrero</li>
+      </ul>
+
+      <h3>Para Valle del Cocora:</h3>
+      <ul>
+        <li>Chaqueta más abrigadora (alta altitud)</li>
+        <li>Botas o zapatos de senderismo</li>
+        <li>Impermeable ligero (por si acaso)</li>
+        <li>Gorra o gorro para el viento</li>
+      </ul>
+
+      <h2>Ventajas de Visitar en Diciembre</h2>
+      <ul>
+        <li>Clima estable con menos lluvias</li>
+        <li>Cielos despejados para fotografías</li>
+        <li>Ambiente festivo navideño</li>
+        <li>Condiciones perfectas para actividades al aire libre</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Reserva alojamiento con anticipación (temporada alta)</li>
+          <li>Verifica el clima antes de cada actividad</li>
+          <li>Hidratación constante (altitud y sol)</li>
+          <li>Protector solar reaplicado cada 2 horas</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateHotelesEconomicosContent(): string {
+    return `
+      <h1>Hoteles Económicos en Salento 2026 - Guía de Presupuesto</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ALOJAMIENTOS ECONÓMICOS DISPONIBLES</span>
+      </div>
+
+      <h2>Opciones Económicas</h2>
+
+      <h3>Hostales Backpacker-Friendly</h3>
+      <ul>
+        <li><strong>Hostal Ciudad de Segovia:</strong> Céntrico, ambiente joven</li>
+        <li><strong>Hostal Hill:</strong> Buenas vistas, tranquilo</li>
+        <li><strong>Precio:</strong> $25,000 - $40,000 COP/noche</li>
+      </ul>
+
+      <h3>Hospedajes Familiares</h3>
+      <ul>
+        <li><strong>Casas tradicionales:</strong> Experiencia auténtica local</li>
+        <li><strong>Ambiente acogedor:</strong> Trato familiar y cálido</li>
+        <li><strong>Precio:</strong> $30,000 - $50,000 COP/noche</li>
+      </ul>
+
+      <h3>Airbnb Local</h3>
+      <ul>
+        <li><strong>Casas completas:</strong> Ideal para grupos</li>
+        <li><strong>Habitaciones privadas:</strong> Más privacidad</li>
+        <li><strong>Precio:</strong> $35,000 - $60,000 COP/noche</li>
+      </ul>
+
+      <h2>Servicios Incluidos</h2>
+      <ul>
+        <li>Wifi (en la mayoría)</li>
+        <li>Baño privado o compartido</li>
+        <li>Agua caliente</li>
+        <li>Desayuno (en muchos casos)</li>
+        <li>Espacios comunes</li>
+      </ul>
+
+      <h2>Seguridad</h2>
+      <p>Los alojamientos económicos en Salento son seguros. Muchos están operados por familias locales con años de experiencia. Verifica en Salento a la Mano que el alojamiento esté verificado. Los alojamientos listados son verificados y confiables.</p>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Lee reseñas antes de reservar</li>
+          <li>Verifica ubicación (céntrico vs. afuera)</li>
+          <li>Pregunta qué está incluido en el precio</li>
+          <li>Contacta directamente para mejores tarifas</li>
+        </ul>
+      </div>
+    `
+  }
 
 const seoLandingService = new SEOLandingService()
 export default seoLandingService

@@ -4,6 +4,7 @@ import { MapPin, Minus, Plus } from 'lucide-react'
 import type { MapMarker, Place } from '../../types'
 import { markerCtaLabel } from '../../utils/placeCta'
 import translationService from '../../services/translationService'
+import ga4Service from '../../services/ga4Service'
 
 const tr = (key: string, fallback?: string): string => translationService.translate(key, fallback)
 
@@ -26,18 +27,54 @@ function MapControls() {
 
   function locateUser() {
     map.locate({ setView: true, maxZoom: 17 })
+    ga4Service.trackEvent('map_locate_user', {})
+  }
+
+  function handleZoomIn() {
+    map.zoomIn()
+    ga4Service.trackEvent('map_zoom_in', {})
+  }
+
+  function handleZoomOut() {
+    map.zoomOut()
+    ga4Service.trackEvent('map_zoom_out', {})
   }
 
   return (
     <div className="map-controls">
-      <button onClick={() => map.zoomIn()} aria-label={tr('map.zoomIn', 'Acercar mapa')}><Plus size={17} /></button>
-      <button onClick={() => map.zoomOut()} aria-label={tr('map.zoomOut', 'Alejar mapa')}><Minus size={17} /></button>
+      <button onClick={handleZoomIn} aria-label={tr('map.zoomIn', 'Acercar mapa')}><Plus size={17} /></button>
+      <button onClick={handleZoomOut} aria-label={tr('map.zoomOut', 'Alejar mapa')}><Minus size={17} /></button>
       <button onClick={locateUser} aria-label={tr('map.myLocation', 'Usar mi ubicación')}><MapPin size={17} /></button>
     </div>
   )
 }
 
 export default function HomeMap({ markers, places, labels, ariaLabel, onSelectPlace }: HomeMapProps) {
+  const handleMarkerClick = (marker: MapMarker) => {
+    const found = marker.placeId != null ? places.find((p) => p.id === marker.placeId) : undefined
+    if (found) {
+      ga4Service.trackPlaceView(
+        String(found.id),
+        found.name,
+        found.type || 'unknown',
+        found.badge === 'Verificado'
+      )
+    }
+  }
+
+  const handlePopupAction = (marker: MapMarker) => {
+    const found = marker.placeId != null ? places.find((p) => p.id === marker.placeId) : undefined
+    if (found) {
+      ga4Service.trackEvent('map_marker_action', {
+        place_id: String(found.id),
+        place_name: found.name,
+        place_type: found.type || 'unknown',
+        action_type: markerCtaLabel(marker.type)
+      })
+      onSelectPlace(found)
+    }
+  }
+
   return (
     <div className="map-visual" aria-label={ariaLabel}>
       <MapContainer center={[4.65746762702703, -75.5727757405405]} zoom={16} scrollWheelZoom={false} className="leaflet-map">
@@ -55,16 +92,16 @@ export default function HomeMap({ markers, places, labels, ariaLabel, onSelectPl
               dashArray: marker.tone === 'green' ? '5 3' : marker.tone === 'yellow' ? '1 3' : undefined,
               weight: 3
             }}
+            eventHandlers={{
+              click: () => handleMarkerClick(marker)
+            }}
           >
             <Popup>
               <strong>{marker.label}</strong><br />
               <span>{marker.type} · Salento</span><br />
               <button
                 className="popup-action"
-                onClick={() => {
-                  const found = marker.placeId != null ? places.find((p) => p.id === marker.placeId) : undefined
-                  if (found) onSelectPlace(found)
-                }}
+                onClick={() => handlePopupAction(marker)}
               >
                 {markerCtaLabel(marker.type) === 'Ver menú'
                   ? labels.viewMenu
