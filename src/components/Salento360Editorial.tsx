@@ -24,6 +24,32 @@ const chapters: Chapter[] = [
     title: 'Origen Arriero',
     subtitle: 'El Camino del Quindío y el paso de la cordillera (1830 – 1865)',
     panoramaUrl: '/panoramas-360/calle-real-360.webp',
+    hotspots: [
+      {
+        id: 'plaza-bolivar',
+        name: 'Plaza de Bolívar',
+        description: 'Corazón de Salento: kiosco, palmas de cera y ambiente de pueblo. Punto de encuentro de locales y visitantes.',
+        type: 'place',
+        position: { yaw: 0, pitch: 0 },
+        link: '#pedidos'
+      },
+      {
+        id: 'iglesia-carmen',
+        name: 'Iglesia Nuestra Señora del Carmen',
+        description: 'Iglesia histórica frente a la plaza. Arquitectura colonial y patrimonio religioso del pueblo.',
+        type: 'place',
+        position: { yaw: 90, pitch: 10 },
+        link: '#pedidos'
+      },
+      {
+        id: 'mercado-artesanias',
+        name: 'Mercado de Artesanías',
+        description: 'Mercado al aire libre con artesanos locales y productos regionales. Sombreros vueltiao, café, cerámica.',
+        type: 'place',
+        position: { yaw: 180, pitch: 5 },
+        link: '#pedidos'
+      }
+    ],
     content: `
       <h2>El Camino del Quindío y el paso de la cordillera (1830 – 1865)</h2>
       <p>Antes de la plaza y los balcones, Salento fue un descanso obligado para cruzar la Cordillera Central entre Ibagué y Cartago. Atravesar este paso tomaba hasta doce días entre barrizales profundos donde cargueros y recuas de mulas avanzaban a paso lento para no rodar al abismo.</p>
@@ -43,6 +69,29 @@ const chapters: Chapter[] = [
     title: 'Arquitectura de Cordillera',
     subtitle: 'La ingeniería del bahareque: guadua, sismos y carpinterías al aceite',
     panoramaUrl: '/panoramas-360/calle-real-360.webp',
+    hotspots: [
+      {
+        id: 'balcones-tradicionales',
+        name: 'Balcones Tradicionales',
+        description: 'Balcones corridos en madera de guadua con carpintería tradicional. Patrimonio arquitectónico del Quindío.',
+        type: 'info',
+        position: { yaw: 45, pitch: 15 }
+      },
+      {
+        id: 'fachadas-coloniales',
+        name: 'Fachadas Coloniales',
+        description: 'Casas de bahareque con colores tradicionales: azul, amarillo, verde. Ejemplo de arquitectura colonial andina.',
+        type: 'info',
+        position: { yaw: 135, pitch: 20 }
+      },
+      {
+        id: 'aleros-metro-medio',
+        name: 'Aleros de Metro y Medio',
+        description: 'Aleros de 1.5m que protegen las paredes de las lluvias diagonales del cañón. Ingeniería de montaña.',
+        type: 'info',
+        position: { yaw: 270, pitch: 25 }
+      }
+    ],
     content: `
       <h2>La ingeniería del bahareque: guadua, sismos y carpinterías al aceite</h2>
       <p>Salento no se levantó con cimientos de piedra ni ladrillo cocido. Para responder a los sismos de la falla de Romeral y a lluvias de dos mil milímetros anuales, los colonos emplearon bahareque de guadua: una estructura liviana y elástica que disipa los temblores sin desplomarse.</p>
@@ -67,6 +116,30 @@ const chapters: Chapter[] = [
     title: 'Miradores y Cordillera',
     subtitle: 'Los dos horizontes de Barcinales: la cresta del cañón y el paso a la cordillera',
     panoramaUrl: '/panoramas-360/mirador-cruz-360.webp',
+    hotspots: [
+      {
+        id: 'mirador-alto-cruz',
+        name: 'Mirador Alto de la Cruz',
+        description: '250 escalones salvan 55 metros hasta la cumbre (1.950 msnm). Vista panorámica del pueblo y del cañón del río Quindío.',
+        type: 'place',
+        position: { yaw: 0, pitch: -20 },
+        link: '#pedidos'
+      },
+      {
+        id: 'valle-quindio',
+        name: 'Valle del Quindío',
+        description: 'Vista al fondo del valle donde se ubica Boquía y los pilares del ferrocarril de Caldas (años 20, abandonado tras crisis 1930).',
+        type: 'direction',
+        position: { yaw: 45, pitch: -10 }
+      },
+      {
+        id: 'cordillera-central',
+        name: 'Cordillera Central',
+        description: 'Filo divisorio de aguas donde comienza el bosque húmedo montano. Visión de la línea del Parque Los Nevados.',
+        type: 'direction',
+        position: { yaw: 180, pitch: -5 }
+      }
+    ],
     content: `
       <h2>Los dos horizontes de Barcinales: la cresta del cañón y el paso a la cordillera</h2>
       <p>Salento se asienta sobre un espolón estrecho: al oriente, el terreno cae 400 metros hacia el cañón del río Quindío; al occidente, la ladera baja suave hacia las colinas cafeteras. Desde este filo los arrieros vigilaban las borrascas del páramo antes de arriesgar las mulas en la trocha.</p>
@@ -86,6 +159,37 @@ const chapters: Chapter[] = [
     title: 'Valle de Cocora',
     subtitle: 'El bosque de palmas de cera y la cuenca alta del río Quindío (2.400 – 2.860 msnm)',
     panoramaUrl: '/panoramas-360/valle-cocora-360.webp',
+    hotspots: [
+      {
+        id: 'entrada-sendero',
+        name: 'Entrada al Sendero',
+        description: 'Inicio del circuito de senderismo. Dos opciones: Circuito Acaime (2-3 horas, fácil) y Circuito Palma Cera (6-7 horas, desafiante).',
+        type: 'direction',
+        position: { yaw: 0, pitch: 10 }
+      },
+      {
+        id: 'palmas-cera',
+        name: 'Palmas de Cera',
+        description: 'Palma de cera del Quindío (Ceroxylon quindiuense): la palma más alta del mundo, hasta 60 metros. Especie bandera de Colombia.',
+        type: 'info',
+        position: { yaw: 90, pitch: 5 }
+      },
+      {
+        id: 'rio-quindio',
+        name: 'Río Quindío',
+        description: 'Cuenca alta del río Quindío con aguas frías. Nace en el páramo y atraviesa el valle de Cocora.',
+        type: 'direction',
+        position: { yaw: 180, pitch: 0 }
+      },
+      {
+        id: 'mirador-natural',
+        name: 'Mirador Natural',
+        description: 'Mirador natural dentro del valle con vistas a las palmas más altas. Ideal para fotografías de la cordillera.',
+        type: 'place',
+        position: { yaw: 270, pitch: 15 },
+        link: '#pedidos'
+      }
+    ],
     content: `
       <h2>El bosque de palmas de cera y la cuenca alta del río Quindío (2.400 – 2.860 msnm)</h2>
       <p>Once kilómetros al nororiente, la vía concluye en el Valle de Cocora (2.400 msnm). En este cañón andino de aguas frías crece la mayor población de palma de cera (Ceroxylon quindiuense), alcanzando sesenta metros sobre potreros de ladera.</p>
