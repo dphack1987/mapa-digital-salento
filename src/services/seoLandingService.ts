@@ -481,6 +481,316 @@ class SEOLandingService {
         category: 'hotels',
         keywords: ['hoteles economicos salento', 'hostales baratos', 'alojamiento presupuesto', 'donde dormir barato'],
         locale: 'es'
+      },
+      {
+        slug: 'que-hacer-salento-fin-semana',
+        title: 'Qué Hacer en Salento un Fin de Semana - Itinerario Completo 2026',
+        description: 'Guía completa para un fin de semana en Salento. Día por día: Valle del Cocora, coffee tour, Calle Real, gastronomía y experiencias locales. Optimizado para maximizar tu tiempo.',
+        content: this.generateFinDeSemanaContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué hacer en Salento un fin de semana?',
+            answer: 'Sábado: Valle del Cocora (senderismo o cabalgata, fotos de palmas de cera). Domingo: Coffee tour en finca cafetera + tarde en Calle Real (artesanías, arquitectura, comida). Noche: Cena gastronómica con trucha o platos locales. Este itinerario cubre los highlights de Salento en 48 horas.',
+            category: 'general',
+            keywords: ['fin de semana', 'itinerario', 'qué hacer', 'planes']
+          },
+          {
+            question: '¿Es suficiente un fin de semana para Salento?',
+            answer: 'Sí, un fin de semana es suficiente para conocer los principales atractivos de Salento: Valle del Cocora, coffee tour, Calle Real. Sin embargo, si quieres explorar más a fondo o visitar Filandia, Armenia o Pereira, considera 3-4 días.',
+            category: 'general',
+            keywords: ['tiempo suficiente', 'duración', 'días recomendados', 'visita']
+          },
+          {
+            question: '¿En qué orden hacer las actividades?',
+            answer: 'Recomendamos: Sábado - Valle del Cocora (la mayor atracción, requiere energía). Domingo - Coffee tour + Calle Real (relajado, cultural). Este orden maximiza la experiencia y minimiza el cansancio.',
+            category: 'general',
+            keywords: ['orden', 'secuencia', 'itinerario', 'recomendación']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['que hacer salento fin de semana', 'itinerario salento 2 dias', 'planes salento weekend', 'salento fin de semana'],
+        locale: 'es'
+      },
+      {
+        slug: 'restaurantes-romanticos-salento',
+        title: 'Restaurantes Románticos en Salento 2026 - Mejores para Parejas',
+        description: 'Guía de los restaurantes más románticos en Salento. Ambientes especiales, vistas panorámicas, gastronomía para parejas y citas especiales. Recomendaciones para una cena romántica.',
+        content: this.generateRestaurantesRomanticosContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuáles son los restaurantes románticos en Salento?',
+            answer: 'Los restaurantes más románticos en Salento incluyen: Brunch de Salento (vistas panorámicas del valle, ambiente elegante), La Trucha y El Patacón (cálido, tradicional), restaurantes en la carretera al Valle del Cocora con vistas al paisaje, y fincas cafeteras con almuerzo romántico. Ideal para citas especiales.',
+            category: 'gastronomy',
+            keywords: ['restaurantes románticos', 'parejas', 'cena romántica', 'ambientes especiales']
+          },
+          {
+            question: '¿Dónde tener una cena romántica en Salento?',
+            answer: 'Para una cena romántica en Salento, recomendamos: Brunch de Salento (vistas al atardecer), restaurantes con vista al valle en la carretera al Cocora, o fincas cafeteras como Finca El Ocaso (ambiente relajado y panorámico). Reserva con anticipación, especialmente en fines de semana.',
+            category: 'gastronomy',
+            keywords: ['cena romántica', 'vista panorámica', 'atardecer', 'reserva']
+          },
+          {
+            question: '¿Hay restaurantes con vistas románticas?',
+            answer: 'Sí, Salento tiene varios restaurantes con vistas románticas: Brunch de Salento (vistas espectaculares del valle), restaurantes en la carretera al Valle del Cocora (paisaje natural), y algunos hoteles con restaurantes con vistas panorámicas. El atardecer es el mejor momento para aprovechar las vistas.',
+            category: 'gastronomy',
+            keywords: ['vistas románticas', 'atardecer', 'panorámico', 'paisaje']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'gastronomy',
+        keywords: ['restaurantes romanticos salento', 'cena parejas salento', 'ambientes romanticos', 'salento citas'],
+        locale: 'es'
+      },
+      {
+        slug: 'tours-nocturnos-salento',
+        title: 'Tours Nocturnos en Salento 2026 - Experiencias de Noche',
+        description: 'Guía de tours y experiencias nocturnas en Salento. Caminatas nocturnas, observación de estrellas, gastronomía nocturna y vida nocturna del pueblo. Qué hacer en Salento de noche.',
+        content: this.generateToursNocturnosContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué tours nocturnos hay en Salento?',
+            answer: 'Salento ofrece tours nocturnos como: caminatas por el pueblo iluminado (arquitectura tradicional), observación de estrellas (cielo despejado en la montaña), tours gastronómicos nocturnos (prueba platos locales), y visitas a miradores con vistas nocturnas del valle. La vida nocturna es tranquila pero encantadora.',
+            category: 'experiences',
+            keywords: ['tours nocturnos', 'experiencias noche', 'actividades noche', 'vida nocturna']
+          },
+          {
+            question: '¿Es seguro salir de noche en Salento?',
+            answer: 'Sí, Salento es seguro de noche. El pueblo es tranquilo y hay presencia de seguridad turística. Calle Real está iluminada y es agradable para caminar. Recomendamos siempre precaución básica: caminar en grupo si es posible, no exponer objetos de valor, y usar rutas conocidas.',
+            category: 'safety',
+            keywords: ['seguro noche', 'peligro noche', 'seguridad', 'precauciones']
+          },
+          {
+            question: '¿Qué hacer en Salento de noche?',
+            answer: 'De noche en Salento puedes: caminar por Calle Real (casas iluminadas, ambiente mágico), cenar en restaurantes con vistas, tomar café en cafeterías abiertas, observar las estrellas (ideal desde miradores), y disfrutar de la tranquilidad del pueblo. La vida nocturna es relajada, no de fiestas.',
+            category: 'experiences',
+            keywords: ['hacer noche', 'actividades nocturnas', 'cale real noche', 'estrellas']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'experiences',
+        keywords: ['tours nocturnos salento', 'experiencias noche salento', 'que hacer noche salento', 'salento de noche'],
+        locale: 'es'
+      },
+      {
+        slug: 'compras-artesania-salento',
+        title: 'Compras de Artesanía en Salento 2026 - Guía de Souvenirs',
+        description: 'Guía completa de compras de artesanía en Salento. Dónde comprar, qué souvenirs llevar, precios recomendados, y mejores tiendas de artesanía local.',
+        content: this.generateComprasArtesaniaContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué artesanía comprar en Salento?',
+            answer: 'Las artesanías más recomendadas en Salento incluyen: sombreros vueltiao (tradicionales del Quindío), productos de café (tostado, molido, en grano), cerámica local, tejidos tradicionales, chocolates artesanales, y productos de palma de cera. Son souvenirs auténticos y de buena calidad.',
+            category: 'shopping',
+            keywords: ['artesanía', 'souvenirs', 'qué comprar', 'productos locales']
+          },
+          {
+            question: '¿Dónde comprar artesanía en Salento?',
+            answer: 'Compra artesanía en: Calle Real (tiendas especializadas en Calle 6 y Calle 7), mercado local de artesanos, fincas cafeteras (productos de café directamente), y tiendas de souvenirs cerca del parque principal. Compra directamente de artesanos locales cuando sea posible.',
+            category: 'shopping',
+            keywords: ['dónde comprar', 'calles', 'tiendas', 'mercado artesanos']
+          },
+          {
+            question: '¿Cuánto cuesta la artesanía en Salento?',
+            answer: 'Precios aproximados: sombrero vueltiao $15,000-30,000 COP, bolsa de café $8,000-15,000 COP, cerámica $10,000-25,000 COP, chocolates $5,000-15,000 COP. Precios varían según calidad y tamaño. Regatear es común en mercados locales.',
+            category: 'shopping',
+            keywords: ['precios', 'costo', 'regatear', 'presupuesto']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'shopping',
+        keywords: ['compras artesanía salento', 'souvenirs salento', 'tiendas artesanía', 'qué comprar salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'salento-familias-ninos',
+        title: 'Salento para Familias con Niños 2026 - Guía Familiar',
+        description: 'Guía completa para visitar Salento con niños. Actividades familiares, hoteles amigables para niños, consejos de seguridad, y planes apropiados para todas las edades.',
+        content: this.generateSalentoFamiliasContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Es Salento apropiado para familias con niños?',
+            answer: 'Sí, Salento es excelente para familias con niños. El pueblo es seguro, hay actividades familiares (Valle del Cocora, coffee tours), muchos hoteles son family-friendly, y la comida es apropiada para niños. La altitud (1,895m) es moderada y no debería afectar a niños saludables.',
+            category: 'family',
+            keywords: ['familias', 'niños', 'apropiado', 'seguro']
+          },
+          {
+            question: '¿Qué actividades hacer en Salento con niños?',
+            answer: 'Actividades familiares en Salento: Valle del Cocora (sendero corto Acaime, 2-3 horas, ideal para niños), coffee tour educativo (niños aprenden sobre café), caminatas por el pueblo, comida en restaurantes familiares, y observación de palmas de cera. Evitar senderos largos y alturas extremas.',
+            category: 'family',
+            keywords: ['actividades niños', 'planes familiares', 'experiencias', 'seguridad']
+          },
+          {
+            question: '¿Qué hoteles son amigables para niños en Salento?',
+            answer: 'Hoteles family-friendly en Salento: Hostal Ciudad de Segovia (espacios familiares), fincas hoteleras con áreas verdes, hoteles con habitaciones familiares, y algunos Airbnb con espacios amplios. Verifica que acepten niños y tengan áreas seguras. Muchos ofrecen tarifas familiares.',
+            category: 'hotels',
+            keywords: ['hoteles niños', 'family-friendly', 'habitaciones familiares', 'tarifas']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'family',
+        keywords: ['salento familias niños', 'viajar con niños salento', 'planes familiares salento', 'salento seguro niños'],
+        locale: 'es'
+      },
+      {
+        slug: 'salento-busqueda-aventura',
+        title: 'Salento para Aventureros 2026 - Guía de Aventura',
+        description: 'Guía para aventureros en Salento. Senderismo, cabalgatas, trekking, actividades extremas, y experiencias de aventura en Valle del Cocora y alrededores.',
+        content: this.generateSalentoAventuraContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué actividades de aventura hay en Salento?',
+            answer: 'Actividades de aventura en Salento: Senderismo en Valle del Cocora (circuitos de 2-7 horas), cabalgatas (recorridos a caballo), trekking en senderos de montaña, observación de aves, camping en reservas naturales, y caminatas challenging en alturas hasta 3,900m. Ideal para aventureros y amantes de la naturaleza.',
+            category: 'adventure',
+            keywords: ['aventura', 'senderismo', 'cabalgatas', 'trekking']
+          },
+          {
+            question: '¿Cuál es el sendero más desafiante en Salento?',
+            answer: 'El sendero más desafiante es el circuito completo de la Palma Cera en Valle del Cocora (6-7 horas, 3,900m altitud). Requiere buena condición física, agua suficiente, ropa adecuada, y preferiblemente guía. Recomendado solo para aventureros experimentados.',
+            category: 'adventure',
+            keywords: ['sendero desafiante', 'palma cera', 'altitud', 'experiencia']
+          },
+          {
+            question: '¿Es seguro hacer aventuras en Salento?',
+            answer: 'Sí, las actividades de aventura en Salento son seguras cuando se toman precauciones: usar guías certificados para rutas challenging, llevar suficiente agua y comida, usar ropa y calzado adecuados, verificar el clima antes de salir, e informar a alguien tu ruta. Las actividades con proveedores verificados son seguras.',
+            category: 'safety',
+            keywords: ['seguro aventura', 'precauciones', 'guías', 'clima']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'adventure',
+        keywords: ['salento aventura', 'senderismo salento', 'aventureros salento', 'actividades extremas'],
+        locale: 'es'
+      },
+      {
+        slug: 'salento-presupuesto-bajo',
+        title: 'Salento con Presupuesto Bajo 2026 - Guía Económica',
+        description: 'Guía para visitar Salento con presupuesto bajo. Alojamiento económico, comida barata, transporte económico, y consejos para maximizar experiencia minimizando gastos.',
+        content: this.generateSalentoPresupuestoBajoContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cuánto cuesta viajar a Salento con presupuesto bajo?',
+            answer: 'Presupuesto bajo para Salento (2 días, 1 noche): Alojamiento $25,000-40,000 COP (hostal), comida $30,000-40,000 COP (restaurantes locales), transporte Jeep $6,000 COP (ida/vuelta), coffee tour $20,000-25,000 COP. Total aprox: $80,000-110,000 COP por persona (sin transporte desde origen). Es muy económico.',
+            category: 'budget',
+            keywords: ['presupuesto bajo', 'costo', 'económico', 'viajar barato']
+          },
+          {
+            question: '¿Cómo ahorrar en Salento?',
+            answer: 'Consejos para ahorrar en Salento: Alojarse en hostales ($25,000-40,000 COP), comer en restaurantes locales (no turísticos), caminar en lugar de tomar transporte en el pueblo, viajar entre semana (precios más bajos), hacer actividades gratuitas (caminar el pueblo, miradores), y comprar directamente a artesanos.',
+            category: 'budget',
+            keywords: ['ahorrar', 'consejos', 'económico', 'presupuesto']
+          },
+          {
+            question: '¿Qué comer en Salento con presupuesto bajo?',
+            answer: 'Comida económica en Salento: Trucha en restaurantes locales ($25,000-35,000 COP), patacón con huevo ($8,000-12,000 COP), comida corriente ($15,000-20,000 COP), frutas locales (baratas), y cocinar en hostal con cocina compartida. Evita restaurantes turísticos que cobran más.',
+            category: 'gastronomy',
+            keywords: ['comida barata', 'restaurantes económicos', 'presupuesto comida', 'trucha']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'budget',
+        keywords: ['salento presupuesto bajo', 'viajar economico salento', 'salento barato', 'ahorrar salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'clima-salento-enero',
+        title: 'Clima en Salento Enero 2026 - Temperaturas y Consejos',
+        description: 'Información detallada del clima en Salento durante enero. Temperaturas, lluvias, qué ropa llevar y consejos para visitar en temporada alta turística.',
+        content: this.generateClimaEneroContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Cómo es el clima en Salento en enero?',
+            answer: 'Enero es parte de la temporada seca en Salento. Temperaturas agradables: 18-24°C durante el día, 12-16°C en la noche. Menos lluvias que en meses húmedos, cielos generalmente despejados. Es temporada alta turística, ideal para actividades al aire libre.',
+            category: 'general',
+            keywords: ['clima enero', 'temperatura', 'lluvias', 'temporada seca']
+          },
+          {
+            question: '¿Qué ropa llevar a Salento en enero?',
+            answer: 'Para enero en Salento lleva: ropa ligera de día (camiseta, pantal cómodo), sweater o chaqueta ligera para la noche, zapatos cómodos para caminar, protector solar, sombrero. Para Valle del Cocora: chaqueta más abrigadora (alta altitud), botas o zapatos de senderismo, impermeable ligero por si acaso.',
+            category: 'general',
+            keywords: ['ropa', 'qué llevar', 'equipaje', 'consejos']
+          },
+          {
+            question: '¿Llueve mucho en Salento en enero?',
+            answer: 'Enero es parte de la temporada seca, por lo que las lluvias son menos frecuentes. Sin embargo, el clima de montaña es variable y pueden ocurrir lluvias ocasionales. Recomendamos llevar impermeable ligero por precaución, pero generalmente es un mes seco y agradable.',
+            category: 'general',
+            keywords: ['lluvias', 'precipitación', 'clima seco', 'temporal']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'general',
+        keywords: ['clima salento enero', 'temperatura salento enero', 'viajar enero salento', 'enero turismo'],
+        locale: 'es'
+      },
+      {
+        slug: 'eventos-salento-enero',
+        title: 'Eventos en Salento Enero 2026 - Calendario y Actividades',
+        description: 'Calendario de eventos y actividades en Salento durante enero. Festivales, ferias, actividades culturales y turísticas para empezar el año.',
+        content: this.generateEventosEneroContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Qué eventos hay en Salento en enero?',
+            answer: 'Enero en Salento suele tener: Año Nuevo (fiestas en el pueblo), inicio de temporada alta de turismo, actividades de cafeterías (inicio de cosecha), ferias artesanales los fines de semana, y posibles eventos culturales locales. Es un mes activo pero tranquilo, ideal para visitar.',
+            category: 'events',
+            keywords: ['eventos enero', 'festivales', 'actividades', 'calendario']
+          },
+          {
+            question: '¿Es enero buena época para visitar Salento?',
+            answer: 'Sí, enero es excelente para visitar Salento. Es temporada seca (clima ideal), menos turistas que diciembre/enero (más tranquilo), actividades todas operativas, y precios razonables. Es ideal para quienes prefieren evitar multitudes de diciembre pero quieren buen clima.',
+            category: 'general',
+            keywords: ['buena época', 'temporada', 'clima', 'turistas']
+          },
+          {
+            question: '¿Qué hacer en Salento en enero?',
+            answer: 'En enero en Salento puedes: Valle del Cocora (senderismo, cabalgatas), coffee tours (inicio de cosecha, interés), explorar Calle Real (menos multitud), comprar artesanía (ferias locales), y disfrutar del clima seco. Es ideal para todas las actividades principales.',
+            category: 'experiences',
+            keywords: ['qué hacer', 'actividades', 'planes', 'enero']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'events',
+        keywords: ['eventos salento enero', 'calendario enero', 'actividades enero', 'festivales salento'],
+        locale: 'es'
+      },
+      {
+        slug: 'salento-solo-viajero',
+        title: 'Salento para Viajeros Solos 2026 - Guía de Viaje en Solitario',
+        description: 'Guía completa para visitar Salento como viajero solo. Seguridad, actividades para viajeros solos, consejos de viaje, y cómo disfrutar Salento en solitario.',
+        content: this.generateSalentoSoloContent(),
+        schema: this.generateFAQSchema([
+          {
+            question: '¿Es seguro viajar solo a Salento?',
+            answer: 'Sí, Salento es seguro para viajeros solos. El pueblo es tranquilo, hay buena seguridad turística, y la comunidad es acogedora. Recomendaciones: elige alojamientos verificados (Salento a la Mano), camina en áreas iluminadas de noche, usa sentido común, y conecta con otros viajeros en hostales.',
+            category: 'safety',
+            keywords: ['seguro solo', 'viajero solo', 'solitario', 'precauciones']
+          },
+          {
+            question: '¿Qué actividades hacer en Salento viajando solo?',
+            answer: 'Actividades para viajeros solos en Salento: Coffee tours (excelente para conocer gente), caminatas por el pueblo, senderismo en Valle del Cocora (únete a grupos), comer en restaurantes sociables, quedarte en hostales (conocer otros viajeros), y explorar libremente. Salento es fácil de disfrutar solo.',
+            category: 'experiences',
+            keywords: ['actividades solo', 'viajero solo', 'conocer gente', 'hostales']
+          },
+          {
+            question: '¿Dónde alojarse viajando solo en Salento?',
+            answer: 'Para viajeros solos, recomendamos hostales en Salento: Hostal Ciudad de Segovia (social, conoce gente), Hostal Hill (tranquilo, good vibes), y otros hostales backpacker-friendly. Los hostales son ideales para viajeros solos porque facilitan conocer otros viajeros y obtener tips.',
+            category: 'hotels',
+            keywords: ['alojamiento solo', 'hostales', 'viajero solo', 'conocer gente']
+          }
+        ]),
+        lastUpdated: new Date(),
+        source: 'official',
+        category: 'solo',
+        keywords: ['salento solo viajero', 'viajar solo salento', 'solitario salento', 'viaje en solitario'],
+        locale: 'es'
       }
     ]
 
@@ -1705,6 +2015,561 @@ Sitemap: ${this.config.siteUrl}/sitemap.xml`
           <li>Verifica ubicación (céntrico vs. afuera)</li>
           <li>Pregunta qué está incluido en el precio</li>
           <li>Contacta directamente para mejores tarifas</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateFinDeSemanaContent(): string {
+    return `
+      <h1>Qué Hacer en Salento un Fin de Semana - Itinerario Completo 2026</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ITINERARIO OPTIMIZADO PARA 48 HORAS</span>
+      </div>
+
+      <h2>Sábado: Valle del Cocora</h2>
+      <ul>
+        <li><strong>Mañana:</strong> Tomar Jeep Willys desde Salento (6:00 AM)</li>
+        <li><strong>Actividad:</strong> Senderismo o cabalgata en Valle del Cocora</li>
+        <li><strong>Ruta:</strong> Sendero de la Palma Cera (6-7 horas) o Circuito Acaime (2-3 horas)</li>
+        <li><strong>Almuerzo:</strong> Comida en Valle o regreso a Salento</li>
+        <li><strong>Tarde:</strong> Fotos de palmas de cera, descanso</li>
+      </ul>
+
+      <h2>Domingo: Coffee Tour y Calle Real</h2>
+      <ul>
+        <li><strong>Mañana:</strong> Coffee tour en finca cafetera (Don Elías, La Victoria, etc.)</li>
+        <li><strong>Duración:</strong> 2-3 horas con degustación incluida</li>
+        <li><strong>Almuerzo:</strong> Comida en finca o regreso a Salento</li>
+        <li><strong>Tarde:</strong> Exploración de Calle Real (artesanías, arquitectura)</li>
+        <li><strong>Noche:</strong> Cena gastronómica con trucha o platos locales</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Tips para el Fin de Semana:</h3>
+        <ul>
+          <li>Sábado requiere más energía - inicia temprano</li>
+          <li>Reserva coffee tour con 1 día de anticipación</li>
+          <li>Lleva efectivo para compras y comidas</li>
+          <li>Flexibiliza según tus intereses y clima</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateRestaurantesRomanticosContent(): string {
+    return `
+      <h1>Restaurantes Románticos en Salento 2026 - Mejores para Parejas</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">RESTAURANTES OPERATIVOS CON RESERVAS</span>
+      </div>
+
+      <h2>Restaurantes Recomendados</h2>
+
+      <h3>1. Brunch de Salento ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Vistas panorámicas del valle</p>
+      <ul>
+        <li>Vistas espectaculares del valle al atardecer</li>
+        <li>Ambiente elegante y romántico</li>
+        <li>Buen vino y cócteles</li>
+        <li>Ideal para citas especiales</li>
+        <li>Precio: ~$45,000 COP</li>
+      </ul>
+
+      <h3>2. La Trucha y El Patacón ⭐⭐⭐⭐⭐</h3>
+      <p><strong>Especialidad:</strong> Ambiente cálido y tradicional</p>
+      <ul>
+        <li>Trucha al ajillo (especialidad de la casa)</li>
+        <li>Ambiente acogedor y tradicional</li>
+        <li>Ubicación céntrica en Salento</li>
+        <li>Ideal para parejas que buscan autenticidad</li>
+        <li>Precio: ~$35,000 COP</li>
+      </ul>
+
+      <h2>Vistas Románticas</h2>
+      <p>Restaurantes en la carretera al Valle del Cocora ofrecen vistas naturales del paisaje. El atardecer es el mejor momento para aprovechar las vistas románticas.</p>
+
+      <div class="tips-box">
+        <h3>💡 Consejos para una Cena Romántica:</h3>
+        <ul>
+          <li>Reserva con anticipación, especialmente fines de semana</li>
+          <li>Llega al atardecer para aprovechar las vistas</li>
+          <li>Pregunta por mesas con vista panorámica</li>
+          <li>Considera fincas cafeteras con almuerzo romántico</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateToursNocturnosContent(): string {
+    return `
+      <h1>Tours Nocturnos en Salento 2026 - Experiencias de Noche</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">EXPERIENCIAS NOCTURNAS DISPONIBLES</span>
+      </div>
+
+      <h2>Experiencias Nocturnas</h2>
+
+      <h3>Caminata por el Pueblo Iluminado</h3>
+      <ul>
+        <li>Calle Real iluminada (casas de colores)</li>
+        <li>Arquitectura tradicional resaltada</li>
+        <li>Ambiente mágico y tranquilo</li>
+        <li>Duración: 1-2 horas</li>
+      </ul>
+
+      <h3>Observación de Estrellas</h3>
+      <ul>
+        <li>Cielo despejado en la montaña</li>
+        <li>Ideal desde miradores</li>
+        <li>Mejor visibilidad en noches sin luna</li>
+        <li>Guías astronómicos disponibles</li>
+      </ul>
+
+      <h3>Tours Gastronómicos Nocturnos</h3>
+      <ul>
+        <li>Prueba platos locales bajo las estrellas</li>
+        <li>Experiencia culinaria nocturna</li>
+        <li>Restaurantes con vistas nocturnas</li>
+        <li>Maridaje con café o cócteles</li>
+      </ul>
+
+      <h2>Seguridad Nocturna</h2>
+      <p>Salento es seguro de noche. Recomendaciones:</p>
+      <ul>
+        <li>Caminar en áreas iluminadas (Calle Real)</li>
+        <li>Usar sentido común</li>
+        <li>No exponer objetos de valor</li>
+        <li>Caminar en grupo si es posible</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>El atardecer es mágico - aprovecha la luz dorada</li>
+          <li>Lleva chaqueta ligera (noches frescas)</li>
+          <li>Verifica horarios de restaurantes (algunos cierran temprano)</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateComprasArtesaniaContent(): string {
+    return `
+      <h1>Compras de Artesanía en Salento 2026 - Guía de Souvenirs</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ARTESANÍA LOCAL DISPONIBLE</span>
+      </div>
+
+      <h2>Artesanía Recomendada</h2>
+
+      <h3>Sombreros Vueltiao</h3>
+      <ul>
+        <li>Tradicional del Quindío</li>
+        <li>Precio: $15,000-30,000 COP</li>
+        <li>Símbolo de la región</li>
+        <li>Varios diseños y tamaños</li>
+      </ul>
+
+      <h3>Productos de Café</h3>
+      <ul>
+        <li>Café tostado, molido, en grano</li>
+        <li>Precio: $8,000-15,000 COP (bolsa)</li>
+        <li>Compra directo de fincas cafeteras</li>
+        <li>Café 100% local</li>
+      </ul>
+
+      <h3>Cerámica Local</h3>
+      <ul>
+        <li>Tazas, platos, decoración</li>
+        <li>Precio: $10,000-25,000 COP</li>
+        <li>Diseños tradicionales</li>
+        <li>Hecho a mano por artesanos</li>
+      </ul>
+
+      <h2>Dónde Comprar</h2>
+      <ul>
+        <li><strong>Calle Real:</strong> Tiendas especializadas (Calle 6 y Calle 7)</li>
+        <li><strong>Mercado local:</strong> Artesanos directamente</li>
+        <li><strong>Fincas cafeteras:</strong> Productos de café</li>
+        <li><strong>Cerca del parque:</strong> Tiendas de souvenirs</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Compra directamente de artesanos cuando sea posible</li>
+          <li>Regatear es común en mercados locales</li>
+          <li>Verifica calidad (especialmente café)</li>
+          <li>Lleva efectivo (algunos no aceptan tarjetas)</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateSalentoFamiliasContent(): string {
+    return `
+      <h1>Salento para Familias con Niños 2026 - Guía Familiar</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">SALENTO SEGURO PARA FAMILIAS</span>
+      </div>
+
+      <h2>¿Es Salento Apropiado para Familias?</h2>
+      <p>Sí, Salento es excelente para familias con niños. El pueblo es seguro, hay actividades familiares, muchos hoteles son family-friendly, y la comida es apropiada para niños.</p>
+
+      <h2>Actividades Familiares</h2>
+
+      <h3>Valle del Cocora</h3>
+      <ul>
+        <li>Sendero Acaime (2-3 horas, ideal para niños)</li>
+        <li>Observación de palmas de cera</li>
+        <li>Fotos familiares memorables</li>
+        <li>Evitar senderos largos y alturas extremas</li>
+      </ul>
+
+      <h3>Coffee Tour</h3>
+      <ul>
+        <li>Educativo y divertido para niños</li>
+        <li>Niños aprenden sobre café</li>
+        <li>Fincas seguras y acogedoras</li>
+        <li>Degustación incluida</li>
+      </ul>
+
+      <h3>Caminatas por el Pueblo</h3>
+      <ul>
+        <li>Calle Real (seguro, iluminado)</li>
+        <li>Parque principal</li>
+        <li>Iglesia (arquitectura)</li>
+        <li>Gelaterías y dulcerías</li>
+      </ul>
+
+      <h2>Hoteles Family-Friendly</h2>
+      <ul>
+        <li>Hostal Ciudad de Segovia (espacios familiares)</li>
+        <li>Fincas hoteleras con áreas verdes</li>
+        <li>Hoteles con habitaciones familiares</li>
+        <li>Airbnb con espacios amplios</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos para Familias:</h3>
+        <ul>
+          <li>Verifica que el hotel acepte niños</li>
+          <li>Lleva protector solar y repelente</li>
+          <li>Hidratación constante (altitud)</li>
+          <li>Planifica descansos regulares</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateSalentoAventuraContent(): string {
+    return `
+      <h1>Salento para Aventureros 2026 - Guía de Aventura</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">ACTIVIDADES DE AVENTURA DISPONIBLES</span>
+      </div>
+
+      <h2>Actividades de Aventura</h2>
+
+      <h3>Senderismo en Valle del Cocora</h3>
+      <ul>
+        <li>Circuito Acaime (2-3 horas, fácil-moderado)</li>
+        <li>Sendero Palma Cera (6-7 horas, desafiante)</li>
+        <li>Altitud hasta 3,900m</li>
+        <li>Vistas espectaculares</li>
+      </ul>
+
+      <h3>Cabalgatas</h3>
+      <ul>
+        <li>Recorridos a caballo</li>
+        <li>Duración: 2-6 horas según ruta</li>
+        <li>Guías certificados</li>
+        <li>Experiencia memorable</li>
+      </ul>
+
+      <h3>Trekking y Caminatas</h3>
+      <ul>
+        <li>Senderos de montaña</li>
+        <li>Observación de aves</li>
+        <li>Camping en reservas naturales</li>
+        <li>Experiencias wilderness</li>
+      </ul>
+
+      <h2>Sendero Más Desafiante</h2>
+      <p>El circuito completo de la Palma Cera (6-7 horas, 3,900m) es el más desafiante. Requiere buena condición física, agua suficiente, ropa adecuada, y preferiblemente guía.</p>
+
+      <div class="tips-box">
+        <h3>💡 Consejos de Seguridad:</h3>
+        <ul>
+          <li>Usa guías certificados para rutas challenging</li>
+          <li>Lleva suficiente agua y comida</li>
+          <li>Usa ropa y calzado adecuados</li>
+          <li>Verifica el clima antes de salir</li>
+          <li>Informa a alguien tu ruta</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateSalentoPresupuestoBajoContent(): string {
+    return `
+      <h1>Salento con Presupuesto Bajo 2026 - Guía Económica</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">VIAJE ECONÓMICO POSIBLE</span>
+      </div>
+
+      <h2>Presupuesto Estimado (2 días, 1 noche)</h2>
+      <ul>
+        <li><strong>Alojamiento:</strong> $25,000-40,000 COP (hostal)</li>
+        <li><strong>Comida:</strong> $30,000-40,000 COP (restaurantes locales)</li>
+        <li><strong>Transporte Jeep:</strong> $6,000 COP (ida/vuelta)</li>
+        <li><strong>Coffee tour:</strong> $20,000-25,000 COP</li>
+        <li><strong>Total:</strong> ~$80,000-110,000 COP por persona</li>
+      </ul>
+
+      <h2>Cómo Ahorrar</h2>
+      <ul>
+        <li>Alojarse en hostales ($25,000-40,000 COP)</li>
+        <li>Comer en restaurantes locales (no turísticos)</li>
+        <li>Caminar en lugar de tomar transporte en el pueblo</li>
+        <li>Viajar entre semana (precios más bajos)</li>
+        <li>Hacer actividades gratuitas (caminar el pueblo, miradores)</li>
+        <li>Comprar directamente a artesanos</li>
+      </ul>
+
+      <h2>Comida Económica</h2>
+      <ul>
+        <li>Trucha en restaurantes locales ($25,000-35,000 COP)</li>
+        <li>Patacón con huevo ($8,000-12,000 COP)</li>
+        <li>Comida corriente ($15,000-20,000 COP)</li>
+        <li>Frutas locales (baratas)</li>
+        <li>Cocinar en hostal con cocina compartida</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Evita restaurantes turísticos (cobran más)</li>
+          <li>Compra en mercados locales</li>
+          <li>Usa transporte compartido cuando sea posible</li>
+          <li>Aprovecha actividades gratuitas</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateClimaEneroContent(): string {
+    return `
+      <h1>Clima en Salento Enero 2026 - Temperaturas y Consejos</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">TEMPORADA SECA - CLIMA IDEAL</span>
+      </div>
+
+      <h2>Condiciones Climáticas Enero</h2>
+      <ul>
+        <li><strong>Temperatura día:</strong> 18-24°C (agradable)</li>
+        <li><strong>Temperatura noche:</strong> 12-16°C (fresca, requiere suéter)</li>
+        <li><strong>Lluvias:</strong> Menos frecuentes (temporada seca)</li>
+        <li><strong>Cielo:</strong> Generalmente despejado, ideal para fotografías</li>
+        <li><strong>Humedad:</strong> Moderada (65-75%)</li>
+      </ul>
+
+      <h2>Ropa Recomendada</h2>
+      <h3>Para el pueblo:</h3>
+      <ul>
+        <li>Ropa ligera de día (camiseta, pantal cómodo)</li>
+        <li>Sweater o chaqueta ligera para la noche</li>
+        <li>Zapatos cómodos para caminar</li>
+        <li>Protector solar y sombrero</li>
+      </ul>
+
+      <h3>Para Valle del Cocora:</h3>
+      <ul>
+        <li>Chaqueta más abrigadora (alta altitud)</li>
+        <li>Botas o zapatos de senderismo</li>
+        <li>Impermeable ligero (por si acaso)</li>
+        <li>Gorra o gorro para el viento</li>
+      </ul>
+
+      <h2>Ventajas de Visitar en Enero</h2>
+      <ul>
+        <li>Clima estable con menos lluvias</li>
+        <li>Cielos despejados para fotografías</li>
+        <li>Menos turistas que diciembre</li>
+        <li>Precios razonables</li>
+        <li>Condiciones perfectas para actividades al aire libre</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Reserva alojamiento con anticipación (temporada alta)</li>
+          <li>Verifica el clima antes de cada actividad</li>
+          <li>Hidratación constante (altitud y sol)</li>
+          <li>Protector solar reaplicado cada 2 horas</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateEventosEneroContent(): string {
+    return `
+      <h1>Eventos en Salento Enero 2026 - Calendario y Actividades</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">CALENDARIO ACTIVO</span>
+      </div>
+
+      <h2>Eventos Típicos en Enero</h2>
+
+      <h3>Año Nuevo</h3>
+      <ul>
+        <li>Fiestas en el pueblo</li>
+        <li>Eventos culturales</li>
+        <li>Atmósfera festiva</li>
+        <li>Restaurantes con menús especiales</li>
+      </ul>
+
+      <h3>Inicio de Temporada Alta</h3>
+      <ul>
+        <li>Inicio de cosecha de café</li>
+        <li>Todas las actividades operativas</li>
+        <li>Mayor disponibilidad de tours</li>
+        <li>Precios razonables</li>
+      </ul>
+
+      <h3>Ferias Artesanales</h3>
+      <ul>
+        <li>Fines de semana en Calle Real</li>
+        <li>Artesanos locales</li>
+        <li>Productos tradicionales</li>
+        <li>Experiencia cultural auténtica</li>
+      </ul>
+
+      <h2>¿Es Enero Buena Época?</h2>
+      <p>Sí, enero es excelente para visitar Salento. Es temporada seca (clima ideal), menos turistas que diciembre/enero (más tranquilo), actividades todas operativas, y precios razonables.</p>
+
+      <h2>Qué Hacer en Enero</h2>
+      <ul>
+        <li>Valle del Cocora (senderismo, cabalgatas)</li>
+        <li>Coffee tours (inicio de cosecha, interés)</li>
+        <li>Explorar Calle Real (menos multitud)</li>
+        <li>Comprar artesanía (ferias locales)</li>
+        <li>Disfrutar del clima seco</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Verifica eventos específicos con oficina de turismo</li>
+          <li>Reserva alojamiento con anticipación</li>
+          <li>Aprovecha actividades menos concurridas</li>
+          <li>Conecta con artesanos locales</li>
+        </ul>
+      </div>
+    `
+  }
+
+  private generateSalentoSoloContent(): string {
+    return `
+      <h1>Salento para Viajeros Solos 2026 - Guía de Viaje en Solitario</h1>
+
+      <p class="update-time">Última actualización: ${new Date().toLocaleDateString('es-ES')}</p>
+
+      <div class="status-indicator">
+        <span class="status-dot green"></span>
+        <span class="status-text">SEGURO PARA VIAJEROS SOLOS</span>
+      </div>
+
+      <h2>¿Es Seguro Viajar Solo?</h2>
+      <p>Sí, Salento es seguro para viajeros solos. El pueblo es tranquilo, hay buena seguridad turística, y la comunidad es acogedora.</p>
+
+      <h2>Seguridad para Viajeros Solos</h2>
+      <ul>
+        <li>Elige alojamientos verificados (Salento a la Mano)</li>
+        <li>Camina en áreas iluminadas de noche</li>
+        <li>Usa sentido común</li>
+        <li>No expongas objetos de valor</li>
+        <li>Usa rutas conocidas</li>
+      </ul>
+
+      <h2>Actividades para Viajeros Solos</h2>
+
+      <h3>Coffee Tours</h3>
+      <ul>
+        <li>Excelente para conocer gente</li>
+        <li>Grupos pequeños</li>
+        <li>Experiencia social</li>
+        <li>Aprende sobre café</li>
+      </ul>
+
+      <h3>Caminatas por el Pueblo</h3>
+      <ul>
+        <li>Calle Real (seguro, agradable)</li>
+        <li>Observación de arquitectura</li>
+        <li>Fotografía</li>
+        <li>Exploración libre</li>
+      </ul>
+
+      <h3>Senderismo</h3>
+      <ul>
+        <li>Valle del Cocora (únete a grupos)</li>
+        <li>Senderos populares (seguridad en números)</li>
+        <li>Guías conectan con otros viajeros</li>
+        <li>Experiencia en comunidad</li>
+      </ul>
+
+      <h2>Alojamiento para Viajeros Solos</h2>
+      <ul>
+        <li>Hostal Ciudad de Segovia (social, conoce gente)</li>
+        <li>Hostal Hill (tranquilo, good vibes)</li>
+        <li>Hostales backpacker-friendly</li>
+        <li>Airbnb con espacios comunes</li>
+      </ul>
+
+      <div class="tips-box">
+        <h3>💡 Consejos:</h3>
+        <ul>
+          <li>Quédate en hostales (conocer otros viajeros)</li>
+          <li>Únete a tours (conectar con gente)</li>
+          <li>Sé social en restaurantes</li>
+          <li>Comparte tu itinerario con amigos/familia</li>
         </ul>
       </div>
     `
