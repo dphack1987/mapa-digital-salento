@@ -23,6 +23,7 @@ const chapters: Chapter[] = [
     id: 'origen-arriero',
     title: 'Origen Arriero',
     subtitle: 'El Camino del Quindío y el paso de la cordillera (1830 – 1865)',
+    panoramaUrl: '/panoramas-360/calle-real-360.webp',
     content: `
       <h2>El Camino del Quindío y el paso de la cordillera (1830 – 1865)</h2>
       <p>Antes de la plaza y los balcones, Salento fue un descanso obligado para cruzar la Cordillera Central entre Ibagué y Cartago. Atravesar este paso tomaba hasta doce días entre barrizales profundos donde cargueros y recuas de mulas avanzaban a paso lento para no rodar al abismo.</p>
@@ -41,6 +42,7 @@ const chapters: Chapter[] = [
     id: 'arquitectura-bahareque',
     title: 'Arquitectura de Cordillera',
     subtitle: 'La ingeniería del bahareque: guadua, sismos y carpinterías al aceite',
+    panoramaUrl: '/panoramas-360/calle-real-360.webp',
     content: `
       <h2>La ingeniería del bahareque: guadua, sismos y carpinterías al aceite</h2>
       <p>Salento no se levantó con cimientos de piedra ni ladrillo cocido. Para responder a los sismos de la falla de Romeral y a lluvias de dos mil milímetros anuales, los colonos emplearon bahareque de guadua: una estructura liviana y elástica que disipa los temblores sin desplomarse.</p>
@@ -64,6 +66,7 @@ const chapters: Chapter[] = [
     id: 'miradores-cordillera',
     title: 'Miradores y Cordillera',
     subtitle: 'Los dos horizontes de Barcinales: la cresta del cañón y el paso a la cordillera',
+    panoramaUrl: '/panoramas-360/mirador-cruz-360.webp',
     content: `
       <h2>Los dos horizontes de Barcinales: la cresta del cañón y el paso a la cordillera</h2>
       <p>Salento se asienta sobre un espolón estrecho: al oriente, el terreno cae 400 metros hacia el cañón del río Quindío; al occidente, la ladera baja suave hacia las colinas cafeteras. Desde este filo los arrieros vigilaban las borrascas del páramo antes de arriesgar las mulas en la trocha.</p>
@@ -82,6 +85,7 @@ const chapters: Chapter[] = [
     id: 'valle-cocora',
     title: 'Valle de Cocora',
     subtitle: 'El bosque de palmas de cera y la cuenca alta del río Quindío (2.400 – 2.860 msnm)',
+    panoramaUrl: '/panoramas-360/valle-cocora-360.webp',
     content: `
       <h2>El bosque de palmas de cera y la cuenca alta del río Quindío (2.400 – 2.860 msnm)</h2>
       <p>Once kilómetros al nororiente, la vía concluye en el Valle de Cocora (2.400 msnm). En este cañón andino de aguas frías crece la mayor población de palma de cera (Ceroxylon quindiuense), alcanzando sesenta metros sobre potreros de ladera.</p>
@@ -194,10 +198,10 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
       </section>
 
       {/* Panorama Viewer */}
-      {showPanorama && (
+      {showPanorama && chapters[activeChapter].panoramaUrl && (
         <section className="panorama-section">
           <PanoramaViewer
-            imageUrl="/images/panoramas/salento-360.jpg"
+            imageUrl={chapters[activeChapter].panoramaUrl}
             width="100%"
             height="500px"
             autoRotate={true}
@@ -209,6 +213,10 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
             enableAudio={false}
             showTooltip={true}
           />
+          <div className="panorama-caption">
+            <p><strong>Panorama actual:</strong> {chapters[activeChapter].title}</p>
+            <p className="panorama-note">⚠️ Imagen placeholder - Reemplazar con panorama 360° real siguiendo la guía en public/panoramas-360/README.md</p>
+          </div>
         </section>
       )}
 
@@ -385,6 +393,29 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
         .panorama-section {
           padding: 40px 28px;
           background: #1a1a1a;
+        }
+
+        .panorama-caption {
+          max-width: 900px;
+          margin: 20px auto 0;
+          padding: 16px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          color: white;
+        }
+
+        .panorama-caption p {
+          margin: 0 0 8px;
+        }
+
+        .panorama-caption strong {
+          color: var(--gold, #b08c3a);
+        }
+
+        .panorama-note {
+          font-size: 12px;
+          color: rgba(255, 255, 255, 0.7);
+          font-style: italic;
         }
 
         .chapter-nav {
