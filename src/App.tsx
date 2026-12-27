@@ -643,6 +643,19 @@ function App() {
     if (donChuchoLocalOpen) setChuchoMounted(true)
   }, [donChuchoLocalOpen])
 
+  // Handle custom event for selecting related places
+  useEffect(() => {
+    const handleSelectPlace = (event: CustomEvent<Place>) => {
+      setSelectedPlace(event.detail)
+    }
+
+    window.addEventListener('selectPlace', handleSelectPlace as EventListener)
+
+    return () => {
+      window.removeEventListener('selectPlace', handleSelectPlace as EventListener)
+    }
+  }, [])
+
   useEffect(() => {
     if (showDonChuchoAI || donChuchoLocalOpen) {
       loadDonChuchoKnowledge().catch(() => {})
@@ -1635,7 +1648,7 @@ function App() {
               <div className="empty-state">{t('category.empty', 'Todavía no hay servicios disponibles en esta categoría. Prueba otra opción del mapa.')}</div>
             )}
           </section>
-        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} hotels={hotels} userLocation={userLocation} /> : (
+        ) : selectedPlace ? <PlaceDetail place={selectedPlace} currency={currency} onBack={() => setSelectedPlace(null)} t={t} onReserveHorseback={() => setShowHorsebackRiding(true)} hotels={hotels} userLocation={userLocation} allPlaces={places} /> : (
           <>
         {dataError && places.length === 0 && (
           <div className="empty-state" role="alert" style={{ margin: '16px auto', maxWidth: '560px' }}>
@@ -2792,7 +2805,7 @@ function PlaceCard({ place, onOpen, onReviews, currency = 'COP', userLocation }:
   )
 }
 
-function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = [], userLocation }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void; hotels?: HotelType[]; userLocation?: { lat: number; lng: number } | null }) {
+function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = [], userLocation, allPlaces = [] }: { place: Place; currency: Currency; onBack: () => void; t: (key: string, fallback?: string) => string; onReserveHorseback?: () => void; hotels?: HotelType[]; userLocation?: { lat: number; lng: number } | null; allPlaces?: Place[] }) {
   const photos = place.photos ?? []
   const landmark = landmarkForPlace(Number(place.id))
   const origin = userLocation ?? SALENTO_PLAZA
@@ -2801,6 +2814,12 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
     : null
   const walkMinutes = straightM != null ? estimateWalk(straightM) : null
   const walkOriginLabel = userLocation ? t('card.walkFromYou', 'A pie desde tu ubicación') : t('card.walkFromPlaza', 'A pie desde el parque principal')
+
+  // Find related places by type (excluding current place)
+  const relatedPlaces = allPlaces
+    .filter(p => p.type === place.type && p.id !== place.id && p.active)
+    .slice(0, 3)
+
   return (
     <section className="place-detail" id={`pautante-${place.id}`}>
       <div className="detail-topbar">
@@ -2894,6 +2913,58 @@ function PlaceDetail({ place, currency, onBack, t, onReserveHorseback, hotels = 
       {place.sustainability && place.sustainability.length > 0 && <div className="detail-sections">
         <InfoList title={t('detail.sustainability', 'Sostenibilidad verificada')} items={place.sustainability} t={t} />
       </div>}
+
+      {/* Related Places Section */}
+      {relatedPlaces.length > 0 && (
+        <div className="detail-sections">
+          <p className="eyebrow">{t('detail.moreLikeThis', 'También te puede interesar')}</p>
+          <h2>{t('detail.relatedPlaces', 'Lugares similares')}</h2>
+          <div className="related-places-grid">
+            {relatedPlaces.map(relatedPlace => (
+              <div
+                key={relatedPlace.id}
+                className="related-place-card"
+                onClick={() => {
+                  // Track click on related place
+                  if (typeof window !== 'undefined' && window.gtag) {
+                    window.gtag('event', 'related_place_click', {
+                      place_id: relatedPlace.id,
+                      place_name: relatedPlace.name,
+                      place_type: relatedPlace.type,
+                      source_place_id: place.id
+                    })
+                  }
+                  // Trigger the callback to select the related place
+                  onBack()
+                  // Small delay to allow the back action to complete
+                  setTimeout(() => {
+                    // This will be handled by the parent component's handleProviderSelect
+                    const event = new CustomEvent('selectPlace', { detail: relatedPlace })
+                    window.dispatchEvent(event)
+                  }, 100)
+                }}
+              >
+                {relatedPlace.photos && relatedPlace.photos.length > 0 && (
+                  <img
+                    src={relatedPlace.photos[0]}
+                    alt={relatedPlace.name}
+                    className="related-place-image"
+                  />
+                )}
+                <div className="related-place-info">
+                  <h3>{relatedPlace.name}</h3>
+                  <p>{relatedPlace.type}</p>
+                  {relatedPlace.rating && (
+                    <span className="related-place-rating">
+                      <Star size={12} fill="currentColor" /> {relatedPlace.rating}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

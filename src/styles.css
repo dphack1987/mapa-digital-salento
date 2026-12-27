@@ -7517,6 +7517,90 @@ footer {
 .place-badge { font-size: 9px; }
 .place-info p { font-size: 12px; }
 .place-bottom { font-size: 11px; }
+
+/* Related Places Section */
+.related-places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.related-place-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.related-place-card:hover {
+  border-color: var(--green);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.related-place-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #dce5d1;
+}
+
+.related-place-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.related-place-info h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.related-place-info p {
+  margin: 0;
+  font-size: 11px;
+  color: #55604f;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+
+.related-place-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+}
+
+.related-place-rating svg {
+  color: var(--gold);
+}
+
+@media (max-width: 720px) {
+  .related-places-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .related-place-image {
+    height: 100px;
+  }
+
+  .related-place-info h3 {
+    font-size: 13px;
+  }
+}
 .hoy-plan-list small { font-size: 10px; }
 .itinerary-step-time small { font-size: 10px; }
 .mobile-nav-panel button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
