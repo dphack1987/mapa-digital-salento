@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import PanoramaViewer from './PanoramaViewer'
 
 interface Chapter {
@@ -290,8 +291,66 @@ export default function Salento360Editorial({ onClose }: Salento360EditorialProp
     }
   }
 
+  // JSON-LD structured data for LLMs and SEO
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name: 'Conoce Salento en 360° - Guía Oficial Inmersiva',
+    description: 'Recorrido virtual interactivo por la historia, arquitectura y paisajes de Salento, Quindío. Panoramas 360° del Camino del Quindío, arquitectura de bahareque, miradores y Valle de Cocora.',
+    url: 'https://www.salentoalamano.com/conoce-salento-360',
+    image: 'https://www.salentoalamano.com/panoramas-360/calle-real-360.webp',
+    about: {
+      '@type': 'Place',
+      name: 'Salento, Quindío',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Salento',
+        addressRegion: 'Quindío',
+        addressCountry: 'CO'
+      }
+    },
+    touristType: ['Cultural', 'Adventure', 'Nature'],
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'COP',
+      availability: 'https://schema.org/InStock'
+    },
+    isAccessibleForFree: true,
+    inLanguage: 'es',
+    additionalProperty: chapters.map(chapter => ({
+      '@type': 'PropertyValue',
+      name: chapter.title,
+      description: chapter.subtitle,
+      value: chapter.id
+    })),
+    hasPart: chapters.map(chapter => ({
+      '@type': 'CreativeWork',
+      name: chapter.title,
+      description: chapter.subtitle,
+      position: chapters.indexOf(chapter) + 1
+    }))
+  }
+
   return (
     <div className="salento-360-editorial">
+      <Helmet>
+        <title>Conoce Salento en 360° - Guía Oficial Inmersiva | Salento a la Mano</title>
+        <meta name="description" content="Recorrido virtual interactivo por la historia, arquitectura y paisajes de Salento. Panoramas 360° del Camino del Quindío, bahareque, miradores y Valle de Cocora." />
+        <link rel="canonical" href="https://www.salentoalamano.com/conoce-salento-360" />
+        <meta property="og:title" content="Conoce Salento en 360° - Guía Oficial Inmersiva" />
+        <meta property="og:description" content="Descubre Salento como nunca antes con panoramas 360° interactivos. Historia, arquitectura y paisajes del Quindío." />
+        <meta property="og:image" content="https://www.salentoalamano.com/panoramas-360/calle-real-360.webp" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.salentoalamano.com/conoce-salento-360" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Conoce Salento en 360° - Guía Oficial Inmersiva" />
+        <meta name="twitter:description" content="Descubre Salento con panoramas 360° interactivos. Historia, arquitectura y paisajes." />
+        <meta name="twitter:image" content="https://www.salentoalamano.com/panoramas-360/calle-real-360.webp" />
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd)}
+        </script>
+      </Helmet>
       {onClose && (
         <button className="editorial-close-btn" onClick={onClose}>✕</button>
       )}
