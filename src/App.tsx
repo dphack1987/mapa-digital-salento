@@ -204,6 +204,7 @@ const HorsebackRiding = lazy(() => import('./components/HorsebackRiding'))
 const Reviews = lazy(() => import('./components/Reviews'))
 const SupportCenter = lazy(() => import('./components/SupportCenter'))
 const DynamicLandingPage = lazy(() => import('./components/DynamicLandingPage'))
+const Salento360Editorial = lazy(() => import('./components/Salento360Editorial'))
 const HotelInfoModal = lazy(() => import('./components/HotelInfoModal'))
 const PhotoGallery = lazy(() => import('./components/PhotoGallery'))
 const QRShare = lazy(() => import('./components/QRShare'))
@@ -632,6 +633,7 @@ function App() {
   const [selectedPlaceForReviews, setSelectedPlaceForReviews] = useState<{ id: string; name: string; type: string } | null>(null)
   const [showSupport, setShowSupport] = useState(false)
   const [showLandingPage, setShowLandingPage] = useState<string | null>(null)
+  const [showSalento360, setShowSalento360] = useState(false)
   const [showHotelModal, setShowHotelModal] = useState(false)
   const [showDonChuchoAI, setShowDonChuchoAI] = useState(false)
   const [donChuchoLocalOpen, setDonChuchoLocalOpen] = useState(false)
@@ -1560,6 +1562,7 @@ function App() {
             <div className="home-hero-actions">
               <a href="#pedidos" className="dark-button">{t('hero.ctaExplore', 'Explorar directorio')} <ArrowRight size={16} /></a>
               <a href="#mapa" className="outline-button">{t('hero.ctaMap', 'Ver mapa')}</a>
+              <button type="button" className="outline-button" onClick={() => setShowSalento360(true)}>360° {t('hero.cta360', 'Conoce Salento en 360°')}</button>
             </div>
             <div className="home-hero-services" role="group" aria-label={t('hero.servicesAria', 'Servicios rápidos')}>
               <a href="/servicios/pedidos-domicilio.html">🛵 {t('hero.svcDelivery', 'Solicitar domicilios')}</a>
@@ -2580,6 +2583,7 @@ function App() {
         {showReviews && selectedPlaceForReviews && <Reviews placeId={showReviews} placeName={selectedPlaceForReviews.name} placeType={selectedPlaceForReviews.type} onClose={() => setShowReviews(null)} language={language as 'es' | 'en'} />}
         {showSupport && <SupportCenter onClose={() => setShowSupport(false)} language={language as 'es' | 'en'} />}
         {showLandingPage && <DynamicLandingPage slug={showLandingPage} onClose={() => setShowLandingPage(null)} />}
+        {showSalento360 && <Salento360Editorial onClose={() => setShowSalento360(false)} />}
         {showDonChuchoAI && (
           <EnhancedDonChucho
             language={language}
